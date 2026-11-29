@@ -11,8 +11,8 @@ The benchmark suite runs a **wide variety** of computationally intensive tasks: 
 >
 > - **Status, only for gopurs, purust, phpurs, sharpurs and javapurs:** **Stable** = measured and considered fully optimized; **WIP** = measured, with optimization work remaining; **Backlog** = planned work without a published measurement or ratio. Status labels belong only to the relevant backend columns. References and external backends have no status. For Go Release (`gopurs`), all 40 cases have graduated to **Stable** (0 WIP remaining); Stable is currently empty for the other controlled backends.
 > - **Ratios:** `/C` uses the portable idiomatic C11 imperative reference (`clang -O3`, without hand-written SIMD intrinsics); `/JS` uses the first JavaScript column; `/Go` uses the first Go column. **Below 1× is faster; above 1× is slower.** Extended Results uses its own JS reference and has no C reference.
-> - **Totals:** sums of the available per-test medians: **Total Stable** (all 40 cases) and **Total WIP** (empty, shown as `—`) across all Go columns; **Total Stable** and **Total WIP** for the other controlled backends; **Total** for references and external backends. Backlog never contributes. Empty groups have no defined total, ratio or mean (empty Stable groups are shown as *Coming soon...*; empty WIP keeps an empty **Total WIP** with `—`). These totals do not represent an application benchmark.
-> - **Summaries:** `μ` = arithmetic mean, `Q₂` = median, `G` = geometric mean of the case ratios, and `Q₄` = maximum case ratio (worst case). Each case has equal weight. All ratio statistics use exactly the same measured cases on both sides: in Go, **Total Stable** matches all 40 cases across all five Go columns (WIP is empty). `Q₄/C` and `Q₄/JS` appear wherever `Q₂/C` and `Q₂/JS` appear. They use the same C, JavaScript and Go references as the other ratios. The full total of a reference table is not used as a denominator for a different set of cases. Very small reference times can produce large ratios.
+> - **Totals:** sums of the available per-test medians: **Total Stable**, **Total WIP**, and **Total** (Stable + WIP) for all five controlled backends (Go, PHP, Rust, F#/C#, Java); **Total** for references and external backends. Backlog never contributes. Empty groups have no defined total, ratio or mean (empty Stable groups are shown as *Coming soon...*; empty WIP keeps an empty **Total WIP** with `—`). These totals do not represent an application benchmark.
+> - **Summaries:** `μ` = arithmetic mean, `Q₂` = median, `G` = geometric mean of the case ratios, and `Q₄` = maximum case ratio (worst case). Each case has equal weight. All ratio statistics use exactly the same measured cases on both sides: in Go, **Total Stable** and **Total** match all 40 cases across all five Go columns (**Total WIP** is empty, `—`). `Q₄/C` and `Q₄/JS` appear wherever `Q₂/C` and `Q₂/JS` appear. They use the same C, JavaScript and Go references as the other ratios. The full total of a reference table is not used as a denominator for a different set of cases. Very small reference times can produce large ratios.
 > - **Missing data:** `—` means unavailable or not applicable, never zero. Bounds (`< …`) are excluded from summaries. `n=a/b` indicates coverage: measured cases out of listed cases for a time total, or matched references out of measured cases for a ratio. Diagnostic cases (`Array Indexing`, `JSON to Typed AST`, `JSON Decoding`) are measured across all columns of JavaScript (40/40), Go (40/40), and C (40/40) (other controlled backends keep them in unmeasured Backlog).
 > - **Display precision, in every table:** values ≥ 1 use two decimal places (`12.000045 → 12.00`); positive values < 1 keep two significant digits after leading zeros (`0.000045`, `0.009492 → 0.0095`). Zero is `0.00`.
 > - **Opaque inputs, in every table:** inputs must remain unknown to the optimizer at runtime. Algebraic simplification is allowed; substituting the driver’s known input is not.
@@ -306,6 +306,17 @@ Go Benchmark            | Hand-written PureScript<br>↓<br>[gopurs](https://git
 | ↳ Q₂/JS | — | — | — | — | — |
 | ↳ Q₄/JS | — | — | — | — | — |
 | ↳ G/JS | — | — | — | — | — |
+| **Total** | <strong>~ 20.40 ms</strong> | <strong>~ 654.37 ms</strong> | <strong>~ 4727.30 ms</strong> | <strong>~ 195.37 ms</strong> | <strong>~ 34.17 ms</strong> |
+| ↳ /C | <strong>0.95x</strong> | <strong>30.44x</strong> | <strong>219.89x</strong> | <strong>9.09x</strong> | <strong>1.59x</strong> |
+| ↳ μ/C | <strong>1.35x</strong> | <strong>67814.67x</strong> | <strong>13398725.17x</strong> | <strong>1331438.40x</strong> | <strong>48947.79x</strong> |
+| ↳ Q₂/C | <strong>1.31x</strong> | <strong>14.78x</strong> | <strong>2380.64x</strong> | <strong>172.45x</strong> | <strong>6.87x</strong> |
+| ↳ Q₄/C | <strong>2.56x</strong> | <strong>1184878.64x</strong> | <strong>455726460.47x</strong> | <strong>40483142.40x</strong> | <strong>1924411.00x</strong> |
+| ↳ G/C | <strong>1.10x</strong> | <strong>33.30x</strong> | <strong>5582.75x</strong> | <strong>241.57x</strong> | <strong>30.19x</strong> |
+| ↳ /JS | <strong>0.089x</strong> | <strong>2.85x</strong> | <strong>20.55x</strong> | <strong>0.85x</strong> | <strong>0.15x</strong> |
+| ↳ μ/JS | <strong>0.066x</strong> | <strong>1.29x</strong> | <strong>27.24x</strong> | <strong>9.41x</strong> | <strong>8.75x</strong> |
+| ↳ Q₂/JS | <strong>0.0055x</strong> | <strong>0.15x</strong> | <strong>12.66x</strong> | <strong>0.63x</strong> | <strong>0.057x</strong> |
+| ↳ Q₄/JS | <strong>0.87x</strong> | <strong>23.08x</strong> | <strong>345.65x</strong> | <strong>343.11x</strong> | <strong>344.58x</strong> |
+| ↳ G/JS | <strong>0.0021x</strong> | <strong>0.064x</strong> | <strong>10.69x</strong> | <strong>0.46x</strong> | <strong>0.058x</strong> |
 
 #### Scheme
 
@@ -561,6 +572,17 @@ PHP Benchmark           | Hand-written PureScript<br>↓<br>[phpurs](https://git
 | [Array Indexing](src/Test/ArrayIndexing/ArrayIndexing.purs) | — | — | — |
 | [JSON to Typed AST](src/Test/JsonTypedAst/JsonTypedAst.purs) | — | — | — |
 | [JSON Decoding](src/Test/JsonDecoding/JsonDecoding.purs) | — | — | — |
+| **Total** | <strong>65.78 ms</strong> (n=14/40) | <strong>1064.43 ms</strong> (n=14/40) | <strong>202.55 ms</strong> (n=14/40) |
+| ↳ /C | <strong>17.90x</strong> | <strong>289.66x</strong> | <strong>55.12x</strong> |
+| ↳ μ/C | <strong>600900.86x</strong> | <strong>34207689.48x</strong> | <strong>5441149.78x</strong> |
+| ↳ Q₂/C | <strong>5091.34x</strong> | <strong>7291.40x</strong> | <strong>110.62x</strong> |
+| ↳ Q₄/C | <strong>5391554.86x</strong> | <strong>374238248.60x</strong> | <strong>75857885.47x</strong> |
+| ↳ G/C | <strong>2791.27x</strong> | <strong>7598.57x</strong> | <strong>378.94x</strong> |
+| ↳ /JS | <strong>0.59x</strong> | <strong>9.51x</strong> | <strong>1.81x</strong> |
+| ↳ μ/JS | <strong>7.78x</strong> | <strong>12.68x</strong> | <strong>2.24x</strong> |
+| ↳ Q₂/JS | <strong>5.92x</strong> | <strong>9.87x</strong> | <strong>0.53x</strong> |
+| ↳ Q₄/JS | <strong>23.69x</strong> | <strong>36.58x</strong> | <strong>8.20x</strong> |
+| ↳ G/JS | <strong>2.86x</strong> | <strong>7.79x</strong> | <strong>0.39x</strong> |
 
 #### Rust
 
@@ -648,17 +670,17 @@ Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://git
 | [Array Indexing](src/Test/ArrayIndexing/ArrayIndexing.purs) | — | — | — | — | — |
 | [JSON to Typed AST](src/Test/JsonTypedAst/JsonTypedAst.purs) | — | — | — | — | — |
 | [JSON Decoding](src/Test/JsonDecoding/JsonDecoding.purs) | — | — | — | — | — |
-| **Total** |  |  | <strong>99.28 ms</strong> (n=14/40) |  |  |
-| ↳ /C |  |  | <strong>27.02x</strong> |  |  |
-| ↳ μ/C |  |  | <strong>3022252.64x</strong> |  |  |
-| ↳ Q₂/C |  |  | <strong>858.83x</strong> |  |  |
-| ↳ Q₄/C |  |  | <strong>33778925.59x</strong> |  |  |
-| ↳ G/C |  |  | <strong>818.56x</strong> |  |  |
-| ↳ /JS |  |  | <strong>0.89x</strong> |  |  |
-| ↳ μ/JS |  |  | <strong>1.26x</strong> |  |  |
-| ↳ Q₂/JS |  |  | <strong>1.22x</strong> |  |  |
-| ↳ Q₄/JS |  |  | <strong>2.82x</strong> |  |  |
-| ↳ G/JS |  |  | <strong>0.84x</strong> |  |  |
+| **Total** | <strong>8.54 ms</strong> (n=14/40) | <strong>2455.35 ms</strong> (n=14/40) | <strong>99.28 ms</strong> (n=14/40) | <strong>53.73 ms</strong> (n=14/40) | <strong>28.31 ms</strong> (n=14/40) |
+| ↳ /C | <strong>2.32x</strong> | <strong>668.17x</strong> | <strong>27.02x</strong> | <strong>14.62x</strong> | <strong>7.70x</strong> |
+| ↳ μ/C | <strong>13047.70x</strong> | <strong>108932385.20x</strong> | <strong>3022252.64x</strong> | <strong>1557719.36x</strong> | <strong>49.08x</strong> |
+| ↳ Q₂/C | <strong>15.24x</strong> | <strong>16214.74x</strong> | <strong>858.83x</strong> | <strong>25.34x</strong> | <strong>8.65x</strong> |
+| ↳ Q₄/C | <strong>141222.13x</strong> | <strong>1373117606.48x</strong> | <strong>33778925.59x</strong> | <strong>20857722.28x</strong> | <strong>437.49x</strong> |
+| ↳ G/C | <strong>32.95x</strong> | <strong>28550.30x</strong> | <strong>818.56x</strong> | <strong>210.30x</strong> | <strong>7.34x</strong> |
+| ↳ /JS | <strong>0.076x</strong> | <strong>21.95x</strong> | <strong>0.89x</strong> | <strong>0.48x</strong> | <strong>0.25x</strong> |
+| ↳ μ/JS | <strong>0.52x</strong> | <strong>46.13x</strong> | <strong>1.26x</strong> | <strong>0.70x</strong> | <strong>0.18x</strong> |
+| ↳ Q₂/JS | <strong>0.14x</strong> | <strong>32.32x</strong> | <strong>1.22x</strong> | <strong>0.57x</strong> | <strong>0.053x</strong> |
+| ↳ Q₄/JS | <strong>2.48x</strong> | <strong>134.21x</strong> | <strong>2.82x</strong> | <strong>1.68x</strong> | <strong>0.89x</strong> |
+| ↳ G/JS | <strong>0.034x</strong> | <strong>29.26x</strong> | <strong>0.84x</strong> | <strong>0.22x</strong> | <strong>0.0075x</strong> |
 
 #### F#/C#
 
@@ -746,6 +768,17 @@ F#/C# Benchmark         | Hand-written PureScript<br>↓<br>[sharpurs](https://g
 | [Array Indexing](src/Test/ArrayIndexing/ArrayIndexing.purs) | — | — | — |
 | [JSON to Typed AST](src/Test/JsonTypedAst/JsonTypedAst.purs) | — | — | — |
 | [JSON Decoding](src/Test/JsonDecoding/JsonDecoding.purs) | — | — | — |
+| **Total** | <strong>33.79 ms</strong> (n=14/40) | <strong>70.21 ms</strong> (n=14/40) | <strong>12.10 ms</strong> (n=14/40) |
+| ↳ /C | <strong>9.19x</strong> | <strong>19.11x</strong> | <strong>3.29x</strong> |
+| ↳ μ/C | <strong>724629.91x</strong> | <strong>2072342.23x</strong> | <strong>156780.91x</strong> |
+| ↳ Q₂/C | <strong>3952.77x</strong> | <strong>332.46x</strong> | <strong>20.84x</strong> |
+| ↳ Q₄/C | <strong>5793909.14x</strong> | <strong>20089478.50x</strong> | <strong>1948733.11x</strong> |
+| ↳ G/C | <strong>2101.20x</strong> | <strong>794.44x</strong> | <strong>163.47x</strong> |
+| ↳ /JS | <strong>0.30x</strong> | <strong>0.63x</strong> | <strong>0.11x</strong> |
+| ↳ μ/JS | <strong>9.69x</strong> | <strong>1.24x</strong> | <strong>0.45x</strong> |
+| ↳ Q₂/JS | <strong>2.45x</strong> | <strong>0.98x</strong> | <strong>0.15x</strong> |
+| ↳ Q₄/JS | <strong>64.90x</strong> | <strong>4.18x</strong> | <strong>2.21x</strong> |
+| ↳ G/JS | <strong>2.15x</strong> | <strong>0.81x</strong> | <strong>0.17x</strong> |
 
 #### Java
 
@@ -833,6 +866,17 @@ Java Benchmark          | Hand-written PureScript<br>↓<br>[javapurs](https://g
 | [Array Indexing](src/Test/ArrayIndexing/ArrayIndexing.purs) | — | — | — |
 | [JSON to Typed AST](src/Test/JsonTypedAst/JsonTypedAst.purs) | — | — | — |
 | [JSON Decoding](src/Test/JsonDecoding/JsonDecoding.purs) | — | — | — |
+| **Total** | <strong>~ 17.28 ms</strong> (n=14/40) | <strong>~ 35.21 ms</strong> (n=14/40) | <strong>~ 11.88 ms</strong> (n=14/40) |
+| ↳ /C | <strong>4.70x</strong> | <strong>9.58x</strong> | <strong>3.23x</strong> |
+| ↳ μ/C | <strong>20843.86x</strong> | <strong>1432950.72x</strong> | <strong>64.60x</strong> |
+| ↳ Q₂/C | <strong>16.83x</strong> | <strong>130.61x</strong> | <strong>2.82x</strong> |
+| ↳ Q₄/C | <strong>274891.93x</strong> | <strong>12605026.60x</strong> | <strong>486.48x</strong> |
+| ↳ G/C | <strong>83.33x</strong> | <strong>325.06x</strong> | <strong>4.82x</strong> |
+| ↳ /JS | <strong>0.15x</strong> | <strong>0.31x</strong> | <strong>0.11x</strong> |
+| ↳ μ/JS | <strong>0.37x</strong> | <strong>0.40x</strong> | <strong>0.097x</strong> |
+| ↳ Q₂/JS | <strong>0.32x</strong> | <strong>0.34x</strong> | <strong>0.066x</strong> |
+| ↳ Q₄/JS | <strong>0.99x</strong> | <strong>1.23x</strong> | <strong>0.39x</strong> |
+| ↳ G/JS | <strong>0.085x</strong> | <strong>0.33x</strong> | <strong>0.0049x</strong> |
 
 #### Koka
 
