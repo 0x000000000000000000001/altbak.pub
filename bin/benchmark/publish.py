@@ -419,7 +419,7 @@ def refresh_backend_status_totals(text, measurements=None, catalogue=None):
                 time_ms = sum(value[1] for value in candidate.values()) / 1000
                 time = ('≈ ' + format_number(time_ms) + ' ms' if any(value[2] for value in candidate.values())
                         else format_time(time_ms, 'ms'))
-                total = '<strong>' + time + '</strong>' if candidate or status else '—'
+                total = '<strong>' + time + '</strong>' if candidate else '—'
                 if status is None and candidate and len(candidate) != len(rows):
                     total += ' (n=' + str(len(candidate)) + '/' + str(len(rows)) + ')'
                 values.append(total)

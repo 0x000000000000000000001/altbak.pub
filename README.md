@@ -11,7 +11,7 @@ The benchmark suite runs a **wide variety** of computationally intensive tasks: 
 >
 > - **Status, only for gopurs, purust, phpurs, sharpurs and javapurs:** **Stable** = measured and considered fully optimized; **WIP** = measured, with optimization work remaining; **Backlog** = planned work without a published measurement or ratio. Status labels belong only to the relevant backend columns. References and external backends have no status. For Go Release (`gopurs`), all 40 cases have graduated to **Stable** (0 WIP remaining); Stable is currently empty for the other controlled backends.
 > - **Ratios:** `/C` uses the portable idiomatic C11 imperative reference (`clang -O3`, without hand-written SIMD intrinsics); `/JS` uses the first JavaScript column; `/Go` uses the first Go column. **Below 1× is faster; above 1× is slower.** Extended Results uses its own JS reference and has no C reference.
-> - **Totals:** sums of the available per-test medians: **Total Stable** (all 40 cases, WIP empty) across all Go columns; **Total Stable** and **Total WIP** for the other controlled backends; **Total** for references and external backends. Backlog never contributes. Empty Stable groups are shown as *Coming soon...* and have no defined total, ratio or mean. These totals do not represent an application benchmark.
+> - **Totals:** sums of the available per-test medians: **Total Stable** (all 40 cases) and **Total WIP** (empty, shown as `—`) across all Go columns; **Total Stable** and **Total WIP** for the other controlled backends; **Total** for references and external backends. Backlog never contributes. Empty groups have no defined total, ratio or mean (empty Stable groups are shown as *Coming soon...*; empty WIP keeps an empty **Total WIP** with `—`). These totals do not represent an application benchmark.
 > - **Summaries:** `μ` = arithmetic mean, `Q₂` = median, `G` = geometric mean of the case ratios, and `Q₄` = maximum case ratio (worst case). Each case has equal weight. All ratio statistics use exactly the same measured cases on both sides: in Go, **Total Stable** matches all 40 cases across all five Go columns (WIP is empty). `Q₄/C` and `Q₄/JS` appear wherever `Q₂/C` and `Q₂/JS` appear. They use the same C, JavaScript and Go references as the other ratios. The full total of a reference table is not used as a denominator for a different set of cases. Very small reference times can produce large ratios.
 > - **Missing data:** `—` means unavailable or not applicable, never zero. Bounds (`< …`) are excluded from summaries. `n=a/b` indicates coverage: measured cases out of listed cases for a time total, or matched references out of measured cases for a ratio. Diagnostic cases (`Array Indexing`, `JSON to Typed AST`, `JSON Decoding`) are measured across all columns of JavaScript (40/40), Go (40/40), and C (40/40) (other controlled backends keep them in unmeasured Backlog).
 > - **Display precision, in every table:** values ≥ 1 use two decimal places (`12.000045 → 12.00`); positive values < 1 keep two significant digits after leading zeros (`0.000045`, `0.009492 → 0.0095`). Zero is `0.00`.
@@ -294,6 +294,18 @@ Go Benchmark            | Hand-written PureScript<br>↓<br>[gopurs](https://git
 | ↳ Q₂/JS | <strong>0.0055x</strong> | <strong>0.15x</strong> | <strong>12.66x</strong> | <strong>0.63x</strong> | <strong>0.057x</strong> |
 | ↳ Q₄/JS | <strong>0.87x</strong> | <strong>23.08x</strong> | <strong>345.65x</strong> | <strong>343.11x</strong> | <strong>344.58x</strong> |
 | ↳ G/JS | <strong>0.0021x</strong> | <strong>0.064x</strong> | <strong>10.69x</strong> | <strong>0.46x</strong> | <strong>0.058x</strong> |
+|  | <div align="center">**WIP**<br>↓</div> |  |  |  |  |
+| **Total WIP** | — | — | — | — | — |
+| ↳ /C | — | — | — | — | — |
+| ↳ μ/C | — | — | — | — | — |
+| ↳ Q₂/C | — | — | — | — | — |
+| ↳ Q₄/C | — | — | — | — | — |
+| ↳ G/C | — | — | — | — | — |
+| ↳ /JS | — | — | — | — | — |
+| ↳ μ/JS | — | — | — | — | — |
+| ↳ Q₂/JS | — | — | — | — | — |
+| ↳ Q₄/JS | — | — | — | — | — |
+| ↳ G/JS | — | — | — | — | — |
 
 #### Scheme
 
