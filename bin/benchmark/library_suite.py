@@ -13,8 +13,8 @@ SUPPORT_SOURCES = ("AppAll.purs", "AppLibrary.purs",
                    "Bench/ArrayFixtures.purs", "Bench/StringFixtures.purs")
 DEPENDENCIES = (
     "foldable-traversable", "refs", "enums", "tailrec",
-    "exceptions", "foreign-object", "integers", "lists",
-    "numbers", "ordered-collections", "record", "tuples", "unfoldable",
+    "exceptions", "foreign-object", "functions", "integers", "lazy",
+    "lists", "numbers", "ordered-collections", "record", "tuples", "unfoldable",
 )
 
 

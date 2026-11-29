@@ -21,6 +21,45 @@ func init() {
         }
         return units
     }
+    Foreign("Data.String.CodePoints")["_fromCodePointArray"] = func(_ Any) Any {
+        return func(cps_ Any) Any {
+            cps := cps_.([]Any)
+            var b strings.Builder
+            b.Grow(len(cps))
+            for _, cp := range cps {
+                b.WriteRune(rune(cp.(int)))
+            }
+            return b.String()
+        }
+    }
+    Foreign("Data.Unfoldable1")["unfoldr1ArrayImpl"] = func(isNothing_ Any) Any {
+        return func(fromJust_ Any) Any {
+            return func(fst_ Any) Any {
+                return func(snd_ Any) Any {
+                    return func(f_ Any) Any {
+                        return func(b Any) Any {
+                            isNothing := isNothing_.(Fn)
+                            fromJust := fromJust_.(Fn)
+                            fst := fst_.(Fn)
+                            snd := snd_.(Fn)
+                            f := f_.(Fn)
+                            result := make([]Any, 0)
+                            value := b
+                            for {
+                                tuple := f(value)
+                                result = append(result, fst(tuple))
+                                maybe := snd(tuple)
+                                if isNothing(maybe).(bool) {
+                                    return result
+                                }
+                                value = fromJust(maybe)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
     // Upstream go-ffi showStringImpl fails to escape \, ", \n, \r, \t, control chars.
     Foreign("Data.Show")["showStringImpl"] = func(value Any) Any {
         s := value.(string)

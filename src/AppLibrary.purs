@@ -58,6 +58,17 @@ import Test.NumberMathChain10000 as NumberMathChain10000
 import Test.RecordMergeShow1000 as RecordMergeShow1000
 import Test.MapOrderedOps1000 as MapOrderedOps1000
 import Test.AstRewrite10000 as AstRewrite10000
+import Test.EnumFromTo10000 as EnumFromTo10000
+import Test.FunctionsCurried5Loop10000 as FunctionsCurried5Loop10000
+import Test.FunctionsUncurriedFn5Loop10000 as FunctionsUncurriedFn5Loop10000
+import Test.NumberFromStringLoop1000 as NumberFromStringLoop1000
+import Test.NumberShowLoop1000 as NumberShowLoop1000
+import Test.FoldableFindLast10000 as FoldableFindLast10000
+import Test.FoldableTraverseWithIndex10000 as FoldableTraverseWithIndex10000
+import Test.ArrayNub1000 as ArrayNub1000
+import Test.StringSort100 as StringSort100
+import Test.StringFromCodePointArray1k as StringFromCodePointArray1k
+import Test.LazyChain100 as LazyChain100
 
 type Case = { label :: String, prepare :: Effect (Effect Int) }
 
@@ -116,6 +127,17 @@ cases =
   , { label: "record/merge-show-1000", prepare: RecordMergeShow1000.prepare }
   , { label: "map/ordered-ops-1000", prepare: MapOrderedOps1000.prepare }
   , { label: "ast/rewrite-10000", prepare: AstRewrite10000.prepare }
+  , { label: "enum/enumFromTo-10000", prepare: EnumFromTo10000.prepare }
+  , { label: "functions/curried-5-loop-10000", prepare: FunctionsCurried5Loop10000.prepare }
+  , { label: "functions/uncurried-fn5-loop-10000", prepare: FunctionsUncurriedFn5Loop10000.prepare }
+  , { label: "number/fromString-loop-1000", prepare: NumberFromStringLoop1000.prepare }
+  , { label: "number/show-loop-1000", prepare: NumberShowLoop1000.prepare }
+  , { label: "foldable/find-last-10000", prepare: FoldableFindLast10000.prepare }
+  , { label: "foldable/traverseWithIndex-10000", prepare: FoldableTraverseWithIndex10000.prepare }
+  , { label: "array/nub-1000", prepare: ArrayNub1000.prepare }
+  , { label: "string/sort-100", prepare: StringSort100.prepare }
+  , { label: "string/fromCodePointArray-1k", prepare: StringFromCodePointArray1k.prepare }
+  , { label: "lazy/chain-100", prepare: LazyChain100.prepare }
   ]
 
 main :: Effect Unit

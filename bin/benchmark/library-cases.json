@@ -49,5 +49,16 @@
   {"module": "Test.NumberMathChain10000", "prepare": "prepare", "label": "number/math-chain-10000", "expected": 1506191},
   {"module": "Test.RecordMergeShow1000", "prepare": "prepare", "label": "record/merge-show-1000", "expected": 57804},
   {"module": "Test.MapOrderedOps1000", "prepare": "prepare", "label": "map/ordered-ops-1000", "expected": 626500},
-  {"module": "Test.AstRewrite10000", "prepare": "prepare", "label": "ast/rewrite-10000", "expected": 40066}
+  {"module": "Test.AstRewrite10000", "prepare": "prepare", "label": "ast/rewrite-10000", "expected": 40066},
+  {"module": "Test.EnumFromTo10000", "prepare": "prepare", "label": "enum/enumFromTo-10000", "expected": 75010000},
+  {"module": "Test.FunctionsCurried5Loop10000", "prepare": "prepare", "label": "functions/curried-5-loop-10000", "expected": 477344},
+  {"module": "Test.FunctionsUncurriedFn5Loop10000", "prepare": "prepare", "label": "functions/uncurried-fn5-loop-10000", "expected": 477344},
+  {"module": "Test.NumberFromStringLoop1000", "prepare": "prepare", "label": "number/fromString-loop-1000", "expected": 14206950},
+  {"module": "Test.NumberShowLoop1000", "prepare": "prepare", "label": "number/show-loop-1000", "expected": 4591},
+  {"module": "Test.FoldableFindLast10000", "prepare": "prepare", "label": "foldable/find-last-10000", "expected": 9998},
+  {"module": "Test.FoldableTraverseWithIndex10000", "prepare": "prepare", "label": "foldable/traverseWithIndex-10000", "expected": 75054992},
+  {"module": "Test.ArrayNub1000", "prepare": "prepare", "label": "array/nub-1000", "expected": 47128},
+  {"module": "Test.StringSort100", "prepare": "prepare", "label": "string/sort-100", "expected": 43701},
+  {"module": "Test.StringFromCodePointArray1k", "prepare": "prepare", "label": "string/fromCodePointArray-1k", "expected": 42904508},
+  {"module": "Test.LazyChain100", "prepare": "prepare", "label": "lazy/chain-100", "expected": 6183549}
 ]
