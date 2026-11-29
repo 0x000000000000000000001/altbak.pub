@@ -70,7 +70,7 @@ class LibraryValidation(unittest.TestCase):
                 result = validate.validate_output(output, mode, include_library=True)
                 self.assertEqual(result["total_ms"], 14.0)
                 self.assertEqual(len(result["values"]), 14)
-                self.assertEqual(len(result["library"]["values"]), 23)
+                self.assertEqual(len(result["library"]["values"]), len(validate.expected_cases("wip")))
                 self.assertEqual(result["library"]["values"][0], "75025000")
                 self.assertIsNone(result["library"]["total_ms"])
                 self.assertIsNone(result["library"]["sum_displayed_lines_ms"])

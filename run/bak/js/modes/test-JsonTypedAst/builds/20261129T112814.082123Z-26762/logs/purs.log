@@ -1,0 +1,426 @@
+Reading Spago workspace configuration...
+
+✓ Selecting package to build: json-diagnostic
+
+Downloading dependencies...
+No lockfile found, generating it...
+Lockfile written to spago.lock. Please commit this file.
+Building...
+[  1 of 412] Compiling Type.Function
+[  2 of 412] Compiling Type.Equality
+[  3 of 412] Compiling Spago.Generated.BuildInfo
+[  4 of 412] Compiling Unsafe.Coerce
+[  5 of 412] Compiling Type.Row
+[  6 of 412] Compiling PureScript.Backend.Optimizer.Directives.Defaults
+[  7 of 412] Compiling Record.Unsafe
+[  8 of 412] Compiling Data.Unit
+[  9 of 412] Compiling Type.Proxy
+[ 10 of 412] Compiling Data.Void
+[ 11 of 412] Compiling Partial
+[ 12 of 412] Compiling Data.Traversable.Accum
+[ 13 of 412] Compiling Data.String.Unsafe
+[ 14 of 412] Compiling Data.NaturalTransformation
+[ 15 of 412] Compiling Data.Int.Bits
+[ 18 of 412] Compiling Control.Semigroupoid
+[ 17 of 412] Compiling Data.ArrayBuffer.Types
+[ 16 of 412] Compiling Data.Boolean
+[ 19 of 412] Compiling Control.Lazy
+[ 20 of 412] Compiling Data.Function.Uncurried
+[ 22 of 412] Compiling Safe.Coerce
+[ 21 of 412] Compiling Type.Data.Boolean
+[ 23 of 412] Compiling Data.Exists
+[ 24 of 412] Compiling Partial.Unsafe
+[ 25 of 412] Compiling Data.Symbol
+[ 26 of 412] Compiling Control.Category
+[ 27 of 412] Compiling Data.HeytingAlgebra
+[ 29 of 412] Compiling Data.Semigroup
+[ 28 of 412] Compiling Data.Semiring
+[ 30 of 412] Compiling Record.Unsafe.Union
+[ 31 of 412] Compiling Data.Show
+[ 32 of 412] Compiling Data.Ring
+[ 33 of 412] Compiling Data.Generic.Rep
+[ 34 of 412] Compiling Data.BooleanAlgebra
+[ 35 of 412] Compiling Data.Eq
+[ 36 of 412] Compiling Data.CommutativeRing
+[ 37 of 412] Compiling Data.EuclideanRing
+[ 38 of 412] Compiling Data.Ordering
+[ 39 of 412] Compiling Type.Data.Ordering
+[ 40 of 412] Compiling Data.Ord
+[ 41 of 412] Compiling Data.DivisionRing
+[ 42 of 412] Compiling Data.Field
+[ 43 of 412] Compiling Type.Data.Symbol
+[ 44 of 412] Compiling Type.RowList
+[ 46 of 412] Compiling Type.Prelude
+[ 45 of 412] Compiling Type.Row.Homogeneous
+[ 47 of 412] Compiling Data.Reflectable
+[ 49 of 412] Compiling Data.Bounded
+[ 48 of 412] Compiling Data.Function
+[ 50 of 412] Compiling Data.Monoid
+[ 51 of 412] Compiling Data.Functor
+[ 54 of 412] Compiling Control.Alt
+[ 52 of 412] Compiling Control.Extend
+[ 53 of 412] Compiling Control.Apply
+[ 55 of 412] Compiling Control.Plus
+[ 56 of 412] Compiling Data.Monoid.Generic
+[ 57 of 412] Compiling Data.Bounded.Generic
+[ 58 of 412] Compiling Control.Comonad
+[ 59 of 412] Compiling Control.Applicative
+[ 60 of 412] Compiling Control.Alternative
+[ 61 of 412] Compiling Control.Bind
+[ 62 of 412] Compiling Control.Monad
+[ 63 of 412] Compiling Control.MonadPlus
+[ 64 of 412] Compiling Prelude
+[ 65 of 412] Compiling Data.Monoid.Disj
+[ 66 of 412] Compiling Control.Monad.Gen.Class
+[ 67 of 412] Compiling Data.Monoid.Multiplicative
+[ 68 of 412] Compiling Data.Number.Format
+[ 69 of 412] Compiling Data.Semiring.Generic
+[ 70 of 412] Compiling Data.Eq.Generic
+[ 71 of 412] Compiling Data.HeytingAlgebra.Generic
+[ 72 of 412] Compiling Debug
+[ 73 of 412] Compiling Node.FS.Constants
+[ 74 of 412] Compiling Data.Monoid.Additive
+[ 75 of 412] Compiling Data.Semigroup.Generic
+[ 76 of 412] Compiling Node.Encoding
+[ 77 of 412] Compiling Control.Monad.Cont.Class
+[ 78 of 412] Compiling Data.Ord.Generic
+[ 80 of 412] Compiling Data.Semigroup.Last
+[ 79 of 412] Compiling Data.Monoid.Endo
+[ 82 of 412] Compiling Data.Semigroup.First
+[ 83 of 412] Compiling Control.Monad.Trans.Class
+[ 81 of 412] Compiling Record
+[ 84 of 412] Compiling Data.Traversable.Accum.Internal
+[ 85 of 412] Compiling Data.Ring.Generic
+[ 86 of 412] Compiling Record.Builder
+[ 87 of 412] Compiling Data.Monoid.Conj
+[ 88 of 412] Compiling Control.Monad.Reader.Class
+[ 89 of 412] Compiling Data.Monoid.Dual
+[ 90 of 412] Compiling Effect
+[ 91 of 412] Compiling Data.Show.Generic
+[ 92 of 412] Compiling Node.Buffer.Types
+[ 93 of 412] Compiling Data.Yoneda
+[ 94 of 412] Compiling Node.FS
+[ 95 of 412] Compiling Effect.Class
+[ 96 of 412] Compiling Node.Buffer.Constants
+[ 97 of 412] Compiling Node.Path
+[ 98 of 412] Compiling Effect.Uncurried
+[ 99 of 412] Compiling PureScript.Backend.Optimizer.BoundedMemo
+[100 of 412] Compiling Effect.Ref
+[101 of 412] Compiling Effect.Unsafe
+[102 of 412] Compiling Effect.Console
+[103 of 412] Compiling Data.Newtype
+[105 of 412] Compiling Test.Assert
+[104 of 412] Compiling Effect.Class.Console
+[106 of 412] Compiling Data.Ord.Min
+[107 of 412] Compiling Data.String.Pattern
+[108 of 412] Compiling Data.Ord.Down
+[109 of 412] Compiling Data.Monoid.Alternate
+[110 of 412] Compiling Data.Time.Duration
+[111 of 412] Compiling Data.Ord.Max
+[112 of 412] Compiling Data.Functor.App
+[113 of 412] Compiling Data.Profunctor
+[114 of 412] Compiling Data.String.Common
+[115 of 412] Compiling Data.Profunctor.Closed
+[116 of 412] Compiling Data.Lens.Internal.Exchange
+[118 of 412] Compiling Data.Lens.Internal.Grating
+[117 of 412] Compiling Data.Lens.Internal.Zipping
+[119 of 412] Compiling Data.Functor.Invariant
+[120 of 412] Compiling Data.Functor.Compose
+[121 of 412] Compiling Data.Maybe
+[122 of 412] Compiling Data.Profunctor.Join
+[123 of 412] Compiling Data.Tuple
+[124 of 412] Compiling Data.Const
+[125 of 412] Compiling Data.Identity
+[126 of 412] Compiling Data.Profunctor.Split
+[127 of 412] Compiling Data.Functor.Contravariant
+[128 of 412] Compiling Data.Comparison
+[129 of 412] Compiling Data.Predicate
+[130 of 412] Compiling Data.Op
+[131 of 412] Compiling Data.Equivalence
+[132 of 412] Compiling Data.Maybe.First
+[133 of 412] Compiling Data.Maybe.Last
+[134 of 412] Compiling Data.Number
+[136 of 412] Compiling Data.String.CodeUnits
+[135 of 412] Compiling Data.Either
+[138 of 412] Compiling Data.Number.Approximate
+[137 of 412] Compiling Data.Int
+[139 of 412] Compiling Data.Divide
+[140 of 412] Compiling Data.Lens.Internal.Focusing
+[141 of 412] Compiling Dodo.Internal
+[143 of 412] Compiling Data.Profunctor.Strong
+[144 of 412] Compiling Data.Profunctor.Costrong
+[142 of 412] Compiling Data.Tuple.Nested
+[145 of 412] Compiling Control.Monad.Writer.Class
+[146 of 412] Compiling Control.Monad.State.Class
+[147 of 412] Compiling Data.Distributive
+[148 of 412] Compiling Data.Lens.Internal.Shop
+[149 of 412] Compiling Data.Divisible
+[150 of 412] Compiling Data.Decide
+[151 of 412] Compiling Data.Bifunctor
+[153 of 412] Compiling Data.Profunctor.Choice
+[154 of 412] Compiling Data.Either.Inject
+[156 of 412] Compiling Data.Profunctor.Cochoice
+[155 of 412] Compiling Effect.Exception
+[152 of 412] Compiling Data.Either.Nested
+[157 of 412] Compiling Effect.Exception.Unsafe
+[158 of 412] Compiling Control.Monad.Error.Class
+[159 of 412] Compiling Data.Profunctor.Star
+[160 of 412] Compiling Data.Lens.Internal.Re
+[161 of 412] Compiling Control.Biapply
+[162 of 412] Compiling Data.Functor.Coproduct
+[163 of 412] Compiling Data.Lens.Internal.Market
+[164 of 412] Compiling Data.Functor.Product
+[166 of 412] Compiling Data.Lens.Internal.Stall
+[167 of 412] Compiling Data.Functor.Costar
+[165 of 412] Compiling Control.Monad.Rec.Class
+[168 of 412] Compiling Data.Decidable
+[169 of 412] Compiling Control.Biapplicative
+[170 of 412] Compiling Data.Bifunctor.Join
+[171 of 412] Compiling Data.Functor.Clown
+[172 of 412] Compiling Data.Functor.Flip
+[173 of 412] Compiling Data.Functor.Product2
+[174 of 412] Compiling Data.Functor.Joker
+[175 of 412] Compiling Data.Functor.Coproduct.Inject
+[176 of 412] Compiling Data.Functor.Coproduct.Nested
+[177 of 412] Compiling Data.Functor.Product.Nested
+[178 of 412] Compiling Data.Foldable
+[179 of 412] Compiling Data.FunctorWithIndex
+[180 of 412] Compiling Control.Monad.ST.Internal
+[181 of 412] Compiling Data.Lens.Internal.Wander
+[183 of 412] Compiling Data.Lens.Internal.Forget
+[182 of 412] Compiling Data.Lens.Internal.Indexed
+[185 of 412] Compiling Control.Monad.ST
+[184 of 412] Compiling Control.Monad.ST.Uncurried
+[186 of 412] Compiling Control.Monad.ST.Ref
+[187 of 412] Compiling Foreign.Object.ST
+[188 of 412] Compiling Control.Monad.ST.Global
+[189 of 412] Compiling Control.Monad.ST.Class
+[190 of 412] Compiling Control.Monad.Reader.Trans
+[191 of 412] Compiling Control.Monad.Except.Trans
+[193 of 412] Compiling Control.Monad.Maybe.Trans
+[192 of 412] Compiling Control.Monad.RWS.Trans
+[195 of 412] Compiling Control.Monad.Cont.Trans
+[194 of 412] Compiling Control.Monad.Writer.Trans
+[196 of 412] Compiling Control.Monad.State.Trans
+[197 of 412] Compiling Data.Array.ST
+[198 of 412] Compiling Data.Array.ST.Partial
+[199 of 412] Compiling Data.Array.ST.Iterator
+[200 of 412] Compiling Control.Monad.Cont
+[201 of 412] Compiling Control.Monad.Reader
+[202 of 412] Compiling Control.Monad.Except
+[203 of 412] Compiling Control.Monad.Writer
+[205 of 412] Compiling Control.Parallel.Class
+[204 of 412] Compiling Control.Monad.State
+[206 of 412] Compiling Control.Monad.RWS
+[207 of 412] Compiling Data.Semigroup.Foldable
+[208 of 412] Compiling Data.FoldableWithIndex
+[209 of 412] Compiling Data.Traversable
+[210 of 412] Compiling Data.Bifoldable
+[211 of 412] Compiling Data.Bitraversable
+[212 of 412] Compiling Control.Monad.Identity.Trans
+[213 of 412] Compiling Control.Monad.Free
+[214 of 412] Compiling Data.Lens.Internal.Tagged
+[216 of 412] Compiling Data.Semigroup.Traversable
+[215 of 412] Compiling Control.Parallel
+[217 of 412] Compiling Effect.Aff
+[219 of 412] Compiling Data.Coyoneda
+[218 of 412] Compiling Data.Unfoldable1
+[220 of 412] Compiling Data.TraversableWithIndex
+[221 of 412] Compiling Control.Comonad.Trans.Class
+[222 of 412] Compiling Control.Comonad.Store.Trans
+[223 of 412] Compiling Control.Comonad.Traced.Trans
+[224 of 412] Compiling Data.Unfoldable
+[225 of 412] Compiling Data.Enum
+[226 of 412] Compiling Control.Monad.Gen
+[227 of 412] Compiling Data.Lens.Internal.Bazaar
+[229 of 412] Compiling Control.Monad.Free.Class
+[228 of 412] Compiling Control.Monad.Trampoline
+[230 of 412] Compiling Data.Lens.Types
+[231 of 412] Compiling Data.Lens.Getter
+[232 of 412] Compiling Data.Lens.Grate
+[233 of 412] Compiling Data.Lens.AffineTraversal
+[234 of 412] Compiling Data.Lens.Setter
+[235 of 412] Compiling Data.Lens.Iso
+[237 of 412] Compiling Data.Lens.Lens
+[238 of 412] Compiling Data.Lens.Zoom
+[236 of 412] Compiling Data.Lens.Prism
+[239 of 412] Compiling Data.Time.Duration.Gen
+[240 of 412] Compiling Data.NonEmpty
+[241 of 412] Compiling Control.Comonad.Env.Trans
+[242 of 412] Compiling Data.Lazy
+[243 of 412] Compiling Data.Array.NonEmpty.Internal
+[244 of 412] Compiling Data.Lens.Lens.Tuple
+[246 of 412] Compiling Data.Lens.Lens.Void
+[245 of 412] Compiling Data.Lens.Lens.Unit
+[247 of 412] Compiling Effect.Aff.Compat
+[248 of 412] Compiling Data.Array
+[249 of 412] Compiling Data.Lens.Prism.Maybe
+[250 of 412] Compiling Data.Lens.Prism.Either
+[251 of 412] Compiling Data.Lens.Common
+[252 of 412] Compiling Data.Lens.Iso.Newtype
+[254 of 412] Compiling Data.Lens.Prism.Coproduct
+[253 of 412] Compiling Data.Lens.Lens.Product
+[255 of 412] Compiling Data.Lens.Indexed
+[256 of 412] Compiling Data.Enum.Generic
+[257 of 412] Compiling Data.Char
+[259 of 412] Compiling Data.Date.Component
+[258 of 412] Compiling Data.String.CodePoints
+[260 of 412] Compiling Data.Time.Component
+[261 of 412] Compiling Control.Comonad.Store.Class
+[262 of 412] Compiling Data.Lens.Traversal
+[263 of 412] Compiling Control.Comonad.Cofree
+[264 of 412] Compiling Control.Monad.List.Trans
+[265 of 412] Compiling Control.Monad.Gen.Common
+[266 of 412] Compiling Data.List.Lazy.Types
+[267 of 412] Compiling Data.Enum.Gen
+[268 of 412] Compiling Data.List.Types
+[269 of 412] Compiling Data.Char.Gen
+[270 of 412] Compiling Control.Comonad.Store
+[271 of 412] Compiling Control.Comonad.Env.Class
+[272 of 412] Compiling Data.String.Gen
+[273 of 412] Compiling Data.Time.Component.Gen
+[274 of 412] Compiling Data.Time
+[275 of 412] Compiling Control.Comonad.Env
+[276 of 412] Compiling Data.String
+[277 of 412] Compiling Data.String.Regex.Flags
+[278 of 412] Compiling Node.FS.Perms
+[279 of 412] Compiling Data.String.NonEmpty.Internal
+[280 of 412] Compiling Data.String.CaseInsensitive
+[281 of 412] Compiling Control.Comonad.Traced.Class
+[283 of 412] Compiling Data.Date.Component.Gen
+[282 of 412] Compiling Data.Date
+[284 of 412] Compiling Control.Comonad.Traced
+[285 of 412] Compiling Data.Time.Gen
+[286 of 412] Compiling Control.Comonad.Cofree.Class
+[288 of 412] Compiling Data.Date.Gen
+[287 of 412] Compiling Data.DateTime
+[291 of 412] Compiling Data.Array.Partial
+[289 of 412] Compiling Foreign.Object
+[290 of 412] Compiling Data.Array.NonEmpty
+[292 of 412] Compiling Data.DateTime.Gen
+[293 of 412] Compiling Effect.Aff.Class
+[294 of 412] Compiling Data.DateTime.Instant
+[295 of 412] Compiling Data.List.Internal
+[297 of 412] Compiling Data.List.Lazy
+[296 of 412] Compiling Data.List
+[298 of 412] Compiling Foreign.Object.Unsafe
+[299 of 412] Compiling Foreign.Object.ST.Unsafe
+[300 of 412] Compiling Data.Argonaut.Core
+[301 of 412] Compiling PureScript.CST.Types
+[302 of 412] Compiling PureScript.Backend.Optimizer.Utils
+[303 of 412] Compiling Data.String.NonEmpty.CodeUnits
+[304 of 412] Compiling Data.String.Regex
+[305 of 412] Compiling Data.String.NonEmpty.CodePoints
+[306 of 412] Compiling Data.Argonaut.Parser
+[307 of 412] Compiling Data.Argonaut.Decode.Error
+[308 of 412] Compiling Data.Argonaut.Gen
+[309 of 412] Compiling Data.String.Regex.Unsafe
+[310 of 412] Compiling Data.String.NonEmpty
+[311 of 412] Compiling Data.String.NonEmpty.CaseInsensitive
+[312 of 412] Compiling Data.Argonaut.Decode.Internal.Record
+[314 of 412] Compiling PureScript.CST.Print
+[315 of 412] Compiling PureScript.CST.Range.TokenList
+[313 of 412] Compiling PureScript.CST.Traversal
+[316 of 412] Compiling Foreign.Object.Gen
+[317 of 412] Compiling PureScript.CST.Layout
+[318 of 412] Compiling Dodo.Internal.Buffer
+[319 of 412] Compiling Data.List.Partial
+[321 of 412] Compiling Data.CatQueue
+[320 of 412] Compiling Data.Lens.Fold
+[322 of 412] Compiling Data.Map.Internal
+[323 of 412] Compiling Data.List.NonEmpty
+[324 of 412] Compiling Data.List.ZipList
+[325 of 412] Compiling Data.List.Lazy.NonEmpty
+[326 of 412] Compiling Dodo
+[327 of 412] Compiling PureScript.CST.Errors
+[328 of 412] Compiling PureScript.CST.Range
+[329 of 412] Compiling Data.CatList
+[331 of 412] Compiling Ansi.Codes
+[330 of 412] Compiling Foreign
+[332 of 412] Compiling Data.Lens.Fold.Partial
+[333 of 412] Compiling Data.Lens
+[334 of 412] Compiling Data.Set
+[335 of 412] Compiling Data.Argonaut.Prisms
+[336 of 412] Compiling Data.Lens.Record
+[337 of 412] Compiling Data.Argonaut.Traversals
+[338 of 412] Compiling Data.JSDate
+[339 of 412] Compiling Data.Nullable
+[340 of 412] Compiling Foreign.Keys
+[341 of 412] Compiling Foreign.Index
+[342 of 412] Compiling Data.Map
+[343 of 412] Compiling Dodo.Common
+[344 of 412] Compiling Data.Set.NonEmpty
+[345 of 412] Compiling Dodo.Box
+[346 of 412] Compiling Node.Buffer.Immutable
+[347 of 412] Compiling PureScript.Backend.Optimizer.FfiSupport
+[348 of 412] Compiling Data.Argonaut.Encode.Encoders
+[349 of 412] Compiling Data.Lens.Index
+[350 of 412] Compiling PureScript.CST.ModuleGraph
+[351 of 412] Compiling Node.Symbol
+[352 of 412] Compiling PureScript.Backend.Optimizer.NativeMaps
+[353 of 412] Compiling Data.Argonaut.Decode.Decoders
+[356 of 412] Compiling Data.Map.Gen
+[354 of 412] Compiling Data.Interval.Duration
+[355 of 412] Compiling PureScript.Backend.Optimizer.CoreFn
+[358 of 412] Compiling Node.FS.Stats
+[359 of 412] Compiling Node.Buffer.Class
+[357 of 412] Compiling Node.EventEmitter
+[360 of 412] Compiling PureScript.CST.TokenStream
+[361 of 412] Compiling Data.Argonaut.Encode.Class
+[362 of 412] Compiling Node.Buffer
+[363 of 412] Compiling Data.Lens.At
+[364 of 412] Compiling Data.Interval.Duration.Iso
+[365 of 412] Compiling PureScript.CST.Lexer
+[366 of 412] Compiling Data.Interval
+[367 of 412] Compiling PureScript.CST.Parser.Monad
+[368 of 412] Compiling Data.Argonaut.Encode.Combinators
+[369 of 412] Compiling Data.Argonaut.Encode
+[371 of 412] Compiling Node.FS.Sync
+[370 of 412] Compiling Node.Buffer.ST
+[372 of 412] Compiling Node.FS.Async
+[373 of 412] Compiling Node.EventEmitter.UtilTypes
+[374 of 412] Compiling Node.Stream
+[375 of 412] Compiling Data.Argonaut.Decode.Class
+[376 of 412] Compiling Node.FS.Aff
+[377 of 412] Compiling PureScript.CST.Parser
+[378 of 412] Compiling Data.Argonaut.Decode.Parser
+[379 of 412] Compiling Data.Argonaut.Decode.Combinators
+[380 of 412] Compiling Data.Argonaut.Decode
+[381 of 412] Compiling Data.Argonaut.JCursor
+[383 of 412] Compiling Node.FS.Stream
+[382 of 412] Compiling Node.Stream.Aff
+[384 of 412] Compiling Ansi.Output
+[385 of 412] Compiling Dodo.Ansi
+[387 of 412] Compiling Data.Argonaut
+[386 of 412] Compiling Data.Argonaut.JCursor.Gen
+[388 of 412] Compiling PureScript.Backend.Optimizer.Syntax
+[389 of 412] Compiling PureScript.Backend.Optimizer.TypeSubstitution
+[390 of 412] Compiling PureScript.Backend.Optimizer.CoreFn.BindingGroups
+[391 of 412] Compiling PureScript.Backend.Optimizer.CoreFn.Usage
+[393 of 412] Compiling PureScript.Backend.Optimizer.CoreFn.Sort
+[392 of 412] Compiling PureScript.Backend.Optimizer.CoreFn.TypeTable
+[394 of 412] Compiling PureScript.Backend.Optimizer.CoreFn.Json
+[395 of 412] Compiling PureScript.Backend.Optimizer.CoreFn.Json.Text
+[396 of 412] Compiling Test.JsonTypedAst
+[397 of 412] Compiling PureScript.CST
+[398 of 412] Compiling PureScript.Backend.Optimizer.Analysis
+[399 of 412] Compiling PureScript.Backend.Optimizer.Semantics
+[400 of 412] Compiling PureScript.Backend.Optimizer.Reachability
+[401 of 412] Compiling PureScript.Backend.Optimizer.Semantics.Foreign
+[402 of 412] Compiling PureScript.Backend.Optimizer.Codegen.Tco
+[404 of 412] Compiling PureScript.Backend.Optimizer.Cache
+[403 of 412] Compiling PureScript.Backend.Optimizer.Directives
+[405 of 412] Compiling PureScript.Backend.Optimizer.App
+[407 of 412] Compiling PureScript.Backend.Optimizer.FreeVars
+[406 of 412] Compiling PureScript.Backend.Optimizer.Substitute
+[409 of 412] Compiling PureScript.Backend.Optimizer.Convert
+[408 of 412] Compiling PureScript.Backend.Optimizer.Monomorphize
+[410 of 412] Compiling PureScript.Backend.Optimizer.Observation
+[411 of 412] Compiling PureScript.Backend.Optimizer.Tracer.Printer
+[412 of 412] Compiling PureScript.Backend.Optimizer.Builder
+           Src   Lib   All
+Warnings     0     0     0
+Errors       0     0     0
+
+✓ Build succeeded.
+

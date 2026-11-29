@@ -62,6 +62,8 @@ workspace:
       path: "../gopurs/gopurs-assert"
     lazy:
       path: "../gopurs/gopurs-lazy"
+    ordered-collections:
+      path: "../gopurs/gopurs-ordered-collections"
     unfoldable:
       path: "../gopurs/gopurs-unfoldable"
 

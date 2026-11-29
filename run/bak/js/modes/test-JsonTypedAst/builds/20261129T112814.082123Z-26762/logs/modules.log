@@ -1,0 +1,2 @@
+go: finding module for package github.com/dlclark/regexp2
+go: found github.com/dlclark/regexp2 in github.com/dlclark/regexp2 v1.12.0

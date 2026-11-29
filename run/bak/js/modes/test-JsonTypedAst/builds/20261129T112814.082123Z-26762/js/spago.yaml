@@ -1,0 +1,29 @@
+package:
+  name: json-diagnostic
+  dependencies:
+    - argonaut-codecs
+    - argonaut-core
+    - arrays
+    - backend-optimizer
+    - effect
+    - either
+    - integers
+    - maybe
+    - ordered-collections
+    - partial
+    - prelude
+    - strings
+    - tuples
+    - console
+workspace:
+  packageSet:
+    registry: 77.10.1
+  extraPackages:
+    backend-optimizer:
+      path: "/Users/0x1/Documents/htdocs/purescript-backend-optimizer-gopurs"
+    argonaut-codecs:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-argonaut-codecs"
+    st:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-st"
+    unsafe-coerce:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-unsafe-coerce"

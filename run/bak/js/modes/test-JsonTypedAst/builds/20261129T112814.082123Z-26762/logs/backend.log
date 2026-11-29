@@ -1,0 +1,42 @@
+[gopurs] workers: prepare=2, pbo=1, emit=8, pipeline=true
+[gopurs] cache lookup + freeze: 147 ms
+[gopurs] cache miss: recipe-absent
+[gopurs] load TAST + sort: 187 ms
+[gopurs] transitive specializations: 9204 ms
+[gopurs] prepare + monomorphize: 14403 ms
+[gopurs] prepare delta: 14661 ms
+[gopurs] freeze FFI: 51 ms
+[gopurs] runtime: 3 ms
+[gopurs] module index: 0 ms
+[gopurs] optimizer seed: 2 ms
+[gopurs] module reusable candidates: 0 ms
+[gopurs] prepared module keys: 4815 ms
+[gopurs] prepared fingerprints: computed=412, reused=0
+[gopurs] global metadata key: 232 ms
+[gopurs] module prefix keys: 0 ms
+[gopurs] module changed keys: 0 ms
+[gopurs] module committed inputs: 0 ms
+[gopurs] module exact headers: 0 ms
+[gopurs] module header union: 0 ms
+[gopurs] module cache keys: 5053 ms
+[gopurs] module header bytes: 0 ms
+[gopurs] module cache all-hit lookup: 1 ms
+[gopurs] optimize + emit: module 1/412 (Control.Semigroupoid)
+[gopurs] optimize + emit: module 101/412 (Control.Monad.ST)
+[gopurs] optimize + emit: module 201/412 (Data.Functor.Flip)
+[gopurs] optimize + emit: module 301/412 (Data.Monoid.Generic)
+[gopurs] optimize + emit: module 401/412 (PureScript.CST.Range.TokenList)
+[gopurs] PBO producer: 25079 ms
+[gopurs] emitter drain: 9401 ms
+[gopurs] module cache: optimized=412, reused=0, emitted=412, restored=0; invalidations=[["no-entry",412]]
+[gopurs] generation + writes (cumulative batches): 34307 ms
+[gopurs] pbo module attempts: 412, codegen: 412
+[gopurs] worker contributions: decoded=0/412
+[gopurs] prepare PBO readers: 0 modules, 0 ms
+[gopurs] binding capsules: loaded=0, attempted=0, hits=0, created=0
+[gopurs] optimize + emit: 39539 ms
+[gopurs] FFI validation: 883 ms
+[gopurs] entry points: 0 ms
+[gopurs] cache publish: 5453 ms
+[gopurs] cache close: 241 ms
+[gopurs] backend total: 61010 ms

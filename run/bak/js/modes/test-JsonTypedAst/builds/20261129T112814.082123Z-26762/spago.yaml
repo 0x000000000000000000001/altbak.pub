@@ -1,0 +1,128 @@
+package:
+  name: json-diagnostic
+  dependencies:
+    - argonaut-codecs
+    - argonaut-core
+    - arrays
+    - backend-optimizer
+    - effect
+    - either
+    - integers
+    - maybe
+    - ordered-collections
+    - partial
+    - prelude
+    - strings
+    - tuples
+workspace:
+  packageSet:
+    registry: 77.10.1
+  extraPackages:
+    aff:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-aff"
+    argonaut-codecs:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-argonaut-codecs"
+    argonaut-core:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-argonaut-core"
+    arrays:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-arrays"
+    assert:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-assert"
+    avar:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-avar"
+    backend-optimizer:
+      path: "/Users/0x1/Documents/htdocs/purescript-backend-optimizer-gopurs"
+    catenable-lists:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-catenable-lists"
+    console:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-console"
+    datetime:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-datetime"
+    effect:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-effect"
+    enums:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-enums"
+    exceptions:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-exceptions"
+    foldable-traversable:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-foldable-traversable"
+    foreign:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-foreign"
+    foreign-object:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-foreign-object"
+    free:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-free"
+    functions:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-functions"
+    integers:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-integers"
+    js-bigints:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-js-bigints"
+    js-date:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-js-date"
+    js-promise:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-js-promise"
+    js-promise-aff:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-js-promise-aff"
+    js-uri:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-js-uri"
+    lazy:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-lazy"
+    node-buffer:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-node-buffer"
+    node-event-emitter:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-node-event-emitter"
+    node-fs:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-node-fs"
+    node-http:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-node-http"
+    node-net:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-node-net"
+    node-path:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-node-path"
+    node-process:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-node-process"
+    node-streams:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-node-streams"
+    now:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-now"
+    nullable:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-nullable"
+    numbers:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-numbers"
+    ordered-collections:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-ordered-collections"
+    partial:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-partial"
+    prelude:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-prelude"
+    quickcheck:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-quickcheck"
+    random:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-random"
+    record:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-record"
+    refs:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-refs"
+    run:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-run"
+    spec:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-spec"
+    sqlite3:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-sqlite3"
+    st:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-st"
+    strings:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-strings"
+    strings-extra:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-strings-extra"
+    unfoldable:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-unfoldable"
+    unsafe-coerce:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-unsafe-coerce"
+    uuid:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-uuid"
+    variant:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-variant"
+    yoga-json:
+      path: "/Users/0x1/Documents/htdocs/gopurs/gopurs-yoga-json"

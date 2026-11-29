@@ -1,0 +1,8 @@
+Generating Rust code for Test.ArrayIndexing
+[purust] load TAST + sort: 42 ms
+[purust] prepare: 22 ms
+[purust] PBO jobs=4 dispatched=82 fallback=10 deferred=0 attempts-ms=507.03171000000015 codegen-ms=159.8207909999999 codegen-jobs=4 budget=8
+[purust] optimize + generate: 417 ms
+Successfully generated Rust code.
+[purust] finalize + emit: 59 ms
+[purust] backend total: 584 ms

@@ -1,0 +1,85 @@
+package purescript
+
+import (
+	gopurs_runtime "gopurs/output/gopurs_runtime"
+)
+
+
+
+
+
+func Get_PureScript_Backend_Optimizer_NativeMaps_evalRefCompare() gopurs_runtime.Value {
+	return _Gopurs_PureScript_Backend_Optimizer_NativeMaps_EvalRefCompare
+}
+
+func Get_PureScript_Backend_Optimizer_NativeMaps_insertEvalRefImpl() gopurs_runtime.Value {
+	return _Gopurs_PureScript_Backend_Optimizer_NativeMaps_InsertEvalRefImpl
+}
+
+func Get_PureScript_Backend_Optimizer_NativeMaps_insertIntImpl() gopurs_runtime.Value {
+	return _Gopurs_PureScript_Backend_Optimizer_NativeMaps_InsertIntImpl
+}
+
+func Get_PureScript_Backend_Optimizer_NativeMaps_insertQualifiedIdentImpl() gopurs_runtime.Value {
+	return _Gopurs_PureScript_Backend_Optimizer_NativeMaps_InsertQualifiedIdentImpl
+}
+
+func Get_PureScript_Backend_Optimizer_NativeMaps_insertStringImpl() gopurs_runtime.Value {
+	return _Gopurs_PureScript_Backend_Optimizer_NativeMaps_InsertStringImpl
+}
+
+func Get_PureScript_Backend_Optimizer_NativeMaps_insertWithStringImpl() gopurs_runtime.Value {
+	return _Gopurs_PureScript_Backend_Optimizer_NativeMaps_InsertWithStringImpl
+}
+
+func Get_PureScript_Backend_Optimizer_NativeMaps_intCompare() gopurs_runtime.Value {
+	return _Gopurs_PureScript_Backend_Optimizer_NativeMaps_IntCompare
+}
+
+func Get_PureScript_Backend_Optimizer_NativeMaps_lookupEvalRefImpl() gopurs_runtime.Value {
+	return _Gopurs_PureScript_Backend_Optimizer_NativeMaps_LookupEvalRefImpl
+}
+
+func Get_PureScript_Backend_Optimizer_NativeMaps_lookupIntImpl() gopurs_runtime.Value {
+	return _Gopurs_PureScript_Backend_Optimizer_NativeMaps_LookupIntImpl
+}
+
+func Get_PureScript_Backend_Optimizer_NativeMaps_lookupQualifiedIdentImpl() gopurs_runtime.Value {
+	return _Gopurs_PureScript_Backend_Optimizer_NativeMaps_LookupQualifiedIdentImpl
+}
+
+func Get_PureScript_Backend_Optimizer_NativeMaps_lookupStringImpl() gopurs_runtime.Value {
+	return _Gopurs_PureScript_Backend_Optimizer_NativeMaps_LookupStringImpl
+}
+
+func Get_PureScript_Backend_Optimizer_NativeMaps_memberEvalRefImpl() gopurs_runtime.Value {
+	return _Gopurs_PureScript_Backend_Optimizer_NativeMaps_MemberEvalRefImpl
+}
+
+func Get_PureScript_Backend_Optimizer_NativeMaps_qualifiedIdentCompare() gopurs_runtime.Value {
+	return _Gopurs_PureScript_Backend_Optimizer_NativeMaps_QualifiedIdentCompare
+}
+
+func Get_PureScript_Backend_Optimizer_NativeMaps_stringCompare() gopurs_runtime.Value {
+	return _Gopurs_PureScript_Backend_Optimizer_NativeMaps_StringCompare
+}
+
+func Get_PureScript_Backend_Optimizer_NativeMaps_tcoRefCompare() gopurs_runtime.Value {
+	return _Gopurs_PureScript_Backend_Optimizer_NativeMaps_TcoRefCompare
+}
+
+func Get_PureScript_Backend_Optimizer_NativeMaps_unionStringImpl() gopurs_runtime.Value {
+	return _Gopurs_PureScript_Backend_Optimizer_NativeMaps_UnionStringImpl
+}
+
+func Get_PureScript_Backend_Optimizer_NativeMaps_unionWithIntImpl() gopurs_runtime.Value {
+	return _Gopurs_PureScript_Backend_Optimizer_NativeMaps_UnionWithIntImpl
+}
+
+func Get_PureScript_Backend_Optimizer_NativeMaps_unionWithStringImpl() gopurs_runtime.Value {
+	return _Gopurs_PureScript_Backend_Optimizer_NativeMaps_UnionWithStringImpl
+}
+
+func Get_PureScript_Backend_Optimizer_NativeMaps_unionWithTcoRefImpl() gopurs_runtime.Value {
+	return _Gopurs_PureScript_Backend_Optimizer_NativeMaps_UnionWithTcoRefImpl
+}

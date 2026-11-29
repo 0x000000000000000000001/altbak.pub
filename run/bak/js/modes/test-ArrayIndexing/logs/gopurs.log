@@ -1,0 +1,42 @@
+[gopurs] workers: prepare=8, pbo=8, emit=8, pipeline=true
+[gopurs] cache lookup + freeze: 413 ms
+[gopurs] cache miss: recipe-absent
+[gopurs] load TAST + sort: 173 ms
+[gopurs] transitive specializations: 20 ms
+[gopurs] prepare + monomorphize: 151 ms
+[gopurs] prepare delta: 353 ms
+[gopurs] freeze FFI: 38 ms
+[gopurs] runtime: 1 ms
+[gopurs] module index: 0 ms
+[gopurs] optimizer seed: 2 ms
+[gopurs] module reusable candidates: 0 ms
+[gopurs] prepared module keys: 340 ms
+[gopurs] prepared fingerprints: computed=93, reused=0
+[gopurs] global metadata key: 26 ms
+[gopurs] module prefix keys: 0 ms
+[gopurs] module changed keys: 0 ms
+[gopurs] module committed inputs: 0 ms
+[gopurs] module exact headers: 0 ms
+[gopurs] module header union: 0 ms
+[gopurs] module cache keys: 369 ms
+[gopurs] module header bytes: 0 ms
+[gopurs] module cache all-hit lookup: 0 ms
+[gopurs] module header decode: 0 ms
+[gopurs] PBO scheduling hints: owners=0, edges=0
+[gopurs] PBO restored headers: 0
+[gopurs] optimize + emit: module 1/93 (Control.Semigroupoid)
+[gopurs] pbo stats: dispatched=82, fallbackDispatched=11, maxReady=11, deferredAttempts=0, wakeups=0, waitingPeak=0, attemptMillis=309, attemptMaxMillis=35, coordinatorMillis=6725, awaitMillis=0, emitMillis=6669
+[gopurs] PBO producer: 7045 ms
+[gopurs] emitter drain: 6665 ms
+[gopurs] module cache: optimized=93, reused=0, emitted=93, restored=0; invalidations=[["no-entry",93]]
+[gopurs] generation + writes (cumulative batches): 13690 ms
+[gopurs] pbo module attempts: 93, codegen: 93
+[gopurs] worker contributions: decoded=0/93
+[gopurs] prepare PBO readers: 0 modules, 0 ms
+[gopurs] binding capsules: loaded=0, attempted=0, hits=0, created=0
+[gopurs] optimize + emit: 14080 ms
+[gopurs] FFI validation: 38 ms
+[gopurs] entry points: 1 ms
+[gopurs] cache publish: 2122 ms
+[gopurs] cache close: 58 ms
+[gopurs] backend total: 17105 ms

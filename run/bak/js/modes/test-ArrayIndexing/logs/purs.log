@@ -1,0 +1,93 @@
+[ 2 of 93] Compiling Type.Proxy
+[ 1 of 93] Compiling Unsafe.Coerce
+[ 3 of 93] Compiling Record.Unsafe
+[ 5 of 93] Compiling Data.Void
+[ 4 of 93] Compiling Partial
+[ 6 of 93] Compiling Data.Unit
+[ 7 of 93] Compiling Data.Traversable.Accum
+[ 8 of 93] Compiling Data.Boolean
+[ 9 of 93] Compiling Data.NaturalTransformation
+[10 of 93] Compiling Control.Semigroupoid
+[11 of 93] Compiling Control.Lazy
+[12 of 93] Compiling Data.Symbol
+[13 of 93] Compiling Data.Function.Uncurried
+[14 of 93] Compiling Partial.Unsafe
+[15 of 93] Compiling Safe.Coerce
+[16 of 93] Compiling Control.Category
+[18 of 93] Compiling Data.HeytingAlgebra
+[17 of 93] Compiling Data.Semigroup
+[19 of 93] Compiling Data.Semiring
+[20 of 93] Compiling Data.Show
+[21 of 93] Compiling Data.Ring
+[22 of 93] Compiling Data.Generic.Rep
+[23 of 93] Compiling Data.BooleanAlgebra
+[24 of 93] Compiling Data.Eq
+[25 of 93] Compiling Data.CommutativeRing
+[26 of 93] Compiling Data.Ordering
+[27 of 93] Compiling Data.EuclideanRing
+[28 of 93] Compiling Data.Ord
+[29 of 93] Compiling Data.DivisionRing
+[30 of 93] Compiling Data.Field
+[31 of 93] Compiling Data.Bounded
+[32 of 93] Compiling Data.Monoid
+[33 of 93] Compiling Data.Function
+[34 of 93] Compiling Data.Functor
+[35 of 93] Compiling Control.Alt
+[37 of 93] Compiling Control.Extend
+[36 of 93] Compiling Control.Apply
+[38 of 93] Compiling Control.Plus
+[39 of 93] Compiling Control.Comonad
+[40 of 93] Compiling Control.Applicative
+[42 of 93] Compiling Control.Alternative
+[41 of 93] Compiling Control.Bind
+[43 of 93] Compiling Control.Monad
+[44 of 93] Compiling Prelude
+[45 of 93] Compiling Control.MonadPlus
+[46 of 93] Compiling Data.Semigroup.First
+[47 of 93] Compiling Data.Monoid.Conj
+[48 of 93] Compiling Effect
+[49 of 93] Compiling Data.Monoid.Multiplicative
+[50 of 93] Compiling Data.Monoid.Endo
+[51 of 93] Compiling Data.Traversable.Accum.Internal
+[52 of 93] Compiling Data.Semigroup.Last
+[53 of 93] Compiling Data.Monoid.Additive
+[54 of 93] Compiling Data.Monoid.Dual
+[55 of 93] Compiling Data.Monoid.Disj
+[56 of 93] Compiling Effect.Ref
+[57 of 93] Compiling Data.Newtype
+[58 of 93] Compiling Data.Monoid.Alternate
+[59 of 93] Compiling Data.Functor.App
+[60 of 93] Compiling Data.Ord.Min
+[61 of 93] Compiling Data.Ord.Max
+[62 of 93] Compiling Data.Functor.Invariant
+[63 of 93] Compiling Data.Functor.Compose
+[65 of 93] Compiling Data.Const
+[64 of 93] Compiling Data.Maybe
+[67 of 93] Compiling Data.Identity
+[66 of 93] Compiling Data.Tuple
+[68 of 93] Compiling Data.Maybe.First
+[70 of 93] Compiling Data.Maybe.Last
+[69 of 93] Compiling Data.Either
+[71 of 93] Compiling Data.Bifunctor
+[73 of 93] Compiling Data.Functor.Product
+[74 of 93] Compiling Data.Functor.Coproduct
+[72 of 93] Compiling Control.Monad.Rec.Class
+[76 of 93] Compiling Data.FunctorWithIndex
+[75 of 93] Compiling Data.Foldable
+[77 of 93] Compiling Control.Monad.ST.Internal
+[78 of 93] Compiling Control.Monad.ST.Ref
+[79 of 93] Compiling Control.Monad.ST
+[80 of 93] Compiling Control.Monad.ST.Uncurried
+[81 of 93] Compiling Data.Array.ST
+[82 of 93] Compiling Data.Array.ST.Iterator
+[83 of 93] Compiling Data.Semigroup.Foldable
+[84 of 93] Compiling Data.Traversable
+[85 of 93] Compiling Data.FoldableWithIndex
+[86 of 93] Compiling Data.Semigroup.Traversable
+[87 of 93] Compiling Data.Unfoldable1
+[88 of 93] Compiling Data.TraversableWithIndex
+[89 of 93] Compiling Data.Unfoldable
+[90 of 93] Compiling Data.Array.NonEmpty.Internal
+[91 of 93] Compiling Data.Array
+[92 of 93] Compiling Test.ArrayIndexing
+[93 of 93] Compiling ArrayIndexingMain
