@@ -2593,7 +2593,7 @@ Benchmark               | Hand-written PureScript<br>↓<br>[official](https://g
 
 App scenario | Hand-written PureScript<br>↓<br>[official](https://github.com/purescript/purescript)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build
 --- | --- | --- |
-| | | <div align="center">**Stable**<br>↓</div> |
+| | | <div align="center">**WIP**<br>↓</div> |
 [CST](https://github.com/natefaubion/purescript-language-cst-parser) (corpus parsing) | 65.46 ms | 76.62 ms |
 ↳ /JS | — | 1.17x |
 [CST](https://github.com/natefaubion/purescript-language-cst-parser) (fixture parsing) | 9.51 ms | 10.75 ms |
