@@ -800,7 +800,7 @@ Erlang Benchmark        | Hand-written PureScript<br>↓<br>[purerl](https://git
 
 #### PHP
 
-PHP Benchmark           | Hand-written PureScript<br>↓<br>[phpurs](https://github.com/0x000000000000000000001/phpurs)<br>↓<br>PHP<br>↓<br>Zend JIT | Hand-written FP-style PHP FFI<br>↓<br>[phpurs](https://github.com/0x000000000000000000001/phpurs)<br>↓<br>PHP<br>↓<br>Zend JIT | Hand-written imperative PHP FFI<br>↓<br>[phpurs](https://github.com/0x000000000000000000001/phpurs)<br>↓<br>PHP<br>↓<br>Zend JIT |
+PHP Benchmark           | Hand-written PureScript<br>↓<br>[phpurs](https://github.com/0x000000000000000000001/phpurs) (WIP)<br>↓<br>PHP<br>↓<br>Zend JIT | Hand-written FP-style PHP FFI<br>↓<br>[phpurs](https://github.com/0x000000000000000000001/phpurs) (WIP)<br>↓<br>PHP<br>↓<br>Zend JIT | Hand-written imperative PHP FFI<br>↓<br>[phpurs](https://github.com/0x000000000000000000001/phpurs) (WIP)<br>↓<br>PHP<br>↓<br>Zend JIT |
 ----------------------- | ------------------------- | ----------------------- | ----------------------------- |
 |  | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |  |  |
 |  | <div align="center">**WIP**<br>↓</div> |  |  |
@@ -937,7 +937,7 @@ PHP Benchmark           | Hand-written PureScript<br>↓<br>[phpurs](https://git
 
 #### Rust
 
-Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written PureScript<br>↓<br>[sharpurs](https://github.com/0x000000000000000000001/sharpurs)<br>↓<br>F# (adapted)<br>↓<br>[Fable (patched)](https://github.com/fable-compiler/fable)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written F#<br>↓<br>[Fable](https://github.com/fable-compiler/fable)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written FP-style Rust FFI<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written imperative Rust FFI<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO |
+Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust) (WIP)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written PureScript<br>↓<br>[sharpurs](https://github.com/0x000000000000000000001/sharpurs) (WIP)<br>↓<br>F# (adapted)<br>↓<br>[Fable (patched)](https://github.com/fable-compiler/fable)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written F#<br>↓<br>[Fable](https://github.com/fable-compiler/fable)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written FP-style Rust FFI<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust) (WIP)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written imperative Rust FFI<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust) (WIP)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO |
 ----------------------- | ------------------------- | -------------------------- | ------------------------------ | ------------------------ | ------------------------------ |
 |  | <div align="center">**Stable**<br>↓<br>Coming soon...</div> | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |  |  |  |
 |  | <div align="center">**WIP**<br>↓</div> | <div align="center">**WIP**<br>↓</div> |  |  |  |
@@ -1074,7 +1074,7 @@ Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://git
 
 #### F#/C#
 
-F#/C# Benchmark         | Hand-written PureScript<br>↓<br>[sharpurs](https://github.com/0x000000000000000000001/sharpurs)<br>↓<br>F#/C#<br>↓<br>dotnet -Release | Hand-written FP-style F#/C# FFI<br>↓<br>[sharpurs](https://github.com/0x000000000000000000001/sharpurs)<br>↓<br>F#/C#<br>↓<br>dotnet -Release | Hand-written F#/C# FFI<br>↓<br>[sharpurs](https://github.com/0x000000000000000000001/sharpurs)<br>↓<br>F#/C#<br>↓<br>dotnet -Release |
+F#/C# Benchmark         | Hand-written PureScript<br>↓<br>[sharpurs](https://github.com/0x000000000000000000001/sharpurs) (WIP)<br>↓<br>F#/C#<br>↓<br>dotnet -Release | Hand-written FP-style F#/C# FFI<br>↓<br>[sharpurs](https://github.com/0x000000000000000000001/sharpurs) (WIP)<br>↓<br>F#/C#<br>↓<br>dotnet -Release | Hand-written F#/C# FFI<br>↓<br>[sharpurs](https://github.com/0x000000000000000000001/sharpurs) (WIP)<br>↓<br>F#/C#<br>↓<br>dotnet -Release |
 ----------------------- | ------------------------- | ------------------------- | ------------------------------- |
 |  | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |  |  |
 |  | <div align="center">**WIP**<br>↓</div> |  |  |
@@ -1211,7 +1211,7 @@ F#/C# Benchmark         | Hand-written PureScript<br>↓<br>[sharpurs](https://g
 
 #### Java
 
-Java Benchmark          | Hand-written PureScript<br>↓<br>[javapurs](https://github.com/0x000000000000000000001/javapurs)<br>↓<br>Java<br>↓<br>HotSpot JIT | Hand-written FP-style Java FFI<br>↓<br>[javapurs](https://github.com/0x000000000000000000001/javapurs)<br>↓<br>Java<br>↓<br>HotSpot JIT | Hand-written imperative Java FFI<br>↓<br>[javapurs](https://github.com/0x000000000000000000001/javapurs)<br>↓<br>Java<br>↓<br>HotSpot JIT |
+Java Benchmark          | Hand-written PureScript<br>↓<br>[javapurs](https://github.com/0x000000000000000000001/javapurs) (WIP)<br>↓<br>Java<br>↓<br>HotSpot JIT | Hand-written FP-style Java FFI<br>↓<br>[javapurs](https://github.com/0x000000000000000000001/javapurs) (WIP)<br>↓<br>Java<br>↓<br>HotSpot JIT | Hand-written imperative Java FFI<br>↓<br>[javapurs](https://github.com/0x000000000000000000001/javapurs) (WIP)<br>↓<br>Java<br>↓<br>HotSpot JIT |
 ----------------------- | ------------------------- | ------------------------ | ------------------------------ |
 |  | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |  |  |
 |  | <div align="center">**WIP**<br>↓</div> |  |  |
@@ -2097,36 +2097,35 @@ C Benchmark             | [Hand-written imperative C](tmp/bench_native.c)<br>↓
 
 #### Extended Results
 
-Benchmark               | Hand-written PureScript<br>↓<br>[official](https://github.com/purescript/purescript)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[Arista](https://github.com/aristanetworks/purescript-backend-optimizer)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO
+Benchmark               | Hand-written PureScript<br>↓<br>[official](https://github.com/purescript/purescript)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[Arista](https://github.com/aristanetworks/purescript-backend-optimizer)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust) (WIP)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO
 ----------------------- | ------------- | -------------- | --------------- | ---------------
-| | | | <div align="center">**Stable**<br>↓<br>Coming soon...</div> | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |
-| | | | <div align="center">**WIP**<br>↓</div> | <div align="center">**WIP**<br>↓</div> |
-[File I/O](srx/Test/FileOps/FileOps.purs) | 466899.83 μs | 477117.79 μs | 397954.62 μs | 542377.75 μs |
+| | | | <div align="center">**Stable**<br>↓</div> | <div align="center">**WIP**<br>↓</div> |
+[File I/O](srx/Test/FileOps/FileOps.purs) | 466899.83 μs | 477117.79 μs | 471353.92 μs | 542377.75 μs |
 ↳ /C | — | — | — | — |
-↳ /JS | — | 1.02x | 0.85x | 1.16x |
-[STArray Operations](srx/Test/STArray.purs) | 0.92 μs | 0.54 μs | 0.21 μs | 0.29 μs |
+↳ /JS | — | 1.02x | 1.01x | 1.16x |
+[STArray Operations](srx/Test/STArray.purs) | 0.92 μs | 0.54 μs | 0.083 μs | 0.29 μs |
 ↳ /C | — | — | — | — |
-↳ /JS | — | 0.59x | 0.23x | 0.32x |
-[String Operations](srx/Test/StringOps.purs) | 256.71 μs | 232.50 μs | 535.29 μs | 414.58 μs |
+↳ /JS | — | 0.59x | 0.090x | 0.32x |
+[String Operations](srx/Test/StringOps.purs) | 256.71 μs | 232.50 μs | 85.83 μs | 414.58 μs |
 ↳ /C | — | — | — | — |
-↳ /JS | — | 0.91x | 2.09x | 1.61x |
-[Aff Operations](srx/Test/AffOperations.purs) | 10125.21 μs | 11581.83 μs | 10676.88 μs | 10903.21 μs |
+↳ /JS | — | 0.91x | 0.33x | 1.61x |
+[Aff Operations](srx/Test/AffOperations.purs) | 10125.21 μs | 11581.83 μs | 10254.04 μs | 10903.21 μs |
 ↳ /C | — | — | — | — |
-↳ /JS | — | 1.14x | 1.05x | 1.08x |
-[Parallelism](srx/Test/Parallelism.purs) | 14275052.04 μs | 14278260.46 μs | 628306.62 μs | 478303.67 μs |
+↳ /JS | — | 1.14x | 1.01x | 1.08x |
+[Parallelism](srx/Test/Parallelism.purs) | 14275052.04 μs | 14278260.46 μs | 655923.33 μs | 478303.67 μs |
 ↳ /C | — | — | — | — |
-↳ /JS | — | 1.00x | 0.044x | 0.030x |
-**Total Execution Time** | <strong>14752.33 ms</strong> | <strong>14767.19 ms</strong> | <strong>1037.47 ms</strong> | <strong>1032.00 ms</strong> |
+↳ /JS | — | 1.00x | 0.046x | 0.030x |
+**Total Execution Time** | <strong>14752.33 ms</strong> | <strong>14767.19 ms</strong> | <strong>1137.62 ms</strong> | <strong>1032.00 ms</strong> |
 ↳ /C | — | — | — | — |
 ↳ μ/C | — | — | — | — |
 ↳ Q₂/C | — | — | — | — |
 ↳ Q₄/C | — | — | — | — |
 ↳ G/C | — | — | — | — |
-↳ /JS | — | <strong>1.00x</strong> | <strong>0.070x</strong> | <strong>0.070x</strong> |
-↳ μ/JS | — | <strong>0.93x</strong> | <strong>0.85x</strong> | <strong>0.84x</strong> |
-↳ Q₂/JS | — | <strong>1.00x</strong> | <strong>0.85x</strong> | <strong>1.08x</strong> |
-↳ Q₄/JS | — | <strong>1.14x</strong> | <strong>2.09x</strong> | <strong>1.61x</strong> |
-↳ G/JS | — | <strong>0.91x</strong> | <strong>0.45x</strong> | <strong>0.46x</strong> |
+↳ /JS | — | <strong>1.00x</strong> | <strong>0.077x</strong> | <strong>0.070x</strong> |
+↳ μ/JS | — | <strong>0.93x</strong> | <strong>0.50x</strong> | <strong>0.84x</strong> |
+↳ Q₂/JS | — | <strong>1.00x</strong> | <strong>0.33x</strong> | <strong>1.08x</strong> |
+↳ Q₄/JS | — | <strong>1.14x</strong> | <strong>1.01x</strong> | <strong>1.61x</strong> |
+↳ G/JS | — | <strong>0.91x</strong> | <strong>0.27x</strong> | <strong>0.46x</strong> |
 
 > [!NOTE]
 > **Hardware Context**
@@ -2138,24 +2137,25 @@ Benchmark               | Hand-written PureScript<br>↓<br>[official](https://g
 
 App scenario | Hand-written PureScript<br>↓<br>[official](https://github.com/purescript/purescript)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build
 --- | --- | --- |
-| | | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |
-| | | <div align="center">**WIP**<br>↓</div> |
-[CST](https://github.com/natefaubion/purescript-language-cst-parser) (corpus parsing) | 62.17 ms | 128.79 ms |
-↳ /JS | — | 2.07x |
-[CST](https://github.com/natefaubion/purescript-language-cst-parser) (fixture parsing) | 8.94 ms | 17.67 ms |
-↳ /JS | — | 1.98x |
-[tidy](https://github.com/natefaubion/purescript-tidy) (parsing + formatting) | 14.23 ms | 23.65 ms |
-↳ /JS | — | 1.66x |
-[tidy](https://github.com/natefaubion/purescript-tidy) (10 iterations) | 316.12 ms | 239.07 ms |
-↳ /JS | — | 0.76x |
-[b8x](https://github.com/0x000000000000000000001/b8x.pub) (287 tests) | 10.43 s | 11.05 s |
-↳ /JS | — | 1.06x |
-**Total** | <strong>10.83 s</strong> | <strong>11.46 s</strong> |
-↳ /JS | — | <strong>1.06x</strong> |
-↳ μ/JS | — | <strong>1.51x</strong> |
-↳ Q₂/JS | — | <strong>1.66x</strong> |
-↳ Q₄/JS | — | <strong>2.07x</strong> |
-↳ G/JS | — | <strong>1.40x</strong> |
+| | | <div align="center">**Stable**<br>↓</div> |
+[CST](https://github.com/natefaubion/purescript-language-cst-parser) (corpus parsing) | 65.30 ms | 80.01 ms |
+↳ /JS | — | 1.23x |
+[CST](https://github.com/natefaubion/purescript-language-cst-parser) (fixture parsing) | 9.62 ms | 11.89 ms |
+↳ /JS | — | 1.24x |
+[tidy](https://github.com/natefaubion/purescript-tidy) (parsing + formatting) | 16.23 ms | 19.70 ms |
+↳ /JS | — | 1.21x |
+[tidy](https://github.com/natefaubion/purescript-tidy) (10 iterations) | 325.20 ms | 178.98 ms |
+↳ /JS | — | 0.55x |
+[b8x](https://github.com/0x000000000000000000001/b8x.pub) (287 tests) | 10.43 s | 12.00 s |
+↳ /JS | — | 1.15x |
+[gopurs](https://github.com/0x000000000000000000001/gopurs) (gopurs-aff) | 45.90 s | 8.35 s |
+↳ /JS | — | 0.18x |
+**Total** | <strong>56.75 s</strong> | <strong>20.64 s</strong> |
+↳ /JS | — | <strong>0.36x</strong> |
+↳ μ/JS | — | <strong>0.93x</strong> |
+↳ Q₂/JS | — | <strong>1.18x</strong> |
+↳ Q₄/JS | — | <strong>1.24x</strong> |
+↳ G/JS | — | <strong>0.77x</strong> |
 
 ### Rewrite benchmark results
 
@@ -2180,7 +2180,7 @@ Tool | Hand-written PHP<br>↓<br>Zend / FrankenPHP | Hand-written PureScript<br
 
 #### ... to Go
 
-Benchmark   | [gopurs](https://github.com/0x000000000000000000001/gopurs) JS binary<br>(official compiler)<br>(WIP) | [gopurs](https://github.com/0x000000000000000000001/gopurs) Go binary<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs))<br>(WIP) | [gopurs](https://github.com/0x000000000000000000001/gopurs) Go binary<br>with `--dev`<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs))<br>(WIP) | [gopurs](https://github.com/0x000000000000000000001/gopurs) Rust binary<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust))<br>(WIP)
+Benchmark   | [gopurs](https://github.com/0x000000000000000000001/gopurs) JS binary<br>(official compiler)<br>(WIP) | [gopurs](https://github.com/0x000000000000000000001/gopurs) Go binary<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs))<br>(WIP) | [gopurs](https://github.com/0x000000000000000000001/gopurs) Go binary<br>with `--dev`<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs))<br>(WIP) | [gopurs](https://github.com/0x000000000000000000001/gopurs) Rust binary<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust) (WIP))<br>(WIP)
 ----------- | --------- | ------------------ | --------------------- | ---------------------
 [b8x](https://github.com/0x000000000000000000001/b8x.pub) | 146.39 s | 78.04 s | 53.61 s | 52.92 s
 ↳ /JS | — | 0.53x | 0.37x | 0.36x
@@ -2299,7 +2299,7 @@ Benchmark   | [gopurs](https://github.com/0x000000000000000000001/gopurs) JS bin
 
 #### ... to Rust
 
-Benchmark   | [purust](https://github.com/0x000000000000000000001/purust) JS binary<br>(official compiler)<br>(WIP) | [purust](https://github.com/0x000000000000000000001/purust) Rust binary<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust))<br>(WIP)
+Benchmark   | [purust](https://github.com/0x000000000000000000001/purust) (WIP) JS binary<br>(official compiler)<br>(WIP) | [purust](https://github.com/0x000000000000000000001/purust) (WIP) Rust binary<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust) (WIP))<br>(WIP)
 ----------- | --------- | ---------------------
 [b8x](https://github.com/0x000000000000000000001/b8x.pub) | 44.31 s | 20.62 s
 ↳ /JS | — | 0.47x

@@ -6,7 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	"gopurs/output/purescript"
+	purescript "gopurs/output/purescript/p_root"
+	_ "gopurs/output/purescript/init_all"
 )
 
 type entry struct {
