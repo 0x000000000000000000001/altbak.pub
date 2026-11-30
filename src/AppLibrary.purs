@@ -69,6 +69,30 @@ import Test.ArrayNub1000 as ArrayNub1000
 import Test.StringSort100 as StringSort100
 import Test.StringFromCodePointArray1k as StringFromCodePointArray1k
 import Test.LazyChain100 as LazyChain100
+import Test.TransformersStateExceptEval1000 as TransformersStateExceptEval1000
+import Test.TransformersReaderStateEffect1000 as TransformersReaderStateEffect1000
+import Test.TransformersWriterTell1000 as TransformersWriterTell1000
+import Test.EitherTraverse1000 as EitherTraverse1000
+import Test.TailRecMEither10000 as TailRecMEither10000
+import Test.TailRecMEffect10000 as TailRecMEffect10000
+import Test.MapStringKeys1000 as MapStringKeys1000
+import Test.MapCompositeKey1000 as MapCompositeKey1000
+import Test.SetOps1000 as SetOps1000
+import Test.ParserCombinatorExpr100 as ParserCombinatorExpr100
+import Test.GraphBfsTopo500 as GraphBfsTopo500
+import Test.ListPipeline10000 as ListPipeline10000
+import Test.ListSortGroupBy2000 as ListSortGroupBy2000
+import Test.ArraySortWithRecords2000 as ArraySortWithRecords2000
+import Test.ArrayPartitionSpan5000 as ArrayPartitionSpan5000
+import Test.ArraySTSpliceSort5000 as ArraySTSpliceSort5000
+import Test.TypeclassGeneric2000 as TypeclassGeneric2000
+import Test.TypeclassPolyDispatch10000 as TypeclassPolyDispatch10000
+import Test.RecordBuilderRowOps1000 as RecordBuilderRowOps1000
+import Test.IntBitsHash10000 as IntBitsHash10000
+import Test.StringCharEnumFold2000 as StringCharEnumFold2000
+import Test.StringRegexReplaceFn500 as StringRegexReplaceFn500
+import Test.FoldableFoldMEffect5000 as FoldableFoldMEffect5000
+import Test.ClosuresComposeChain5000 as ClosuresComposeChain5000
 
 type Case = { label :: String, prepare :: Effect (Effect Int) }
 
@@ -138,6 +162,30 @@ cases =
   , { label: "string/sort-100", prepare: StringSort100.prepare }
   , { label: "string/fromCodePointArray-1k", prepare: StringFromCodePointArray1k.prepare }
   , { label: "lazy/chain-100", prepare: LazyChain100.prepare }
+  , { label: "transformers/state-except-eval-1000", prepare: TransformersStateExceptEval1000.prepare }
+  , { label: "transformers/reader-state-effect-1000", prepare: TransformersReaderStateEffect1000.prepare }
+  , { label: "transformers/writer-tell-1000", prepare: TransformersWriterTell1000.prepare }
+  , { label: "either/traverse-either-1000", prepare: EitherTraverse1000.prepare }
+  , { label: "tailrec/tailRecM-either-10000", prepare: TailRecMEither10000.prepare }
+  , { label: "tailrec/tailRecM-effect-10000", prepare: TailRecMEffect10000.prepare }
+  , { label: "map/string-keys-1000", prepare: MapStringKeys1000.prepare }
+  , { label: "map/composite-key-1000", prepare: MapCompositeKey1000.prepare }
+  , { label: "set/ops-1000", prepare: SetOps1000.prepare }
+  , { label: "parser/combinator-expr-100", prepare: ParserCombinatorExpr100.prepare }
+  , { label: "graph/bfs-topo-500", prepare: GraphBfsTopo500.prepare }
+  , { label: "list/pipeline-10000", prepare: ListPipeline10000.prepare }
+  , { label: "list/sort-groupby-2000", prepare: ListSortGroupBy2000.prepare }
+  , { label: "array/sortWith-records-2000", prepare: ArraySortWithRecords2000.prepare }
+  , { label: "array/partition-span-5000", prepare: ArrayPartitionSpan5000.prepare }
+  , { label: "array/st-splice-sort-5000", prepare: ArraySTSpliceSort5000.prepare }
+  , { label: "typeclass/generic-eq-ord-show-2000", prepare: TypeclassGeneric2000.prepare }
+  , { label: "typeclass/polymorphic-dispatch-10000", prepare: TypeclassPolyDispatch10000.prepare }
+  , { label: "record/builder-rowops-1000", prepare: RecordBuilderRowOps1000.prepare }
+  , { label: "int/bits-hash-10000", prepare: IntBitsHash10000.prepare }
+  , { label: "string/char-enum-fold-2000", prepare: StringCharEnumFold2000.prepare }
+  , { label: "string/regex-replace-fn-500", prepare: StringRegexReplaceFn500.prepare }
+  , { label: "foldable/foldM-effect-5000", prepare: FoldableFoldMEffect5000.prepare }
+  , { label: "closures/compose-chain-5000", prepare: ClosuresComposeChain5000.prepare }
   ]
 
 main :: Effect Unit

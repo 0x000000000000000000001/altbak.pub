@@ -15,6 +15,7 @@ DEPENDENCIES = (
     "foldable-traversable", "refs", "enums", "tailrec",
     "exceptions", "foreign-object", "functions", "integers", "lazy",
     "lists", "numbers", "ordered-collections", "record", "tuples", "unfoldable",
+    "transformers", "identity", "newtype", "nonempty", "control",
 )
 
 

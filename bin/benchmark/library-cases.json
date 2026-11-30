@@ -1,64 +1,518 @@
 [
-  {"module": "Test.ArrayMap10000", "prepare": "prepare", "label": "array/map-10000", "expected": 75025000},
-  {"module": "Test.ArrayFilter10000", "prepare": "prepare", "label": "array/filter-10000", "expected": 37510000},
-  {"module": "Test.ArrayFoldlSum10000", "prepare": "prepare", "label": "array/foldl-sum-10000", "expected": 50005000},
-  {"module": "Test.ArraySortDescending10000", "prepare": "prepare", "label": "array/sort-descending-10000", "expected": 75010000},
-  {"module": "Test.ArrayEqNeqLast10000", "prepare": "prepare", "label": "array/eq-neq-last-10000", "expected": 0},
-  {"module": "Test.ArrayAppend1000", "prepare": "prepare", "label": "array/append-1000", "expected": 3002000},
-  {"module": "Test.TraverseMaybe1000", "prepare": "prepare", "label": "foldable/traverse-maybe-1000", "expected": 752500},
-  {"module": "Test.TraverseMaybeFailFirst1000", "prepare": "prepare", "label": "foldable/traverse-maybe-fail-first-1000", "expected": -1},
-  {"module": "Test.TraverseMaybeFailLast1000", "prepare": "prepare", "label": "foldable/traverse-maybe-fail-last-1000", "expected": -1},
-  {"module": "Test.StringCodeUnitsLengthUnicode1000", "prepare": "prepare", "label": "string/cu-length-unicode-1000", "expected": 4000},
-  {"module": "Test.StringCodePointsLengthUnicode1000", "prepare": "prepare", "label": "string/cp-length-unicode-1000", "expected": 3000},
-  {"module": "Test.StringIndexOfHit10000", "prepare": "prepare", "label": "string/indexOf-hit-10000", "expected": 10000},
-  {"module": "Test.StringIndexOfMiss10000", "prepare": "prepare", "label": "string/indexOf-miss-10000", "expected": -1},
-  {"module": "Test.StringTakeCodePointsUnicode1500", "prepare": "prepare", "label": "string/cp-take-unicode-1500", "expected": 64421000},
-  {"module": "Test.StringSplit1000", "prepare": "prepare", "label": "string/split-1000", "expected": 295000},
-  {"module": "Test.StringConcat1000", "prepare": "prepare", "label": "string/concat-1000", "expected": 195000},
-  {"module": "Test.RecordSetSmall1000", "prepare": "prepare", "label": "record/set-small-1000", "expected": 1006},
-  {"module": "Test.RecordSetMedium1000", "prepare": "prepare", "label": "record/set-medium-1000", "expected": 1072},
-  {"module": "Test.RecordSetLarge1000", "prepare": "prepare", "label": "record/set-large-1000", "expected": 1272},
-  {"module": "Test.STRefWrite10000", "prepare": "prepare", "label": "st/ref-write-10000", "expected": 10000},
-  {"module": "Test.STRefModify10000", "prepare": "prepare", "label": "st/ref-modify-10000", "expected": 10000},
-  {"module": "Test.EffectRefWrite10000", "prepare": "prepare", "label": "effect/ref-write-10000", "expected": 10000},
-  {"module": "Test.EffectRefModify10000", "prepare": "prepare", "label": "effect/ref-modify-10000", "expected": 10000},
-  {"module": "Test.PurePatternMatch10000", "prepare": "prepare", "label": "pure/pattern-match-10000", "expected": 269967},
-  {"module": "Test.PureMutualRec1000", "prepare": "prepare", "label": "pure/mutual-rec-1000", "expected": 5048245},
-  {"module": "Test.PureAckermannCps33", "prepare": "prepare", "label": "pure/ackermann-cps-3-3", "expected": 61},
-  {"module": "Test.PureListCons100000", "prepare": "prepare", "label": "pure/list-cons-100000", "expected": 75050000},
-  {"module": "Test.ArrayMapMaybe10000", "prepare": "prepare", "label": "array/mapMaybe-10000", "expected": 100013334},
-  {"module": "Test.ArrayConcat100x100", "prepare": "prepare", "label": "array/concat-100x100", "expected": 75010000},
-  {"module": "Test.ArrayZipUnzip10000", "prepare": "prepare", "label": "array/zip-unzip-10000", "expected": 78765000},
-  {"module": "Test.ArraySTPush10000", "prepare": "prepare", "label": "array/st-push-10000", "expected": 75010000},
-  {"module": "Test.STArrayPeekPoke10000", "prepare": "prepare", "label": "st/array-peek-poke-10000", "expected": 75025000},
-  {"module": "Test.ForeignObjectFromFoldable1000", "prepare": "prepare", "label": "foreign-object/fromFoldable-1000", "expected": 501500},
-  {"module": "Test.ForeignObjectLookupLoop1000", "prepare": "prepare", "label": "foreign-object/lookup-loop-1000", "expected": 250000},
-  {"module": "Test.ForeignObjectUnion1000", "prepare": "prepare", "label": "foreign-object/union-1000", "expected": 5877250},
-  {"module": "Test.ForeignObjectMapFilter1000", "prepare": "prepare", "label": "foreign-object/map-filter-1000", "expected": 751000},
-  {"module": "Test.StringUnconsCountPrefix1k", "prepare": "prepare", "label": "string/uncons-countPrefix-1k", "expected": 26518},
-  {"module": "Test.StringReplaceAll1k", "prepare": "prepare", "label": "string/replace-all-1k", "expected": 120900},
-  {"module": "Test.StringToLower1k", "prepare": "prepare", "label": "string/toLower-1k", "expected": 100720},
-  {"module": "Test.StringShowEscapes1k", "prepare": "prepare", "label": "string/show-escapes-1k", "expected": 95818},
-  {"module": "Test.StringRegexTokenize1k", "prepare": "prepare", "label": "string/regex-tokenize-1k", "expected": 2211},
-  {"module": "Test.FoldableTraverseEffect1000", "prepare": "prepare", "label": "foldable/traverse-effect-1000", "expected": 250875750},
-  {"module": "Test.FoldableFoldMapString100", "prepare": "prepare", "label": "foldable/foldMap-string-100", "expected": 14517},
-  {"module": "Test.UnfoldableUnfoldrRange10000", "prepare": "prepare", "label": "unfoldable/unfoldr-range-10000", "expected": 75010000},
-  {"module": "Test.ExceptionsTryLoop100", "prepare": "prepare", "label": "exceptions/try-loop-100", "expected": 5050},
-  {"module": "Test.ExceptionsThrowCatchLoop100", "prepare": "prepare", "label": "exceptions/throw-catch-loop-100", "expected": 5450},
-  {"module": "Test.IntFromStringLoop1000", "prepare": "prepare", "label": "int/fromString-loop-1000", "expected": 1375000},
-  {"module": "Test.NumberMathChain10000", "prepare": "prepare", "label": "number/math-chain-10000", "expected": 1506191},
-  {"module": "Test.RecordMergeShow1000", "prepare": "prepare", "label": "record/merge-show-1000", "expected": 57804},
-  {"module": "Test.MapOrderedOps1000", "prepare": "prepare", "label": "map/ordered-ops-1000", "expected": 626500},
-  {"module": "Test.AstRewrite10000", "prepare": "prepare", "label": "ast/rewrite-10000", "expected": 40066},
-  {"module": "Test.EnumFromTo10000", "prepare": "prepare", "label": "enum/enumFromTo-10000", "expected": 75010000},
-  {"module": "Test.FunctionsCurried5Loop10000", "prepare": "prepare", "label": "functions/curried-5-loop-10000", "expected": 477344},
-  {"module": "Test.FunctionsUncurriedFn5Loop10000", "prepare": "prepare", "label": "functions/uncurried-fn5-loop-10000", "expected": 477344},
-  {"module": "Test.NumberFromStringLoop1000", "prepare": "prepare", "label": "number/fromString-loop-1000", "expected": 14206950},
-  {"module": "Test.NumberShowLoop1000", "prepare": "prepare", "label": "number/show-loop-1000", "expected": 4591},
-  {"module": "Test.FoldableFindLast10000", "prepare": "prepare", "label": "foldable/find-last-10000", "expected": 9998},
-  {"module": "Test.FoldableTraverseWithIndex10000", "prepare": "prepare", "label": "foldable/traverseWithIndex-10000", "expected": 75054992},
-  {"module": "Test.ArrayNub1000", "prepare": "prepare", "label": "array/nub-1000", "expected": 47128},
-  {"module": "Test.StringSort100", "prepare": "prepare", "label": "string/sort-100", "expected": 43701},
-  {"module": "Test.StringFromCodePointArray1k", "prepare": "prepare", "label": "string/fromCodePointArray-1k", "expected": 42904508},
-  {"module": "Test.LazyChain100", "prepare": "prepare", "label": "lazy/chain-100", "expected": 6183549}
+  {
+    "module": "Test.ArrayMap10000",
+    "prepare": "prepare",
+    "label": "array/map-10000",
+    "expected": 75025000
+  },
+  {
+    "module": "Test.ArrayFilter10000",
+    "prepare": "prepare",
+    "label": "array/filter-10000",
+    "expected": 37510000
+  },
+  {
+    "module": "Test.ArrayFoldlSum10000",
+    "prepare": "prepare",
+    "label": "array/foldl-sum-10000",
+    "expected": 50005000
+  },
+  {
+    "module": "Test.ArraySortDescending10000",
+    "prepare": "prepare",
+    "label": "array/sort-descending-10000",
+    "expected": 75010000
+  },
+  {
+    "module": "Test.ArrayEqNeqLast10000",
+    "prepare": "prepare",
+    "label": "array/eq-neq-last-10000",
+    "expected": 0
+  },
+  {
+    "module": "Test.ArrayAppend1000",
+    "prepare": "prepare",
+    "label": "array/append-1000",
+    "expected": 3002000
+  },
+  {
+    "module": "Test.TraverseMaybe1000",
+    "prepare": "prepare",
+    "label": "foldable/traverse-maybe-1000",
+    "expected": 752500
+  },
+  {
+    "module": "Test.TraverseMaybeFailFirst1000",
+    "prepare": "prepare",
+    "label": "foldable/traverse-maybe-fail-first-1000",
+    "expected": -1
+  },
+  {
+    "module": "Test.TraverseMaybeFailLast1000",
+    "prepare": "prepare",
+    "label": "foldable/traverse-maybe-fail-last-1000",
+    "expected": -1
+  },
+  {
+    "module": "Test.StringCodeUnitsLengthUnicode1000",
+    "prepare": "prepare",
+    "label": "string/cu-length-unicode-1000",
+    "expected": 4000
+  },
+  {
+    "module": "Test.StringCodePointsLengthUnicode1000",
+    "prepare": "prepare",
+    "label": "string/cp-length-unicode-1000",
+    "expected": 3000
+  },
+  {
+    "module": "Test.StringIndexOfHit10000",
+    "prepare": "prepare",
+    "label": "string/indexOf-hit-10000",
+    "expected": 10000
+  },
+  {
+    "module": "Test.StringIndexOfMiss10000",
+    "prepare": "prepare",
+    "label": "string/indexOf-miss-10000",
+    "expected": -1
+  },
+  {
+    "module": "Test.StringTakeCodePointsUnicode1500",
+    "prepare": "prepare",
+    "label": "string/cp-take-unicode-1500",
+    "expected": 64421000
+  },
+  {
+    "module": "Test.StringSplit1000",
+    "prepare": "prepare",
+    "label": "string/split-1000",
+    "expected": 295000
+  },
+  {
+    "module": "Test.StringConcat1000",
+    "prepare": "prepare",
+    "label": "string/concat-1000",
+    "expected": 195000
+  },
+  {
+    "module": "Test.RecordSetSmall1000",
+    "prepare": "prepare",
+    "label": "record/set-small-1000",
+    "expected": 1006
+  },
+  {
+    "module": "Test.RecordSetMedium1000",
+    "prepare": "prepare",
+    "label": "record/set-medium-1000",
+    "expected": 1072
+  },
+  {
+    "module": "Test.RecordSetLarge1000",
+    "prepare": "prepare",
+    "label": "record/set-large-1000",
+    "expected": 1272
+  },
+  {
+    "module": "Test.STRefWrite10000",
+    "prepare": "prepare",
+    "label": "st/ref-write-10000",
+    "expected": 10000
+  },
+  {
+    "module": "Test.STRefModify10000",
+    "prepare": "prepare",
+    "label": "st/ref-modify-10000",
+    "expected": 10000
+  },
+  {
+    "module": "Test.EffectRefWrite10000",
+    "prepare": "prepare",
+    "label": "effect/ref-write-10000",
+    "expected": 10000
+  },
+  {
+    "module": "Test.EffectRefModify10000",
+    "prepare": "prepare",
+    "label": "effect/ref-modify-10000",
+    "expected": 10000
+  },
+  {
+    "module": "Test.PurePatternMatch10000",
+    "prepare": "prepare",
+    "label": "pure/pattern-match-10000",
+    "expected": 269967
+  },
+  {
+    "module": "Test.PureMutualRec1000",
+    "prepare": "prepare",
+    "label": "pure/mutual-rec-1000",
+    "expected": 5048245
+  },
+  {
+    "module": "Test.PureAckermannCps33",
+    "prepare": "prepare",
+    "label": "pure/ackermann-cps-3-3",
+    "expected": 61
+  },
+  {
+    "module": "Test.PureListCons100000",
+    "prepare": "prepare",
+    "label": "pure/list-cons-100000",
+    "expected": 75050000
+  },
+  {
+    "module": "Test.ArrayMapMaybe10000",
+    "prepare": "prepare",
+    "label": "array/mapMaybe-10000",
+    "expected": 100013334
+  },
+  {
+    "module": "Test.ArrayConcat100x100",
+    "prepare": "prepare",
+    "label": "array/concat-100x100",
+    "expected": 75010000
+  },
+  {
+    "module": "Test.ArrayZipUnzip10000",
+    "prepare": "prepare",
+    "label": "array/zip-unzip-10000",
+    "expected": 78765000
+  },
+  {
+    "module": "Test.ArraySTPush10000",
+    "prepare": "prepare",
+    "label": "array/st-push-10000",
+    "expected": 75010000
+  },
+  {
+    "module": "Test.STArrayPeekPoke10000",
+    "prepare": "prepare",
+    "label": "st/array-peek-poke-10000",
+    "expected": 75025000
+  },
+  {
+    "module": "Test.ForeignObjectFromFoldable1000",
+    "prepare": "prepare",
+    "label": "foreign-object/fromFoldable-1000",
+    "expected": 501500
+  },
+  {
+    "module": "Test.ForeignObjectLookupLoop1000",
+    "prepare": "prepare",
+    "label": "foreign-object/lookup-loop-1000",
+    "expected": 250000
+  },
+  {
+    "module": "Test.ForeignObjectUnion1000",
+    "prepare": "prepare",
+    "label": "foreign-object/union-1000",
+    "expected": 5877250
+  },
+  {
+    "module": "Test.ForeignObjectMapFilter1000",
+    "prepare": "prepare",
+    "label": "foreign-object/map-filter-1000",
+    "expected": 751000
+  },
+  {
+    "module": "Test.StringUnconsCountPrefix1k",
+    "prepare": "prepare",
+    "label": "string/uncons-countPrefix-1k",
+    "expected": 26518
+  },
+  {
+    "module": "Test.StringReplaceAll1k",
+    "prepare": "prepare",
+    "label": "string/replace-all-1k",
+    "expected": 120900
+  },
+  {
+    "module": "Test.StringToLower1k",
+    "prepare": "prepare",
+    "label": "string/toLower-1k",
+    "expected": 100720
+  },
+  {
+    "module": "Test.StringShowEscapes1k",
+    "prepare": "prepare",
+    "label": "string/show-escapes-1k",
+    "expected": 95818
+  },
+  {
+    "module": "Test.StringRegexTokenize1k",
+    "prepare": "prepare",
+    "label": "string/regex-tokenize-1k",
+    "expected": 2211
+  },
+  {
+    "module": "Test.FoldableTraverseEffect1000",
+    "prepare": "prepare",
+    "label": "foldable/traverse-effect-1000",
+    "expected": 250875750
+  },
+  {
+    "module": "Test.FoldableFoldMapString100",
+    "prepare": "prepare",
+    "label": "foldable/foldMap-string-100",
+    "expected": 14517
+  },
+  {
+    "module": "Test.UnfoldableUnfoldrRange10000",
+    "prepare": "prepare",
+    "label": "unfoldable/unfoldr-range-10000",
+    "expected": 75010000
+  },
+  {
+    "module": "Test.ExceptionsTryLoop100",
+    "prepare": "prepare",
+    "label": "exceptions/try-loop-100",
+    "expected": 5050
+  },
+  {
+    "module": "Test.ExceptionsThrowCatchLoop100",
+    "prepare": "prepare",
+    "label": "exceptions/throw-catch-loop-100",
+    "expected": 5450
+  },
+  {
+    "module": "Test.IntFromStringLoop1000",
+    "prepare": "prepare",
+    "label": "int/fromString-loop-1000",
+    "expected": 1375000
+  },
+  {
+    "module": "Test.NumberMathChain10000",
+    "prepare": "prepare",
+    "label": "number/math-chain-10000",
+    "expected": 1506191
+  },
+  {
+    "module": "Test.RecordMergeShow1000",
+    "prepare": "prepare",
+    "label": "record/merge-show-1000",
+    "expected": 57804
+  },
+  {
+    "module": "Test.MapOrderedOps1000",
+    "prepare": "prepare",
+    "label": "map/ordered-ops-1000",
+    "expected": 626500
+  },
+  {
+    "module": "Test.AstRewrite10000",
+    "prepare": "prepare",
+    "label": "ast/rewrite-10000",
+    "expected": 40066
+  },
+  {
+    "module": "Test.EnumFromTo10000",
+    "prepare": "prepare",
+    "label": "enum/enumFromTo-10000",
+    "expected": 75010000
+  },
+  {
+    "module": "Test.FunctionsCurried5Loop10000",
+    "prepare": "prepare",
+    "label": "functions/curried-5-loop-10000",
+    "expected": 477344
+  },
+  {
+    "module": "Test.FunctionsUncurriedFn5Loop10000",
+    "prepare": "prepare",
+    "label": "functions/uncurried-fn5-loop-10000",
+    "expected": 477344
+  },
+  {
+    "module": "Test.NumberFromStringLoop1000",
+    "prepare": "prepare",
+    "label": "number/fromString-loop-1000",
+    "expected": 14206950
+  },
+  {
+    "module": "Test.NumberShowLoop1000",
+    "prepare": "prepare",
+    "label": "number/show-loop-1000",
+    "expected": 4591
+  },
+  {
+    "module": "Test.FoldableFindLast10000",
+    "prepare": "prepare",
+    "label": "foldable/find-last-10000",
+    "expected": 9998
+  },
+  {
+    "module": "Test.FoldableTraverseWithIndex10000",
+    "prepare": "prepare",
+    "label": "foldable/traverseWithIndex-10000",
+    "expected": 75054992
+  },
+  {
+    "module": "Test.ArrayNub1000",
+    "prepare": "prepare",
+    "label": "array/nub-1000",
+    "expected": 47128
+  },
+  {
+    "module": "Test.StringSort100",
+    "prepare": "prepare",
+    "label": "string/sort-100",
+    "expected": 43701
+  },
+  {
+    "module": "Test.StringFromCodePointArray1k",
+    "prepare": "prepare",
+    "label": "string/fromCodePointArray-1k",
+    "expected": 42904508
+  },
+  {
+    "module": "Test.LazyChain100",
+    "prepare": "prepare",
+    "label": "lazy/chain-100",
+    "expected": 6183549
+  },
+  {
+    "module": "Test.TransformersStateExceptEval1000",
+    "prepare": "prepare",
+    "label": "transformers/state-except-eval-1000",
+    "expected": 509609
+  },
+  {
+    "module": "Test.TransformersReaderStateEffect1000",
+    "prepare": "prepare",
+    "label": "transformers/reader-state-effect-1000",
+    "expected": 37854
+  },
+  {
+    "module": "Test.TransformersWriterTell1000",
+    "prepare": "prepare",
+    "label": "transformers/writer-tell-1000",
+    "expected": 149270
+  },
+  {
+    "module": "Test.EitherTraverse1000",
+    "prepare": "prepare",
+    "label": "either/traverse-either-1000",
+    "expected": 502574
+  },
+  {
+    "module": "Test.TailRecMEither10000",
+    "prepare": "prepare",
+    "label": "tailrec/tailRecM-either-10000",
+    "expected": 43048
+  },
+  {
+    "module": "Test.TailRecMEffect10000",
+    "prepare": "prepare",
+    "label": "tailrec/tailRecM-effect-10000",
+    "expected": 534062
+  },
+  {
+    "module": "Test.MapStringKeys1000",
+    "prepare": "prepare",
+    "label": "map/string-keys-1000",
+    "expected": 570623
+  },
+  {
+    "module": "Test.MapCompositeKey1000",
+    "prepare": "prepare",
+    "label": "map/composite-key-1000",
+    "expected": 338245
+  },
+  {
+    "module": "Test.SetOps1000",
+    "prepare": "prepare",
+    "label": "set/ops-1000",
+    "expected": 753692
+  },
+  {
+    "module": "Test.ParserCombinatorExpr100",
+    "prepare": "prepare",
+    "label": "parser/combinator-expr-100",
+    "expected": 27962
+  },
+  {
+    "module": "Test.GraphBfsTopo500",
+    "prepare": "prepare",
+    "label": "graph/bfs-topo-500",
+    "expected": 205498
+  },
+  {
+    "module": "Test.ListPipeline10000",
+    "prepare": "prepare",
+    "label": "list/pipeline-10000",
+    "expected": 39550
+  },
+  {
+    "module": "Test.ListSortGroupBy2000",
+    "prepare": "prepare",
+    "label": "list/sort-groupby-2000",
+    "expected": 97733
+  },
+  {
+    "module": "Test.ArraySortWithRecords2000",
+    "prepare": "prepare",
+    "label": "array/sortWith-records-2000",
+    "expected": 555807
+  },
+  {
+    "module": "Test.ArrayPartitionSpan5000",
+    "prepare": "prepare",
+    "label": "array/partition-span-5000",
+    "expected": 109165
+  },
+  {
+    "module": "Test.ArraySTSpliceSort5000",
+    "prepare": "prepare",
+    "label": "array/st-splice-sort-5000",
+    "expected": 483889
+  },
+  {
+    "module": "Test.TypeclassGeneric2000",
+    "prepare": "prepare",
+    "label": "typeclass/generic-eq-ord-show-2000",
+    "expected": 10684
+  },
+  {
+    "module": "Test.TypeclassPolyDispatch10000",
+    "prepare": "prepare",
+    "label": "typeclass/polymorphic-dispatch-10000",
+    "expected": 358722
+  },
+  {
+    "module": "Test.RecordBuilderRowOps1000",
+    "prepare": "prepare",
+    "label": "record/builder-rowops-1000",
+    "expected": 9994
+  },
+  {
+    "module": "Test.IntBitsHash10000",
+    "prepare": "prepare",
+    "label": "int/bits-hash-10000",
+    "expected": 1440583287
+  },
+  {
+    "module": "Test.StringCharEnumFold2000",
+    "prepare": "prepare",
+    "label": "string/char-enum-fold-2000",
+    "expected": 914735
+  },
+  {
+    "module": "Test.StringRegexReplaceFn500",
+    "prepare": "prepare",
+    "label": "string/regex-replace-fn-500",
+    "expected": 19729
+  },
+  {
+    "module": "Test.FoldableFoldMEffect5000",
+    "prepare": "prepare",
+    "label": "foldable/foldM-effect-5000",
+    "expected": 99981
+  },
+  {
+    "module": "Test.ClosuresComposeChain5000",
+    "prepare": "prepare",
+    "label": "closures/compose-chain-5000",
+    "expected": 540105
+  }
 ]
