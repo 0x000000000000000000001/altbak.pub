@@ -19,7 +19,7 @@ from measure import fingerprints
 ROOT = Path(__file__).resolve().parents[2]
 GROUPS = {
     'JavaScript': ['js-pure', 'es-pure', 'js-ffi', 'js-fficc'],
-    'Go': ['go-pure', 'go-dev', 'psgo-pure', 'go-ffi', 'go-fficc'],
+    'Go': ['go-pure', 'go-dev', 'psgo-pure', 'googoo-pure', 'go-ffi', 'go-fficc'],
     'Scheme': ['scm-pure', 'scm-ffi', 'scm-fficc'],
     'Erlang': ['erl-pure', 'erl-ffi', 'erl-fficc'],
     'PHP': ['php-pure', 'php-ffi', 'php-fficc'],
@@ -37,7 +37,7 @@ ROWS = ['AST Evaluation', 'Fibonacci', 'List Processing', 'Tail Call Optimizatio
 EXTENDED_ROWS = ['File I/O', 'STArray Operations', 'String Operations', 'Aff Operations', 'Parallelism']
 WIP_GROUPS = {
     'JavaScript': ['js-pure', 'es-pure', 'js-ffi', 'js-fficc'],
-    'Go': ['go-pure', 'go-dev', 'psgo-pure', 'go-ffi', 'go-fficc'],
+    'Go': ['go-pure', 'go-dev', 'psgo-pure', 'googoo-pure', 'go-ffi', 'go-fficc'],
 }
 WIP_TOTAL_LABEL = '**Excluded WIP Total**'
 GRAND_TOTAL_LABEL = '**Total incl. Excluded WIP**'

@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-BACKENDS = ['js', 'es', 'php', 'go', 'rust', 'sharp', 'java', 'wasm', 'scm', 'erl', 'cpp', 'psgo']
+BACKENDS = ['js', 'es', 'php', 'go', 'rust', 'sharp', 'java', 'wasm', 'scm', 'erl', 'cpp', 'psgo', 'googoo']
 
 
 class Orchestrator(unittest.TestCase):
@@ -41,7 +41,7 @@ class Orchestrator(unittest.TestCase):
     def test_failed_backend_remains_failure_after_later_success(self):
         result, calls = self.invoke(['--ffi'], 'php')
         self.assertEqual(result.returncode, 1)
-        self.assertEqual([name for name, _ in calls], [x for x in BACKENDS if x not in ['wasm', 'psgo']])
+        self.assertEqual([name for name, _ in calls], [x for x in BACKENDS if x not in ['wasm', 'psgo', 'googoo']])
         self.assertTrue(all(args == ['--ffi'] for _, args in calls))
         self.assertIn('Benchmark failures: php', result.stderr)
 

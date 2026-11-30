@@ -24,7 +24,7 @@ SPEC.loader.exec_module(publish)
 
 COLUMNS = {
     "JavaScript": ["js-pure", "es-pure", "js-ffi", "js-fficc"],
-    "Go": ["go-pure", "go-dev", "psgo-pure", "go-ffi", "go-fficc"],
+    "Go": ["go-pure", "go-dev", "psgo-pure", "googoo-pure", "go-ffi", "go-fficc"],
 }
 
 

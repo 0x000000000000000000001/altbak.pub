@@ -32,7 +32,7 @@ def status_fixture():
     sections = []
     for title in ['JavaScript', 'Go', 'C (reference)']:
         keys = PUBLISH['GROUPS'][title]
-        owned = [title == 'Go' and key != 'psgo-pure' for key in keys]
+        owned = [title == 'Go' and key not in ('psgo-pure', 'googoo-pure') for key in keys]
         headers = ['[gopurs](compiler)' if controlled else key
                    for key, controlled in zip(keys, owned)]
         row = lambda label, values: '| ' + label + ' | ' + ' | '.join(values) + ' |'
@@ -49,7 +49,7 @@ def status_fixture():
                       [1, None, 4] if title == 'C (reference)' else [4, 800, None])
             cells = []
             for key in keys:
-                value = [12, 900, 32][index] if key == 'psgo-pure' else values[index]
+                value = [12, 900, 32][index] if key in ('psgo-pure', 'googoo-pure') else values[index]
                 cells.append('—' if value is None else PUBLISH['format_time'](value))
             lines.append(row('[' + label + '](fixture)', cells))
             if any(value != '—' for value in cells):
@@ -62,7 +62,7 @@ def status_fixture():
 class PublicationTests(unittest.TestCase):
     def test_all_columns_preserve_user_headers(self):
         results = {key: fixture(key) for keys in PUBLISH['GROUPS'].values() for key in keys}
-        self.assertEqual(len(results), 40)
+        self.assertEqual(len(results), 41)
         for key, result in results.items():
             PUBLISH['verify'](key, result)
         original = (ROOT / 'README.md').read_text()
