@@ -9,10 +9,10 @@ The benchmark suite runs a **wide variety** of computationally intensive tasks: 
 > [!NOTE]
 > **Reading the benchmark tables**
 >
-> - **Status, only for gopurs, purust, phpurs, sharpurs and javapurs:** **Stable** = measured, optimizations done; **WIP** = measured, optimizations still to be finalized; **Backlog** = planned work without a published measurement or ratio. Status labels belong only to the relevant backend columns. References and external backends have no status. For Go Release (`gopurs`), 86 cases have graduated to **Stable** and 17 Wave-3 cases remain in **WIP** (103 total); Stable is currently empty for the other controlled backends.
+> - **Status, only for gopurs, purust, phpurs, sharpurs and javapurs:** **Stable** = measured, optimizations done; **WIP** = measured, optimizations still to be finalized; **Backlog** = planned work without a published measurement or ratio. Status labels belong only to the relevant backend columns. References and external backends have no status. For Go Release (`gopurs`), 92 cases have graduated to **Stable** and 11 Wave-3 cases remain in **WIP** (103 total); Stable is currently empty for the other controlled backends.
 > - **Ratios:** `/C` uses the portable idiomatic C11 imperative reference (`clang -O3`, without hand-written SIMD intrinsics); `/JS` uses the first JavaScript column; `/Go` uses the first Go column. **Below 1× is faster; above 1× is slower.** Extended Results uses its own JS reference and has no C reference.
 > - **Totals:** sums of the available per-test medians: **Total Stable**, **Total WIP**, and **Total** (Stable + WIP) for all five controlled backends (Go, PHP, Rust, F#/C#, Java); **Total** for references and external backends. Backlog never contributes. Empty groups have no defined total, ratio or mean (empty Stable groups are shown as *Coming soon...*; empty WIP keeps an empty **Total WIP** with `—`). These totals do not represent an application benchmark.
-> - **Summaries:** `μ` = arithmetic mean, `Q₂` = median, `G` = geometric mean of the case ratios, and `Q₄` = maximum case ratio (worst case). Each case has equal weight. All ratio statistics use exactly the same measured cases on both sides: in Go, **Total Stable** matches all 86 Stable cases, **Total WIP** matches all 17 WIP cases, and **Total** matches all 103 cases across all five Go columns. `Q₄/C` and `Q₄/JS` appear wherever `Q₂/C` and `Q₂/JS` appear. They use the same C, JavaScript and Go references as the other ratios. The full total of a reference table is not used as a denominator for a different set of cases. Very small reference times can produce large ratios.
+> - **Summaries:** `μ` = arithmetic mean, `Q₂` = median, `G` = geometric mean of the case ratios, and `Q₄` = maximum case ratio (worst case). Each case has equal weight. All ratio statistics use exactly the same measured cases on both sides: in Go, **Total Stable** matches all 92 Stable cases, **Total WIP** matches all 11 WIP cases, and **Total** matches all 103 cases across all five Go columns. `Q₄/C` and `Q₄/JS` appear wherever `Q₂/C` and `Q₂/JS` appear. They use the same C, JavaScript and Go references as the other ratios. The full total of a reference table is not used as a denominator for a different set of cases. Very small reference times can produce large ratios.
 > - **Missing data:** `—` means unavailable or not applicable, never zero. Bounds (`< …`) are excluded from summaries. `n=a/b` indicates coverage: measured cases out of listed cases for a time total, or matched references out of measured cases for a ratio. Diagnostic cases (`Array Indexing`, `JSON to Typed AST`, `JSON Decoding`) and Wave-2/Wave-3 library cases are measured across all columns of JavaScript (103/103), Go (103/103), and C (103/103) (other controlled backends keep them in unmeasured Backlog).
 > - **Display precision, in every table:** values ≥ 1 use two decimal places (`12.000045 → 12.00`); positive values < 1 keep two significant digits after leading zeros (`0.000045`, `0.009492 → 0.0095`). Zero is `0.00`.
 > - **Opaque inputs, in every table:** inputs must remain unknown to the optimizer at runtime. Algebraic simplification is allowed; substituting the driver’s known input is not.
@@ -272,6 +272,9 @@ JS Benchmark            | Hand-written PureScript<br>↓<br>[official](https://g
 | [tailrec/tailRecM-effect-10000](src/Test/TailRecMEffect10000/TailRecMEffect10000.purs) | 613.78 μs | 111.19 μs | 46.75 μs | 37.99 μs |
 | ↳ /C | 19.69x | 3.57x | 1.50x | 1.22x |
 | ↳ /JS | — | 0.18x | 0.076x | 0.062x |
+| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | 524.98 μs | 340.46 μs | 132.93 μs | 11.50 μs |
+| ↳ /C | 22.69x | 14.72x | 5.75x | 0.50x |
+| ↳ /JS | — | 0.65x | 0.25x | 0.022x |
 | [array/sortWith-records-2000](src/Test/ArraySortWithRecords2000/ArraySortWithRecords2000.purs) | 503.84 μs | 470.31 μs | 142.49 μs | 130.68 μs |
 | ↳ /C | 11.43x | 10.67x | 3.23x | 2.96x |
 | ↳ /JS | — | 0.93x | 0.28x | 0.26x |
@@ -281,9 +284,24 @@ JS Benchmark            | Hand-written PureScript<br>↓<br>[official](https://g
 | [array/st-splice-sort-5000](src/Test/ArraySTSpliceSort5000/ArraySTSpliceSort5000.purs) | 539.96 μs | 448.11 μs | 336.92 μs | 351.02 μs |
 | ↳ /C | 4.31x | 3.58x | 2.69x | 2.80x |
 | ↳ /JS | — | 0.83x | 0.62x | 0.65x |
+| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | 318.20 μs | 188.00 μs | 19.81 μs | 7.48 μs |
+| ↳ /C | 16.41x | 9.69x | 1.02x | 0.39x |
+| ↳ /JS | — | 0.59x | 0.062x | 0.024x |
+| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | 337.90 μs | 295.24 μs | 109.21 μs | 7.84 μs |
+| ↳ /C | 49.25x | 43.03x | 15.92x | 1.14x |
+| ↳ /JS | — | 0.87x | 0.32x | 0.023x |
+| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | 449.40 μs | 342.40 μs | 169.84 μs | 3.33 μs |
+| ↳ /C | 169.90x | 129.45x | 64.21x | 1.26x |
+| ↳ /JS | — | 0.76x | 0.38x | 0.0074x |
 | [int/bits-hash-10000](src/Test/IntBitsHash10000/IntBitsHash10000.purs) | 102.64 μs | 89.11 μs | 78.93 μs | 56.64 μs |
 | ↳ /C | 0.95x | 0.82x | 0.73x | 0.52x |
 | ↳ /JS | — | 0.87x | 0.77x | 0.55x |
+| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | 496.20 μs | 250.83 μs | 32.47 μs | 29.40 μs |
+| ↳ /C | 17.90x | 9.05x | 1.17x | 1.06x |
+| ↳ /JS | — | 0.51x | 0.065x | 0.059x |
+| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | 66.40 μs | 55.09 μs | 56.65 μs | 7.33 μs |
+| ↳ /C | 9.99x | 8.29x | 8.52x | 1.10x |
+| ↳ /JS | — | 0.83x | 0.85x | 0.11x |
 | [transformers/state-except-eval-1000](src/Test/TransformersStateExceptEval1000/TransformersStateExceptEval1000.purs) | 165.33 μs | 137.91 μs | 5.57 μs | 2.49 μs |
 | ↳ /C | 74.29x | 61.96x | 2.50x | 1.12x |
 | ↳ /JS | — | 0.83x | 0.034x | 0.015x |
@@ -311,30 +329,12 @@ JS Benchmark            | Hand-written PureScript<br>↓<br>[official](https://g
 | [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | 290.75 μs | 182.54 μs | 59.24 μs | 19.48 μs |
 | ↳ /C | 20.40x | 12.81x | 4.16x | 1.37x |
 | ↳ /JS | — | 0.63x | 0.20x | 0.067x |
-| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | 524.98 μs | 340.46 μs | 132.93 μs | 11.50 μs |
-| ↳ /C | 22.69x | 14.72x | 5.75x | 0.50x |
-| ↳ /JS | — | 0.65x | 0.25x | 0.022x |
-| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | 318.20 μs | 188.00 μs | 19.81 μs | 7.48 μs |
-| ↳ /C | 16.41x | 9.69x | 1.02x | 0.39x |
-| ↳ /JS | — | 0.59x | 0.062x | 0.024x |
-| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | 337.90 μs | 295.24 μs | 109.21 μs | 7.84 μs |
-| ↳ /C | 49.25x | 43.03x | 15.92x | 1.14x |
-| ↳ /JS | — | 0.87x | 0.32x | 0.023x |
-| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | 449.40 μs | 342.40 μs | 169.84 μs | 3.33 μs |
-| ↳ /C | 169.90x | 129.45x | 64.21x | 1.26x |
-| ↳ /JS | — | 0.76x | 0.38x | 0.0074x |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | 75.68 μs | 49.48 μs | 52.47 μs | 9.53 μs |
 | ↳ /C | 12.06x | 7.88x | 8.36x | 1.52x |
 | ↳ /JS | — | 0.65x | 0.69x | 0.13x |
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | 302.78 μs | 243.54 μs | 205.02 μs | 127.43 μs |
 | ↳ /C | 0.53x | 0.43x | 0.36x | 0.22x |
 | ↳ /JS | — | 0.80x | 0.68x | 0.42x |
-| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | 496.20 μs | 250.83 μs | 32.47 μs | 29.40 μs |
-| ↳ /C | 17.90x | 9.05x | 1.17x | 1.06x |
-| ↳ /JS | — | 0.51x | 0.065x | 0.059x |
-| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | 66.40 μs | 55.09 μs | 56.65 μs | 7.33 μs |
-| ↳ /C | 9.99x | 8.29x | 8.52x | 1.10x |
-| ↳ /JS | — | 0.83x | 0.85x | 0.11x |
 | **Total** | <strong>247.78 ms</strong> | <strong>163.97 ms</strong> | <strong>86.73 ms</strong> | <strong>62.73 ms</strong> |
 | ↳ /C | <strong>10.64x</strong> | <strong>7.04x</strong> | <strong>3.72x</strong> | <strong>2.69x</strong> |
 | ↳ μ/C | <strong>243328.71x</strong> | <strong>167844.15x</strong> | <strong>203655.50x</strong> | <strong>26862.43x</strong> |
@@ -589,112 +589,112 @@ Go Benchmark            | Hand-written PureScript<br>↓<br>[gopurs](https://git
 | [lazy/chain-100](src/Test/LazyChain100/LazyChain100.purs) | 18.55 μs | 664.94 μs | 594.80 μs | 123.63 μs | 8.12 μs |
 | ↳ /C | 1.98x | 70.99x | 63.50x | 13.20x | 0.87x |
 | ↳ /JS | 0.16x | 5.89x | 5.27x | 1.10x | 0.072x |
-| [either/traverse-either-1000](src/Test/EitherTraverse1000/EitherTraverse1000.purs) | 9.55 μs | 40.71 μs | 848.08 μs | 3.58 μs | 3.19 μs |
-| ↳ /C | 3.03x | 12.91x | 268.85x | 1.14x | 1.01x |
-| ↳ /JS | 0.061x | 0.26x | 5.38x | 0.023x | 0.020x |
-| [tailrec/tailRecM-either-10000](src/Test/TailRecMEither10000/TailRecMEither10000.purs) | 41.55 μs | 101.98 μs | 5844.25 μs | 36.32 μs | 36.05 μs |
-| ↳ /C | 1.29x | 3.17x | 181.94x | 1.13x | 1.12x |
-| ↳ /JS | 0.35x | 0.86x | 49.40x | 0.31x | 0.30x |
-| [tailrec/tailRecM-effect-10000](src/Test/TailRecMEffect10000/TailRecMEffect10000.purs) | 57.89 μs | 507.52 μs | 6538.00 μs | 35.50 μs | 35.51 μs |
-| ↳ /C | 1.86x | 16.28x | 209.74x | 1.14x | 1.14x |
-| ↳ /JS | 0.094x | 0.83x | 10.65x | 0.058x | 0.058x |
-| [array/sortWith-records-2000](src/Test/ArraySortWithRecords2000/ArraySortWithRecords2000.purs) | 137.37 μs | 2454.83 μs | 3789.96 μs | 129.15 μs | 131.17 μs |
-| ↳ /C | 3.12x | 55.70x | 85.99x | 2.93x | 2.98x |
-| ↳ /JS | 0.27x | 4.87x | 7.52x | 0.26x | 0.26x |
-| [array/partition-span-5000](src/Test/ArrayPartitionSpan5000/ArrayPartitionSpan5000.purs) | 50.91 μs | 141.02 μs | 449.73 μs | 12.07 μs | 4.65 μs |
-| ↳ /C | 3.16x | 8.76x | 27.93x | 0.75x | 0.29x |
-| ↳ /JS | 0.64x | 1.76x | 5.62x | 0.15x | 0.058x |
-| [array/st-splice-sort-5000](src/Test/ArraySTSpliceSort5000/ArraySTSpliceSort5000.purs) | 82.48 μs | 540.94 μs | 5535.40 μs | 145.86 μs | 76.34 μs |
-| ↳ /C | 0.66x | 4.32x | 44.17x | 1.16x | 0.61x |
-| ↳ /JS | 0.15x | 1.00x | 10.25x | 0.27x | 0.14x |
-| [int/bits-hash-10000](src/Test/IntBitsHash10000/IntBitsHash10000.purs) | 84.52 μs | 404.12 μs | 1628.48 μs | 109.39 μs | 105.43 μs |
-| ↳ /C | 0.78x | 3.72x | 15.00x | 1.01x | 0.97x |
-| ↳ /JS | 0.82x | 3.94x | 15.87x | 1.07x | 1.03x |
-| **Total Stable** | <strong>21.10 ms</strong> | <strong>690.62 ms</strong> | <strong>4858.29 ms</strong> | <strong>199.06 ms</strong> | <strong>35.33 ms</strong> |
-| ↳ /C | <strong>0.93x</strong> | <strong>30.60x</strong> | <strong>215.23x</strong> | <strong>8.82x</strong> | <strong>1.57x</strong> |
-| ↳ μ/C | <strong>1.29x</strong> | <strong>31765.36x</strong> | <strong>6232380.43x</strong> | <strong>619280.28x</strong> | <strong>22768.06x</strong> |
-| ↳ Q₂/C | <strong>1.27x</strong> | <strong>18.93x</strong> | <strong>202.70x</strong> | <strong>10.02x</strong> | <strong>2.94x</strong> |
-| ↳ Q₄/C | <strong>3.16x</strong> | <strong>1184877.76x</strong> | <strong>455726459.60x</strong> | <strong>40483142.40x</strong> | <strong>1924410.03x</strong> |
-| ↳ G/C | <strong>0.98x</strong> | <strong>35.50x</strong> | <strong>749.64x</strong> | <strong>25.44x</strong> | <strong>6.18x</strong> |
-| ↳ /JS | <strong>0.087x</strong> | <strong>2.86x</strong> | <strong>20.14x</strong> | <strong>0.83x</strong> | <strong>0.15x</strong> |
-| ↳ μ/JS | <strong>0.11x</strong> | <strong>3.40x</strong> | <strong>21.37x</strong> | <strong>4.59x</strong> | <strong>4.17x</strong> |
-| ↳ Q₂/JS | <strong>0.023x</strong> | <strong>1.00x</strong> | <strong>8.93x</strong> | <strong>0.35x</strong> | <strong>0.071x</strong> |
+| [either/traverse-either-1000](src/Test/EitherTraverse1000/EitherTraverse1000.purs) | 8.59 μs | 31.78 μs | 848.08 μs | 3.55 μs | 3.17 μs |
+| ↳ /C | 2.72x | 10.07x | 268.85x | 1.12x | 1.01x |
+| ↳ /JS | 0.055x | 0.20x | 5.38x | 0.023x | 0.020x |
+| [tailrec/tailRecM-either-10000](src/Test/TailRecMEither10000/TailRecMEither10000.purs) | 41.46 μs | 918.08 μs | 5844.25 μs | 36.32 μs | 36.07 μs |
+| ↳ /C | 1.29x | 28.58x | 181.94x | 1.13x | 1.12x |
+| ↳ /JS | 0.35x | 7.76x | 49.40x | 0.31x | 0.30x |
+| [tailrec/tailRecM-effect-10000](src/Test/TailRecMEffect10000/TailRecMEffect10000.purs) | 56.55 μs | 176.72 μs | 6538.00 μs | 35.51 μs | 35.48 μs |
+| ↳ /C | 1.81x | 5.67x | 209.74x | 1.14x | 1.14x |
+| ↳ /JS | 0.092x | 0.29x | 10.65x | 0.058x | 0.058x |
+| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | 27.05 μs | 149.22 μs | 4250.04 μs | 27.13 μs | 14.37 μs |
+| ↳ /C | 1.17x | 6.45x | 183.71x | 1.17x | 0.62x |
+| ↳ /JS | 0.052x | 0.28x | 8.10x | 0.052x | 0.027x |
+| [array/sortWith-records-2000](src/Test/ArraySortWithRecords2000/ArraySortWithRecords2000.purs) | 134.48 μs | 2425.19 μs | 3789.96 μs | 128.37 μs | 126.55 μs |
+| ↳ /C | 3.05x | 55.03x | 85.99x | 2.91x | 2.87x |
+| ↳ /JS | 0.27x | 4.81x | 7.52x | 0.25x | 0.25x |
+| [array/partition-span-5000](src/Test/ArrayPartitionSpan5000/ArrayPartitionSpan5000.purs) | 50.08 μs | 133.03 μs | 449.73 μs | 11.82 μs | 4.48 μs |
+| ↳ /C | 3.11x | 8.26x | 27.93x | 0.73x | 0.28x |
+| ↳ /JS | 0.63x | 1.66x | 5.62x | 0.15x | 0.056x |
+| [array/st-splice-sort-5000](src/Test/ArraySTSpliceSort5000/ArraySTSpliceSort5000.purs) | 79.01 μs | 493.15 μs | 5535.40 μs | 144.04 μs | 76.16 μs |
+| ↳ /C | 0.63x | 3.94x | 44.17x | 1.15x | 0.61x |
+| ↳ /JS | 0.15x | 0.91x | 10.25x | 0.27x | 0.14x |
+| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | 36.18 μs | 140.67 μs | 3680.60 μs | 17.02 μs | 6.93 μs |
+| ↳ /C | 1.87x | 7.25x | 189.78x | 0.88x | 0.36x |
+| ↳ /JS | 0.11x | 0.44x | 11.57x | 0.053x | 0.022x |
+| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | 21.80 μs | 958.02 μs | 1427.17 μs | 30.35 μs | 6.21 μs |
+| ↳ /C | 3.18x | 139.63x | 208.00x | 4.42x | 0.90x |
+| ↳ /JS | 0.065x | 2.84x | 4.22x | 0.090x | 0.018x |
+| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | 5.88 μs | 1460.45 μs | 2777.43 μs | 133.11 μs | 5.01 μs |
+| ↳ /C | 2.22x | 552.15x | 1050.06x | 50.32x | 1.90x |
+| ↳ /JS | 0.013x | 3.25x | 6.18x | 0.30x | 0.011x |
+| [int/bits-hash-10000](src/Test/IntBitsHash10000/IntBitsHash10000.purs) | 85.50 μs | 392.70 μs | 1628.48 μs | 107.26 μs | 105.69 μs |
+| ↳ /C | 0.79x | 3.62x | 15.00x | 0.99x | 0.97x |
+| ↳ /JS | 0.83x | 3.83x | 15.87x | 1.05x | 1.03x |
+| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | 33.71 μs | 50.57 μs | 2682.38 μs | 24.90 μs | 24.88 μs |
+| ↳ /C | 1.22x | 1.82x | 96.74x | 0.90x | 0.90x |
+| ↳ /JS | 0.068x | 0.10x | 5.41x | 0.050x | 0.050x |
+| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | 17.38 μs | 71.32 μs | 541.67 μs | 25.94 μs | 6.68 μs |
+| ↳ /C | 2.61x | 10.73x | 81.49x | 3.90x | 1.01x |
+| ↳ /JS | 0.26x | 1.07x | 8.16x | 0.39x | 0.10x |
+| **Total Stable** | <strong>21.23 ms</strong> | <strong>693.83 ms</strong> | <strong>4873.65 ms</strong> | <strong>199.31 ms</strong> | <strong>35.39 ms</strong> |
+| ↳ /C | <strong>0.94x</strong> | <strong>30.62x</strong> | <strong>215.09x</strong> | <strong>8.80x</strong> | <strong>1.56x</strong> |
+| ↳ μ/C | <strong>1.33x</strong> | <strong>29701.62x</strong> | <strong>5825940.51x</strong> | <strong>578893.11x</strong> | <strong>21283.25x</strong> |
+| ↳ Q₂/C | <strong>1.28x</strong> | <strong>18.93x</strong> | <strong>195.01x</strong> | <strong>6.47x</strong> | <strong>2.56x</strong> |
+| ↳ Q₄/C | <strong>3.18x</strong> | <strong>1184877.76x</strong> | <strong>455726459.60x</strong> | <strong>40483142.40x</strong> | <strong>1924410.03x</strong> |
+| ↳ G/C | <strong>1.02x</strong> | <strong>34.49x</strong> | <strong>687.27x</strong> | <strong>22.13x</strong> | <strong>5.42x</strong> |
+| ↳ /JS | <strong>0.087x</strong> | <strong>2.85x</strong> | <strong>20.02x</strong> | <strong>0.82x</strong> | <strong>0.15x</strong> |
+| ↳ μ/JS | <strong>0.11x</strong> | <strong>3.33x</strong> | <strong>20.45x</strong> | <strong>4.30x</strong> | <strong>3.90x</strong> |
+| ↳ Q₂/JS | <strong>0.026x</strong> | <strong>1.02x</strong> | <strong>8.13x</strong> | <strong>0.32x</strong> | <strong>0.068x</strong> |
 | ↳ Q₄/JS | <strong>0.86x</strong> | <strong>80.74x</strong> | <strong>345.51x</strong> | <strong>343.53x</strong> | <strong>344.52x</strong> |
-| ↳ G/JS | <strong>0.012x</strong> | <strong>0.42x</strong> | <strong>8.84x</strong> | <strong>0.30x</strong> | <strong>0.073x</strong> |
+| ↳ G/JS | <strong>0.013x</strong> | <strong>0.44x</strong> | <strong>8.70x</strong> | <strong>0.28x</strong> | <strong>0.069x</strong> |
 |  | <div align="center">**WIP**<br>↓</div> |  |  |  |  |
-| [transformers/state-except-eval-1000](src/Test/TransformersStateExceptEval1000/TransformersStateExceptEval1000.purs) | 526.21 μs | 5929.42 μs | 2728.67 μs | 5.62 μs | 2.21 μs |
-| ↳ /C | 236.44x | 2664.20x | 1226.04x | 2.53x | 0.99x |
-| ↳ /JS | 3.18x | 35.86x | 16.50x | 0.034x | 0.013x |
-| [transformers/reader-state-effect-1000](src/Test/TransformersReaderStateEffect1000/TransformersReaderStateEffect1000.purs) | 869.08 μs | 1520.51 μs | 12783.29 μs | 1.53 μs | 1.57 μs |
-| ↳ /C | 797.30x | 1394.92x | 11727.50x | 1.41x | 1.44x |
-| ↳ /JS | 2.67x | 4.67x | 39.24x | 0.0047x | 0.0048x |
-| [transformers/writer-tell-1000](src/Test/TransformersWriterTell1000/TransformersWriterTell1000.purs) | 181.87 μs | 275.43 μs | 1894.11 μs | 8.77 μs | 4.16 μs |
-| ↳ /C | 44.82x | 67.87x | 466.75x | 2.16x | 1.03x |
-| ↳ /JS | 2.99x | 4.53x | 31.12x | 0.14x | 0.068x |
-| [map/string-keys-1000](src/Test/MapStringKeys1000/MapStringKeys1000.purs) | 176.31 μs | 2177.86 μs | 9215.08 μs | 51.04 μs | 29.98 μs |
-| ↳ /C | 11.33x | 140.00x | 592.39x | 3.28x | 1.93x |
-| ↳ /JS | 0.35x | 4.36x | 18.44x | 0.10x | 0.060x |
-| [map/composite-key-1000](src/Test/MapCompositeKey1000/MapCompositeKey1000.purs) | 964.11 μs | 3339.01 μs | 16360.83 μs | 33.62 μs | 33.93 μs |
-| ↳ /C | 69.43x | 240.45x | 1178.16x | 2.42x | 2.44x |
-| ↳ /JS | 1.20x | 4.15x | 20.35x | 0.042x | 0.042x |
-| [set/ops-1000](src/Test/SetOps1000/SetOps1000.purs) | 73.79 μs | 2395.52 μs | 20595.38 μs | 68.87 μs | 3.35 μs |
-| ↳ /C | 9.83x | 319.19x | 2744.26x | 9.18x | 0.45x |
-| ↳ /JS | 0.086x | 2.79x | 24.01x | 0.080x | 0.0039x |
-| [parser/combinator-expr-100](src/Test/ParserCombinatorExpr100/ParserCombinatorExpr100.purs) | 475.56 μs | 999.89 μs | 5871.38 μs | 14.01 μs | 4.33 μs |
-| ↳ /C | 193.24x | 406.30x | 2385.83x | 5.69x | 1.76x |
-| ↳ /JS | 0.79x | 1.66x | 9.73x | 0.023x | 0.0072x |
-| [graph/bfs-topo-500](src/Test/GraphBfsTopo500/GraphBfsTopo500.purs) | 158.03 μs | 3625.74 μs | 4868.08 μs | 35.95 μs | 1.88 μs |
-| ↳ /C | 96.04x | 2203.42x | 2958.41x | 21.85x | 1.14x |
-| ↳ /JS | 0.47x | 10.82x | 14.52x | 0.11x | 0.0056x |
-| [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | 351.84 μs | 571.58 μs | 5463.17 μs | 175.49 μs | 16.73 μs |
-| ↳ /C | 24.69x | 40.11x | 383.41x | 12.32x | 1.17x |
-| ↳ /JS | 1.21x | 1.97x | 18.79x | 0.60x | 0.058x |
-| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | 781.83 μs | 1391.66 μs | 4250.04 μs | 27.95 μs | 15.12 μs |
-| ↳ /C | 33.79x | 60.15x | 183.71x | 1.21x | 0.65x |
-| ↳ /JS | 1.49x | 2.65x | 8.10x | 0.053x | 0.029x |
-| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | 399.53 μs | 870.01 μs | 3680.60 μs | 17.17 μs | 7.03 μs |
-| ↳ /C | 20.60x | 44.86x | 189.78x | 0.89x | 0.36x |
-| ↳ /JS | 1.26x | 2.73x | 11.57x | 0.054x | 0.022x |
-| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | 149.49 μs | 1107.82 μs | 1427.17 μs | 31.06 μs | 6.43 μs |
-| ↳ /C | 21.79x | 161.46x | 208.00x | 4.53x | 0.94x |
-| ↳ /JS | 0.44x | 3.28x | 4.22x | 0.092x | 0.019x |
-| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | 918.60 μs | 2279.81 μs | 2777.43 μs | 131.81 μs | 5.10 μs |
-| ↳ /C | 347.29x | 861.92x | 1050.06x | 49.83x | 1.93x |
-| ↳ /JS | 2.04x | 5.07x | 6.18x | 0.29x | 0.011x |
-| [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | 66.14 μs | 217.21 μs | 1312.39 μs | 15.53 μs | 5.95 μs |
-| ↳ /C | 10.54x | 34.61x | 209.08x | 2.47x | 0.95x |
-| ↳ /JS | 0.87x | 2.87x | 17.34x | 0.21x | 0.079x |
-| [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | 569.30 μs | 839.33 μs | 2101.88 μs | 341.21 μs | 339.95 μs |
-| ↳ /C | 1.01x | 1.48x | 3.71x | 0.60x | 0.60x |
-| ↳ /JS | 1.88x | 2.77x | 6.94x | 1.13x | 1.12x |
-| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | 213.98 μs | 762.68 μs | 2682.38 μs | 24.89 μs | 24.88 μs |
-| ↳ /C | 7.72x | 27.51x | 96.74x | 0.90x | 0.90x |
-| ↳ /JS | 0.43x | 1.54x | 5.41x | 0.050x | 0.050x |
-| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | 58.30 μs | 109.26 μs | 541.67 μs | 25.79 μs | 6.77 μs |
-| ↳ /C | 8.77x | 16.44x | 81.49x | 3.88x | 1.02x |
-| ↳ /JS | 0.88x | 1.65x | 8.16x | 0.39x | 0.10x |
-| **Total WIP** | <strong>6.93 ms</strong> | <strong>28.41 ms</strong> | <strong>98.55 ms</strong> | <strong>1.01 ms</strong> | <strong>0.51 ms</strong> |
-| ↳ /C | <strong>9.61x</strong> | <strong>39.37x</strong> | <strong>136.54x</strong> | <strong>1.40x</strong> | <strong>0.71x</strong> |
-| ↳ μ/C | <strong>113.80x</strong> | <strong>510.88x</strong> | <strong>1510.90x</strong> | <strong>7.36x</strong> | <strong>1.16x</strong> |
-| ↳ Q₂/C | <strong>24.69x</strong> | <strong>140.00x</strong> | <strong>466.75x</strong> | <strong>2.53x</strong> | <strong>1.02x</strong> |
-| ↳ Q₄/C | <strong>797.30x</strong> | <strong>2664.20x</strong> | <strong>11727.50x</strong> | <strong>49.83x</strong> | <strong>2.44x</strong> |
-| ↳ G/C | <strong>34.08x</strong> | <strong>129.84x</strong> | <strong>456.44x</strong> | <strong>3.40x</strong> | <strong>1.03x</strong> |
-| ↳ /JS | <strong>1.06x</strong> | <strong>4.36x</strong> | <strong>15.13x</strong> | <strong>0.16x</strong> | <strong>0.078x</strong> |
-| ↳ μ/JS | <strong>1.31x</strong> | <strong>5.49x</strong> | <strong>15.33x</strong> | <strong>0.20x</strong> | <strong>0.10x</strong> |
-| ↳ Q₂/JS | <strong>1.20x</strong> | <strong>2.87x</strong> | <strong>14.52x</strong> | <strong>0.092x</strong> | <strong>0.029x</strong> |
-| ↳ Q₄/JS | <strong>3.18x</strong> | <strong>35.86x</strong> | <strong>39.24x</strong> | <strong>1.13x</strong> | <strong>1.12x</strong> |
-| ↳ G/JS | <strong>0.95x</strong> | <strong>3.63x</strong> | <strong>12.75x</strong> | <strong>0.095x</strong> | <strong>0.029x</strong> |
-| **Total** | <strong>28.03 ms</strong> | <strong>719.03 ms</strong> | <strong>4956.85 ms</strong> | <strong>200.07 ms</strong> | <strong>35.84 ms</strong> |
-| ↳ /C | <strong>1.20x</strong> | <strong>30.87x</strong> | <strong>212.79x</strong> | <strong>8.59x</strong> | <strong>1.54x</strong> |
-| ↳ μ/C | <strong>19.86x</strong> | <strong>26606.85x</strong> | <strong>5203984.49x</strong> | <strong>517070.19x</strong> | <strong>19010.42x</strong> |
-| ↳ Q₂/C | <strong>1.31x</strong> | <strong>27.51x</strong> | <strong>236.35x</strong> | <strong>5.97x</strong> | <strong>1.93x</strong> |
-| ↳ Q₄/C | <strong>797.30x</strong> | <strong>1184877.76x</strong> | <strong>455726459.60x</strong> | <strong>40483142.40x</strong> | <strong>1924410.03x</strong> |
-| ↳ G/C | <strong>1.76x</strong> | <strong>43.97x</strong> | <strong>690.70x</strong> | <strong>18.25x</strong> | <strong>4.60x</strong> |
-| ↳ /JS | <strong>0.11x</strong> | <strong>2.90x</strong> | <strong>20.01x</strong> | <strong>0.81x</strong> | <strong>0.14x</strong> |
-| ↳ μ/JS | <strong>0.31x</strong> | <strong>3.75x</strong> | <strong>20.38x</strong> | <strong>3.86x</strong> | <strong>3.50x</strong> |
-| ↳ Q₂/JS | <strong>0.061x</strong> | <strong>1.59x</strong> | <strong>9.72x</strong> | <strong>0.29x</strong> | <strong>0.060x</strong> |
-| ↳ Q₄/JS | <strong>3.18x</strong> | <strong>80.74x</strong> | <strong>345.51x</strong> | <strong>343.53x</strong> | <strong>344.52x</strong> |
-| ↳ G/JS | <strong>0.024x</strong> | <strong>0.60x</strong> | <strong>9.39x</strong> | <strong>0.25x</strong> | <strong>0.062x</strong> |
+| [transformers/state-except-eval-1000](src/Test/TransformersStateExceptEval1000/TransformersStateExceptEval1000.purs) | 13.88 μs | 5858.73 μs | 2728.67 μs | 5.44 μs | 2.08 μs |
+| ↳ /C | 6.24x | 2632.44x | 1226.04x | 2.44x | 0.93x |
+| ↳ /JS | 0.084x | 35.44x | 16.50x | 0.033x | 0.013x |
+| [transformers/reader-state-effect-1000](src/Test/TransformersReaderStateEffect1000/TransformersReaderStateEffect1000.purs) | 5.35 μs | 17.83 μs | 12783.29 μs | 1.54 μs | 1.57 μs |
+| ↳ /C | 4.91x | 16.36x | 11727.50x | 1.41x | 1.44x |
+| ↳ /JS | 0.016x | 0.055x | 39.24x | 0.0047x | 0.0048x |
+| [transformers/writer-tell-1000](src/Test/TransformersWriterTell1000/TransformersWriterTell1000.purs) | 31.71 μs | 82.49 μs | 1894.11 μs | 8.57 μs | 4.10 μs |
+| ↳ /C | 7.81x | 20.33x | 466.75x | 2.11x | 1.01x |
+| ↳ /JS | 0.52x | 1.36x | 31.12x | 0.14x | 0.067x |
+| [map/string-keys-1000](src/Test/MapStringKeys1000/MapStringKeys1000.purs) | 125.80 μs | 266.38 μs | 9215.08 μs | 50.12 μs | 29.38 μs |
+| ↳ /C | 8.09x | 17.12x | 592.39x | 3.22x | 1.89x |
+| ↳ /JS | 0.25x | 0.53x | 18.44x | 0.10x | 0.059x |
+| [map/composite-key-1000](src/Test/MapCompositeKey1000/MapCompositeKey1000.purs) | 193.10 μs | 481.56 μs | 16360.83 μs | 33.05 μs | 33.24 μs |
+| ↳ /C | 13.91x | 34.68x | 1178.16x | 2.38x | 2.39x |
+| ↳ /JS | 0.24x | 0.60x | 20.35x | 0.041x | 0.041x |
+| [set/ops-1000](src/Test/SetOps1000/SetOps1000.purs) | 48.58 μs | 2322.59 μs | 20595.38 μs | 67.38 μs | 3.23 μs |
+| ↳ /C | 6.47x | 309.48x | 2744.26x | 8.98x | 0.43x |
+| ↳ /JS | 0.057x | 2.71x | 24.01x | 0.079x | 0.0038x |
+| [parser/combinator-expr-100](src/Test/ParserCombinatorExpr100/ParserCombinatorExpr100.purs) | 120.74 μs | 357.44 μs | 5871.38 μs | 14.01 μs | 4.27 μs |
+| ↳ /C | 49.06x | 145.24x | 2385.83x | 5.69x | 1.74x |
+| ↳ /JS | 0.20x | 0.59x | 9.73x | 0.023x | 0.0071x |
+| [graph/bfs-topo-500](src/Test/GraphBfsTopo500/GraphBfsTopo500.purs) | 114.06 μs | 741.18 μs | 4868.08 μs | 35.38 μs | 1.84 μs |
+| ↳ /C | 69.32x | 450.42x | 2958.41x | 21.50x | 1.12x |
+| ↳ /JS | 0.34x | 2.21x | 14.52x | 0.11x | 0.0055x |
+| [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | 51.95 μs | 283.38 μs | 5463.17 μs | 172.78 μs | 16.46 μs |
+| ↳ /C | 3.65x | 19.89x | 383.41x | 12.13x | 1.16x |
+| ↳ /JS | 0.18x | 0.97x | 18.79x | 0.59x | 0.057x |
+| [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | 35.98 μs | 146.62 μs | 1312.39 μs | 20.65 μs | 5.88 μs |
+| ↳ /C | 5.73x | 23.36x | 209.08x | 3.29x | 0.94x |
+| ↳ /JS | 0.48x | 1.94x | 17.34x | 0.27x | 0.078x |
+| [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | 571.49 μs | 815.37 μs | 2101.88 μs | 340.08 μs | 333.11 μs |
+| ↳ /C | 1.01x | 1.44x | 3.71x | 0.60x | 0.59x |
+| ↳ /JS | 1.89x | 2.69x | 6.94x | 1.12x | 1.10x |
+| **Total WIP** | <strong>1.31 ms</strong> | <strong>11.37 ms</strong> | <strong>83.19 ms</strong> | <strong>0.75 ms</strong> | <strong>0.44 ms</strong> |
+| ↳ /C | <strong>2.07x</strong> | <strong>17.90x</strong> | <strong>130.94x</strong> | <strong>1.18x</strong> | <strong>0.68x</strong> |
+| ↳ μ/C | <strong>16.02x</strong> | <strong>333.71x</strong> | <strong>2170.50x</strong> | <strong>5.80x</strong> | <strong>1.24x</strong> |
+| ↳ Q₂/C | <strong>6.47x</strong> | <strong>23.36x</strong> | <strong>1178.16x</strong> | <strong>3.22x</strong> | <strong>1.12x</strong> |
+| ↳ Q₄/C | <strong>69.32x</strong> | <strong>2632.44x</strong> | <strong>11727.50x</strong> | <strong>21.50x</strong> | <strong>2.39x</strong> |
+| ↳ G/C | <strong>8.28x</strong> | <strong>51.69x</strong> | <strong>720.08x</strong> | <strong>3.64x</strong> | <strong>1.11x</strong> |
+| ↳ /JS | <strong>0.30x</strong> | <strong>2.63x</strong> | <strong>19.25x</strong> | <strong>0.17x</strong> | <strong>0.10x</strong> |
+| ↳ μ/JS | <strong>0.39x</strong> | <strong>4.46x</strong> | <strong>19.73x</strong> | <strong>0.23x</strong> | <strong>0.13x</strong> |
+| ↳ Q₂/JS | <strong>0.24x</strong> | <strong>1.36x</strong> | <strong>18.44x</strong> | <strong>0.10x</strong> | <strong>0.041x</strong> |
+| ↳ Q₄/JS | <strong>1.89x</strong> | <strong>35.44x</strong> | <strong>39.24x</strong> | <strong>1.12x</strong> | <strong>1.10x</strong> |
+| ↳ G/JS | <strong>0.20x</strong> | <strong>1.28x</strong> | <strong>17.83x</strong> | <strong>0.090x</strong> | <strong>0.028x</strong> |
+| **Total** | <strong>22.54 ms</strong> | <strong>705.20 ms</strong> | <strong>4956.85 ms</strong> | <strong>200.06 ms</strong> | <strong>35.83 ms</strong> |
+| ↳ /C | <strong>0.97x</strong> | <strong>30.27x</strong> | <strong>212.79x</strong> | <strong>8.59x</strong> | <strong>1.54x</strong> |
+| ↳ μ/C | <strong>2.90x</strong> | <strong>26565.24x</strong> | <strong>5203984.49x</strong> | <strong>517070.19x</strong> | <strong>19010.41x</strong> |
+| ↳ Q₂/C | <strong>1.31x</strong> | <strong>20.39x</strong> | <strong>236.35x</strong> | <strong>5.97x</strong> | <strong>1.90x</strong> |
+| ↳ Q₄/C | <strong>69.32x</strong> | <strong>1184877.76x</strong> | <strong>455726459.60x</strong> | <strong>40483142.40x</strong> | <strong>1924410.03x</strong> |
+| ↳ G/C | <strong>1.28x</strong> | <strong>36.02x</strong> | <strong>690.70x</strong> | <strong>18.25x</strong> | <strong>4.58x</strong> |
+| ↳ /JS | <strong>0.091x</strong> | <strong>2.85x</strong> | <strong>20.01x</strong> | <strong>0.81x</strong> | <strong>0.14x</strong> |
+| ↳ μ/JS | <strong>0.14x</strong> | <strong>3.45x</strong> | <strong>20.38x</strong> | <strong>3.86x</strong> | <strong>3.50x</strong> |
+| ↳ Q₂/JS | <strong>0.055x</strong> | <strong>1.05x</strong> | <strong>9.72x</strong> | <strong>0.29x</strong> | <strong>0.059x</strong> |
+| ↳ Q₄/JS | <strong>1.89x</strong> | <strong>80.74x</strong> | <strong>345.51x</strong> | <strong>343.53x</strong> | <strong>344.52x</strong> |
+| ↳ G/JS | <strong>0.017x</strong> | <strong>0.49x</strong> | <strong>9.39x</strong> | <strong>0.25x</strong> | <strong>0.062x</strong> |
 
 #### Scheme
 
@@ -810,10 +810,16 @@ Scheme Benchmark        | Hand-written PureScript<br>↓<br>[pscm](https://githu
 | [either/traverse-either-1000](src/Test/EitherTraverse1000/EitherTraverse1000.purs) | — | — | — |
 | [tailrec/tailRecM-either-10000](src/Test/TailRecMEither10000/TailRecMEither10000.purs) | — | — | — |
 | [tailrec/tailRecM-effect-10000](src/Test/TailRecMEffect10000/TailRecMEffect10000.purs) | — | — | — |
+| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | — | — | — |
 | [array/sortWith-records-2000](src/Test/ArraySortWithRecords2000/ArraySortWithRecords2000.purs) | — | — | — |
 | [array/partition-span-5000](src/Test/ArrayPartitionSpan5000/ArrayPartitionSpan5000.purs) | — | — | — |
 | [array/st-splice-sort-5000](src/Test/ArraySTSpliceSort5000/ArraySTSpliceSort5000.purs) | — | — | — |
+| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | — | — | — |
+| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | — | — | — |
+| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | — | — | — |
 | [int/bits-hash-10000](src/Test/IntBitsHash10000/IntBitsHash10000.purs) | — | — | — |
+| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | — | — | — |
+| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | — | — | — |
 | [transformers/state-except-eval-1000](src/Test/TransformersStateExceptEval1000/TransformersStateExceptEval1000.purs) | — | — | — |
 | [transformers/reader-state-effect-1000](src/Test/TransformersReaderStateEffect1000/TransformersReaderStateEffect1000.purs) | — | — | — |
 | [transformers/writer-tell-1000](src/Test/TransformersWriterTell1000/TransformersWriterTell1000.purs) | — | — | — |
@@ -823,14 +829,8 @@ Scheme Benchmark        | Hand-written PureScript<br>↓<br>[pscm](https://githu
 | [parser/combinator-expr-100](src/Test/ParserCombinatorExpr100/ParserCombinatorExpr100.purs) | — | — | — |
 | [graph/bfs-topo-500](src/Test/GraphBfsTopo500/GraphBfsTopo500.purs) | — | — | — |
 | [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | — | — | — |
-| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | — | — | — |
-| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | — | — | — |
-| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | — | — | — |
-| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | — | — | — |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | — | — | — |
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | — | — | — |
-| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | — | — | — |
-| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | — | — | — |
 | **Total** | <strong>44.17 ms</strong> (n=14/103) | <strong>45.41 ms</strong> (n=14/103) | <strong>19.15 ms</strong> (n=14/103) |
 | ↳ /C | <strong>12.02x</strong> | <strong>12.36x</strong> | <strong>5.21x</strong> |
 | ↳ μ/C | <strong>1303740.93x</strong> | <strong>1829132.66x</strong> | <strong>419889.85x</strong> |
@@ -957,10 +957,16 @@ Erlang Benchmark        | Hand-written PureScript<br>↓<br>[purerl](https://git
 | [either/traverse-either-1000](src/Test/EitherTraverse1000/EitherTraverse1000.purs) | — | — | — |
 | [tailrec/tailRecM-either-10000](src/Test/TailRecMEither10000/TailRecMEither10000.purs) | — | — | — |
 | [tailrec/tailRecM-effect-10000](src/Test/TailRecMEffect10000/TailRecMEffect10000.purs) | — | — | — |
+| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | — | — | — |
 | [array/sortWith-records-2000](src/Test/ArraySortWithRecords2000/ArraySortWithRecords2000.purs) | — | — | — |
 | [array/partition-span-5000](src/Test/ArrayPartitionSpan5000/ArrayPartitionSpan5000.purs) | — | — | — |
 | [array/st-splice-sort-5000](src/Test/ArraySTSpliceSort5000/ArraySTSpliceSort5000.purs) | — | — | — |
+| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | — | — | — |
+| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | — | — | — |
+| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | — | — | — |
 | [int/bits-hash-10000](src/Test/IntBitsHash10000/IntBitsHash10000.purs) | — | — | — |
+| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | — | — | — |
+| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | — | — | — |
 | [transformers/state-except-eval-1000](src/Test/TransformersStateExceptEval1000/TransformersStateExceptEval1000.purs) | — | — | — |
 | [transformers/reader-state-effect-1000](src/Test/TransformersReaderStateEffect1000/TransformersReaderStateEffect1000.purs) | — | — | — |
 | [transformers/writer-tell-1000](src/Test/TransformersWriterTell1000/TransformersWriterTell1000.purs) | — | — | — |
@@ -970,14 +976,8 @@ Erlang Benchmark        | Hand-written PureScript<br>↓<br>[purerl](https://git
 | [parser/combinator-expr-100](src/Test/ParserCombinatorExpr100/ParserCombinatorExpr100.purs) | — | — | — |
 | [graph/bfs-topo-500](src/Test/GraphBfsTopo500/GraphBfsTopo500.purs) | — | — | — |
 | [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | — | — | — |
-| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | — | — | — |
-| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | — | — | — |
-| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | — | — | — |
-| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | — | — | — |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | — | — | — |
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | — | — | — |
-| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | — | — | — |
-| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | — | — | — |
 | **Total** | <strong>94.84 ms</strong> (n=14/103) | <strong>75.42 ms</strong> (n=14/103) | <strong>14.61 ms</strong> (n=14/103) |
 | ↳ /C | <strong>25.81x</strong> | <strong>20.52x</strong> | <strong>3.98x</strong> |
 | ↳ μ/C | <strong>4703951.24x</strong> | <strong>3695043.80x</strong> | <strong>625.04x</strong> |
@@ -1118,10 +1118,16 @@ PHP Benchmark           | Hand-written PureScript<br>↓<br>[phpurs](https://git
 | [either/traverse-either-1000](src/Test/EitherTraverse1000/EitherTraverse1000.purs) | — | — | — |
 | [tailrec/tailRecM-either-10000](src/Test/TailRecMEither10000/TailRecMEither10000.purs) | — | — | — |
 | [tailrec/tailRecM-effect-10000](src/Test/TailRecMEffect10000/TailRecMEffect10000.purs) | — | — | — |
+| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | — | — | — |
 | [array/sortWith-records-2000](src/Test/ArraySortWithRecords2000/ArraySortWithRecords2000.purs) | — | — | — |
 | [array/partition-span-5000](src/Test/ArrayPartitionSpan5000/ArrayPartitionSpan5000.purs) | — | — | — |
 | [array/st-splice-sort-5000](src/Test/ArraySTSpliceSort5000/ArraySTSpliceSort5000.purs) | — | — | — |
+| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | — | — | — |
+| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | — | — | — |
+| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | — | — | — |
 | [int/bits-hash-10000](src/Test/IntBitsHash10000/IntBitsHash10000.purs) | — | — | — |
+| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | — | — | — |
+| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | — | — | — |
 | [transformers/state-except-eval-1000](src/Test/TransformersStateExceptEval1000/TransformersStateExceptEval1000.purs) | — | — | — |
 | [transformers/reader-state-effect-1000](src/Test/TransformersReaderStateEffect1000/TransformersReaderStateEffect1000.purs) | — | — | — |
 | [transformers/writer-tell-1000](src/Test/TransformersWriterTell1000/TransformersWriterTell1000.purs) | — | — | — |
@@ -1131,14 +1137,8 @@ PHP Benchmark           | Hand-written PureScript<br>↓<br>[phpurs](https://git
 | [parser/combinator-expr-100](src/Test/ParserCombinatorExpr100/ParserCombinatorExpr100.purs) | — | — | — |
 | [graph/bfs-topo-500](src/Test/GraphBfsTopo500/GraphBfsTopo500.purs) | — | — | — |
 | [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | — | — | — |
-| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | — | — | — |
-| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | — | — | — |
-| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | — | — | — |
-| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | — | — | — |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | — | — | — |
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | — | — | — |
-| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | — | — | — |
-| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | — | — | — |
 | **Total** | <strong>65.78 ms</strong> (n=14/103) | <strong>1064.43 ms</strong> (n=14/103) | <strong>202.55 ms</strong> (n=14/103) |
 | ↳ /C | <strong>17.90x</strong> | <strong>289.66x</strong> | <strong>55.12x</strong> |
 | ↳ μ/C | <strong>600900.86x</strong> | <strong>34207689.48x</strong> | <strong>5441149.78x</strong> |
@@ -1279,10 +1279,16 @@ Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://git
 | [either/traverse-either-1000](src/Test/EitherTraverse1000/EitherTraverse1000.purs) | — | — | — | — | — |
 | [tailrec/tailRecM-either-10000](src/Test/TailRecMEither10000/TailRecMEither10000.purs) | — | — | — | — | — |
 | [tailrec/tailRecM-effect-10000](src/Test/TailRecMEffect10000/TailRecMEffect10000.purs) | — | — | — | — | — |
+| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | — | — | — | — | — |
 | [array/sortWith-records-2000](src/Test/ArraySortWithRecords2000/ArraySortWithRecords2000.purs) | — | — | — | — | — |
 | [array/partition-span-5000](src/Test/ArrayPartitionSpan5000/ArrayPartitionSpan5000.purs) | — | — | — | — | — |
 | [array/st-splice-sort-5000](src/Test/ArraySTSpliceSort5000/ArraySTSpliceSort5000.purs) | — | — | — | — | — |
+| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | — | — | — | — | — |
+| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | — | — | — | — | — |
+| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | — | — | — | — | — |
 | [int/bits-hash-10000](src/Test/IntBitsHash10000/IntBitsHash10000.purs) | — | — | — | — | — |
+| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | — | — | — | — | — |
+| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | — | — | — | — | — |
 | [transformers/state-except-eval-1000](src/Test/TransformersStateExceptEval1000/TransformersStateExceptEval1000.purs) | — | — | — | — | — |
 | [transformers/reader-state-effect-1000](src/Test/TransformersReaderStateEffect1000/TransformersReaderStateEffect1000.purs) | — | — | — | — | — |
 | [transformers/writer-tell-1000](src/Test/TransformersWriterTell1000/TransformersWriterTell1000.purs) | — | — | — | — | — |
@@ -1292,14 +1298,8 @@ Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://git
 | [parser/combinator-expr-100](src/Test/ParserCombinatorExpr100/ParserCombinatorExpr100.purs) | — | — | — | — | — |
 | [graph/bfs-topo-500](src/Test/GraphBfsTopo500/GraphBfsTopo500.purs) | — | — | — | — | — |
 | [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | — | — | — | — | — |
-| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | — | — | — | — | — |
-| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | — | — | — | — | — |
-| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | — | — | — | — | — |
-| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | — | — | — | — | — |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | — | — | — | — | — |
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | — | — | — | — | — |
-| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | — | — | — | — | — |
-| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | — | — | — | — | — |
 | **Total** | <strong>8.54 ms</strong> (n=14/103) | <strong>2455.35 ms</strong> (n=14/103) | <strong>99.28 ms</strong> (n=14/103) | <strong>53.73 ms</strong> (n=14/103) | <strong>28.31 ms</strong> (n=14/103) |
 | ↳ /C | <strong>2.32x</strong> | <strong>668.17x</strong> | <strong>27.02x</strong> | <strong>14.62x</strong> | <strong>7.70x</strong> |
 | ↳ μ/C | <strong>13047.70x</strong> | <strong>108932385.20x</strong> | <strong>3022252.64x</strong> | <strong>1557719.36x</strong> | <strong>49.08x</strong> |
@@ -1440,10 +1440,16 @@ F#/C# Benchmark         | Hand-written PureScript<br>↓<br>[sharpurs](https://g
 | [either/traverse-either-1000](src/Test/EitherTraverse1000/EitherTraverse1000.purs) | — | — | — |
 | [tailrec/tailRecM-either-10000](src/Test/TailRecMEither10000/TailRecMEither10000.purs) | — | — | — |
 | [tailrec/tailRecM-effect-10000](src/Test/TailRecMEffect10000/TailRecMEffect10000.purs) | — | — | — |
+| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | — | — | — |
 | [array/sortWith-records-2000](src/Test/ArraySortWithRecords2000/ArraySortWithRecords2000.purs) | — | — | — |
 | [array/partition-span-5000](src/Test/ArrayPartitionSpan5000/ArrayPartitionSpan5000.purs) | — | — | — |
 | [array/st-splice-sort-5000](src/Test/ArraySTSpliceSort5000/ArraySTSpliceSort5000.purs) | — | — | — |
+| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | — | — | — |
+| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | — | — | — |
+| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | — | — | — |
 | [int/bits-hash-10000](src/Test/IntBitsHash10000/IntBitsHash10000.purs) | — | — | — |
+| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | — | — | — |
+| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | — | — | — |
 | [transformers/state-except-eval-1000](src/Test/TransformersStateExceptEval1000/TransformersStateExceptEval1000.purs) | — | — | — |
 | [transformers/reader-state-effect-1000](src/Test/TransformersReaderStateEffect1000/TransformersReaderStateEffect1000.purs) | — | — | — |
 | [transformers/writer-tell-1000](src/Test/TransformersWriterTell1000/TransformersWriterTell1000.purs) | — | — | — |
@@ -1453,14 +1459,8 @@ F#/C# Benchmark         | Hand-written PureScript<br>↓<br>[sharpurs](https://g
 | [parser/combinator-expr-100](src/Test/ParserCombinatorExpr100/ParserCombinatorExpr100.purs) | — | — | — |
 | [graph/bfs-topo-500](src/Test/GraphBfsTopo500/GraphBfsTopo500.purs) | — | — | — |
 | [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | — | — | — |
-| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | — | — | — |
-| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | — | — | — |
-| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | — | — | — |
-| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | — | — | — |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | — | — | — |
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | — | — | — |
-| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | — | — | — |
-| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | — | — | — |
 | **Total** | <strong>33.79 ms</strong> (n=14/103) | <strong>70.21 ms</strong> (n=14/103) | <strong>12.10 ms</strong> (n=14/103) |
 | ↳ /C | <strong>9.19x</strong> | <strong>19.11x</strong> | <strong>3.29x</strong> |
 | ↳ μ/C | <strong>724629.91x</strong> | <strong>2072342.23x</strong> | <strong>156780.91x</strong> |
@@ -1601,10 +1601,16 @@ Java Benchmark          | Hand-written PureScript<br>↓<br>[javapurs](https://g
 | [either/traverse-either-1000](src/Test/EitherTraverse1000/EitherTraverse1000.purs) | — | — | — |
 | [tailrec/tailRecM-either-10000](src/Test/TailRecMEither10000/TailRecMEither10000.purs) | — | — | — |
 | [tailrec/tailRecM-effect-10000](src/Test/TailRecMEffect10000/TailRecMEffect10000.purs) | — | — | — |
+| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | — | — | — |
 | [array/sortWith-records-2000](src/Test/ArraySortWithRecords2000/ArraySortWithRecords2000.purs) | — | — | — |
 | [array/partition-span-5000](src/Test/ArrayPartitionSpan5000/ArrayPartitionSpan5000.purs) | — | — | — |
 | [array/st-splice-sort-5000](src/Test/ArraySTSpliceSort5000/ArraySTSpliceSort5000.purs) | — | — | — |
+| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | — | — | — |
+| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | — | — | — |
+| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | — | — | — |
 | [int/bits-hash-10000](src/Test/IntBitsHash10000/IntBitsHash10000.purs) | — | — | — |
+| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | — | — | — |
+| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | — | — | — |
 | [transformers/state-except-eval-1000](src/Test/TransformersStateExceptEval1000/TransformersStateExceptEval1000.purs) | — | — | — |
 | [transformers/reader-state-effect-1000](src/Test/TransformersReaderStateEffect1000/TransformersReaderStateEffect1000.purs) | — | — | — |
 | [transformers/writer-tell-1000](src/Test/TransformersWriterTell1000/TransformersWriterTell1000.purs) | — | — | — |
@@ -1614,14 +1620,8 @@ Java Benchmark          | Hand-written PureScript<br>↓<br>[javapurs](https://g
 | [parser/combinator-expr-100](src/Test/ParserCombinatorExpr100/ParserCombinatorExpr100.purs) | — | — | — |
 | [graph/bfs-topo-500](src/Test/GraphBfsTopo500/GraphBfsTopo500.purs) | — | — | — |
 | [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | — | — | — |
-| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | — | — | — |
-| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | — | — | — |
-| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | — | — | — |
-| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | — | — | — |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | — | — | — |
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | — | — | — |
-| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | — | — | — |
-| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | — | — | — |
 | **Total** | <strong>17.28 ms</strong> (n=14/103) | <strong>35.21 ms</strong> (n=14/103) | <strong>11.88 ms</strong> (n=14/103) |
 | ↳ /C | <strong>4.70x</strong> | <strong>9.58x</strong> | <strong>3.23x</strong> |
 | ↳ μ/C | <strong>20843.86x</strong> | <strong>1432950.72x</strong> | <strong>64.60x</strong> |
@@ -1748,10 +1748,16 @@ Koka Benchmark          | Hand-written Koka<br>↓<br>koka -O3 |
 | [either/traverse-either-1000](src/Test/EitherTraverse1000/EitherTraverse1000.purs) | — |
 | [tailrec/tailRecM-either-10000](src/Test/TailRecMEither10000/TailRecMEither10000.purs) | — |
 | [tailrec/tailRecM-effect-10000](src/Test/TailRecMEffect10000/TailRecMEffect10000.purs) | — |
+| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | — |
 | [array/sortWith-records-2000](src/Test/ArraySortWithRecords2000/ArraySortWithRecords2000.purs) | — |
 | [array/partition-span-5000](src/Test/ArrayPartitionSpan5000/ArrayPartitionSpan5000.purs) | — |
 | [array/st-splice-sort-5000](src/Test/ArraySTSpliceSort5000/ArraySTSpliceSort5000.purs) | — |
+| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | — |
+| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | — |
+| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | — |
 | [int/bits-hash-10000](src/Test/IntBitsHash10000/IntBitsHash10000.purs) | — |
+| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | — |
+| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | — |
 | [transformers/state-except-eval-1000](src/Test/TransformersStateExceptEval1000/TransformersStateExceptEval1000.purs) | — |
 | [transformers/reader-state-effect-1000](src/Test/TransformersReaderStateEffect1000/TransformersReaderStateEffect1000.purs) | — |
 | [transformers/writer-tell-1000](src/Test/TransformersWriterTell1000/TransformersWriterTell1000.purs) | — |
@@ -1761,14 +1767,8 @@ Koka Benchmark          | Hand-written Koka<br>↓<br>koka -O3 |
 | [parser/combinator-expr-100](src/Test/ParserCombinatorExpr100/ParserCombinatorExpr100.purs) | — |
 | [graph/bfs-topo-500](src/Test/GraphBfsTopo500/GraphBfsTopo500.purs) | — |
 | [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | — |
-| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | — |
-| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | — |
-| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | — |
-| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | — |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | — |
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | — |
-| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | — |
-| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | — |
 | **Total** | <strong>54.46 ms</strong> (n=14/103) |
 | ↳ /C | <strong>14.82x</strong> |
 | ↳ μ/C | <strong>2817441.05x</strong> |
@@ -1895,10 +1895,16 @@ Haskell Benchmark       | Hand-written Haskell<br>↓<br>GHC -O2 |
 | [either/traverse-either-1000](src/Test/EitherTraverse1000/EitherTraverse1000.purs) | — |
 | [tailrec/tailRecM-either-10000](src/Test/TailRecMEither10000/TailRecMEither10000.purs) | — |
 | [tailrec/tailRecM-effect-10000](src/Test/TailRecMEffect10000/TailRecMEffect10000.purs) | — |
+| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | — |
 | [array/sortWith-records-2000](src/Test/ArraySortWithRecords2000/ArraySortWithRecords2000.purs) | — |
 | [array/partition-span-5000](src/Test/ArrayPartitionSpan5000/ArrayPartitionSpan5000.purs) | — |
 | [array/st-splice-sort-5000](src/Test/ArraySTSpliceSort5000/ArraySTSpliceSort5000.purs) | — |
+| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | — |
+| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | — |
+| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | — |
 | [int/bits-hash-10000](src/Test/IntBitsHash10000/IntBitsHash10000.purs) | — |
+| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | — |
+| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | — |
 | [transformers/state-except-eval-1000](src/Test/TransformersStateExceptEval1000/TransformersStateExceptEval1000.purs) | — |
 | [transformers/reader-state-effect-1000](src/Test/TransformersReaderStateEffect1000/TransformersReaderStateEffect1000.purs) | — |
 | [transformers/writer-tell-1000](src/Test/TransformersWriterTell1000/TransformersWriterTell1000.purs) | — |
@@ -1908,14 +1914,8 @@ Haskell Benchmark       | Hand-written Haskell<br>↓<br>GHC -O2 |
 | [parser/combinator-expr-100](src/Test/ParserCombinatorExpr100/ParserCombinatorExpr100.purs) | — |
 | [graph/bfs-topo-500](src/Test/GraphBfsTopo500/GraphBfsTopo500.purs) | — |
 | [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | — |
-| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | — |
-| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | — |
-| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | — |
-| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | — |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | — |
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | — |
-| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | — |
-| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | — |
 | **Total** | <strong>16.69 ms</strong> (n=14/103) |
 | ↳ /C | <strong>4.54x</strong> |
 | ↳ μ/C | <strong>311069.87x</strong> |
@@ -2042,10 +2042,16 @@ OCaml Benchmark         | Hand-written OCaml<br>↓<br>ocamlopt -O3 |
 | [either/traverse-either-1000](src/Test/EitherTraverse1000/EitherTraverse1000.purs) | — |
 | [tailrec/tailRecM-either-10000](src/Test/TailRecMEither10000/TailRecMEither10000.purs) | — |
 | [tailrec/tailRecM-effect-10000](src/Test/TailRecMEffect10000/TailRecMEffect10000.purs) | — |
+| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | — |
 | [array/sortWith-records-2000](src/Test/ArraySortWithRecords2000/ArraySortWithRecords2000.purs) | — |
 | [array/partition-span-5000](src/Test/ArrayPartitionSpan5000/ArrayPartitionSpan5000.purs) | — |
 | [array/st-splice-sort-5000](src/Test/ArraySTSpliceSort5000/ArraySTSpliceSort5000.purs) | — |
+| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | — |
+| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | — |
+| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | — |
 | [int/bits-hash-10000](src/Test/IntBitsHash10000/IntBitsHash10000.purs) | — |
+| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | — |
+| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | — |
 | [transformers/state-except-eval-1000](src/Test/TransformersStateExceptEval1000/TransformersStateExceptEval1000.purs) | — |
 | [transformers/reader-state-effect-1000](src/Test/TransformersReaderStateEffect1000/TransformersReaderStateEffect1000.purs) | — |
 | [transformers/writer-tell-1000](src/Test/TransformersWriterTell1000/TransformersWriterTell1000.purs) | — |
@@ -2055,14 +2061,8 @@ OCaml Benchmark         | Hand-written OCaml<br>↓<br>ocamlopt -O3 |
 | [parser/combinator-expr-100](src/Test/ParserCombinatorExpr100/ParserCombinatorExpr100.purs) | — |
 | [graph/bfs-topo-500](src/Test/GraphBfsTopo500/GraphBfsTopo500.purs) | — |
 | [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | — |
-| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | — |
-| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | — |
-| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | — |
-| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | — |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | — |
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | — |
-| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | — |
-| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | — |
 | **Total** | <strong>29.18 ms</strong> (n=14/103) |
 | ↳ /C | <strong>7.94x</strong> |
 | ↳ μ/C | <strong>1136542.40x</strong> |
@@ -2189,10 +2189,16 @@ C++ Benchmark           | Hand-written PureScript<br>↓<br>[pscpp](https://gith
 | [either/traverse-either-1000](src/Test/EitherTraverse1000/EitherTraverse1000.purs) | — |
 | [tailrec/tailRecM-either-10000](src/Test/TailRecMEither10000/TailRecMEither10000.purs) | — |
 | [tailrec/tailRecM-effect-10000](src/Test/TailRecMEffect10000/TailRecMEffect10000.purs) | — |
+| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | — |
 | [array/sortWith-records-2000](src/Test/ArraySortWithRecords2000/ArraySortWithRecords2000.purs) | — |
 | [array/partition-span-5000](src/Test/ArrayPartitionSpan5000/ArrayPartitionSpan5000.purs) | — |
 | [array/st-splice-sort-5000](src/Test/ArraySTSpliceSort5000/ArraySTSpliceSort5000.purs) | — |
+| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | — |
+| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | — |
+| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | — |
 | [int/bits-hash-10000](src/Test/IntBitsHash10000/IntBitsHash10000.purs) | — |
+| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | — |
+| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | — |
 | [transformers/state-except-eval-1000](src/Test/TransformersStateExceptEval1000/TransformersStateExceptEval1000.purs) | — |
 | [transformers/reader-state-effect-1000](src/Test/TransformersReaderStateEffect1000/TransformersReaderStateEffect1000.purs) | — |
 | [transformers/writer-tell-1000](src/Test/TransformersWriterTell1000/TransformersWriterTell1000.purs) | — |
@@ -2202,14 +2208,8 @@ C++ Benchmark           | Hand-written PureScript<br>↓<br>[pscpp](https://gith
 | [parser/combinator-expr-100](src/Test/ParserCombinatorExpr100/ParserCombinatorExpr100.purs) | — |
 | [graph/bfs-topo-500](src/Test/GraphBfsTopo500/GraphBfsTopo500.purs) | — |
 | [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | — |
-| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | — |
-| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | — |
-| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | — |
-| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | — |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | — |
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | — |
-| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | — |
-| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | — |
 | **Total** | <strong>923.88 ms</strong> (n=14/103) |
 | ↳ /C | <strong>251.41x</strong> |
 | ↳ μ/C | <strong>18878486.21x</strong> |
@@ -2472,6 +2472,9 @@ C Benchmark             | [Hand-written imperative C](tmp/bench_native.c)<br>↓
 | [tailrec/tailRecM-effect-10000](src/Test/TailRecMEffect10000/TailRecMEffect10000.purs) | 31.17 μs |
 | ↳ /C | — |
 | ↳ /JS | 0.051x |
+| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | 23.13 μs |
+| ↳ /C | — |
+| ↳ /JS | 0.044x |
 | [array/sortWith-records-2000](src/Test/ArraySortWithRecords2000/ArraySortWithRecords2000.purs) | 44.07 μs |
 | ↳ /C | — |
 | ↳ /JS | 0.087x |
@@ -2481,9 +2484,24 @@ C Benchmark             | [Hand-written imperative C](tmp/bench_native.c)<br>↓
 | [array/st-splice-sort-5000](src/Test/ArraySTSpliceSort5000/ArraySTSpliceSort5000.purs) | 125.31 μs |
 | ↳ /C | — |
 | ↳ /JS | 0.23x |
+| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | 19.39 μs |
+| ↳ /C | — |
+| ↳ /JS | 0.061x |
+| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | 6.86 μs |
+| ↳ /C | — |
+| ↳ /JS | 0.020x |
+| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | 2.65 μs |
+| ↳ /C | — |
+| ↳ /JS | 0.0059x |
 | [int/bits-hash-10000](src/Test/IntBitsHash10000/IntBitsHash10000.purs) | 108.59 μs |
 | ↳ /C | — |
 | ↳ /JS | 1.06x |
+| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | 27.73 μs |
+| ↳ /C | — |
+| ↳ /JS | 0.056x |
+| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | 6.65 μs |
+| ↳ /C | — |
+| ↳ /JS | 0.10x |
 | [transformers/state-except-eval-1000](src/Test/TransformersStateExceptEval1000/TransformersStateExceptEval1000.purs) | 2.23 μs |
 | ↳ /C | — |
 | ↳ /JS | 0.013x |
@@ -2511,30 +2529,12 @@ C Benchmark             | [Hand-written imperative C](tmp/bench_native.c)<br>↓
 | [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | 14.25 μs |
 | ↳ /C | — |
 | ↳ /JS | 0.049x |
-| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | 23.13 μs |
-| ↳ /C | — |
-| ↳ /JS | 0.044x |
-| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | 19.39 μs |
-| ↳ /C | — |
-| ↳ /JS | 0.061x |
-| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | 6.86 μs |
-| ↳ /C | — |
-| ↳ /JS | 0.020x |
-| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | 2.65 μs |
-| ↳ /C | — |
-| ↳ /JS | 0.0059x |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | 6.28 μs |
 | ↳ /C | — |
 | ↳ /JS | 0.083x |
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | 566.41 μs |
 | ↳ /C | — |
 | ↳ /JS | 1.87x |
-| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | 27.73 μs |
-| ↳ /C | — |
-| ↳ /JS | 0.056x |
-| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | 6.65 μs |
-| ↳ /C | — |
-| ↳ /JS | 0.10x |
 | **Total** | <strong>23.29 ms</strong> |
 | ↳ /C | — |
 | ↳ μ/C | — |
