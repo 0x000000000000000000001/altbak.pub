@@ -7,16 +7,14 @@ This project is a **proof of concept** demonstrating the power of abstraction an
 The benchmark suite runs a **wide variety** of computationally intensive tasks: AST evaluation, massive list processing, tail call optimization, deep record updates... These tests apply massive **pressure** on the call stack, garbage collector, disk I/O, event loops, and runtime execution engines to measure the raw ability of the compiler and the underlying virtual machine. 
 
 > [!NOTE]
-> **Reading the benchmark tables**
+> **Legend**
 >
-> - **Status, only for gopurs, purust, phpurs, sharpurs and javapurs:** **Stable** = measured, optimizations done; **WIP** = measured, optimizations still to be finalized; **Backlog** = planned work without a published measurement or ratio. Status labels belong only to the relevant backend columns. References and external backends have no status. For Go Release (`gopurs`), 100 cases have graduated to **Stable** and 3 Wave-3 cases remain in **WIP** (103 total); Stable is currently empty for the other controlled backends.
-> - **Ratios:** `/C` uses the portable idiomatic C11 imperative reference (`clang -O3`, without hand-written SIMD intrinsics); `/JS` uses the first JavaScript column; `/Go` uses the first Go column. **Below 1× is faster; above 1× is slower.** Extended Results uses its own JS reference and has no C reference.
-> - **Totals:** sums of the available per-test medians: **Total Stable**, **Total WIP**, and **Total** (Stable + WIP) for all five controlled backends (Go, PHP, Rust, F#/C#, Java); **Total** for references and external backends. Backlog never contributes. Empty groups have no defined total, ratio or mean (empty Stable groups are shown as *Coming soon...*; empty WIP keeps an empty **Total WIP** with `—`). These totals do not represent an application benchmark.
-> - **Summaries:** `μ` = arithmetic mean, `Q₂` = median, `G` = geometric mean of the case ratios, and `Q₄` = maximum case ratio (worst case). Each case has equal weight. All ratio statistics use exactly the same measured cases on both sides: in Go, **Total Stable** matches all 100 Stable cases, **Total WIP** matches all 3 WIP cases, and **Total** matches all 103 cases across the five full-coverage Go columns, while `googoo` matches 97/100 Stable, 3/3 WIP, and 100/103 Total cases on both sides. `Q₄/C` and `Q₄/JS` appear wherever `Q₂/C` and `Q₂/JS` appear. They use the same C, JavaScript and Go references as the other ratios. The full total of a reference table is not used as a denominator for a different set of cases. Very small reference times can produce large ratios.
-> - **Missing data:** `—` means unavailable or not applicable, never zero. Bounds (`< …`) are excluded from summaries. `n=a/b` indicates coverage: measured cases out of listed cases for a time total, or matched references out of measured cases for a ratio. Diagnostic cases (`Array Indexing`, `JSON to Typed AST`, `JSON Decoding`) and Wave-2/Wave-3 library cases are measured across all columns of JavaScript (103/103), Go (103/103 for `gopurs`/`psgo`; 100/103 for `googoo` with its default `GOEXPERIMENT=simd` and `-pgo=off` — `Array Indexing` rejected at compile time on `unsafeCoerce BoxedArray -> Array Int`, `JSON to Typed AST` failing upstream `FoldM` codegen, `int/bits-hash-10000` failing the 32-bit `Int` oracle due to 64-bit `Int`), and C (103/103) (other controlled backends keep them in unmeasured Backlog).
-> - **Display precision, in every table:** values ≥ 1 use two decimal places (`12.000045 → 12.00`); positive values < 1 keep two significant digits after leading zeros (`0.000045`, `0.009492 → 0.0095`). Zero is `0.00`.
-> - **Opaque inputs, in every table:** inputs must remain unknown to the optimizer at runtime. Algebraic simplification is allowed; substituting the driver’s known input is not.
-> - **Calculations:** use archived timings before display rounding, including for threshold checks. `≈` marks a fallback to published precision.
+> - **Status:** **Stable** = optimized · **WIP** = in progress · **Backlog** = unmeasured.
+> - **Ratios:** `/C` (idiomatic C11, `clang -O3`) · `/JS` (1st JS column) · `/PHP` (PHP reference) — **`< 1x` faster, `> 1x` slower**.
+> - **Stats:** `μ` = mean · `Q₂` = median · `G` = geometric mean · `Q₄` = max (worst case) — matched cases only, from raw timings.
+> - **Totals:** sum of per-test medians (Backlog excluded).
+> - **Symbols:** `—` = N/A or unavailable (never 0) · `n=a/b` = measured / listed cases.
+> - **Inputs:** opaque at runtime (no constant-folding of driver inputs).
 
 ### Core stresstest benchmark results (pure computational)
 
@@ -652,7 +650,7 @@ Go Benchmark            | Hand-written PureScript<br>↓<br>[gopurs](https://git
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | 198.39 μs | 720.86 μs | 2101.88 μs | 399.31 μs | 341.85 μs | 340.03 μs |
 | ↳ /C | 0.35x | 1.27x | 3.71x | 0.70x | 0.60x | 0.60x |
 | ↳ /JS | 0.66x | 2.38x | 6.94x | 1.32x | 1.13x | 1.12x |
-| **Total Stable** | <strong>21.52 ms</strong> | <strong>672.07 ms</strong> | <strong>4944.21 ms</strong> | <strong>29.02 ms</strong> (n=97/100) | <strong>199.10 ms</strong> | <strong>36.40 ms</strong> |
+| **Total (Stable gopurs / WIP googoo)** | <strong>21.52 ms</strong> | <strong>672.07 ms</strong> | <strong>4944.21 ms</strong> | <strong>29.02 ms</strong> (n=97/100) | <strong>199.10 ms</strong> | <strong>36.40 ms</strong> |
 | ↳ /C | <strong>0.92x</strong> | <strong>28.86x</strong> | <strong>212.33x</strong> | <strong>4.81x</strong> | <strong>8.55x</strong> | <strong>1.56x</strong> |
 | ↳ μ/C | <strong>1.34x</strong> | <strong>1859.29x</strong> | <strong>5360045.91x</strong> | <strong>106332.39x</strong> | <strong>529746.16x</strong> | <strong>19505.88x</strong> |
 | ↳ Q₂/C | <strong>1.30x</strong> | <strong>9.36x</strong> | <strong>209.41x</strong> | <strong>3.92x</strong> | <strong>6.03x</strong> | <strong>2.07x</strong> |
@@ -663,7 +661,7 @@ Go Benchmark            | Hand-written PureScript<br>↓<br>[gopurs](https://git
 | ↳ Q₂/JS | <strong>0.032x</strong> | <strong>0.39x</strong> | <strong>9.40x</strong> | <strong>0.14x</strong> | <strong>0.30x</strong> | <strong>0.059x</strong> |
 | ↳ Q₄/JS | <strong>0.85x</strong> | <strong>32.04x</strong> | <strong>349.00x</strong> | <strong>78.53x</strong> | <strong>347.44x</strong> | <strong>347.48x</strong> |
 | ↳ G/JS | <strong>0.014x</strong> | <strong>0.16x</strong> | <strong>9.24x</strong> | <strong>0.12x</strong> | <strong>0.26x</strong> | <strong>0.066x</strong> |
-|  | <div align="center">**WIP**<br>↓</div> |  |  |  |  |  |
+|  | <div align="center">**WIP**<br>↓</div> |  |  | <div align="center">**WIP**<br>↓</div> |  |  |
 | [transformers/writer-tell-1000](src/Test/TransformersWriterTell1000/TransformersWriterTell1000.purs) | 19.13 μs | 73.09 μs | 1894.11 μs | 17.98 μs | 8.86 μs | 4.20 μs |
 | ↳ /C | 4.71x | 18.01x | 466.75x | 4.43x | 2.18x | 1.03x |
 | ↳ /JS | 0.31x | 1.20x | 31.12x | 0.30x | 0.15x | 0.069x |
@@ -673,7 +671,7 @@ Go Benchmark            | Hand-written PureScript<br>↓<br>[gopurs](https://git
 | [graph/bfs-topo-500](src/Test/GraphBfsTopo500/GraphBfsTopo500.purs) | 23.45 μs | 766.26 μs | 4868.08 μs | 36.03 μs | 36.05 μs | 1.85 μs |
 | ↳ /C | 14.25x | 465.67x | 2958.41x | 21.89x | 21.91x | 1.12x |
 | ↳ /JS | 0.070x | 2.29x | 14.52x | 0.11x | 0.11x | 0.0055x |
-| **Total WIP** | <strong>0.098 ms</strong> | <strong>1.02 ms</strong> | <strong>12.63 ms</strong> | <strong>0.11 ms</strong> | <strong>0.059 ms</strong> | <strong>0.010 ms</strong> |
+| **Total (WIP gopurs / WIP googoo)** | <strong>0.098 ms</strong> | <strong>1.02 ms</strong> | <strong>12.63 ms</strong> | <strong>0.11 ms</strong> | <strong>0.059 ms</strong> | <strong>0.010 ms</strong> |
 | ↳ /C | <strong>11.98x</strong> | <strong>125.19x</strong> | <strong>1547.37x</strong> | <strong>13.40x</strong> | <strong>7.22x</strong> | <strong>1.28x</strong> |
 | ↳ μ/C | <strong>13.80x</strong> | <strong>185.99x</strong> | <strong>1936.99x</strong> | <strong>16.27x</strong> | <strong>9.94x</strong> | <strong>1.31x</strong> |
 | ↳ Q₂/C | <strong>14.25x</strong> | <strong>74.28x</strong> | <strong>2385.83x</strong> | <strong>21.89x</strong> | <strong>5.72x</strong> | <strong>1.12x</strong> |
