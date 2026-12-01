@@ -351,7 +351,7 @@ JS Benchmark            | Hand-written PureScript<br>↓<br>[official](https://g
 
 Go Benchmark            | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs) <br>`--dev`<br>↓<br>Go<br>↓<br>go-build<br>`-N -l` | Hand-written PureScript<br>↓<br>[psgo](https://github.com/i-am-the-slime/purescript-native)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[googoo](https://github.com/i-am-the-slime/iris-go-backend)<br>↓<br>Go<br>↓<br>go-build | Hand-written FP-style Go FFI<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written imperative Go FFI<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build |
 ----------------------- | -------------------------------- | -------------------------------- | ------------------------------------- | ------------------------------------- | ---------------------- | ---------------------------- |
-|  | <div align="center">**Stable**<br>↓</div> |  |  |  |  |  |
+|  | <div align="center">**Stable**<br>↓</div> |  |  | <div align="center">**WIP**<br>↓</div> |  |  |
 | [AST Evaluation](src/Test/AstTree/AstTree.purs) | 0.0049 μs | 0.034 μs | 4.15 μs | 0.26 μs | 0.28 μs | 0.28 μs |
 | ↳ /C | 0.051x | 0.36x | 43.09x | 2.66x | 2.90x | 2.88x |
 | ↳ /JS | 0.019x | 0.13x | 16.13x | 0.99x | 1.07x | 1.07x |
