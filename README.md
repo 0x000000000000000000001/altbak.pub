@@ -2808,7 +2808,7 @@ Benchmark   | [gopurs](https://github.com/0x000000000000000000001/gopurs) JS bin
 ↳ Q₄/JS | — | <strong>0.40x</strong> | <strong>0.42x</strong> | <strong>0.32x</strong>
 ↳ G/JS | — | <strong>0.33x</strong> | <strong>0.27x</strong> | <strong>0.26x</strong>
 
-##### Compared to [googoo](https://github.com/i-am-the-slime/iris-go-backend) (where its compilation works)
+##### Focus on [gopurs](https://github.com/0x000000000000000000001/gopurs) & [googoo](https://github.com/i-am-the-slime/iris-go-backend) (where compilation works on both sides)
 
 Scenario (`fe + be + go build`) | `iris` + [gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | `iris` + [gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | [googoo](https://github.com/i-am-the-slime/iris-go-backend) (single profile)<br>+ `go build`
 --- | --- | --- | ---
