@@ -718,6 +718,9 @@
       "numbers": {
         "path": "../gopurs/gopurs-numbers"
       },
+      "ordered-collections": {
+        "path": "../gopurs/gopurs-ordered-collections"
+      },
       "partial": {
         "path": "../gopurs/gopurs-partial"
       },
@@ -735,6 +738,9 @@
       },
       "strings": {
         "path": "../gopurs/gopurs-strings"
+      },
+      "unfoldable": {
+        "path": "../gopurs/gopurs-unfoldable"
       },
       "unsafe-coerce": {
         "path": "../gopurs/gopurs-unsafe-coerce"
@@ -1090,21 +1096,17 @@
       ]
     },
     "ordered-collections": {
-      "type": "registry",
-      "version": "3.2.0",
-      "integrity": "sha256-NaEXc2cz/7lJfxPWEja4XlZbGxuRqJwFKQJjsJf51kQ=",
+      "type": "local",
+      "path": "../gopurs/gopurs-ordered-collections",
       "dependencies": [
         "arrays",
-        "control",
         "foldable-traversable",
-        "functions",
         "gen",
         "lists",
         "maybe",
-        "newtype",
         "partial",
         "prelude",
-        "safe-coerce",
+        "st",
         "tailrec",
         "tuples",
         "unfoldable"
@@ -1264,9 +1266,8 @@
       "dependencies": []
     },
     "unfoldable": {
-      "type": "registry",
-      "version": "6.0.0",
-      "integrity": "sha256-BK/6By1sKp/ztk+9CF3q43SV0QDTLVdsGqFerKHSmbg=",
+      "type": "local",
+      "path": "../gopurs/gopurs-unfoldable",
       "dependencies": [
         "foldable-traversable",
         "maybe",

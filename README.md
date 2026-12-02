@@ -2691,160 +2691,160 @@ Tool | Hand-written PHP<br>↓<br>Zend / FrankenPHP | Hand-written PureScript<br
 
 #### ... to Go
 
-Benchmark   | [gopurs](https://github.com/0x000000000000000000001/gopurs) JS binary<br>(official compiler)<br>(WIP) | [gopurs](https://github.com/0x000000000000000000001/gopurs) Go binary<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs))<br>(WIP) | [gopurs](https://github.com/0x000000000000000000001/gopurs) Go binary<br>with `--dev`<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs))<br>(WIP) | [gopurs](https://github.com/0x000000000000000000001/gopurs) Rust binary<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust) (WIP))<br>(WIP)
+Benchmark   | [gopurs](https://github.com/0x000000000000000000001/gopurs) JS binary<br>(compiled by `purs`)<br>(WIP) | [gopurs](https://github.com/0x000000000000000000001/gopurs) Go binary<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs))<br>(WIP) | [gopurs](https://github.com/0x000000000000000000001/gopurs) Go binary<br>with `--dev`<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs))<br>(WIP) | [gopurs](https://github.com/0x000000000000000000001/gopurs) Rust binary<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust) (WIP))<br>(WIP)
 ----------- | --------- | ------------------ | --------------------- | ---------------------
-[b8x](https://github.com/0x000000000000000000001/b8x.pub) | 199.43 s | 56.86 s | 21.42 s | 38.56 s
-↳ /JS | — | 0.29x | 0.11x | 0.19x
-[gopurs-aff](https://github.com/0x000000000000000000001/gopurs-aff) | 3634.00 ms | 1128.00 ms | 842.00 ms | 894.00 ms
-↳ /JS | — | 0.31x | 0.23x | 0.25x
-[gopurs-argonaut-core](https://github.com/0x000000000000000000001/gopurs-argonaut-core) | 3479.00 ms | 876.00 ms | 689.00 ms | 709.00 ms
-↳ /JS | — | 0.25x | 0.20x | 0.20x
-[gopurs-arrays](https://github.com/0x000000000000000000001/gopurs-arrays) | 8432.00 ms | 3000.00 ms | 1294.00 ms | 2366.00 ms
-↳ /JS | — | 0.36x | 0.15x | 0.28x
-[gopurs-assert](https://github.com/0x000000000000000000001/gopurs-assert) | 2256.00 ms | 493.00 ms | 375.00 ms | 348.00 ms
-↳ /JS | — | 0.22x | 0.17x | 0.15x
-[gopurs-avar](https://github.com/0x000000000000000000001/gopurs-avar) | 1835.00 ms | 489.00 ms | 398.00 ms | 398.00 ms
-↳ /JS | — | 0.27x | 0.22x | 0.22x
-[gopurs-catenable-lists](https://github.com/0x000000000000000000001/gopurs-catenable-lists) | 2635.00 ms | 690.00 ms | 522.00 ms | 532.00 ms
-↳ /JS | — | 0.26x | 0.20x | 0.20x
-[gopurs-console](https://github.com/0x000000000000000000001/gopurs-console) | 1239.00 ms | 277.00 ms | 258.00 ms | 217.00 ms
-↳ /JS | — | 0.22x | 0.21x | 0.18x
-[gopurs-datetime](https://github.com/0x000000000000000000001/gopurs-datetime) | 4774.00 ms | 1564.00 ms | 1035.00 ms | 1216.00 ms
-↳ /JS | — | 0.33x | 0.22x | 0.25x
-[gopurs-effect](https://github.com/0x000000000000000000001/gopurs-effect) | 1407.00 ms | 268.00 ms | 255.00 ms | 192.00 ms
-↳ /JS | — | 0.19x | 0.18x | 0.14x
-[gopurs-enums](https://github.com/0x000000000000000000001/gopurs-enums) | 3504.00 ms | 1001.00 ms | 582.00 ms | 795.00 ms
-↳ /JS | — | 0.29x | 0.17x | 0.23x
-[gopurs-exceptions](https://github.com/0x000000000000000000001/gopurs-exceptions) | 1522.00 ms | 305.00 ms | 295.00 ms | 219.00 ms
-↳ /JS | — | 0.20x | 0.19x | 0.14x
-[gopurs-foldable-traversable](https://github.com/0x000000000000000000001/gopurs-foldable-traversable) | 3471.00 ms | 1102.00 ms | 736.00 ms | 877.00 ms
-↳ /JS | — | 0.32x | 0.21x | 0.25x
-[gopurs-foreign](https://github.com/0x000000000000000000001/gopurs-foreign) | 2447.00 ms | 598.00 ms | 535.00 ms | 490.00 ms
-↳ /JS | — | 0.24x | 0.22x | 0.20x
-[gopurs-foreign-object](https://github.com/0x000000000000000000001/gopurs-foreign-object) | 5622.00 ms | 1863.00 ms | 1019.00 ms | 1536.00 ms
-↳ /JS | — | 0.33x | 0.18x | 0.27x
-[gopurs-free](https://github.com/0x000000000000000000001/gopurs-free) | 1732.00 ms | 410.00 ms | 377.00 ms | 329.00 ms
-↳ /JS | — | 0.24x | 0.22x | 0.19x
-[gopurs-functions](https://github.com/0x000000000000000000001/gopurs-functions) | 1255.00 ms | 299.00 ms | 264.00 ms | 203.00 ms
-↳ /JS | — | 0.24x | 0.21x | 0.16x
-[gopurs-integers](https://github.com/0x000000000000000000001/gopurs-integers) | 2233.00 ms | 718.00 ms | 463.00 ms | 560.00 ms
-↳ /JS | — | 0.32x | 0.21x | 0.25x
-[gopurs-js-bigints](https://github.com/0x000000000000000000001/gopurs-js-bigints) | 1486.00 ms | 326.00 ms | 306.00 ms | 241.00 ms
-↳ /JS | — | 0.22x | 0.21x | 0.16x
-[gopurs-js-date](https://github.com/0x000000000000000000001/gopurs-js-date) | 2666.00 ms | 699.00 ms | 611.00 ms | 562.00 ms
-↳ /JS | — | 0.26x | 0.23x | 0.21x
-[gopurs-js-promise](https://github.com/0x000000000000000000001/gopurs-js-promise) | 1905.00 ms | 519.00 ms | 420.00 ms | 409.00 ms
-↳ /JS | — | 0.27x | 0.22x | 0.21x
-[gopurs-js-promise-aff](https://github.com/0x000000000000000000001/gopurs-js-promise-aff) | 2928.00 ms | 748.00 ms | 629.00 ms | 600.00 ms
-↳ /JS | — | 0.26x | 0.21x | 0.20x
-[gopurs-js-uri](https://github.com/0x000000000000000000001/gopurs-js-uri) | 1362.00 ms | 318.00 ms | 308.00 ms | 249.00 ms
-↳ /JS | — | 0.23x | 0.23x | 0.18x
-[gopurs-lazy](https://github.com/0x000000000000000000001/gopurs-lazy) | 1671.00 ms | 385.00 ms | 368.00 ms | 304.00 ms
-↳ /JS | — | 0.23x | 0.22x | 0.18x
-[gopurs-node-buffer](https://github.com/0x000000000000000000001/gopurs-node-buffer) | 2758.00 ms | 678.00 ms | 591.00 ms | 553.00 ms
-↳ /JS | — | 0.25x | 0.21x | 0.20x
-[gopurs-node-event-emitter](https://github.com/0x000000000000000000001/gopurs-node-event-emitter) | 5533.00 ms | 1380.00 ms | 1001.00 ms | 1175.00 ms
-↳ /JS | — | 0.25x | 0.18x | 0.21x
-[gopurs-node-fs](https://github.com/0x000000000000000000001/gopurs-node-fs) | 3610.00 ms | 1015.00 ms | 783.00 ms | 824.00 ms
-↳ /JS | — | 0.28x | 0.22x | 0.23x
-[gopurs-node-http](https://github.com/0x000000000000000000001/gopurs-node-http) | 3220.00 ms | 839.00 ms | 737.00 ms | 693.00 ms
-↳ /JS | — | 0.26x | 0.23x | 0.22x
-[gopurs-node-net](https://github.com/0x000000000000000000001/gopurs-node-net) | 2426.00 ms | 625.00 ms | 563.00 ms | 507.00 ms
-↳ /JS | — | 0.26x | 0.23x | 0.21x
-[gopurs-node-path](https://github.com/0x000000000000000000001/gopurs-node-path) | 1311.00 ms | 280.00 ms | 257.00 ms | 197.00 ms
-↳ /JS | — | 0.21x | 0.20x | 0.15x
-[gopurs-node-process](https://github.com/0x000000000000000000001/gopurs-node-process) | 2444.00 ms | 639.00 ms | 605.00 ms | 515.00 ms
-↳ /JS | — | 0.26x | 0.25x | 0.21x
-[gopurs-node-streams](https://github.com/0x000000000000000000001/gopurs-node-streams) | 2405.00 ms | 632.00 ms | 556.00 ms | 545.00 ms
-↳ /JS | — | 0.26x | 0.23x | 0.23x
-[gopurs-now](https://github.com/0x000000000000000000001/gopurs-now) | 2846.00 ms | 728.00 ms | 662.00 ms | 591.00 ms
-↳ /JS | — | 0.26x | 0.23x | 0.21x
-[gopurs-nullable](https://github.com/0x000000000000000000001/gopurs-nullable) | 2178.00 ms | 516.00 ms | 488.00 ms | 425.00 ms
-↳ /JS | — | 0.24x | 0.22x | 0.20x
-[gopurs-numbers](https://github.com/0x000000000000000000001/gopurs-numbers) | 2008.00 ms | 577.00 ms | 474.00 ms | 452.00 ms
-↳ /JS | — | 0.29x | 0.24x | 0.23x
-[gopurs-ordered-collections](https://github.com/0x000000000000000000001/gopurs-ordered-collections) | 8694.00 ms | 3197.00 ms | 1144.00 ms | 2502.00 ms
-↳ /JS | — | 0.37x | 0.13x | 0.29x
-[gopurs-partial](https://github.com/0x000000000000000000001/gopurs-partial) | 779.00 ms | 143.00 ms | 142.00 ms | 112.00 ms
-↳ /JS | — | 0.18x | 0.18x | 0.14x
-[gopurs-prelude](https://github.com/0x000000000000000000001/gopurs-prelude) | 2675.00 ms | 713.00 ms | 449.00 ms | 560.00 ms
-↳ /JS | — | 0.27x | 0.17x | 0.21x
-[gopurs-random](https://github.com/0x000000000000000000001/gopurs-random) | 1583.00 ms | 343.00 ms | 327.00 ms | 269.00 ms
-↳ /JS | — | 0.22x | 0.21x | 0.17x
-[gopurs-record](https://github.com/0x000000000000000000001/gopurs-record) | 1414.00 ms | 323.00 ms | 299.00 ms | 253.00 ms
-↳ /JS | — | 0.23x | 0.21x | 0.18x
-[gopurs-refs](https://github.com/0x000000000000000000001/gopurs-refs) | 1268.00 ms | 298.00 ms | 267.00 ms | 234.00 ms
-↳ /JS | — | 0.24x | 0.21x | 0.18x
-[gopurs-run](https://github.com/0x000000000000000000001/gopurs-run) | 3648.00 ms | 859.00 ms | 711.00 ms | 689.00 ms
-↳ /JS | — | 0.24x | 0.19x | 0.19x
-[gopurs-spec](https://github.com/0x000000000000000000001/gopurs-spec) | 12492.00 ms | 3361.00 ms | 1877.00 ms | 2872.00 ms
-↳ /JS | — | 0.27x | 0.15x | 0.23x
-[gopurs-st](https://github.com/0x000000000000000000001/gopurs-st) | 1570.00 ms | 373.00 ms | 338.00 ms | 293.00 ms
-↳ /JS | — | 0.24x | 0.22x | 0.19x
-[gopurs-strings](https://github.com/0x000000000000000000001/gopurs-strings) | 4937.00 ms | 1209.00 ms | 864.00 ms | 1025.00 ms
-↳ /JS | — | 0.24x | 0.18x | 0.21x
-[gopurs-strings-extra](https://github.com/0x000000000000000000001/gopurs-strings-extra) | 1687.00 ms | 393.00 ms | 375.00 ms | 271.00 ms
-↳ /JS | — | 0.23x | 0.22x | 0.16x
-[gopurs-unfoldable](https://github.com/0x000000000000000000001/gopurs-unfoldable) | 1927.00 ms | 475.00 ms | 403.00 ms | 373.00 ms
-↳ /JS | — | 0.25x | 0.21x | 0.19x
-[gopurs-unsafe-coerce](https://github.com/0x000000000000000000001/gopurs-unsafe-coerce) | 1463.00 ms | 329.00 ms | 330.00 ms | 256.00 ms
-↳ /JS | — | 0.22x | 0.23x | 0.18x
-[gopurs-uuid](https://github.com/0x000000000000000000001/gopurs-uuid) | 5586.00 ms | 1396.00 ms | 973.00 ms | 1171.00 ms
-↳ /JS | — | 0.25x | 0.17x | 0.21x
-[gopurs-variant](https://github.com/0x000000000000000000001/gopurs-variant) | 5745.00 ms | 2548.00 ms | 863.00 ms | 1877.00 ms
-↳ /JS | — | 0.44x | 0.15x | 0.33x
-[gopurs-yoga-json](https://github.com/0x000000000000000000001/gopurs-yoga-json) | 15018.00 ms | 4306.00 ms | 1910.00 ms | 3413.00 ms
-↳ /JS | — | 0.29x | 0.13x | 0.23x
-**Total gopurs-*** | <strong>164.72 s</strong> | <strong>46.25 s</strong> | <strong>30.57 s</strong> | <strong>36.89 s</strong>
-↳ /JS | — | <strong>0.28x</strong> | <strong>0.19x</strong> | <strong>0.22x</strong>
-↳ μ/JS | — | <strong>0.26x</strong> | <strong>0.20x</strong> | <strong>0.21x</strong>
-↳ Q₂/JS | — | <strong>0.25x</strong> | <strong>0.21x</strong> | <strong>0.21x</strong>
-↳ Q₄/JS | — | <strong>0.44x</strong> | <strong>0.25x</strong> | <strong>0.33x</strong>
-↳ G/JS | — | <strong>0.26x</strong> | <strong>0.20x</strong> | <strong>0.20x</strong>
-**Total** | <strong>364.14 s</strong> | <strong>103.11 s</strong> | <strong>51.99 s</strong> | <strong>75.45 s</strong>
-↳ /JS | — | <strong>0.28x</strong> | <strong>0.14x</strong> | <strong>0.21x</strong>
-↳ μ/JS | — | <strong>0.26x</strong> | <strong>0.20x</strong> | <strong>0.21x</strong>
-↳ Q₂/JS | — | <strong>0.25x</strong> | <strong>0.21x</strong> | <strong>0.20x</strong>
-↳ Q₄/JS | — | <strong>0.44x</strong> | <strong>0.25x</strong> | <strong>0.33x</strong>
-↳ G/JS | — | <strong>0.26x</strong> | <strong>0.20x</strong> | <strong>0.20x</strong>
+[b8x](https://github.com/0x000000000000000000001/b8x.pub) | 211.72 s | 52.63 s | 17.72 s | 35.69 s
+↳ /JS | — | 0.25x | 0.08x | 0.17x
+[gopurs-aff](https://github.com/0x000000000000000000001/gopurs-aff) | 3581.00 ms | 838.00 ms | 539.00 ms | 664.00 ms
+↳ /JS | — | 0.23x | 0.15x | 0.19x
+[gopurs-argonaut-core](https://github.com/0x000000000000000000001/gopurs-argonaut-core) | 3354.00 ms | 544.00 ms | 352.00 ms | 440.00 ms
+↳ /JS | — | 0.16x | 0.10x | 0.13x
+[gopurs-arrays](https://github.com/0x000000000000000000001/gopurs-arrays) | 8710.00 ms | 2774.00 ms | 991.00 ms | 2188.00 ms
+↳ /JS | — | 0.32x | 0.11x | 0.25x
+[gopurs-assert](https://github.com/0x000000000000000000001/gopurs-assert) | 2166.00 ms | 269.00 ms | 166.00 ms | 190.00 ms
+↳ /JS | — | 0.12x | 0.08x | 0.09x
+[gopurs-avar](https://github.com/0x000000000000000000001/gopurs-avar) | 1720.00 ms | 276.00 ms | 196.00 ms | 224.00 ms
+↳ /JS | — | 0.16x | 0.11x | 0.13x
+[gopurs-catenable-lists](https://github.com/0x000000000000000000001/gopurs-catenable-lists) | 2582.00 ms | 419.00 ms | 255.00 ms | 323.00 ms
+↳ /JS | — | 0.16x | 0.10x | 0.13x
+[gopurs-console](https://github.com/0x000000000000000000001/gopurs-console) | 1241.00 ms | 121.00 ms | 98.00 ms | 95.00 ms
+↳ /JS | — | 0.10x | 0.08x | 0.08x
+[gopurs-datetime](https://github.com/0x000000000000000000001/gopurs-datetime) | 4613.00 ms | 1105.00 ms | 549.00 ms | 859.00 ms
+↳ /JS | — | 0.24x | 0.12x | 0.19x
+[gopurs-effect](https://github.com/0x000000000000000000001/gopurs-effect) | 1100.00 ms | 114.00 ms | 99.00 ms | 82.00 ms
+↳ /JS | — | 0.10x | 0.09x | 0.07x
+[gopurs-enums](https://github.com/0x000000000000000000001/gopurs-enums) | 3237.00 ms | 703.00 ms | 295.00 ms | 558.00 ms
+↳ /JS | — | 0.22x | 0.09x | 0.17x
+[gopurs-exceptions](https://github.com/0x000000000000000000001/gopurs-exceptions) | 1217.00 ms | 126.00 ms | 114.00 ms | 90.00 ms
+↳ /JS | — | 0.10x | 0.09x | 0.07x
+[gopurs-foldable-traversable](https://github.com/0x000000000000000000001/gopurs-foldable-traversable) | 3301.00 ms | 811.00 ms | 448.00 ms | 645.00 ms
+↳ /JS | — | 0.25x | 0.14x | 0.20x
+[gopurs-foreign](https://github.com/0x000000000000000000001/gopurs-foreign) | 2137.00 ms | 306.00 ms | 244.00 ms | 251.00 ms
+↳ /JS | — | 0.14x | 0.11x | 0.12x
+[gopurs-foreign-object](https://github.com/0x000000000000000000001/gopurs-foreign-object) | 5561.00 ms | 1404.00 ms | 522.00 ms | 1158.00 ms
+↳ /JS | — | 0.25x | 0.09x | 0.21x
+[gopurs-free](https://github.com/0x000000000000000000001/gopurs-free) | 1606.00 ms | 193.00 ms | 152.00 ms | 155.00 ms
+↳ /JS | — | 0.12x | 0.09x | 0.10x
+[gopurs-functions](https://github.com/0x000000000000000000001/gopurs-functions) | 1336.00 ms | 151.00 ms | 119.00 ms | 102.00 ms
+↳ /JS | — | 0.11x | 0.09x | 0.08x
+[gopurs-integers](https://github.com/0x000000000000000000001/gopurs-integers) | 1934.00 ms | 428.00 ms | 264.00 ms | 334.00 ms
+↳ /JS | — | 0.22x | 0.14x | 0.17x
+[gopurs-js-bigints](https://github.com/0x000000000000000000001/gopurs-js-bigints) | 1207.00 ms | 125.00 ms | 114.00 ms | 92.00 ms
+↳ /JS | — | 0.10x | 0.09x | 0.08x
+[gopurs-js-date](https://github.com/0x000000000000000000001/gopurs-js-date) | 2592.00 ms | 372.00 ms | 302.00 ms | 299.00 ms
+↳ /JS | — | 0.14x | 0.12x | 0.12x
+[gopurs-js-promise](https://github.com/0x000000000000000000001/gopurs-js-promise) | 2054.00 ms | 264.00 ms | 188.00 ms | 208.00 ms
+↳ /JS | — | 0.13x | 0.09x | 0.10x
+[gopurs-js-promise-aff](https://github.com/0x000000000000000000001/gopurs-js-promise-aff) | 2952.00 ms | 400.00 ms | 286.00 ms | 321.00 ms
+↳ /JS | — | 0.14x | 0.10x | 0.11x
+[gopurs-js-uri](https://github.com/0x000000000000000000001/gopurs-js-uri) | 1302.00 ms | 127.00 ms | 114.00 ms | 100.00 ms
+↳ /JS | — | 0.10x | 0.09x | 0.08x
+[gopurs-lazy](https://github.com/0x000000000000000000001/gopurs-lazy) | 1574.00 ms | 170.00 ms | 156.00 ms | 134.00 ms
+↳ /JS | — | 0.11x | 0.10x | 0.09x
+[gopurs-node-buffer](https://github.com/0x000000000000000000001/gopurs-node-buffer) | 2476.00 ms | 362.00 ms | 274.00 ms | 295.00 ms
+↳ /JS | — | 0.15x | 0.11x | 0.12x
+[gopurs-node-event-emitter](https://github.com/0x000000000000000000001/gopurs-node-event-emitter) | 5471.00 ms | 969.00 ms | 538.00 ms | 825.00 ms
+↳ /JS | — | 0.18x | 0.10x | 0.15x
+[gopurs-node-fs](https://github.com/0x000000000000000000001/gopurs-node-fs) | 3513.00 ms | 608.00 ms | 419.00 ms | 494.00 ms
+↳ /JS | — | 0.17x | 0.12x | 0.14x
+[gopurs-node-http](https://github.com/0x000000000000000000001/gopurs-node-http) | 2983.00 ms | 445.00 ms | 356.00 ms | 367.00 ms
+↳ /JS | — | 0.15x | 0.12x | 0.12x
+[gopurs-node-net](https://github.com/0x000000000000000000001/gopurs-node-net) | 2327.00 ms | 315.00 ms | 254.00 ms | 255.00 ms
+↳ /JS | — | 0.14x | 0.11x | 0.11x
+[gopurs-node-path](https://github.com/0x000000000000000000001/gopurs-node-path) | 1133.00 ms | 118.00 ms | 106.00 ms | 83.00 ms
+↳ /JS | — | 0.10x | 0.09x | 0.07x
+[gopurs-node-process](https://github.com/0x000000000000000000001/gopurs-node-process) | 2333.00 ms | 299.00 ms | 261.00 ms | 241.00 ms
+↳ /JS | — | 0.13x | 0.11x | 0.10x
+[gopurs-node-streams](https://github.com/0x000000000000000000001/gopurs-node-streams) | 2365.00 ms | 331.00 ms | 262.00 ms | 285.00 ms
+↳ /JS | — | 0.14x | 0.11x | 0.12x
+[gopurs-now](https://github.com/0x000000000000000000001/gopurs-now) | 2698.00 ms | 367.00 ms | 305.00 ms | 298.00 ms
+↳ /JS | — | 0.14x | 0.11x | 0.11x
+[gopurs-nullable](https://github.com/0x000000000000000000001/gopurs-nullable) | 1997.00 ms | 231.00 ms | 201.00 ms | 190.00 ms
+↳ /JS | — | 0.12x | 0.10x | 0.10x
+[gopurs-numbers](https://github.com/0x000000000000000000001/gopurs-numbers) | 1871.00 ms | 386.00 ms | 287.00 ms | 303.00 ms
+↳ /JS | — | 0.21x | 0.15x | 0.16x
+[gopurs-ordered-collections](https://github.com/0x000000000000000000001/gopurs-ordered-collections) | 9031.00 ms | 2842.00 ms | 734.00 ms | 2224.00 ms
+↳ /JS | — | 0.31x | 0.08x | 0.25x
+[gopurs-partial](https://github.com/0x000000000000000000001/gopurs-partial) | 686.00 ms | 48.00 ms | 48.00 ms | 38.00 ms
+↳ /JS | — | 0.07x | 0.07x | 0.05x
+[gopurs-prelude](https://github.com/0x000000000000000000001/gopurs-prelude) | 2644.00 ms | 533.00 ms | 279.00 ms | 418.00 ms
+↳ /JS | — | 0.20x | 0.11x | 0.16x
+[gopurs-random](https://github.com/0x000000000000000000001/gopurs-random) | 1313.00 ms | 144.00 ms | 123.00 ms | 113.00 ms
+↳ /JS | — | 0.11x | 0.09x | 0.09x
+[gopurs-record](https://github.com/0x000000000000000000001/gopurs-record) | 1382.00 ms | 152.00 ms | 141.00 ms | 119.00 ms
+↳ /JS | — | 0.11x | 0.10x | 0.09x
+[gopurs-refs](https://github.com/0x000000000000000000001/gopurs-refs) | 1243.00 ms | 120.00 ms | 104.00 ms | 94.00 ms
+↳ /JS | — | 0.10x | 0.08x | 0.08x
+[gopurs-run](https://github.com/0x000000000000000000001/gopurs-run) | 3316.00 ms | 468.00 ms | 342.00 ms | 375.00 ms
+↳ /JS | — | 0.14x | 0.10x | 0.11x
+[gopurs-spec](https://github.com/0x000000000000000000001/gopurs-spec) | 12115.00 ms | 2545.00 ms | 1137.00 ms | 2174.00 ms
+↳ /JS | — | 0.21x | 0.09x | 0.18x
+[gopurs-st](https://github.com/0x000000000000000000001/gopurs-st) | 1431.00 ms | 167.00 ms | 140.00 ms | 131.00 ms
+↳ /JS | — | 0.12x | 0.10x | 0.09x
+[gopurs-strings](https://github.com/0x000000000000000000001/gopurs-strings) | 4728.00 ms | 871.00 ms | 528.00 ms | 738.00 ms
+↳ /JS | — | 0.18x | 0.11x | 0.16x
+[gopurs-strings-extra](https://github.com/0x000000000000000000001/gopurs-strings-extra) | 1496.00 ms | 194.00 ms | 177.00 ms | 134.00 ms
+↳ /JS | — | 0.13x | 0.12x | 0.09x
+[gopurs-unfoldable](https://github.com/0x000000000000000000001/gopurs-unfoldable) | 1738.00 ms | 234.00 ms | 175.00 ms | 184.00 ms
+↳ /JS | — | 0.13x | 0.10x | 0.11x
+[gopurs-unsafe-coerce](https://github.com/0x000000000000000000001/gopurs-unsafe-coerce) | 1365.00 ms | 136.00 ms | 129.00 ms | 106.00 ms
+↳ /JS | — | 0.10x | 0.09x | 0.08x
+[gopurs-uuid](https://github.com/0x000000000000000000001/gopurs-uuid) | 5488.00 ms | 953.00 ms | 535.00 ms | 800.00 ms
+↳ /JS | — | 0.17x | 0.10x | 0.15x
+[gopurs-variant](https://github.com/0x000000000000000000001/gopurs-variant) | 5807.00 ms | 2292.00 ms | 581.00 ms | 1688.00 ms
+↳ /JS | — | 0.39x | 0.10x | 0.29x
+[gopurs-yoga-json](https://github.com/0x000000000000000000001/gopurs-yoga-json) | 15449.00 ms | 3754.00 ms | 1245.00 ms | 2975.00 ms
+↳ /JS | — | 0.24x | 0.08x | 0.19x
+**Total gopurs-*** | <strong>159.48 s</strong> | <strong>31.92 s</strong> | <strong>16.24 s</strong> | <strong>25.46 s</strong>
+↳ /JS | — | <strong>0.20x</strong> | <strong>0.10x</strong> | <strong>0.16x</strong>
+↳ μ/JS | — | <strong>0.16x</strong> | <strong>0.10x</strong> | <strong>0.13x</strong>
+↳ Q₂/JS | — | <strong>0.14x</strong> | <strong>0.10x</strong> | <strong>0.11x</strong>
+↳ Q₄/JS | — | <strong>0.39x</strong> | <strong>0.15x</strong> | <strong>0.29x</strong>
+↳ G/JS | — | <strong>0.15x</strong> | <strong>0.10x</strong> | <strong>0.12x</strong>
+**Total** | <strong>371.20 s</strong> | <strong>84.55 s</strong> | <strong>33.97 s</strong> | <strong>61.15 s</strong>
+↳ /JS | — | <strong>0.23x</strong> | <strong>0.09x</strong> | <strong>0.16x</strong>
+↳ μ/JS | — | <strong>0.16x</strong> | <strong>0.10x</strong> | <strong>0.13x</strong>
+↳ Q₂/JS | — | <strong>0.14x</strong> | <strong>0.10x</strong> | <strong>0.12x</strong>
+↳ Q₄/JS | — | <strong>0.39x</strong> | <strong>0.15x</strong> | <strong>0.29x</strong>
+↳ G/JS | — | <strong>0.15x</strong> | <strong>0.10x</strong> | <strong>0.12x</strong>
 
 ##### Focus on [gopurs](https://github.com/0x000000000000000000001/gopurs) & [googoo](https://github.com/i-am-the-slime/iris-go-backend) (where compilation works on both sides)
 
-Scenario (`fe + be + go build`) | `iris` + [gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | `iris` + [gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | [googoo](https://github.com/i-am-the-slime/iris-go-backend) (single profile)<br>+ `go build`
+Scenario (`fe + be + go build`) | [iris](https://github.com/purefunctor/purescript-iris)<br>+ [gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | [iris](https://github.com/purefunctor/purescript-iris)<br>+ [gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | [googoo](https://github.com/i-am-the-slime/iris-go-backend) ([iris](https://github.com/purefunctor/purescript-iris) fork)<br>+ `go build`
 --- | --- | --- | ---
-`App` (14 core) — Cold (fresh `GOCACHE`) | **2.84 s**<br><sub>0.17 s + 0.73 s + 1.97 s</sub> | **2.36 s**<br><sub>0.15 s + 0.62 s + 1.58 s</sub> | **1.55 s**<br><sub>0.11 s + 1.44 s</sub>
-↳ gopurs/googoo | 1.83x | 1.52x | —
-↳ googoo/gopurs | — | — | 0.55x <sub>(Release)</sub><br>0.66x <sub>(--dev)</sub>
-`App` (14 core) — Inc 1-file (literal edit) | **0.49 s**<br><sub>0.06 s + 0.28 s + 0.15 s</sub> | **0.46 s**<br><sub>0.06 s + 0.26 s + 0.14 s</sub> | **0.22 s**<br><sub>0.11 s + 0.10 s</sub>
-↳ gopurs/googoo | 2.25x | 2.12x | —
-↳ googoo/gopurs | — | — | 0.44x <sub>(Release)</sub><br>0.47x <sub>(--dev)</sub>
-`App` (14 core) — Inc 1-file (structural export) | **0.33 s**<br><sub>0.06 s + 0.21 s + 0.05 s</sub> | **0.30 s**<br><sub>0.06 s + 0.19 s + 0.05 s</sub> | **0.16 s**<br><sub>0.11 s + 0.05 s</sub>
-↳ gopurs/googoo | 2.08x | 1.91x | —
-↳ googoo/gopurs | — | — | 0.48x <sub>(Release)</sub><br>0.52x <sub>(--dev)</sub>
-`AppAll` (106 total) — Cold (fresh `GOCACHE`) | **4.61 s**<br><sub>0.18 s + 1.76 s + 2.69 s</sub> | **3.51 s**<br><sub>0.17 s + 1.29 s + 2.04 s</sub> | **1.94 s**<br><sub>0.27 s + 1.67 s</sub>
-↳ gopurs/googoo | 2.37x | 1.81x | —
-↳ googoo/gopurs | — | — | 0.42x <sub>(Release)</sub><br>0.55x <sub>(--dev)</sub>
-`AppAll` (106 total) — Inc 1-file (literal edit) | **0.64 s**<br><sub>0.10 s + 0.35 s + 0.19 s</sub> | **0.63 s**<br><sub>0.10 s + 0.35 s + 0.19 s</sub> | **0.42 s**<br><sub>0.27 s + 0.15 s</sub>
-↳ gopurs/googoo | 1.53x | 1.50x | —
-↳ googoo/gopurs | — | — | 0.65x <sub>(Release)</sub><br>0.67x <sub>(--dev)</sub>
-`AppAll` (106 total) — Inc 1-file (structural export) | **0.44 s**<br><sub>0.10 s + 0.28 s + 0.06 s</sub> | **0.45 s**<br><sub>0.10 s + 0.28 s + 0.06 s</sub> | **0.34 s**<br><sub>0.27 s + 0.08 s</sub>
-↳ gopurs/googoo | 1.28x | 1.31x | —
-↳ googoo/gopurs | — | — | 0.78x <sub>(Release)</sub><br>0.76x <sub>(--dev)</sub>
-**Total** | <strong>9.35 s</strong> | <strong>7.70 s</strong> | <strong>4.63 s</strong>
-↳ gopurs/googoo | <strong>2.02x</strong> | <strong>1.67x</strong> | —
-↳ μ(gopurs/googoo) | <strong>1.89x</strong> | <strong>1.70x</strong> | —
-↳ Q₂(gopurs/googoo) | <strong>1.96x</strong> | <strong>1.66x</strong> | —
-↳ Q₄(gopurs/googoo) | <strong>2.37x</strong> | <strong>2.12x</strong> | —
-↳ G(gopurs/googoo) | <strong>1.85x</strong> | <strong>1.67x</strong> | —
-↳ googoo/gopurs | — | — | <strong>0.50x</strong> <sub>(Release)</sub><br><strong>0.60x</strong> <sub>(--dev)</sub>
-↳ μ(googoo/gopurs) | — | — | <strong>0.55x</strong> <sub>(Release)</sub><br><strong>0.61x</strong> <sub>(--dev)</sub>
-↳ Q₂(googoo/gopurs) | — | — | <strong>0.51x</strong> <sub>(Release)</sub><br><strong>0.61x</strong> <sub>(--dev)</sub>
-↳ Q₄(googoo/gopurs) | — | — | <strong>0.78x</strong> <sub>(Release)</sub><br><strong>0.76x</strong> <sub>(--dev)</sub>
-↳ G(googoo/gopurs) | — | — | <strong>0.54x</strong> <sub>(Release)</sub><br><strong>0.60x</strong> <sub>(--dev)</sub>
+`App` (14 core) — Cold (fresh `GOCACHE`) | **2.43 s**<br><sub>0.17 s + 0.42 s + 1.84 s</sub> | **1.87 s**<br><sub>0.16 s + 0.27 s + 1.44 s</sub> | **1.63 s**<br><sub>0.12 s + 1.51 s</sub>
+↳ gopurs/googoo | 1.49x | 1.14x | —
+↳ googoo/gopurs | — | — | 0.67x <sub>(Release)</sub><br>0.87x <sub>(--dev)</sub>
+`App` (14 core) — Inc 1-file (literal edit) | **0.37 s**<br><sub>0.07 s + 0.15 s + 0.15 s</sub> | **0.33 s**<br><sub>0.07 s + 0.13 s + 0.14 s</sub> | **0.23 s**<br><sub>0.12 s + 0.11 s</sub>
+↳ gopurs/googoo | 1.64x | 1.46x | —
+↳ googoo/gopurs | — | — | 0.61x <sub>(Release)</sub><br>0.68x <sub>(--dev)</sub>
+`App` (14 core) — Inc 1-file (structural export) | **0.26 s**<br><sub>0.07 s + 0.14 s + 0.05 s</sub> | **0.24 s**<br><sub>0.07 s + 0.12 s + 0.05 s</sub> | **0.16 s**<br><sub>0.12 s + 0.05 s</sub>
+↳ gopurs/googoo | 1.59x | 1.45x | —
+↳ googoo/gopurs | — | — | 0.63x <sub>(Release)</sub><br>0.69x <sub>(--dev)</sub>
+`AppAll` (106 total) — Cold (fresh `GOCACHE`) | **3.84 s**<br><sub>0.18 s + 1.16 s + 2.50 s</sub> | **2.68 s**<br><sub>0.19 s + 0.65 s + 1.84 s</sub> | **2.06 s**<br><sub>0.30 s + 1.76 s</sub>
+↳ gopurs/googoo | 1.87x | 1.30x | —
+↳ googoo/gopurs | — | — | 0.54x <sub>(Release)</sub><br>0.77x <sub>(--dev)</sub>
+`AppAll` (106 total) — Inc 1-file (literal edit) | **0.47 s**<br><sub>0.10 s + 0.19 s + 0.18 s</sub> | **0.45 s**<br><sub>0.11 s + 0.17 s + 0.17 s</sub> | **0.43 s**<br><sub>0.28 s + 0.16 s</sub>
+↳ gopurs/googoo | 1.09x | 1.04x | —
+↳ googoo/gopurs | — | — | 0.92x <sub>(Release)</sub><br>0.96x <sub>(--dev)</sub>
+`AppAll` (106 total) — Inc 1-file (structural export) | **0.35 s**<br><sub>0.11 s + 0.19 s + 0.05 s</sub> | **0.34 s**<br><sub>0.11 s + 0.18 s + 0.05 s</sub> | **0.34 s**<br><sub>0.27 s + 0.07 s</sub>
+↳ gopurs/googoo | 1.00x | 0.98x | —
+↳ googoo/gopurs | — | — | 1.00x <sub>(Release)</sub><br>1.02x <sub>(--dev)</sub>
+**Total** | <strong>7.73 s</strong> | <strong>5.90 s</strong> | <strong>4.86 s</strong>
+↳ gopurs/googoo | <strong>1.59x</strong> | <strong>1.21x</strong> | —
+↳ μ(gopurs/googoo) | <strong>1.44x</strong> | <strong>1.23x</strong> | —
+↳ Q₂(gopurs/googoo) | <strong>1.54x</strong> | <strong>1.22x</strong> | —
+↳ Q₄(gopurs/googoo) | <strong>1.87x</strong> | <strong>1.46x</strong> | —
+↳ G(gopurs/googoo) | <strong>1.41x</strong> | <strong>1.21x</strong> | —
+↳ googoo/gopurs | — | — | <strong>0.63x</strong> <sub>(Release)</sub><br><strong>0.82x</strong> <sub>(--dev)</sub>
+↳ μ(googoo/gopurs) | — | — | <strong>0.73x</strong> <sub>(Release)</sub><br><strong>0.83x</strong> <sub>(--dev)</sub>
+↳ Q₂(googoo/gopurs) | — | — | <strong>0.65x</strong> <sub>(Release)</sub><br><strong>0.82x</strong> <sub>(--dev)</sub>
+↳ Q₄(googoo/gopurs) | — | — | <strong>1.00x</strong> <sub>(Release)</sub><br><strong>1.02x</strong> <sub>(--dev)</sub>
+↳ G(googoo/gopurs) | — | — | <strong>0.71x</strong> <sub>(Release)</sub><br><strong>0.82x</strong> <sub>(--dev)</sub>
 
 #### ... to Rust
 
-Benchmark   | [purust](https://github.com/0x000000000000000000001/purust) (WIP) JS binary<br>(official compiler)<br>(WIP) | [purust](https://github.com/0x000000000000000000001/purust) (WIP) Rust binary<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust) (WIP))<br>(WIP)
+Benchmark   | [purust](https://github.com/0x000000000000000000001/purust) (WIP) JS binary<br>(compiled by `purs`)<br>(WIP) | [purust](https://github.com/0x000000000000000000001/purust) (WIP) Rust binary<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust) (WIP))<br>(WIP)
 ----------- | --------- | ---------------------
 [b8x](https://github.com/0x000000000000000000001/b8x.pub) | 44.31 s | 20.62 s
 ↳ /JS | — | 0.47x

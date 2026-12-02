@@ -282,7 +282,19 @@ def main():
                                logs / 'compiler-build.log', env))
     # --clean changes the compiler artifacts; record them after rebuilding.
     fingerprint = inputs(args.language, args.mode, args.include_library)
-    commands.append(logged(['spago', 'build'], directory, logs / 'spago.log', env))
+    spago_env = env
+    if env.get('PURS_IRIS') == '1':
+        iris_shim = Path(env.get('PURS_IRIS_SHIM') or (ROOT.parent / 'purescript-iris/tools/iris-purs-shim'))
+        if not (iris_shim.is_file() and os.access(iris_shim, os.X_OK)):
+            raise RuntimeError(f'PURS_IRIS=1 requires executable iris shim: {iris_shim}')
+        iris_bin = directory / '.iris-bin'
+        iris_bin.mkdir(exist_ok=True)
+        iris_purs = iris_bin / 'purs'
+        iris_purs.unlink(missing_ok=True)
+        iris_purs.symlink_to(iris_shim.resolve())
+        spago_env = dict(env, PATH=str(iris_bin) + os.pathsep + env['PATH'])
+        print(f'[altbak/{args.language}] Frontend: iris ({iris_shim})', flush=True)
+    commands.append(logged(['spago', 'build'], directory, logs / 'spago.log', spago_env))
     if args.language == 'go':
         backend = ROOT.parent / 'gopurs/gopurs/bin/gopurs'
         project = directory / 'output'
