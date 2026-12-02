@@ -2824,6 +2824,12 @@ Scenario (`fe + be + go build`) | `iris` + [gopurs](https://github.com/0x0000000
 ↳ /googoo | 3.99x | 3.57x | —
 `AppAll` (106 total) — Inc 1-file (structural export) | **2.70 s**<br><sub>0.11 s + 2.49 s + 0.08 s</sub> | **2.14 s**<br><sub>0.11 s + 1.95 s + 0.08 s</sub> | **0.36 s**<br><sub>0.29 s + 0.08 s</sub>
 ↳ /googoo | 7.44x | 5.88x | —
+**Total** | <strong>18.92 s</strong> | <strong>15.15 s</strong> | <strong>5.34 s</strong>
+↳ /googoo | <strong>3.54x</strong> | <strong>2.83x</strong> | —
+↳ μ/googoo | <strong>5.30x</strong> | <strong>4.59x</strong> | —
+↳ Q₂/googoo | <strong>4.89x</strong> | <strong>4.60x</strong> | —
+↳ Q₄/googoo | <strong>9.12x</strong> | <strong>8.33x</strong> | —
+↳ G/googoo | <strong>4.75x</strong> | <strong>4.02x</strong> | —
 
 #### ... to Rust
 
