@@ -1,10 +1,10 @@
 {
   "date": "2026-12-02",
   "schema": 5,
-  "campaign_revision": "cold-comptime-refresh-20261202-v2",
-  "raw_state_sha256": "e0b6f9e13daee94fcbe4ae24cdf037684e79602c310c2acc93bb17ae531d86d0",
-  "started_at": "2026-12-02T11:37:34.124Z",
-  "finished_at": "2026-12-02T12:25:07.304Z",
+  "campaign_revision": "cold-comptime-refresh-20261202-v3-chantier13",
+  "raw_state_sha256": "4917c6f28834d7aed7d7a12c9825661a51d26e35538576eb88d67c041e74d58c",
+  "started_at": "2026-12-02T15:28:21.095Z",
+  "finished_at": "2026-12-02T16:06:37.536Z",
   "machine": {
     "cpu": "Apple M4 Pro",
     "logical_cpus": 14,
@@ -14,22 +14,22 @@
   },
   "repos": {
     "gopurs": {
-      "rev": "23eb1d21ca5c96333f0622721812910a8a555679",
+      "rev": "db476d1ad50ed71e22a7789b1af3015a5a06b403",
       "dirty": true
     },
     "pbo": {
       "rev": "b3401e499b8651c065b334f04bfaaf3e32e3ecbc",
-      "dirty": false
+      "dirty": true
     }
   },
   "compilers": {
     "bin/gopurs": "b97918ee1f0dbf318f76b33ed0ce306f0db1bb53549feaa7329556a88219814c",
-    "bin/gopurs.js": "765c8146a1f67b9d6da15606e74056813aca9c96643efe9e448d8253fec6cdc5",
-    "bin/gopurs-native": "5a196c66a1fd133c784ff12605bd51ebb4f38dc904ed7503e60e720f3fa8d088",
-    "tools/ffi_gen.wasm": "7fad72cfbc596699b4aba2b0c75c8e9b877d7d07fe50005d916161304312544b",
+    "bin/gopurs.js": "36f499b4a072862aa5f6625b11fa58a79e0756c8a56360b059b30f36eecdad0e",
+    "bin/gopurs-native": "bc5a0e19b8e83f183cc7eafeb9069da8bc4ff7338c5305a0fa76f94c322565bc",
+    "tools/ffi_gen.wasm": "645f107f0a74c737fc7d8d883b7065e3cb3dec7a433300e18a4d7d9ba346b4af",
     "tools/ffi-runner.mjs": "72f0d039e9d414e73c4394a34a53f4ffb651155cd1abba9c78d8a8a08cb4e1e1",
-    "tools/build-cache/store.go": "e8f5d902e61a6e4f0acc7b3dd3c5c881c959c94dbf4ac8f30296208dcd62bcd6",
-    "tools/build-cache/session.go": "884a5d5f04b011fafaf2a53d53d59eff6d7e592c08438e54cf2d98ef84d30c86"
+    "tools/build-cache/store.go": "05d3ee52c3538b5e6b77b9a1cd99126c60f4c7e389045a3727a5b7942104994f",
+    "tools/build-cache/session.go": "1a899e8f428605282990c3150464b6394d15454ddad3c545a068c28376fe94d6"
   },
   "archive": "/Users/0x1/Documents/htdocs/.gopurs-evidence/compilation-readme-20261025",
   "ffi_overlays": [
@@ -164,58 +164,58 @@
   "totals": {
     "gopurs_libraries": {
       "count": 50,
-      "js_ms": 181841,
-      "go_ms": 60110,
-      "dev_ms": 43970,
-      "rust_estimated_exact_ms": 47946.298042911156,
+      "js_ms": 164720,
+      "go_ms": 46251,
+      "dev_ms": 30570,
+      "rust_estimated_exact_ms": 36891.84501913218,
       "go_vs_js": {
-        "total_ratio": 0.33056351427895797,
-        "mean": 0.3305542689252612,
-        "median": 0.33167200597062774,
-        "max": 0.4033018867924528,
-        "gmean": 0.328075718281684
+        "total_ratio": 0.2807855755220981,
+        "mean": 0.2607519040868753,
+        "median": 0.25085349187858985,
+        "max": 0.4435161009573542,
+        "gmean": 0.25707391595636814
       },
       "dev_vs_js": {
-        "total_ratio": 0.24180465351598374,
-        "mean": 0.2761370739339434,
-        "median": 0.27996802769700857,
-        "max": 0.41745283018867924,
-        "gmean": 0.2701829270954471
+        "total_ratio": 0.1855876639145216,
+        "mean": 0.20179098442900625,
+        "median": 0.2104631945404502,
+        "max": 0.24754500818330605,
+        "gmean": 0.199659609272049
       },
       "rust_vs_js": {
-        "total_ratio": 0.26367154845668006,
-        "mean": 0.26029361070996915,
-        "median": 0.262836401890884,
-        "max": 0.3153295205516062,
-        "gmean": 0.25814175544360574
+        "total_ratio": 0.22396700473003997,
+        "mean": 0.20573193754633126,
+        "median": 0.20615107352199158,
+        "max": 0.3266953295880239,
+        "gmean": 0.20227498789398743
       }
     },
-    "all": {
+    "all_51": {
       "count": 51,
-      "js_ms": 391201,
-      "go_ms": 119213,
-      "dev_ms": 67609,
-      "rust_estimated_exact_ms": 88026.92316020389,
+      "js_ms": 364145,
+      "go_ms": 103107,
+      "dev_ms": 51992,
+      "rust_estimated_exact_ms": 75448.66991243362,
       "go_vs_js": {
-        "total_ratio": 0.3047359285891396,
-        "mean": 0.3296081697263775,
-        "median": 0.32981783317353786,
-        "max": 0.4033018867924528,
-        "gmean": 0.3271105222172995
+        "total_ratio": 0.2831481964602013,
+        "mean": 0.261229311095503,
+        "median": 0.2517964932451854,
+        "max": 0.4435161009573542,
+        "gmean": 0.2575960290325931
       },
       "dev_vs_js": {
-        "total_ratio": 0.17282420034713614,
-        "mean": 0.2729365582822457,
-        "median": 0.2797330097087379,
-        "max": 0.41745283018867924,
-        "gmean": 0.2655999868826341
+        "total_ratio": 0.14277828886844526,
+        "mean": 0.1999405500114524,
+        "median": 0.2103585657370518,
+        "max": 0.24754500818330605,
+        "gmean": 0.19724753897541183
       },
       "rust_vs_js": {
-        "total_ratio": 0.22501712204264276,
-        "mean": 0.25894360984637127,
-        "median": 0.26030951747061337,
-        "max": 0.3153295205516062,
-        "gmean": 0.2566331875690776
+        "total_ratio": 0.20719402961027508,
+        "mean": 0.20548895792581687,
+        "median": 0.20481498099469603,
+        "max": 0.3266953295880239,
+        "gmean": 0.20209588364099063
       }
     }
   },
@@ -38448,6 +38448,2282 @@
             0.363,
             0.357,
             0.365
+          ]
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "name": "b8x",
+      "invocation": [],
+      "js_ms": 199425,
+      "go_ms": 56856,
+      "dev_ms": 21422,
+      "rust_estimated_exact_ms": 38556.82489330145,
+      "rust_estimated_ms": 38557,
+      "historical_rust_ms": 22404,
+      "historical_go_ms": 33037,
+      "historical_rust_go_ratio": 0.6781487423192178,
+      "js_samples_ms": [
+        200371,
+        198359,
+        199425
+      ],
+      "go_samples_ms": [
+        58669,
+        56478,
+        56856
+      ],
+      "dev_samples_ms": [
+        21422,
+        21498,
+        21422
+      ],
+      "release_files": 357,
+      "release_hash": "49df00646ffd30690dc6e0255bad58ee9cd1e4aaa53b2498003a0c8396992cff",
+      "dev_files": 377,
+      "dev_hash": "c73450d85115754a0d30d690de011c890d57bfb8789f40203dd7c2387cc4202f"
+    },
+    {
+      "name": "gopurs-aff",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 3634,
+      "go_ms": 1128,
+      "dev_ms": 842,
+      "rust_estimated_exact_ms": 893.9810246679317,
+      "rust_estimated_ms": 894,
+      "historical_rust_ms": 1253,
+      "historical_go_ms": 1581,
+      "historical_rust_go_ratio": 0.7925363693864642,
+      "js_samples_ms": [
+        3634,
+        3647,
+        3620
+      ],
+      "go_samples_ms": [
+        1115,
+        1155,
+        1128
+      ],
+      "dev_samples_ms": [
+        860,
+        842,
+        840
+      ],
+      "release_files": 60,
+      "release_hash": "4dc2ec49bcfe0edb19067a671da80e0f976dc9a6125b0c7016808ad044d0ea8a",
+      "dev_files": 58,
+      "dev_hash": "5a7cd6eeaf85096f8c5b078e804ec3ebfbcac7f5e6e9cf1c31cbd3c2c80ebcbc"
+    },
+    {
+      "name": "gopurs-argonaut-core",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 3479,
+      "go_ms": 876,
+      "dev_ms": 689,
+      "rust_estimated_exact_ms": 709.0821818181818,
+      "rust_estimated_ms": 709,
+      "historical_rust_ms": 1113,
+      "historical_go_ms": 1375,
+      "historical_rust_go_ratio": 0.8094545454545454,
+      "js_samples_ms": [
+        3550,
+        3479,
+        3474
+      ],
+      "go_samples_ms": [
+        876,
+        873,
+        888
+      ],
+      "dev_samples_ms": [
+        688,
+        695,
+        689
+      ],
+      "release_files": 72,
+      "release_hash": "57bbbd785815f4ed67f5e89b217282ae95c0b47bfacf9978807d9e762376697b",
+      "dev_files": 78,
+      "dev_hash": "f5ccdbfeabbed30d55f24d6b5b7535bf61f7fe77fb1666bff57d429b97ae1930"
+    },
+    {
+      "name": "gopurs-arrays",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 8432,
+      "go_ms": 3000,
+      "dev_ms": 1294,
+      "rust_estimated_exact_ms": 2366.3793103448274,
+      "rust_estimated_ms": 2366,
+      "historical_rust_ms": 1281,
+      "historical_go_ms": 1624,
+      "historical_rust_go_ratio": 0.7887931034482759,
+      "js_samples_ms": [
+        8432,
+        8417,
+        8661
+      ],
+      "go_samples_ms": [
+        3019,
+        3000,
+        2986
+      ],
+      "dev_samples_ms": [
+        1311,
+        1275,
+        1294
+      ],
+      "release_files": 70,
+      "release_hash": "3dc86b8b811c637c010fabddbc5561e957030381c4af58e889a1e6a5ef3e2971",
+      "dev_files": 68,
+      "dev_hash": "848a2d17abb15c3165a3f8ea55f3536515b2562dc30769ec9875723d23b96c67"
+    },
+    {
+      "name": "gopurs-assert",
+      "invocation": [],
+      "js_ms": 2256,
+      "go_ms": 493,
+      "dev_ms": 375,
+      "rust_estimated_exact_ms": 348.38666666666666,
+      "rust_estimated_ms": 348,
+      "historical_rust_ms": 106,
+      "historical_go_ms": 150,
+      "historical_rust_go_ratio": 0.7066666666666667,
+      "js_samples_ms": [
+        2231,
+        2256,
+        2290
+      ],
+      "go_samples_ms": [
+        493,
+        494,
+        485
+      ],
+      "dev_samples_ms": [
+        373,
+        375,
+        387
+      ],
+      "release_files": 74,
+      "release_hash": "6e854acc45c6a7ff9a0433caee60c301fa8a7464db85f1220176c9534d4f15d0",
+      "dev_files": 64,
+      "dev_hash": "d3f1cd76899363d171890004b31d48c1fd9637debd71a04c645a31c4af41778b"
+    },
+    {
+      "name": "gopurs-avar",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 1835,
+      "go_ms": 489,
+      "dev_ms": 398,
+      "rust_estimated_exact_ms": 397.7105643994211,
+      "rust_estimated_ms": 398,
+      "historical_rust_ms": 1124,
+      "historical_go_ms": 1382,
+      "historical_rust_go_ratio": 0.8133140376266281,
+      "js_samples_ms": [
+        1835,
+        1835,
+        1768
+      ],
+      "go_samples_ms": [
+        475,
+        489,
+        489
+      ],
+      "dev_samples_ms": [
+        398,
+        399,
+        392
+      ],
+      "release_files": 30,
+      "release_hash": "5d39d00c16090b740d0411b69bf1860bd5daf99f7a2c21ba0d8aaab685294b9d",
+      "dev_files": 30,
+      "dev_hash": "124d9a48da575c6d7002930e355ee6e554128d5939dbb98808028abce5367d72"
+    },
+    {
+      "name": "gopurs-catenable-lists",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 2635,
+      "go_ms": 690,
+      "dev_ms": 522,
+      "rust_estimated_exact_ms": 532.4780487804878,
+      "rust_estimated_ms": 532,
+      "historical_rust_ms": 791,
+      "historical_go_ms": 1025,
+      "historical_rust_go_ratio": 0.7717073170731708,
+      "js_samples_ms": [
+        2610,
+        2635,
+        2636
+      ],
+      "go_samples_ms": [
+        684,
+        693,
+        690
+      ],
+      "dev_samples_ms": [
+        520,
+        533,
+        522
+      ],
+      "release_files": 56,
+      "release_hash": "87a82efe5c9405a70aabeb5e8f4dd7e83359deac7504e86baab7fda573687dc7",
+      "dev_files": 56,
+      "dev_hash": "f372334370e0e34d39601413c5b42546502ef5748634a8b2a0ffa004fc2e8e6e"
+    },
+    {
+      "name": "gopurs-console",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 1239,
+      "go_ms": 277,
+      "dev_ms": 258,
+      "rust_estimated_exact_ms": 217.05516265912306,
+      "rust_estimated_ms": 217,
+      "historical_rust_ms": 554,
+      "historical_go_ms": 707,
+      "historical_rust_go_ratio": 0.7835926449787836,
+      "js_samples_ms": [
+        1246,
+        1217,
+        1239
+      ],
+      "go_samples_ms": [
+        272,
+        277,
+        286
+      ],
+      "dev_samples_ms": [
+        258,
+        258,
+        254
+      ],
+      "release_files": 30,
+      "release_hash": "082d8e0b6d7d618eeb59abc2240274e476d4e36ef588303d6cf3ba8766e4d02a",
+      "dev_files": 30,
+      "dev_hash": "57e1b661a9eff4044f079ad647eb70b7311c25a57095896d3023c29199d49663"
+    },
+    {
+      "name": "gopurs-datetime",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 4774,
+      "go_ms": 1564,
+      "dev_ms": 1035,
+      "rust_estimated_exact_ms": 1216.4444444444443,
+      "rust_estimated_ms": 1216,
+      "historical_rust_ms": 1127,
+      "historical_go_ms": 1449,
+      "historical_rust_go_ratio": 0.7777777777777778,
+      "js_samples_ms": [
+        4713,
+        4774,
+        4834
+      ],
+      "go_samples_ms": [
+        1535,
+        1564,
+        1564
+      ],
+      "dev_samples_ms": [
+        1035,
+        1045,
+        1029
+      ],
+      "release_files": 72,
+      "release_hash": "ddb1bc760564be152b168665d5082b1ac7b0635c48496e366f3b7434cc0dffbe",
+      "dev_files": 68,
+      "dev_hash": "dde443496fde1b88bf716e5f6b8c7ab10dd9cc4a463e2571036608819460f103"
+    },
+    {
+      "name": "gopurs-effect",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 1407,
+      "go_ms": 268,
+      "dev_ms": 255,
+      "rust_estimated_exact_ms": 191.67088607594937,
+      "rust_estimated_ms": 192,
+      "historical_rust_ms": 113,
+      "historical_go_ms": 158,
+      "historical_rust_go_ratio": 0.7151898734177216,
+      "js_samples_ms": [
+        1636,
+        1407,
+        1317
+      ],
+      "go_samples_ms": [
+        272,
+        262,
+        268
+      ],
+      "dev_samples_ms": [
+        255,
+        258,
+        252
+      ],
+      "release_files": 26,
+      "release_hash": "b2bdbe6981f2774577fb2885eabd8c580817bd9db606327ced45d95ad9e9ecb2",
+      "dev_files": 26,
+      "dev_hash": "c6a53a6dab0e29ec159e2bb14bb703bdc0f20cfd6defae5fd5124753044c6486"
+    },
+    {
+      "name": "gopurs-enums",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 3504,
+      "go_ms": 1001,
+      "dev_ms": 582,
+      "rust_estimated_exact_ms": 794.7201735357918,
+      "rust_estimated_ms": 795,
+      "historical_rust_ms": 732,
+      "historical_go_ms": 922,
+      "historical_rust_go_ratio": 0.7939262472885033,
+      "js_samples_ms": [
+        3401,
+        3526,
+        3504
+      ],
+      "go_samples_ms": [
+        1018,
+        996,
+        1001
+      ],
+      "dev_samples_ms": [
+        602,
+        582,
+        574
+      ],
+      "release_files": 58,
+      "release_hash": "453f9ba9736067173765b89b34fd2cdadc8d29c56b7c79813cb4c46a50650fec",
+      "dev_files": 54,
+      "dev_hash": "d94d2e5fef039d9c3a254627a17e34aa6dd9ce13be13a9bbb472f5a8b30d0e92"
+    },
+    {
+      "name": "gopurs-exceptions",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 1522,
+      "go_ms": 305,
+      "dev_ms": 295,
+      "rust_estimated_exact_ms": 218.94190871369295,
+      "rust_estimated_ms": 219,
+      "historical_rust_ms": 173,
+      "historical_go_ms": 241,
+      "historical_rust_go_ratio": 0.7178423236514523,
+      "js_samples_ms": [
+        1522,
+        1464,
+        1585
+      ],
+      "go_samples_ms": [
+        300,
+        305,
+        316
+      ],
+      "dev_samples_ms": [
+        301,
+        293,
+        295
+      ],
+      "release_files": 26,
+      "release_hash": "54671ddd3361866202a546da25024a23e03e88418ade0bc7db3ef0a85901ad3b",
+      "dev_files": 26,
+      "dev_hash": "d52a5c324174b27fe9a150587616d7b7c6292c92400215dbc2a1a976bc16bbff"
+    },
+    {
+      "name": "gopurs-foldable-traversable",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 3471,
+      "go_ms": 1102,
+      "dev_ms": 736,
+      "rust_estimated_exact_ms": 877.0504587155963,
+      "rust_estimated_ms": 877,
+      "historical_rust_ms": 694,
+      "historical_go_ms": 872,
+      "historical_rust_go_ratio": 0.7958715596330275,
+      "js_samples_ms": [
+        3471,
+        3697,
+        3457
+      ],
+      "go_samples_ms": [
+        1112,
+        1102,
+        1089
+      ],
+      "dev_samples_ms": [
+        737,
+        733,
+        736
+      ],
+      "release_files": 44,
+      "release_hash": "b92b431b123b8383528ecbea0bc66b9e89e6cc59a5e4250b0aaf81246680c05c",
+      "dev_files": 46,
+      "dev_hash": "225b9d6e84da2591cd129677362a30cfea371fbdb94e7282529172569cffe8d7"
+    },
+    {
+      "name": "gopurs-foreign",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 2447,
+      "go_ms": 598,
+      "dev_ms": 535,
+      "rust_estimated_exact_ms": 489.64797238999137,
+      "rust_estimated_ms": 490,
+      "historical_rust_ms": 949,
+      "historical_go_ms": 1159,
+      "historical_rust_go_ratio": 0.818809318377912,
+      "js_samples_ms": [
+        2464,
+        2439,
+        2447
+      ],
+      "go_samples_ms": [
+        601,
+        598,
+        598
+      ],
+      "dev_samples_ms": [
+        535,
+        533,
+        537
+      ],
+      "release_files": 50,
+      "release_hash": "f7ae8ba1be082d79fb5924f51c2bf4a5e8fd5aa38d8990f981cff6c2132d321b",
+      "dev_files": 54,
+      "dev_hash": "e09f031658983297730a85a9b6299bfe93abb7bd1378898971fe34eba414924a"
+    },
+    {
+      "name": "gopurs-foreign-object",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 5622,
+      "go_ms": 1863,
+      "dev_ms": 1019,
+      "rust_estimated_exact_ms": 1536.2237903225807,
+      "rust_estimated_ms": 1536,
+      "historical_rust_ms": 1227,
+      "historical_go_ms": 1488,
+      "historical_rust_go_ratio": 0.8245967741935484,
+      "js_samples_ms": [
+        5622,
+        5749,
+        5592
+      ],
+      "go_samples_ms": [
+        1863,
+        1858,
+        1865
+      ],
+      "dev_samples_ms": [
+        1020,
+        1016,
+        1019
+      ],
+      "release_files": 72,
+      "release_hash": "7d34f56e55c5095b3eecbeb0aa74a0adc47fa02591086441e483e9175d818f18",
+      "dev_files": 82,
+      "dev_hash": "977ec0973796e4d401af7ed5d4c197f93d463308cbc2b8a60d0190f15274c1e3"
+    },
+    {
+      "name": "gopurs-free",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 1732,
+      "go_ms": 410,
+      "dev_ms": 377,
+      "rust_estimated_exact_ms": 328.79227053140096,
+      "rust_estimated_ms": 329,
+      "historical_rust_ms": 830,
+      "historical_go_ms": 1035,
+      "historical_rust_go_ratio": 0.8019323671497585,
+      "js_samples_ms": [
+        1705,
+        1760,
+        1732
+      ],
+      "go_samples_ms": [
+        422,
+        410,
+        409
+      ],
+      "dev_samples_ms": [
+        377,
+        385,
+        374
+      ],
+      "release_files": 38,
+      "release_hash": "07db248f8dfef5f9299e61c3d142838d4834f1acbac1faa0446ac4f4a7a675f6",
+      "dev_files": 38,
+      "dev_hash": "88d9213c98fccee9e4370d4db9253a4dfe4126393d1930b5e2b99c0cd5ee06d7"
+    },
+    {
+      "name": "gopurs-functions",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 1255,
+      "go_ms": 299,
+      "dev_ms": 264,
+      "rust_estimated_exact_ms": 202.60109289617486,
+      "rust_estimated_ms": 203,
+      "historical_rust_ms": 124,
+      "historical_go_ms": 183,
+      "historical_rust_go_ratio": 0.6775956284153005,
+      "js_samples_ms": [
+        1255,
+        1292,
+        1254
+      ],
+      "go_samples_ms": [
+        299,
+        301,
+        295
+      ],
+      "dev_samples_ms": [
+        265,
+        264,
+        257
+      ],
+      "release_files": 32,
+      "release_hash": "406d67d5522a56c3c362e1dc33a890c1da9fe74b938432e5e40018b5e5766eb0",
+      "dev_files": 32,
+      "dev_hash": "a4624be2f24ce159b19a16d1861e09506c538919910cd4b8adc4262be36e7d99"
+    },
+    {
+      "name": "gopurs-integers",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 2233,
+      "go_ms": 718,
+      "dev_ms": 463,
+      "rust_estimated_exact_ms": 560.0923450789793,
+      "rust_estimated_ms": 560,
+      "historical_rust_ms": 642,
+      "historical_go_ms": 823,
+      "historical_rust_go_ratio": 0.7800729040097205,
+      "js_samples_ms": [
+        2035,
+        2233,
+        2317
+      ],
+      "go_samples_ms": [
+        622,
+        942,
+        718
+      ],
+      "dev_samples_ms": [
+        459,
+        463,
+        480
+      ],
+      "release_files": 40,
+      "release_hash": "3872e013f3cd32b7ad8b2de7cdb2ffdc7bd7117f0912275ae85c755a284b5686",
+      "dev_files": 40,
+      "dev_hash": "397546a45416891e84fbedf3e0c06fdf8076ed95b9470a8849887ed55f4e0ec6"
+    },
+    {
+      "name": "gopurs-js-bigints",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 1486,
+      "go_ms": 326,
+      "dev_ms": 306,
+      "rust_estimated_exact_ms": 240.73846153846154,
+      "rust_estimated_ms": 241,
+      "historical_rust_ms": 144,
+      "historical_go_ms": 195,
+      "historical_rust_go_ratio": 0.7384615384615385,
+      "js_samples_ms": [
+        2873,
+        1486,
+        1379
+      ],
+      "go_samples_ms": [
+        320,
+        327,
+        326
+      ],
+      "dev_samples_ms": [
+        306,
+        300,
+        311
+      ],
+      "release_files": 30,
+      "release_hash": "900fc38b56c9f69aa5aa2628a5447e5f37bf0d334a8bdba3e8088a52d8d57ce5",
+      "dev_files": 30,
+      "dev_hash": "a4e88fa0014f77775fd63ccd9685e7bc943416931ca109961279b617d08dd8f4"
+    },
+    {
+      "name": "gopurs-js-date",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 2666,
+      "go_ms": 699,
+      "dev_ms": 611,
+      "rust_estimated_exact_ms": 562.0924137931034,
+      "rust_estimated_ms": 562,
+      "historical_rust_ms": 1166,
+      "historical_go_ms": 1450,
+      "historical_rust_go_ratio": 0.8041379310344827,
+      "js_samples_ms": [
+        2666,
+        2705,
+        2639
+      ],
+      "go_samples_ms": [
+        697,
+        713,
+        699
+      ],
+      "dev_samples_ms": [
+        615,
+        609,
+        611
+      ],
+      "release_files": 60,
+      "release_hash": "4540efacabdaa23f6abd8accf062d67df121b01702af5cf17c455f986d28be88",
+      "dev_files": 60,
+      "dev_hash": "fc3cb09d15c27e122aa9fd5a662a4b4a55e8539e508617cf068e21bfb851002b"
+    },
+    {
+      "name": "gopurs-js-promise",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 1905,
+      "go_ms": 519,
+      "dev_ms": 420,
+      "rust_estimated_exact_ms": 408.880073800738,
+      "rust_estimated_ms": 409,
+      "historical_rust_ms": 427,
+      "historical_go_ms": 542,
+      "historical_rust_go_ratio": 0.7878228782287823,
+      "js_samples_ms": [
+        2021,
+        1897,
+        1905
+      ],
+      "go_samples_ms": [
+        519,
+        511,
+        523
+      ],
+      "dev_samples_ms": [
+        424,
+        420,
+        420
+      ],
+      "release_files": 32,
+      "release_hash": "cf44bc30a0cc04db84fc463d13bfc1a084f6298023413f799c9130162df5324d",
+      "dev_files": 32,
+      "dev_hash": "563eda4404c9e1cbcddfc4ee294baf28019ee084ce24bed72966f5f1db1b875c"
+    },
+    {
+      "name": "gopurs-js-promise-aff",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 2928,
+      "go_ms": 748,
+      "dev_ms": 629,
+      "rust_estimated_exact_ms": 599.69826435247,
+      "rust_estimated_ms": 600,
+      "historical_rust_ms": 1201,
+      "historical_go_ms": 1498,
+      "historical_rust_go_ratio": 0.80173564753004,
+      "js_samples_ms": [
+        2927,
+        2947,
+        2928
+      ],
+      "go_samples_ms": [
+        764,
+        742,
+        748
+      ],
+      "dev_samples_ms": [
+        629,
+        636,
+        610
+      ],
+      "release_files": 62,
+      "release_hash": "228cdc48ba8475d68b845ebd6634756d109efc1e70b11c1fd3ab331f46eea1d2",
+      "dev_files": 60,
+      "dev_hash": "d031a6411522ab060ffb11340d63ab600147e4a898ffc98e3cdb99f5219963a4"
+    },
+    {
+      "name": "gopurs-js-uri",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 1362,
+      "go_ms": 318,
+      "dev_ms": 308,
+      "rust_estimated_exact_ms": 249.4732394366197,
+      "rust_estimated_ms": 249,
+      "historical_rust_ms": 557,
+      "historical_go_ms": 710,
+      "historical_rust_go_ratio": 0.7845070422535211,
+      "js_samples_ms": [
+        1362,
+        1400,
+        1326
+      ],
+      "go_samples_ms": [
+        327,
+        315,
+        318
+      ],
+      "dev_samples_ms": [
+        300,
+        309,
+        308
+      ],
+      "release_files": 30,
+      "release_hash": "432773ef36e2f86574369d8a73f8e3efc31eeaf03e16cf3b915f09667511a938",
+      "dev_files": 30,
+      "dev_hash": "6882b7877a752842bcb6b4459265b4183fa76d0a630da891214e077b2db6f293"
+    },
+    {
+      "name": "gopurs-lazy",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 1671,
+      "go_ms": 385,
+      "dev_ms": 368,
+      "rust_estimated_exact_ms": 304.0248565965583,
+      "rust_estimated_ms": 304,
+      "historical_rust_ms": 413,
+      "historical_go_ms": 523,
+      "historical_rust_go_ratio": 0.7896749521988528,
+      "js_samples_ms": [
+        1688,
+        1655,
+        1671
+      ],
+      "go_samples_ms": [
+        385,
+        390,
+        384
+      ],
+      "dev_samples_ms": [
+        368,
+        359,
+        376
+      ],
+      "release_files": 30,
+      "release_hash": "6942a4cc9d29a7967b8c486fcc766bcf9798cc653ec1a793ae351487e871b091",
+      "dev_files": 30,
+      "dev_hash": "76da76d8ab35e691399f5c51096aa894368d195e836ea28338b20d10ec1ab63f"
+    },
+    {
+      "name": "gopurs-node-buffer",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 2758,
+      "go_ms": 678,
+      "dev_ms": 591,
+      "rust_estimated_exact_ms": 553.2348668280872,
+      "rust_estimated_ms": 553,
+      "historical_rust_ms": 1011,
+      "historical_go_ms": 1239,
+      "historical_rust_go_ratio": 0.8159806295399515,
+      "js_samples_ms": [
+        2837,
+        2758,
+        2627
+      ],
+      "go_samples_ms": [
+        656,
+        678,
+        681
+      ],
+      "dev_samples_ms": [
+        579,
+        620,
+        591
+      ],
+      "release_files": 52,
+      "release_hash": "54b449d5dd8581b9c09012f47f2d07767dd193e9c2749949a0e94fda21b797a2",
+      "dev_files": 58,
+      "dev_hash": "89f8d474f0ce3b9c751128e10ec952926ff9f600d704605a370a74db3a4b6cb2"
+    },
+    {
+      "name": "gopurs-node-event-emitter",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 5533,
+      "go_ms": 1380,
+      "dev_ms": 1001,
+      "rust_estimated_exact_ms": 1174.7856315179606,
+      "rust_estimated_ms": 1175,
+      "historical_rust_ms": 2204,
+      "historical_go_ms": 2589,
+      "historical_rust_go_ratio": 0.8512939358825802,
+      "js_samples_ms": [
+        5533,
+        5577,
+        5494
+      ],
+      "go_samples_ms": [
+        1380,
+        1378,
+        1408
+      ],
+      "dev_samples_ms": [
+        986,
+        1019,
+        1001
+      ],
+      "release_files": 86,
+      "release_hash": "6eb1085880f92a22015349635cd16774d058b0fd204dde93b3e30ac8aded0a5b",
+      "dev_files": 92,
+      "dev_hash": "33d3d4dab08ddb32251c402b5ef64ba49eb7e88bdac882ada6320e1030f67cdc"
+    },
+    {
+      "name": "gopurs-node-fs",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 3610,
+      "go_ms": 1015,
+      "dev_ms": 783,
+      "rust_estimated_exact_ms": 824.4309647602541,
+      "rust_estimated_ms": 824,
+      "historical_rust_ms": 1406,
+      "historical_go_ms": 1731,
+      "historical_rust_go_ratio": 0.8122472559214327,
+      "js_samples_ms": [
+        3681,
+        3592,
+        3610
+      ],
+      "go_samples_ms": [
+        1020,
+        1005,
+        1015
+      ],
+      "dev_samples_ms": [
+        804,
+        783,
+        783
+      ],
+      "release_files": 76,
+      "release_hash": "23c261c733db4168e9d983e763dc1212037964c0cecc9894e1b937cfed718237",
+      "dev_files": 72,
+      "dev_hash": "6126eb492816df45cde5bd2ada9c88aafca266fb04365a58d13e2cbc638ecf6b"
+    },
+    {
+      "name": "gopurs-node-http",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 3220,
+      "go_ms": 839,
+      "dev_ms": 737,
+      "rust_estimated_exact_ms": 692.8393665158371,
+      "rust_estimated_ms": 693,
+      "historical_rust_ms": 1460,
+      "historical_go_ms": 1768,
+      "historical_rust_go_ratio": 0.8257918552036199,
+      "js_samples_ms": [
+        3220,
+        3235,
+        3101
+      ],
+      "go_samples_ms": [
+        845,
+        820,
+        839
+      ],
+      "dev_samples_ms": [
+        737,
+        738,
+        731
+      ],
+      "release_files": 68,
+      "release_hash": "e41791f7cb9ae41e89e087954cef064e2147ad9a965c0e713ffd1d4406c3d726",
+      "dev_files": 66,
+      "dev_hash": "f2b96040acea74a2a1af9efbdaa5a37bb33ddc79d0109fd74b2cb8f5e81f8ac5"
+    },
+    {
+      "name": "gopurs-node-net",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 2426,
+      "go_ms": 625,
+      "dev_ms": 563,
+      "rust_estimated_exact_ms": 506.678281068525,
+      "rust_estimated_ms": 507,
+      "historical_rust_ms": 1396,
+      "historical_go_ms": 1722,
+      "historical_rust_go_ratio": 0.81068524970964,
+      "js_samples_ms": [
+        2423,
+        2426,
+        2468
+      ],
+      "go_samples_ms": [
+        621,
+        642,
+        625
+      ],
+      "dev_samples_ms": [
+        562,
+        563,
+        573
+      ],
+      "release_files": 56,
+      "release_hash": "2f57f799615c295a73c6946fe2ebd59b771e882b5ef922f4b9bd1d19e8caf60a",
+      "dev_files": 58,
+      "dev_hash": "48badc526235b46c5d4d3d79473beb9f4b3e2ff72da87c35dcf1c3a81ed33554"
+    },
+    {
+      "name": "gopurs-node-path",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 1311,
+      "go_ms": 280,
+      "dev_ms": 257,
+      "rust_estimated_exact_ms": 196.52173913043478,
+      "rust_estimated_ms": 197,
+      "historical_rust_ms": 113,
+      "historical_go_ms": 161,
+      "historical_rust_go_ratio": 0.7018633540372671,
+      "js_samples_ms": [
+        1247,
+        1572,
+        1311
+      ],
+      "go_samples_ms": [
+        282,
+        277,
+        280
+      ],
+      "dev_samples_ms": [
+        248,
+        257,
+        266
+      ],
+      "release_files": 26,
+      "release_hash": "95a7c5406a2094eaf26ab5f525d749ab7f817644a63fbefc61117e722fc9c69d",
+      "dev_files": 26,
+      "dev_hash": "df7e5a56fb424dc3de60fca63e81220fe0db332d3617cd4012f473ce64e8e69c"
+    },
+    {
+      "name": "gopurs-node-process",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 2444,
+      "go_ms": 639,
+      "dev_ms": 605,
+      "rust_estimated_exact_ms": 515.3850818677987,
+      "rust_estimated_ms": 515,
+      "historical_rust_ms": 1330,
+      "historical_go_ms": 1649,
+      "historical_rust_go_ratio": 0.8065494238932687,
+      "js_samples_ms": [
+        2420,
+        2480,
+        2444
+      ],
+      "go_samples_ms": [
+        639,
+        644,
+        630
+      ],
+      "dev_samples_ms": [
+        607,
+        594,
+        605
+      ],
+      "release_files": 56,
+      "release_hash": "3b8cbc90a5378452f59b38bd42740eb2cf98c6a68316e9c6ffbdd3fbf3d77b7b",
+      "dev_files": 58,
+      "dev_hash": "4e638adaa11f831539cde6aa46985d6ce2e05bf94be358690c759c5d5edf48ee"
+    },
+    {
+      "name": "gopurs-node-streams",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 2405,
+      "go_ms": 632,
+      "dev_ms": 556,
+      "rust_estimated_exact_ms": 545.0545977011494,
+      "rust_estimated_ms": 545,
+      "historical_rust_ms": 2401,
+      "historical_go_ms": 2784,
+      "historical_rust_go_ratio": 0.8624281609195402,
+      "js_samples_ms": [
+        2743,
+        2405,
+        2389
+      ],
+      "go_samples_ms": [
+        632,
+        617,
+        635
+      ],
+      "dev_samples_ms": [
+        556,
+        549,
+        575
+      ],
+      "release_files": 54,
+      "release_hash": "e6f337a00ae2865c8999e9ac7c7bc2e242e369a2bface38c54d3707e717e7cb0",
+      "dev_files": 56,
+      "dev_hash": "5db8d430b23cc63869571e2318ca24beb04a93aa6c87a5c31f02ffa9f0b7b3c8"
+    },
+    {
+      "name": "gopurs-now",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 2846,
+      "go_ms": 728,
+      "dev_ms": 662,
+      "rust_estimated_exact_ms": 590.5084745762712,
+      "rust_estimated_ms": 591,
+      "historical_rust_ms": 1340,
+      "historical_go_ms": 1652,
+      "historical_rust_go_ratio": 0.8111380145278451,
+      "js_samples_ms": [
+        2846,
+        2780,
+        2880
+      ],
+      "go_samples_ms": [
+        726,
+        744,
+        728
+      ],
+      "dev_samples_ms": [
+        662,
+        663,
+        660
+      ],
+      "release_files": 70,
+      "release_hash": "60fc36cc2f118c1e80b056b3fc4d1f4bbde32b24695906fcd669be4511a65fea",
+      "dev_files": 72,
+      "dev_hash": "5231834c782a3d9e3642db15a7dc38ae90ebaafa849246ee961a8590a99ff183"
+    },
+    {
+      "name": "gopurs-nullable",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 2178,
+      "go_ms": 516,
+      "dev_ms": 488,
+      "rust_estimated_exact_ms": 424.86233766233767,
+      "rust_estimated_ms": 425,
+      "historical_rust_ms": 951,
+      "historical_go_ms": 1155,
+      "historical_rust_go_ratio": 0.8233766233766234,
+      "js_samples_ms": [
+        2102,
+        2237,
+        2178
+      ],
+      "go_samples_ms": [
+        516,
+        513,
+        528
+      ],
+      "dev_samples_ms": [
+        488,
+        482,
+        491
+      ],
+      "release_files": 44,
+      "release_hash": "af3040e8bfd316a8a0b8c03dd175fbc05782dd034cd448c5a0eb5a99271d62ef",
+      "dev_files": 48,
+      "dev_hash": "64e05eb1fd710ab8504980c64a6fec45d5e3198e425fa5bfe2025737a45927fb"
+    },
+    {
+      "name": "gopurs-numbers",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 2008,
+      "go_ms": 577,
+      "dev_ms": 474,
+      "rust_estimated_exact_ms": 452.22461170848266,
+      "rust_estimated_ms": 452,
+      "historical_rust_ms": 656,
+      "historical_go_ms": 837,
+      "historical_rust_go_ratio": 0.7837514934289128,
+      "js_samples_ms": [
+        2118,
+        1986,
+        2008
+      ],
+      "go_samples_ms": [
+        576,
+        578,
+        577
+      ],
+      "dev_samples_ms": [
+        475,
+        474,
+        462
+      ],
+      "release_files": 32,
+      "release_hash": "581f3e439e826d8d4005718d7709091d17b7086b8e4d7ffa7feca381b2dfc9a4",
+      "dev_files": 34,
+      "dev_hash": "36d736d42159b3bc9c622658cbbb097f4e305e96f4657d63fd1170fd8ec07c42"
+    },
+    {
+      "name": "gopurs-ordered-collections",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 8694,
+      "go_ms": 3197,
+      "dev_ms": 1144,
+      "rust_estimated_exact_ms": 2501.8383720930233,
+      "rust_estimated_ms": 2502,
+      "historical_rust_ms": 1346,
+      "historical_go_ms": 1720,
+      "historical_rust_go_ratio": 0.7825581395348837,
+      "js_samples_ms": [
+        8694,
+        8651,
+        8772
+      ],
+      "go_samples_ms": [
+        3197,
+        3213,
+        3191
+      ],
+      "dev_samples_ms": [
+        1160,
+        1123,
+        1144
+      ],
+      "release_files": 78,
+      "release_hash": "9c7f859fe466e9ff5b47fd75d63834a663fc5a5f23ae4348e9e1ba3ecea1b4ea",
+      "dev_files": 84,
+      "dev_hash": "ef30a5a70143633a58af01412bc4d8e2e69fa988ce18954496d0d570ce89638c"
+    },
+    {
+      "name": "gopurs-partial",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 779,
+      "go_ms": 143,
+      "dev_ms": 142,
+      "rust_estimated_exact_ms": 111.80736543909349,
+      "rust_estimated_ms": 112,
+      "historical_rust_ms": 552,
+      "historical_go_ms": 706,
+      "historical_rust_go_ratio": 0.7818696883852692,
+      "js_samples_ms": [
+        854,
+        775,
+        779
+      ],
+      "go_samples_ms": [
+        143,
+        145,
+        138
+      ],
+      "dev_samples_ms": [
+        143,
+        139,
+        142
+      ],
+      "release_files": 12,
+      "release_hash": "71f75b3c41d2c8e00de07b221e4c0b7e312dcd52c781eba7672a90cd30f85a3c",
+      "dev_files": 12,
+      "dev_hash": "71f75b3c41d2c8e00de07b221e4c0b7e312dcd52c781eba7672a90cd30f85a3c"
+    },
+    {
+      "name": "gopurs-prelude",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 2675,
+      "go_ms": 713,
+      "dev_ms": 449,
+      "rust_estimated_exact_ms": 559.6220930232558,
+      "rust_estimated_ms": 560,
+      "historical_rust_ms": 675,
+      "historical_go_ms": 860,
+      "historical_rust_go_ratio": 0.7848837209302325,
+      "js_samples_ms": [
+        2661,
+        2675,
+        2688
+      ],
+      "go_samples_ms": [
+        714,
+        713,
+        688
+      ],
+      "dev_samples_ms": [
+        453,
+        449,
+        445
+      ],
+      "release_files": 24,
+      "release_hash": "d45606b3a99b67122ffba28f32bd6a5da9611d7dea21f3453a057d519ff01e34",
+      "dev_files": 24,
+      "dev_hash": "1d2fd1cc180b0700b7d862ba34940d0bcc74cfd6b46beb1cac455d586c1b617e"
+    },
+    {
+      "name": "gopurs-random",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 1583,
+      "go_ms": 343,
+      "dev_ms": 327,
+      "rust_estimated_exact_ms": 268.60281690140846,
+      "rust_estimated_ms": 269,
+      "historical_rust_ms": 556,
+      "historical_go_ms": 710,
+      "historical_rust_go_ratio": 0.7830985915492957,
+      "js_samples_ms": [
+        1583,
+        2176,
+        1433
+      ],
+      "go_samples_ms": [
+        341,
+        343,
+        349
+      ],
+      "dev_samples_ms": [
+        320,
+        327,
+        332
+      ],
+      "release_files": 30,
+      "release_hash": "d03e4c92b0b2e29087716f3fcb3cdffde6b762de411008634960693d3919f2d2",
+      "dev_files": 32,
+      "dev_hash": "6ef353cb2bc929dab2839b622e06fda83b4123ec3b18d7f66ad14a9c4f145e05"
+    },
+    {
+      "name": "gopurs-record",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 1414,
+      "go_ms": 323,
+      "dev_ms": 299,
+      "rust_estimated_exact_ms": 252.84016393442624,
+      "rust_estimated_ms": 253,
+      "historical_rust_ms": 573,
+      "historical_go_ms": 732,
+      "historical_rust_go_ratio": 0.7827868852459017,
+      "js_samples_ms": [
+        1477,
+        1414,
+        1408
+      ],
+      "go_samples_ms": [
+        313,
+        328,
+        323
+      ],
+      "dev_samples_ms": [
+        299,
+        306,
+        299
+      ],
+      "release_files": 32,
+      "release_hash": "62b3ea711bfc654f5574526a63c8fbcc79df937aa939614664ae9bd2af5b6a50",
+      "dev_files": 32,
+      "dev_hash": "d5e9213cb19945125038f8a9a5d0c0a02a16c0fa3473021751bed5e7346cdf33"
+    },
+    {
+      "name": "gopurs-refs",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 1268,
+      "go_ms": 298,
+      "dev_ms": 267,
+      "rust_estimated_exact_ms": 234.20281690140845,
+      "rust_estimated_ms": 234,
+      "historical_rust_ms": 558,
+      "historical_go_ms": 710,
+      "historical_rust_go_ratio": 0.7859154929577464,
+      "js_samples_ms": [
+        1256,
+        1268,
+        1303
+      ],
+      "go_samples_ms": [
+        293,
+        309,
+        298
+      ],
+      "dev_samples_ms": [
+        267,
+        265,
+        284
+      ],
+      "release_files": 26,
+      "release_hash": "b13efa871f93db31f0cc4650826f137a2dccb24e5e63ed3680c73416570e219c",
+      "dev_files": 28,
+      "dev_hash": "17c11e6271b488010d190c809b93e0032efae824196653ed426bdc68181230a7"
+    },
+    {
+      "name": "gopurs-run",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 3648,
+      "go_ms": 859,
+      "dev_ms": 711,
+      "rust_estimated_exact_ms": 688.8957433682912,
+      "rust_estimated_ms": 689,
+      "historical_rust_ms": 1300,
+      "historical_go_ms": 1621,
+      "historical_rust_go_ratio": 0.8019740900678594,
+      "js_samples_ms": [
+        3487,
+        3648,
+        3801
+      ],
+      "go_samples_ms": [
+        859,
+        890,
+        815
+      ],
+      "dev_samples_ms": [
+        743,
+        711,
+        676
+      ],
+      "release_files": 58,
+      "release_hash": "2285f8ff563773715ee76a75e7cf53092fc0aa5cd108ef2b471b2ea2fc6ef605",
+      "dev_files": 58,
+      "dev_hash": "287debc7d351cc26ae29bc85209f95bc7a8918fbca36aa7a1d2a53841183a5db"
+    },
+    {
+      "name": "gopurs-spec",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 12492,
+      "go_ms": 3361,
+      "dev_ms": 1877,
+      "rust_estimated_exact_ms": 2871.696027182436,
+      "rust_estimated_ms": 2872,
+      "historical_rust_ms": 3269,
+      "historical_go_ms": 3826,
+      "historical_rust_go_ratio": 0.8544171458442237,
+      "js_samples_ms": [
+        12233,
+        12627,
+        12492
+      ],
+      "go_samples_ms": [
+        3367,
+        3361,
+        3331
+      ],
+      "dev_samples_ms": [
+        1877,
+        1954,
+        1817
+      ],
+      "release_files": 158,
+      "release_hash": "3a4be409885d87b8e4cf64a2d43bc45f0fdf8167fefe93fde5bef02120a8b7dc",
+      "dev_files": 154,
+      "dev_hash": "f48cc25b0a53d86409396bb9ba9478acbb3cd119f75cc6510f3e5091725251c8"
+    },
+    {
+      "name": "gopurs-st",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 1570,
+      "go_ms": 373,
+      "dev_ms": 338,
+      "rust_estimated_exact_ms": 293.40585774058576,
+      "rust_estimated_ms": 293,
+      "historical_rust_ms": 564,
+      "historical_go_ms": 717,
+      "historical_rust_go_ratio": 0.7866108786610879,
+      "js_samples_ms": [
+        1534,
+        1579,
+        1570
+      ],
+      "go_samples_ms": [
+        375,
+        370,
+        373
+      ],
+      "dev_samples_ms": [
+        338,
+        349,
+        333
+      ],
+      "release_files": 32,
+      "release_hash": "5cfccb8094ec641ce041337b126a3ec93eb69286d6a46e5783b763069ce8a40d",
+      "dev_files": 34,
+      "dev_hash": "451f2da9b4a01cb0d94c66bc0619ddf53f3e59f6d9e50dfa718fc96b6373115d"
+    },
+    {
+      "name": "gopurs-strings",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 4937,
+      "go_ms": 1209,
+      "dev_ms": 864,
+      "rust_estimated_exact_ms": 1024.8770642201835,
+      "rust_estimated_ms": 1025,
+      "historical_rust_ms": 924,
+      "historical_go_ms": 1090,
+      "historical_rust_go_ratio": 0.8477064220183487,
+      "js_samples_ms": [
+        4975,
+        4781,
+        4937
+      ],
+      "go_samples_ms": [
+        1188,
+        1212,
+        1209
+      ],
+      "dev_samples_ms": [
+        862,
+        868,
+        864
+      ],
+      "release_files": 72,
+      "release_hash": "841510faa7dc78b9f80ee0e4ecc5632c3b26ecae916807e87bfe3679402c7825",
+      "dev_files": 72,
+      "dev_hash": "711003655fd0cd0f4d2d8f0737e5d65a947ea9de5f40107cd2a432ac6ee805da"
+    },
+    {
+      "name": "gopurs-strings-extra",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 1687,
+      "go_ms": 393,
+      "dev_ms": 375,
+      "rust_estimated_exact_ms": 271.378752886836,
+      "rust_estimated_ms": 271,
+      "historical_rust_ms": 1794,
+      "historical_go_ms": 2598,
+      "historical_rust_go_ratio": 0.6905311778290993,
+      "js_samples_ms": [
+        1751,
+        1687,
+        1608
+      ],
+      "go_samples_ms": [
+        393,
+        401,
+        389
+      ],
+      "dev_samples_ms": [
+        375,
+        379,
+        356
+      ],
+      "release_files": 32,
+      "release_hash": "0831e1fe535d1ec2299f2f9e6a9617d81f4381e18afae5b4696c37c6f62115c7",
+      "dev_files": 32,
+      "dev_hash": "e93f92d0a1c36309703bb9bd47a224fc566a30a09f8fb513d12ef8b0b2bb6d91"
+    },
+    {
+      "name": "gopurs-unfoldable",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 1927,
+      "go_ms": 475,
+      "dev_ms": 403,
+      "rust_estimated_exact_ms": 372.7931034482759,
+      "rust_estimated_ms": 373,
+      "historical_rust_ms": 569,
+      "historical_go_ms": 725,
+      "historical_rust_go_ratio": 0.7848275862068965,
+      "js_samples_ms": [
+        2041,
+        1927,
+        1881
+      ],
+      "go_samples_ms": [
+        480,
+        475,
+        474
+      ],
+      "dev_samples_ms": [
+        403,
+        402,
+        411
+      ],
+      "release_files": 38,
+      "release_hash": "eb2efb48aaa6ccd300f71dada546405c31d994f6e080af895a05d8fecc9e06f7",
+      "dev_files": 38,
+      "dev_hash": "18bf58528e6ed22fe434621e42de7ba12723ed42057a159fa60a9a8bd0621af7"
+    },
+    {
+      "name": "gopurs-unsafe-coerce",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 1463,
+      "go_ms": 329,
+      "dev_ms": 330,
+      "rust_estimated_exact_ms": 256.24929577464786,
+      "rust_estimated_ms": 256,
+      "historical_rust_ms": 553,
+      "historical_go_ms": 710,
+      "historical_rust_go_ratio": 0.7788732394366197,
+      "js_samples_ms": [
+        1432,
+        1464,
+        1463
+      ],
+      "go_samples_ms": [
+        325,
+        329,
+        330
+      ],
+      "dev_samples_ms": [
+        330,
+        320,
+        351
+      ],
+      "release_files": 26,
+      "release_hash": "adac111ab53fa2357e87f1eb0d77f9315579ac549a611249c6b56799d5cc9ad5",
+      "dev_files": 26,
+      "dev_hash": "cd60a77b892e9ba4ff588ba848be5e5fcd0395c92f55876fb5db2d11d14d45ef"
+    },
+    {
+      "name": "gopurs-uuid",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 5586,
+      "go_ms": 1396,
+      "dev_ms": 973,
+      "rust_estimated_exact_ms": 1171.3253570050174,
+      "rust_estimated_ms": 1171,
+      "historical_rust_ms": 2174,
+      "historical_go_ms": 2591,
+      "historical_rust_go_ratio": 0.8390582786568892,
+      "js_samples_ms": [
+        5690,
+        5586,
+        5452
+      ],
+      "go_samples_ms": [
+        1413,
+        1396,
+        1367
+      ],
+      "dev_samples_ms": [
+        974,
+        973,
+        962
+      ],
+      "release_files": 80,
+      "release_hash": "e74116c33e21684beecef33f26d1fbd7482f4c20985c7910a595c8a2aa4784de",
+      "dev_files": 86,
+      "dev_hash": "88fd8fc51cb5ba3224946c1bb68dbdb3b45e17aa71378accd507675ccc604aee"
+    },
+    {
+      "name": "gopurs-variant",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 5745,
+      "go_ms": 2548,
+      "dev_ms": 863,
+      "rust_estimated_exact_ms": 1876.8646684831972,
+      "rust_estimated_ms": 1877,
+      "historical_rust_ms": 811,
+      "historical_go_ms": 1101,
+      "historical_rust_go_ratio": 0.7366030881017257,
+      "js_samples_ms": [
+        5745,
+        5751,
+        5698
+      ],
+      "go_samples_ms": [
+        2511,
+        2548,
+        2560
+      ],
+      "dev_samples_ms": [
+        860,
+        863,
+        864
+      ],
+      "release_files": 54,
+      "release_hash": "fa111413a53f9a6fe16d98d888f19135388336cca2ce2f47a636510d08564f33",
+      "dev_files": 56,
+      "dev_hash": "d59225465439e7826cb1399b0721fad05586532b68f395ca7b287625206c3286"
+    },
+    {
+      "name": "gopurs-yoga-json",
+      "invocation": [
+        "--main",
+        "Test.Main"
+      ],
+      "js_ms": 15018,
+      "go_ms": 4306,
+      "dev_ms": 1910,
+      "rust_estimated_exact_ms": 3412.753955833768,
+      "rust_estimated_ms": 3413,
+      "historical_rust_ms": 4558,
+      "historical_go_ms": 5751,
+      "historical_rust_go_ratio": 0.7925578160319945,
+      "js_samples_ms": [
+        14795,
+        15018,
+        15162
+      ],
+      "go_samples_ms": [
+        4347,
+        4306,
+        4297
+      ],
+      "dev_samples_ms": [
+        1909,
+        1910,
+        1971
+      ],
+      "release_files": 160,
+      "release_hash": "c76cb6db508a091e866551d437a91863aaeeadc0b990bced9434b26f76fa4501",
+      "dev_files": 166,
+      "dev_hash": "06828b30de15fc41cb635eb7e805e8284257e133aefadfe5ff76a781a55ea40e"
+    }
+  ],
+  "e2e_altbak": {
+    "date": "2026-12-02",
+    "protocol": {
+      "rounds": "1 warmup + 3 measured interleaved (median reported)",
+      "mode": "one-shot disk (GOPURS_DAEMON=0), fresh GOCACHE on cold, warm GOCACHE on inc",
+      "frontend": "iris tcorefn compile (same Rust iris frontend used internally by googoo)"
+    },
+    "App": {
+      "gopurs_release": {
+        "go_lines": 6846,
+        "go_pkgs": 22,
+        "go_files": 46,
+        "cold": {
+          "fe_s": 0.165,
+          "fe_s_samples": [
+            0.148,
+            0.165,
+            0.167
+          ],
+          "be_s": 0.734,
+          "be_s_samples": [
+            0.734,
+            0.713,
+            0.743
+          ],
+          "be_internal_ms": 706,
+          "be_internal_ms_samples": [
+            706,
+            684,
+            708
+          ],
+          "go_s": 1.965,
+          "go_s_samples": [
+            1.957,
+            1.965,
+            1.978
+          ],
+          "total_s": 2.842,
+          "total_s_samples": [
+            2.839,
+            2.842,
+            2.888
+          ]
+        },
+        "inc_literal": {
+          "fe_s": 0.064,
+          "fe_s_samples": [
+            0.064,
+            0.066,
+            0.06
+          ],
+          "be_s": 0.277,
+          "be_s_samples": [
+            0.269,
+            0.277,
+            0.278
+          ],
+          "be_internal_ms": 258,
+          "be_internal_ms_samples": [
+            250,
+            258,
+            259
+          ],
+          "go_s": 0.151,
+          "go_s_samples": [
+            0.151,
+            0.151,
+            0.152
+          ],
+          "total_s": 0.49,
+          "total_s_samples": [
+            0.484,
+            0.494,
+            0.49
+          ]
+        },
+        "inc_structural": {
+          "fe_s": 0.063,
+          "fe_s_samples": [
+            0.062,
+            0.063,
+            0.065
+          ],
+          "be_s": 0.215,
+          "be_s_samples": [
+            0.214,
+            0.215,
+            0.218
+          ],
+          "be_internal_ms": 195,
+          "be_internal_ms_samples": [
+            195,
+            195,
+            198
+          ],
+          "go_s": 0.048,
+          "go_s_samples": [
+            0.05,
+            0.048,
+            0.048
+          ],
+          "total_s": 0.326,
+          "total_s_samples": [
+            0.326,
+            0.326,
+            0.331
+          ]
+        }
+      },
+      "gopurs_dev": {
+        "go_lines": 7848,
+        "go_pkgs": 23,
+        "go_files": 48,
+        "cold": {
+          "fe_s": 0.154,
+          "fe_s_samples": [
+            0.154,
+            0.164,
+            0.15
+          ],
+          "be_s": 0.624,
+          "be_s_samples": [
+            0.624,
+            0.629,
+            0.619
+          ],
+          "be_internal_ms": 599,
+          "be_internal_ms_samples": [
+            599,
+            603,
+            595
+          ],
+          "go_s": 1.58,
+          "go_s_samples": [
+            1.578,
+            1.618,
+            1.58
+          ],
+          "total_s": 2.356,
+          "total_s_samples": [
+            2.356,
+            2.411,
+            2.349
+          ]
+        },
+        "inc_literal": {
+          "fe_s": 0.064,
+          "fe_s_samples": [
+            0.064,
+            0.066,
+            0.064
+          ],
+          "be_s": 0.26,
+          "be_s_samples": [
+            0.258,
+            0.26,
+            0.264
+          ],
+          "be_internal_ms": 241,
+          "be_internal_ms_samples": [
+            239,
+            241,
+            245
+          ],
+          "go_s": 0.135,
+          "go_s_samples": [
+            0.133,
+            0.137,
+            0.135
+          ],
+          "total_s": 0.463,
+          "total_s_samples": [
+            0.455,
+            0.463,
+            0.463
+          ]
+        },
+        "inc_structural": {
+          "fe_s": 0.063,
+          "fe_s_samples": [
+            0.063,
+            0.065,
+            0.063
+          ],
+          "be_s": 0.189,
+          "be_s_samples": [
+            0.189,
+            0.191,
+            0.187
+          ],
+          "be_internal_ms": 169,
+          "be_internal_ms_samples": [
+            169,
+            172,
+            168
+          ],
+          "go_s": 0.049,
+          "go_s_samples": [
+            0.049,
+            0.051,
+            0.049
+          ],
+          "total_s": 0.3,
+          "total_s_samples": [
+            0.3,
+            0.307,
+            0.299
+          ]
+        }
+      },
+      "googoo": {
+        "go_lines": 1056,
+        "go_pkgs": 17,
+        "go_files": 17,
+        "cold": {
+          "fe_be_s": 0.113,
+          "fe_be_s_samples": [
+            0.116,
+            0.112,
+            0.113
+          ],
+          "go_s": 1.436,
+          "go_s_samples": [
+            1.419,
+            1.451,
+            1.436
+          ],
+          "total_s": 1.549,
+          "total_s_samples": [
+            1.535,
+            1.562,
+            1.549
+          ]
+        },
+        "inc_literal": {
+          "fe_be_s": 0.113,
+          "fe_be_s_samples": [
+            0.116,
+            0.112,
+            0.113
+          ],
+          "go_s": 0.105,
+          "go_s_samples": [
+            0.108,
+            0.104,
+            0.105
+          ],
+          "total_s": 0.218,
+          "total_s_samples": [
+            0.224,
+            0.217,
+            0.218
+          ]
+        },
+        "inc_structural": {
+          "fe_be_s": 0.111,
+          "fe_be_s_samples": [
+            0.111,
+            0.113,
+            0.109
+          ],
+          "go_s": 0.046,
+          "go_s_samples": [
+            0.046,
+            0.047,
+            0.043
+          ],
+          "total_s": 0.157,
+          "total_s_samples": [
+            0.157,
+            0.16,
+            0.152
+          ]
+        }
+      }
+    },
+    "AppAll": {
+      "gopurs_release": {
+        "go_lines": 42842,
+        "go_pkgs": 72,
+        "go_files": 146,
+        "cold": {
+          "fe_s": 0.177,
+          "fe_s_samples": [
+            0.177,
+            0.177,
+            0.173
+          ],
+          "be_s": 1.763,
+          "be_s_samples": [
+            1.763,
+            1.816,
+            1.743
+          ],
+          "be_internal_ms": 1696,
+          "be_internal_ms_samples": [
+            1696,
+            1747,
+            1673
+          ],
+          "go_s": 2.687,
+          "go_s_samples": [
+            2.666,
+            2.692,
+            2.687
+          ],
+          "total_s": 4.606,
+          "total_s_samples": [
+            4.606,
+            4.685,
+            4.602
+          ]
+        },
+        "inc_literal": {
+          "fe_s": 0.101,
+          "fe_s_samples": [
+            0.101,
+            0.1,
+            0.101
+          ],
+          "be_s": 0.352,
+          "be_s_samples": [
+            0.347,
+            0.352,
+            0.358
+          ],
+          "be_internal_ms": 330,
+          "be_internal_ms_samples": [
+            326,
+            330,
+            337
+          ],
+          "go_s": 0.189,
+          "go_s_samples": [
+            0.192,
+            0.188,
+            0.189
+          ],
+          "total_s": 0.64,
+          "total_s_samples": [
+            0.64,
+            0.64,
+            0.647
+          ]
+        },
+        "inc_structural": {
+          "fe_s": 0.099,
+          "fe_s_samples": [
+            0.099,
+            0.1,
+            0.099
+          ],
+          "be_s": 0.279,
+          "be_s_samples": [
+            0.279,
+            0.287,
+            0.278
+          ],
+          "be_internal_ms": 258,
+          "be_internal_ms_samples": [
+            258,
+            264,
+            257
+          ],
+          "go_s": 0.063,
+          "go_s_samples": [
+            0.063,
+            0.063,
+            0.061
+          ],
+          "total_s": 0.441,
+          "total_s_samples": [
+            0.441,
+            0.45,
+            0.438
+          ]
+        }
+      },
+      "gopurs_dev": {
+        "go_lines": 38901,
+        "go_pkgs": 82,
+        "go_files": 166,
+        "cold": {
+          "fe_s": 0.173,
+          "fe_s_samples": [
+            0.173,
+            0.169,
+            0.18
+          ],
+          "be_s": 1.293,
+          "be_s_samples": [
+            1.293,
+            1.31,
+            1.28
+          ],
+          "be_internal_ms": 1246,
+          "be_internal_ms_samples": [
+            1246,
+            1262,
+            1233
+          ],
+          "go_s": 2.04,
+          "go_s_samples": [
+            2.04,
+            2.032,
+            2.047
+          ],
+          "total_s": 3.507,
+          "total_s_samples": [
+            3.506,
+            3.512,
+            3.507
+          ]
+        },
+        "inc_literal": {
+          "fe_s": 0.096,
+          "fe_s_samples": [
+            0.095,
+            0.096,
+            0.096
+          ],
+          "be_s": 0.346,
+          "be_s_samples": [
+            0.346,
+            0.344,
+            0.346
+          ],
+          "be_internal_ms": 325,
+          "be_internal_ms_samples": [
+            325,
+            324,
+            325
+          ],
+          "go_s": 0.187,
+          "go_s_samples": [
+            0.186,
+            0.187,
+            0.187
+          ],
+          "total_s": 0.627,
+          "total_s_samples": [
+            0.627,
+            0.627,
+            0.63
+          ]
+        },
+        "inc_structural": {
+          "fe_s": 0.101,
+          "fe_s_samples": [
+            0.099,
+            0.103,
+            0.101
+          ],
+          "be_s": 0.284,
+          "be_s_samples": [
+            0.288,
+            0.284,
+            0.272
+          ],
+          "be_internal_ms": 262,
+          "be_internal_ms_samples": [
+            267,
+            262,
+            250
+          ],
+          "go_s": 0.064,
+          "go_s_samples": [
+            0.064,
+            0.064,
+            0.064
+          ],
+          "total_s": 0.451,
+          "total_s_samples": [
+            0.451,
+            0.452,
+            0.437
+          ]
+        }
+      },
+      "googoo": {
+        "go_lines": 10501,
+        "go_pkgs": 130,
+        "go_files": 163,
+        "cold": {
+          "fe_be_s": 0.27,
+          "fe_be_s_samples": [
+            0.269,
+            0.272,
+            0.27
+          ],
+          "go_s": 1.671,
+          "go_s_samples": [
+            1.671,
+            1.651,
+            1.671
+          ],
+          "total_s": 1.94,
+          "total_s_samples": [
+            1.94,
+            1.923,
+            1.941
+          ]
+        },
+        "inc_literal": {
+          "fe_be_s": 0.267,
+          "fe_be_s_samples": [
+            0.267,
+            0.27,
+            0.264
+          ],
+          "go_s": 0.152,
+          "go_s_samples": [
+            0.151,
+            0.154,
+            0.152
+          ],
+          "total_s": 0.418,
+          "total_s_samples": [
+            0.418,
+            0.424,
+            0.415
+          ]
+        },
+        "inc_structural": {
+          "fe_be_s": 0.269,
+          "fe_be_s_samples": [
+            0.269,
+            0.266,
+            0.27
+          ],
+          "go_s": 0.076,
+          "go_s_samples": [
+            0.077,
+            0.076,
+            0.075
+          ],
+          "total_s": 0.344,
+          "total_s_samples": [
+            0.346,
+            0.342,
+            0.344
           ]
         }
       }
