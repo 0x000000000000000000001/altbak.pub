@@ -8,15 +8,35 @@
             "aff",
             "arrays",
             "console",
+            "control",
             "datetime",
             "effect",
             "either",
+            "enums",
+            "exceptions",
+            "foldable-traversable",
+            "foreign-object",
+            "functions",
+            "identity",
+            "integers",
+            "lazy",
+            "lists",
             "maybe",
+            "newtype",
+            "nonempty",
             "now",
+            "numbers",
+            "ordered-collections",
             "partial",
             "prelude",
+            "record",
+            "refs",
             "st",
-            "strings"
+            "strings",
+            "tailrec",
+            "transformers",
+            "tuples",
+            "unfoldable"
           ]
         },
         "test": {
@@ -876,6 +896,26 @@
         "tuples"
       ]
     },
+    "foreign-object": {
+      "type": "registry",
+      "version": "4.1.0",
+      "integrity": "sha256-x/Q7r80z/vmHRKvPwhYmHP/DnJciPtsyGfRTMzayKIU=",
+      "dependencies": [
+        "arrays",
+        "foldable-traversable",
+        "functions",
+        "gen",
+        "lists",
+        "maybe",
+        "prelude",
+        "st",
+        "tailrec",
+        "tuples",
+        "typelevel-prelude",
+        "unfoldable",
+        "unsafe-coerce"
+      ]
+    },
     "functions": {
       "type": "registry",
       "version": "6.0.0",
@@ -1109,6 +1149,16 @@
         "tuples"
       ]
     },
+    "record": {
+      "type": "registry",
+      "version": "4.0.0",
+      "integrity": "sha256-WQ8fqp4X1wTA70J4qUcPW4Z7DCwx6e5KJnT/EuTdWSc=",
+      "dependencies": [
+        "functions",
+        "prelude",
+        "unsafe-coerce"
+      ]
+    },
     "refs": {
       "type": "registry",
       "version": "6.0.0",
@@ -1213,6 +1263,15 @@
       "version": "4.0.1",
       "integrity": "sha256-BBqYOSnAKmayRvR5mtZoCf4SlYs2ipatD/+5nQx73aw=",
       "dependencies": []
+    },
+    "typelevel-prelude": {
+      "type": "registry",
+      "version": "7.0.0",
+      "integrity": "sha256-+pHi14/40mTj/+lmCWqL0T7iXIXD1+NSg/KItyyoB0A=",
+      "dependencies": [
+        "prelude",
+        "type-equality"
+      ]
     },
     "unfoldable": {
       "type": "registry",

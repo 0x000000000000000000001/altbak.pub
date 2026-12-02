@@ -9,6 +9,7 @@ For current figures, start with the [main tables](../../README.md).
 
 | Report | What to read it for |
 | --- | --- |
+| [Gopurs cold compilation refresh — 2 December](2026-12-02-gopurs-compilation-refresh.md) | Full 51-corpus cold compilation refresh (`b8x` + 50 `gopurs-*` libraries), interleaved JS/Go/Dev medians with byte-identical Release oracles, Oct 25 baseline deltas and Rust estimates. |
 | [Native effect callbacks — 26 November](2026-11-26-go-native-callbacks.md) | Typed native entries for cached integer effects, preserved generic callbacks, all four Go/C indicators and three-path opaque-input proofs. |
 | [FFI argument conversions — 26 November](2026-11-26-go-ffi-calls.md) | Cached immutable argument conversions, allocation proofs, all four Go/C indicators and 37-case regression checks. |
 | [State affine loop — 25 November](2026-11-25-go-state.md) | Paired Go optimization preserving strict global reads, all four Go/C indicators, opaque-input proofs and regression diagnostics. |

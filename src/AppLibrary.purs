@@ -93,6 +93,9 @@ import Test.StringCharEnumFold2000 as StringCharEnumFold2000
 import Test.StringRegexReplaceFn500 as StringRegexReplaceFn500
 import Test.FoldableFoldMEffect5000 as FoldableFoldMEffect5000
 import Test.ClosuresComposeChain5000 as ClosuresComposeChain5000
+import Test.MapUnionWithAsymmetric2000 as MapUnionWithAsymmetric2000
+import Test.AstTraverseState2000 as AstTraverseState2000
+import Test.ListSortGuardStruct1000 as ListSortGuardStruct1000
 
 type Case = { label :: String, prepare :: Effect (Effect Int) }
 
@@ -186,6 +189,9 @@ cases =
   , { label: "string/regex-replace-fn-500", prepare: StringRegexReplaceFn500.prepare }
   , { label: "foldable/foldM-effect-5000", prepare: FoldableFoldMEffect5000.prepare }
   , { label: "closures/compose-chain-5000", prepare: ClosuresComposeChain5000.prepare }
+  , { label: "map/union-with-asymmetric-2000", prepare: MapUnionWithAsymmetric2000.prepare }
+  , { label: "ast/traverse-state-2000", prepare: AstTraverseState2000.prepare }
+  , { label: "list/sort-guard-struct-1000", prepare: ListSortGuardStruct1000.prepare }
   ]
 
 main :: Effect Unit

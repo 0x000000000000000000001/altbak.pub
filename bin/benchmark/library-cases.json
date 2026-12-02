@@ -514,5 +514,23 @@
     "prepare": "prepare",
     "label": "closures/compose-chain-5000",
     "expected": 540105
+  },
+  {
+    "module": "Test.MapUnionWithAsymmetric2000",
+    "prepare": "prepare",
+    "label": "map/union-with-asymmetric-2000",
+    "expected": 32411
+  },
+  {
+    "module": "Test.AstTraverseState2000",
+    "prepare": "prepare",
+    "label": "ast/traverse-state-2000",
+    "expected": 546564
+  },
+  {
+    "module": "Test.ListSortGuardStruct1000",
+    "prepare": "prepare",
+    "label": "list/sort-guard-struct-1000",
+    "expected": 197907
   }
 ]
