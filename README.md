@@ -659,7 +659,7 @@ Go Benchmark            | Hand-written PureScript<br>↓<br>[gopurs](https://git
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | 198.39 μs | 720.86 μs | 2101.88 μs | 399.31 μs | 341.85 μs | 340.03 μs |
 | ↳ /C | 0.35x | 1.27x | 3.71x | 0.70x | 0.60x | 0.60x |
 | ↳ /JS | 0.66x | 2.38x | 6.94x | 1.32x | 1.13x | 1.12x |
-| **Total (Stable gopurs / WIP googoo)** | <strong>21.52 ms</strong> | <strong>672.07 ms</strong> | <strong>4944.21 ms</strong> | <strong>29.02 ms</strong> (n=97/100) | <strong>199.10 ms</strong> | <strong>36.40 ms</strong> |
+| **Total**<br>(Stable gopurs / WIP googoo) | <strong>21.52 ms</strong> | <strong>672.07 ms</strong> | <strong>4944.21 ms</strong> | <strong>29.02 ms</strong> (n=97/100) | <strong>199.10 ms</strong> | <strong>36.40 ms</strong> |
 | ↳ /C | <strong>0.92x</strong> | <strong>28.86x</strong> | <strong>212.33x</strong> | <strong>4.81x</strong> | <strong>8.55x</strong> | <strong>1.56x</strong> |
 | ↳ μ/C | <strong>1.34x</strong> | <strong>1859.29x</strong> | <strong>5360045.91x</strong> | <strong>106332.39x</strong> | <strong>529746.16x</strong> | <strong>19505.88x</strong> |
 | ↳ Q₂/C | <strong>1.30x</strong> | <strong>9.36x</strong> | <strong>209.41x</strong> | <strong>3.92x</strong> | <strong>6.03x</strong> | <strong>2.07x</strong> |
@@ -689,7 +689,7 @@ Go Benchmark            | Hand-written PureScript<br>↓<br>[gopurs](https://git
 | [list/sort-guard-struct-1000](src/Test/ListSortGuardStruct1000/ListSortGuardStruct1000.purs) | 375.24 μs | 1014.16 μs | 13006.92 μs | 378.19 μs | 36.76 μs | 27.81 μs |
 | ↳ /C | 73.04x | 197.41x | 2531.90x | 73.62x | 7.16x | 5.41x |
 | ↳ /JS | 0.43x | 1.16x | 14.84x | 0.43x | 0.042x | 0.032x |
-| **Total (WIP gopurs / WIP googoo)** | <strong>0.82 ms</strong> | <strong>4.33 ms</strong> | <strong>83.14 ms</strong> | <strong>1.45 ms</strong> | <strong>0.17 ms</strong> | <strong>0.11 ms</strong> |
+| **Total**<br>(WIP gopurs / WIP googoo) | <strong>0.82 ms</strong> | <strong>4.33 ms</strong> | <strong>83.14 ms</strong> | <strong>1.45 ms</strong> | <strong>0.17 ms</strong> | <strong>0.11 ms</strong> |
 | ↳ /C | <strong>18.34x</strong> | <strong>97.18x</strong> | <strong>1863.79x</strong> | <strong>32.57x</strong> | <strong>3.86x</strong> | <strong>2.55x</strong> |
 | ↳ μ/C | <strong>22.89x</strong> | <strong>151.68x</strong> | <strong>1975.84x</strong> | <strong>30.23x</strong> | <strong>6.98x</strong> | <strong>2.36x</strong> |
 | ↳ Q₂/C | <strong>16.44x</strong> | <strong>109.17x</strong> | <strong>2458.87x</strong> | <strong>22.19x</strong> | <strong>4.15x</strong> | <strong>2.03x</strong> |
