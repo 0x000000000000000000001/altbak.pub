@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="570" viewBox="0 0 860 570" role="img" aria-label="Core stresstest across all runtimes on 14 common tests (lower is better, log scale)">
+  <defs>
+    <linearGradient id="grad-green" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="grad-lime" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#84cc16"/>
+      <stop offset="100%" stop-color="#4d7c0f"/>
+    </linearGradient>
+    <linearGradient id="grad-yellow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#a16207"/>
+    </linearGradient>
+    <linearGradient id="grad-orange" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#c2410c"/>
+    </linearGradient>
+    <linearGradient id="grad-red" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="859" height="569" rx="12" fill="#ffffff" stroke="#d0d7de"/>
+  <line x1="200.0" y1="18" x2="200.0" y2="536" stroke="#e5e9ef" stroke-width="1"/>
+  <text x="200.0" y="554" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">1</text>
+  <line x1="358.0" y1="18" x2="358.0" y2="536" stroke="#e5e9ef" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="358.0" y="554" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">10</text>
+  <line x1="516.0" y1="18" x2="516.0" y2="536" stroke="#e5e9ef" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="516.0" y="554" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">100</text>
+  <line x1="674.0" y1="18" x2="674.0" y2="536" stroke="#e5e9ef" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="674.0" y="554" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">1k</text>
+  <line x1="832.0" y1="18" x2="832.0" y2="536" stroke="#e5e9ef" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="832.0" y="554" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">10k ms</text>
+  <text x="182" y="554" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#656d76">14 common tests · log scale</text>
+  <text x="186" y="43.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1f2328">gopurs (Go)</text>
+  <rect x="200" y="29.0" width="632" height="20" rx="5" fill="#f3f4f6"/>
+  <rect x="200" y="29.0" width="36.2" height="20" rx="5" fill="url(#grad-green)"/>
+  <text x="246.2" y="43.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#1f2328">1.69 ms</text>
+  <text x="186" y="77.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#424a53">C -O3 (ref)</text>
+  <rect x="200" y="63.0" width="632" height="20" rx="5" fill="#f3f4f6"/>
+  <rect x="200" y="63.0" width="89.3" height="20" rx="5" fill="url(#grad-lime)"/>
+  <text x="299.3" y="77.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#424a53">3.67 ms</text>
+  <text x="186" y="111.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#424a53">purust (Rust, WIP)</text>
+  <rect x="200" y="97.0" width="632" height="20" rx="5" fill="#f3f4f6"/>
+  <rect x="200" y="97.0" width="147.2" height="20" rx="5" fill="url(#grad-lime)"/>
+  <text x="357.2" y="111.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#424a53">8.54 ms</text>
+  <text x="186" y="145.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#424a53">Haskell (GHC -O2)</text>
+  <rect x="200" y="131.0" width="632" height="20" rx="5" fill="#f3f4f6"/>
+  <rect x="200" y="131.0" width="193.1" height="20" rx="5" fill="url(#grad-yellow)"/>
+  <text x="403.1" y="145.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#424a53">16.69 ms</text>
+  <text x="186" y="179.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#424a53">javapurs (Java, WIP)</text>
+  <rect x="200" y="165.0" width="632" height="20" rx="5" fill="#f3f4f6"/>
+  <rect x="200" y="165.0" width="195.5" height="20" rx="5" fill="url(#grad-yellow)"/>
+  <text x="405.5" y="179.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#424a53">17.28 ms</text>
+  <text x="186" y="213.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#424a53">googoo (Go)</text>
+  <rect x="200" y="199.0" width="632" height="20" rx="5" fill="#f3f4f6"/>
+  <rect x="200" y="199.0" width="208.6" height="20" rx="5" fill="url(#grad-yellow)"/>
+  <text x="418.6" y="213.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#424a53">20.92 ms</text>
+  <text x="186" y="247.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#424a53">OCaml (ocamlopt)</text>
+  <rect x="200" y="233.0" width="632" height="20" rx="5" fill="#f3f4f6"/>
+  <rect x="200" y="233.0" width="231.5" height="20" rx="5" fill="url(#grad-yellow)"/>
+  <text x="441.5" y="247.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#424a53">29.18 ms</text>
+  <text x="186" y="281.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#424a53">sharpurs (F#/C#, WIP)</text>
+  <rect x="200" y="267.0" width="632" height="20" rx="5" fill="#f3f4f6"/>
+  <rect x="200" y="267.0" width="241.5" height="20" rx="5" fill="url(#grad-yellow)"/>
+  <text x="451.5" y="281.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#424a53">33.79 ms</text>
+  <text x="186" y="315.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#424a53">pscm (Scheme)</text>
+  <rect x="200" y="301.0" width="632" height="20" rx="5" fill="#f3f4f6"/>
+  <rect x="200" y="301.0" width="259.9" height="20" rx="5" fill="url(#grad-yellow)"/>
+  <text x="469.9" y="315.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#424a53">44.17 ms</text>
+  <text x="186" y="349.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#424a53">Koka (-O3)</text>
+  <rect x="200" y="335.0" width="632" height="20" rx="5" fill="#f3f4f6"/>
+  <rect x="200" y="335.0" width="274.3" height="20" rx="5" fill="url(#grad-orange)"/>
+  <text x="484.3" y="349.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#424a53">54.46 ms</text>
+  <text x="186" y="383.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#424a53">phpurs (PHP, WIP)</text>
+  <rect x="200" y="369.0" width="632" height="20" rx="5" fill="#f3f4f6"/>
+  <rect x="200" y="369.0" width="287.3" height="20" rx="5" fill="url(#grad-orange)"/>
+  <text x="497.3" y="383.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#424a53">65.78 ms</text>
+  <text x="186" y="417.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#424a53">backend-es (JS)</text>
+  <rect x="200" y="403.0" width="632" height="20" rx="5" fill="#f3f4f6"/>
+  <rect x="200" y="403.0" width="288.4" height="20" rx="5" fill="url(#grad-orange)"/>
+  <text x="498.4" y="417.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#424a53">66.89 ms</text>
+  <text x="186" y="451.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#424a53">purerl (Erlang)</text>
+  <rect x="200" y="437.0" width="632" height="20" rx="5" fill="#f3f4f6"/>
+  <rect x="200" y="437.0" width="312.4" height="20" rx="5" fill="url(#grad-orange)"/>
+  <text x="522.4" y="451.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#424a53">94.84 ms</text>
+  <text x="186" y="485.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#424a53">purs (JS)</text>
+  <rect x="200" y="471.0" width="632" height="20" rx="5" fill="#f3f4f6"/>
+  <rect x="200" y="471.0" width="323.7" height="20" rx="5" fill="url(#grad-orange)"/>
+  <text x="533.7" y="485.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#424a53">111.88 ms</text>
+  <text x="186" y="519.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#424a53">pscpp (C++)</text>
+  <rect x="200" y="505.0" width="632" height="20" rx="5" fill="#f3f4f6"/>
+  <rect x="200" y="505.0" width="468.6" height="20" rx="5" fill="url(#grad-red)"/>
+  <text x="678.6" y="519.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#424a53">923.88 ms</text>
+</svg>
