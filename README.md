@@ -2731,8 +2731,6 @@ Inc 1-file — shared utility (`Util.Json.String`) | **19.61 s** | **47.05 s**<b
 ↳ Q₄/JS | — | <strong>4.89x</strong> | <strong>2.15x</strong> | <strong>5.02x</strong> | <strong>2.30x</strong>
 ↳ G/JS | — | <strong>2.70x</strong> | <strong>1.79x</strong> | <strong>1.94x</strong> | <strong>1.07x</strong>
 
-<sub>`GOPURS_DAEMON=0` one-shot disk, median of 3 interleaved rounds after 1 warmup (`purs` column uses the faster GHC 9.8.4 `0.15.16` binary identically for `-g js` and `-g corefn`; `esbuild` adds ~`0.10 s` if JS is bundled; optimizing JS backend `purs-backend-es v1.4.3` on official `purs 0.15.15` OOMs past `16 GiB` at ~`150 s` on `b8x`). Full protocol & samples in [2026-12-02-to-anything-compilation.md](docs/benchmark-results/2026-12-02-to-anything-compilation.md).</sub>
-
 #### ... to Go
 
 Benchmark   | [gopurs](https://github.com/0x000000000000000000001/gopurs) JS binary<br>(compiled by `purs`)<br>(WIP) | [gopurs](https://github.com/0x000000000000000000001/gopurs) Go binary<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs))<br>(WIP) | [gopurs](https://github.com/0x000000000000000000001/gopurs) Go binary<br>with `--dev`<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs))<br>(WIP) | [gopurs](https://github.com/0x000000000000000000001/gopurs) Rust binary<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust) (WIP))<br>(WIP)
