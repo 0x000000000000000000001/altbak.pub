@@ -2813,23 +2813,34 @@ Benchmark   | [gopurs](https://github.com/0x000000000000000000001/gopurs) JS bin
 Scenario (`fe + be + go build`) | `iris` + [gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | `iris` + [gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | [googoo](https://github.com/i-am-the-slime/iris-go-backend) (single profile)<br>+ `go build`
 --- | --- | --- | ---
 `App` (14 core) — Cold (fresh `GOCACHE`) | **2.84 s**<br><sub>0.17 s + 0.73 s + 1.97 s</sub> | **2.36 s**<br><sub>0.15 s + 0.62 s + 1.58 s</sub> | **1.55 s**<br><sub>0.11 s + 1.44 s</sub>
-↳ /googoo | 1.83x | 1.52x | —
+↳ gopurs/googoo | 1.83x | 1.52x | —
+↳ googoo/gopurs | — | — | 0.55x <sub>vs Release</sub><br>0.66x <sub>vs --dev</sub>
 `App` (14 core) — Inc 1-file (literal edit) | **0.49 s**<br><sub>0.06 s + 0.28 s + 0.15 s</sub> | **0.46 s**<br><sub>0.06 s + 0.26 s + 0.14 s</sub> | **0.22 s**<br><sub>0.11 s + 0.10 s</sub>
-↳ /googoo | 2.25x | 2.12x | —
+↳ gopurs/googoo | 2.25x | 2.12x | —
+↳ googoo/gopurs | — | — | 0.44x <sub>vs Release</sub><br>0.47x <sub>vs --dev</sub>
 `App` (14 core) — Inc 1-file (structural export) | **0.33 s**<br><sub>0.06 s + 0.21 s + 0.05 s</sub> | **0.30 s**<br><sub>0.06 s + 0.19 s + 0.05 s</sub> | **0.16 s**<br><sub>0.11 s + 0.05 s</sub>
-↳ /googoo | 2.08x | 1.91x | —
+↳ gopurs/googoo | 2.08x | 1.91x | —
+↳ googoo/gopurs | — | — | 0.48x <sub>vs Release</sub><br>0.52x <sub>vs --dev</sub>
 `AppAll` (106 total) — Cold (fresh `GOCACHE`) | **4.61 s**<br><sub>0.18 s + 1.76 s + 2.69 s</sub> | **3.51 s**<br><sub>0.17 s + 1.29 s + 2.04 s</sub> | **1.94 s**<br><sub>0.27 s + 1.67 s</sub>
-↳ /googoo | 2.37x | 1.81x | —
+↳ gopurs/googoo | 2.37x | 1.81x | —
+↳ googoo/gopurs | — | — | 0.42x <sub>vs Release</sub><br>0.55x <sub>vs --dev</sub>
 `AppAll` (106 total) — Inc 1-file (literal edit) | **0.64 s**<br><sub>0.10 s + 0.35 s + 0.19 s</sub> | **0.63 s**<br><sub>0.10 s + 0.35 s + 0.19 s</sub> | **0.42 s**<br><sub>0.27 s + 0.15 s</sub>
-↳ /googoo | 1.53x | 1.50x | —
+↳ gopurs/googoo | 1.53x | 1.50x | —
+↳ googoo/gopurs | — | — | 0.65x <sub>vs Release</sub><br>0.67x <sub>vs --dev</sub>
 `AppAll` (106 total) — Inc 1-file (structural export) | **0.44 s**<br><sub>0.10 s + 0.28 s + 0.06 s</sub> | **0.45 s**<br><sub>0.10 s + 0.28 s + 0.06 s</sub> | **0.34 s**<br><sub>0.27 s + 0.08 s</sub>
-↳ /googoo | 1.28x | 1.31x | —
+↳ gopurs/googoo | 1.28x | 1.31x | —
+↳ googoo/gopurs | — | — | 0.78x <sub>vs Release</sub><br>0.76x <sub>vs --dev</sub>
 **Total** | <strong>9.35 s</strong> | <strong>7.70 s</strong> | <strong>4.63 s</strong>
-↳ /googoo | <strong>2.02x</strong> | <strong>1.67x</strong> | —
-↳ μ/googoo | <strong>1.89x</strong> | <strong>1.70x</strong> | —
-↳ Q₂/googoo | <strong>1.96x</strong> | <strong>1.66x</strong> | —
-↳ Q₄/googoo | <strong>2.37x</strong> | <strong>2.12x</strong> | —
-↳ G/googoo | <strong>1.85x</strong> | <strong>1.67x</strong> | —
+↳ gopurs/googoo | <strong>2.02x</strong> | <strong>1.67x</strong> | —
+↳ μ(gopurs/googoo) | <strong>1.89x</strong> | <strong>1.70x</strong> | —
+↳ Q₂(gopurs/googoo) | <strong>1.96x</strong> | <strong>1.66x</strong> | —
+↳ Q₄(gopurs/googoo) | <strong>2.37x</strong> | <strong>2.12x</strong> | —
+↳ G(gopurs/googoo) | <strong>1.85x</strong> | <strong>1.67x</strong> | —
+↳ googoo/gopurs | — | — | <strong>0.50x</strong> <sub>vs Release</sub><br><strong>0.60x</strong> <sub>vs --dev</sub>
+↳ μ(googoo/gopurs) | — | — | <strong>0.55x</strong> <sub>vs Release</sub><br><strong>0.61x</strong> <sub>vs --dev</sub>
+↳ Q₂(googoo/gopurs) | — | — | <strong>0.51x</strong> <sub>vs Release</sub><br><strong>0.61x</strong> <sub>vs --dev</sub>
+↳ Q₄(googoo/gopurs) | — | — | <strong>0.78x</strong> <sub>vs Release</sub><br><strong>0.76x</strong> <sub>vs --dev</sub>
+↳ G(googoo/gopurs) | — | — | <strong>0.54x</strong> <sub>vs Release</sub><br><strong>0.60x</strong> <sub>vs --dev</sub>
 
 #### ... to Rust
 
