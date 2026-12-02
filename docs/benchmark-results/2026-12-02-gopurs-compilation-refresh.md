@@ -1,106 +1,120 @@
-# Gopurs compilation refresh — 2 December 2026
+# Gopurs compilation refresh — 2 December 2026 (post-Verrou 1/2, Wire v2 GW2 & codegen shrinkage)
 
-All 51 existing project rows (`b8x` + 50 `gopurs-*` libraries) have fresh, fully interleaved cold JS Release, Go Release and Go Dev measurements on the frozen 25 October TAST corpus. **The Rust Release column is estimated from historical per-project Rust/Go ratios.**
+All 51 existing project rows (`b8x` + 50 `gopurs-*` libraries) have fresh, fully interleaved cold JS Release, Go Release and Go Dev measurements on the frozen 25 October TAST corpus. **The Rust Release column is estimated from historical per-project Rust/Go ratios.** A dedicated end-to-end (`frontend + backend + go build`, one-shot disk without daemon) comparison between `iris + gopurs` (Release / `--dev`) and `googoo` on the common `altbak.pub` (`App` and `AppAll`) corpora is included below.
 
 ## Summary vs 25 October 2026 baseline
 
-| Aggregate | Host / profile | 25 Oct 2026 | 2 Dec 2026 | Delta |
+| Aggregate | Host / profile | 25 Oct 2026 | 2 Dec 2026 (final) | Delta |
 | --- | --- | ---: | ---: | ---: |
-| **b8x** (2,707 modules, batch) | JS Release | 146.39 s | 240.22 s | 64.1% |
-| **b8x** (2,707 modules, batch) | Go Release | 78.04 s | 69.10 s | -11.5% |
-| **b8x** (2,707 modules, batch) | Go `--dev` | 53.61 s | 29.23 s | -45.5% |
-| **b8x** (2,707 modules, batch) | Rust Release (est.) | 52.92 s | 46.86 s | -11.5% |
-| **Total `gopurs-*`** (50 libs, `--main`) | JS Release | 666.09 s | 218.61 s | -67.2% |
-| **Total `gopurs-*`** (50 libs, `--main`) | Go Release | 254.68 s | 91.45 s | -64.1% |
-| **Total `gopurs-*`** (50 libs, `--main`) | Go `--dev` | 212.02 s | 73.42 s | -65.4% |
-| **Total `gopurs-*`** (50 libs, `--main`) | Rust Release (est.) | 203.99 s | 72.76 s | -64.3% |
-| **Total** (all 51) | JS Release | 812.48 s | 458.83 s | -43.5% |
-| **Total** (all 51) | Go Release | 332.71 s | 160.55 s | -51.7% |
-| **Total** (all 51) | Go `--dev` | 265.63 s | 102.65 s | -61.4% |
-| **Total** (all 51) | Rust Release (est.) | 256.92 s | 119.62 s | -53.4% |
+| **b8x** (2,707 modules, batch) | JS Release | 146.39 s | 209.36 s | 43.0% |
+| **b8x** (2,707 modules, batch) | Go Release | 78.04 s | 59.10 s | -24.3% |
+| **b8x** (2,707 modules, batch) | Go `--dev` | 53.61 s | 23.64 s | -55.9% |
+| **b8x** (2,707 modules, batch) | Rust Release (est.) | 52.92 s | 40.08 s | -24.3% |
+| **Total `gopurs-*`** (50 libs, `--main`) | JS Release | 666.09 s | 181.84 s | -72.7% |
+| **Total `gopurs-*`** (50 libs, `--main`) | Go Release | 254.68 s | 60.11 s | -76.4% |
+| **Total `gopurs-*`** (50 libs, `--main`) | Go `--dev` | 212.02 s | 43.97 s | -79.3% |
+| **Total `gopurs-*`** (50 libs, `--main`) | Rust Release (est.) | 203.99 s | 47.95 s | -76.5% |
+| **Total** (all 51) | JS Release | 812.48 s | 391.20 s | -51.9% |
+| **Total** (all 51) | Go Release | 332.71 s | 119.21 s | -64.2% |
+| **Total** (all 51) | Go `--dev` | 265.63 s | 67.61 s | -74.5% |
+| **Total** (all 51) | Rust Release (est.) | 256.92 s | 88.03 s | -65.7% |
 
-## Backend measurements and estimates
+## End-to-end Go compilation on common `altbak.pub` corpus (`App` / `AppAll`, one-shot disk)
+
+
+Scenario (`fe + be + go build`) | `iris` + [gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | `iris` + [gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | [googoo](https://github.com/i-am-the-slime/iris-go-backend) (single profile)<br>+ `go build`
+--- | --- | --- | ---
+`App` (14 core) — Cold (fresh `GOCACHE`) | **4.19 s**<br><sub>0.18 s + 1.49 s + 2.51 s</sub> | **3.51 s**<br><sub>0.18 s + 1.39 s + 1.96 s</sub> | **1.82 s**<br><sub>0.12 s + 1.70 s</sub>
+↳ /googoo | 2.30x | 1.92x | —
+`App` (14 core) — Inc 1-file (literal edit) | **1.39 s**<br><sub>0.06 s + 1.12 s + 0.20 s</sub> | **1.35 s**<br><sub>0.06 s + 1.14 s + 0.16 s</sub> | **0.24 s**<br><sub>0.12 s + 0.12 s</sub>
+↳ /googoo | 5.79x | 5.63x | —
+`App` (14 core) — Inc 1-file (structural export) | **1.53 s**<br><sub>0.07 s + 1.42 s + 0.05 s</sub> | **1.40 s**<br><sub>0.07 s + 1.28 s + 0.05 s</sub> | **0.17 s**<br><sub>0.12 s + 0.05 s</sub>
+↳ /googoo | 9.12x | 8.33x | —
+`AppAll` (106 total) — Cold (fresh `GOCACHE`) | **7.23 s**<br><sub>0.20 s + 2.85 s + 4.19 s</sub> | **5.07 s**<br><sub>0.20 s + 2.20 s + 2.64 s</sub> | **2.28 s**<br><sub>0.28 s + 1.99 s</sub>
+↳ /googoo | 3.17x | 2.22x | —
+`AppAll` (106 total) — Inc 1-file (literal edit) | **1.88 s**<br><sub>0.10 s + 1.35 s + 0.43 s</sub> | **1.68 s**<br><sub>0.10 s + 1.35 s + 0.23 s</sub> | **0.47 s**<br><sub>0.28 s + 0.18 s</sub>
+↳ /googoo | 3.99x | 3.57x | —
+`AppAll` (106 total) — Inc 1-file (structural export) | **2.70 s**<br><sub>0.11 s + 2.49 s + 0.08 s</sub> | **2.14 s**<br><sub>0.11 s + 1.95 s + 0.08 s</sub> | **0.36 s**<br><sub>0.29 s + 0.08 s</sub>
+↳ /googoo | 7.44x | 5.88x | —
+
+## Backend measurements and estimates (51 frozen Oct 25 corpora)
 
 | Project | JS Release (measured) | Go Release (measured) | Rust Release (estimated) | Go Dev (measured) |
 | --- | ---: | ---: | ---: | ---: |
-| b8x | 240220 ms | 69097 ms | 46858 ms (est.) | 29231 ms |
-| gopurs-aff | 5077 ms | 2138 ms | 1694 ms (est.) | 1752 ms |
-| gopurs-argonaut-core | 4865 ms | 1947 ms | 1576 ms (est.) | 1684 ms |
-| gopurs-arrays | 10226 ms | 4296 ms | 3389 ms (est.) | 2349 ms |
-| gopurs-assert | 3111 ms | 1322 ms | 934 ms (est.) | 1170 ms |
-| gopurs-avar | 2619 ms | 1277 ms | 1039 ms (est.) | 1168 ms |
-| gopurs-catenable-lists | 3682 ms | 1609 ms | 1242 ms (est.) | 1378 ms |
-| gopurs-console | 1808 ms | 986 ms | 773 ms (est.) | 938 ms |
-| gopurs-datetime | 6437 ms | 2646 ms | 2058 ms (est.) | 2040 ms |
-| gopurs-effect | 1806 ms | 957 ms | 684 ms (est.) | 930 ms |
-| gopurs-enums | 4506 ms | 1960 ms | 1556 ms (est.) | 1406 ms |
-| gopurs-exceptions | 1946 ms | 1054 ms | 757 ms (est.) | 1032 ms |
-| gopurs-foldable-traversable | 4629 ms | 2044 ms | 1627 ms (est.) | 1616 ms |
-| gopurs-foreign | 3373 ms | 1470 ms | 1204 ms (est.) | 1359 ms |
-| gopurs-foreign-object | 7243 ms | 2984 ms | 2461 ms (est.) | 2012 ms |
-| gopurs-free | 2514 ms | 1195 ms | 958 ms (est.) | 1129 ms |
-| gopurs-functions | 1905 ms | 1008 ms | 683 ms (est.) | 957 ms |
-| gopurs-integers | 2720 ms | 1406 ms | 1097 ms (est.) | 1217 ms |
-| gopurs-js-bigints | 1997 ms | 1104 ms | 815 ms (est.) | 1028 ms |
-| gopurs-js-date | 3778 ms | 1624 ms | 1306 ms (est.) | 1493 ms |
-| gopurs-js-promise | 2724 ms | 1262 ms | 994 ms (est.) | 1170 ms |
-| gopurs-js-promise-aff | 4116 ms | 1633 ms | 1309 ms (est.) | 1508 ms |
-| gopurs-js-uri | 1979 ms | 1064 ms | 835 ms (est.) | 1039 ms |
-| gopurs-lazy | 2476 ms | 1152 ms | 910 ms (est.) | 1119 ms |
-| gopurs-node-buffer | 3650 ms | 1558 ms | 1271 ms (est.) | 1450 ms |
-| gopurs-node-event-emitter | 7640 ms | 2629 ms | 2238 ms (est.) | 2080 ms |
-| gopurs-node-fs | 5000 ms | 2045 ms | 1661 ms (est.) | 1812 ms |
-| gopurs-node-http | 4548 ms | 1947 ms | 1608 ms (est.) | 1801 ms |
-| gopurs-node-net | 3508 ms | 1571 ms | 1274 ms (est.) | 1471 ms |
-| gopurs-node-path | 1847 ms | 1008 ms | 707 ms (est.) | 940 ms |
-| gopurs-node-process | 3578 ms | 1563 ms | 1261 ms (est.) | 1504 ms |
-| gopurs-node-streams | 3439 ms | 1484 ms | 1280 ms (est.) | 1424 ms |
-| gopurs-now | 4063 ms | 1675 ms | 1359 ms (est.) | 1572 ms |
-| gopurs-nullable | 3022 ms | 1363 ms | 1122 ms (est.) | 1312 ms |
-| gopurs-numbers | 2750 ms | 1360 ms | 1066 ms (est.) | 1248 ms |
-| gopurs-ordered-collections | 10180 ms | 4357 ms | 3410 ms (est.) | 2182 ms |
-| gopurs-partial | 1022 ms | 535 ms | 418 ms (est.) | 552 ms |
-| gopurs-prelude | 3515 ms | 1559 ms | 1224 ms (est.) | 1211 ms |
-| gopurs-random | 2098 ms | 1097 ms | 859 ms (est.) | 1063 ms |
-| gopurs-record | 2085 ms | 1046 ms | 819 ms (est.) | 1008 ms |
-| gopurs-refs | 1848 ms | 965 ms | 758 ms (est.) | 940 ms |
-| gopurs-run | 4626 ms | 1751 ms | 1404 ms (est.) | 1584 ms |
-| gopurs-spec | 16086 ms | 5085 ms | 4345 ms (est.) | 3226 ms |
-| gopurs-st | 2263 ms | 1144 ms | 900 ms (est.) | 1102 ms |
-| gopurs-strings | 5978 ms | 2205 ms | 1869 ms (est.) | 1790 ms |
-| gopurs-strings-extra | 2235 ms | 1160 ms | 801 ms (est.) | 1107 ms |
-| gopurs-unfoldable | 2705 ms | 1271 ms | 998 ms (est.) | 1170 ms |
-| gopurs-unsafe-coerce | 2100 ms | 1080 ms | 841 ms (est.) | 1045 ms |
-| gopurs-uuid | 7556 ms | 2609 ms | 2189 ms (est.) | 2051 ms |
-| gopurs-variant | 6077 ms | 2652 ms | 1953 ms (est.) | 1763 ms |
-| gopurs-yoga-json | 19658 ms | 6597 ms | 5229 ms (est.) | 3516 ms |
-| **Total gopurs-*** | 218.61 s | 91.45 s | 72.76 s (est.) | 73.42 s |
-| **Total** | 458.83 s | 160.55 s | 119.62 s (est.) | 102.65 s |
+| b8x | 209360 ms | 59103 ms | 40081 ms (est.) | 23639 ms |
+| gopurs-aff | 4210 ms | 1535 ms | 1217 ms (est.) | 1174 ms |
+| gopurs-argonaut-core | 4039 ms | 1232 ms | 997 ms (est.) | 995 ms |
+| gopurs-arrays | 9652 ms | 3810 ms | 3005 ms (est.) | 1775 ms |
+| gopurs-assert | 2598 ms | 668 ms | 472 ms (est.) | 572 ms |
+| gopurs-avar | 1955 ms | 697 ms | 567 ms (est.) | 613 ms |
+| gopurs-catenable-lists | 2987 ms | 926 ms | 715 ms (est.) | 755 ms |
+| gopurs-console | 2261 ms | 473 ms | 371 ms (est.) | 429 ms |
+| gopurs-datetime | 5399 ms | 1897 ms | 1475 ms (est.) | 1322 ms |
+| gopurs-effect | 1750 ms | 426 ms | 305 ms (est.) | 447 ms |
+| gopurs-enums | 3921 ms | 1355 ms | 1076 ms (est.) | 844 ms |
+| gopurs-exceptions | 1753 ms | 548 ms | 393 ms (est.) | 531 ms |
+| gopurs-foldable-traversable | 3859 ms | 1415 ms | 1126 ms (est.) | 1015 ms |
+| gopurs-foreign | 2703 ms | 876 ms | 717 ms (est.) | 805 ms |
+| gopurs-foreign-object | 6386 ms | 2290 ms | 1888 ms (est.) | 1407 ms |
+| gopurs-free | 2023 ms | 646 ms | 518 ms (est.) | 612 ms |
+| gopurs-functions | 1394 ms | 505 ms | 342 ms (est.) | 463 ms |
+| gopurs-integers | 2258 ms | 892 ms | 696 ms (est.) | 724 ms |
+| gopurs-js-bigints | 1482 ms | 521 ms | 385 ms (est.) | 539 ms |
+| gopurs-js-date | 3086 ms | 963 ms | 774 ms (est.) | 838 ms |
+| gopurs-js-promise | 2141 ms | 748 ms | 589 ms (est.) | 664 ms |
+| gopurs-js-promise-aff | 3296 ms | 1028 ms | 824 ms (est.) | 922 ms |
+| gopurs-js-uri | 1498 ms | 527 ms | 413 ms (est.) | 513 ms |
+| gopurs-lazy | 1896 ms | 625 ms | 494 ms (est.) | 590 ms |
+| gopurs-node-buffer | 2955 ms | 931 ms | 760 ms (est.) | 828 ms |
+| gopurs-node-event-emitter | 6567 ms | 1920 ms | 1634 ms (est.) | 1421 ms |
+| gopurs-node-fs | 4172 ms | 1376 ms | 1118 ms (est.) | 1138 ms |
+| gopurs-node-http | 3457 ms | 1153 ms | 952 ms (est.) | 1048 ms |
+| gopurs-node-net | 2751 ms | 929 ms | 753 ms (est.) | 802 ms |
+| gopurs-node-path | 1445 ms | 457 ms | 321 ms (est.) | 488 ms |
+| gopurs-node-process | 2811 ms | 897 ms | 723 ms (est.) | 871 ms |
+| gopurs-node-streams | 2888 ms | 830 ms | 716 ms (est.) | 745 ms |
+| gopurs-now | 3073 ms | 979 ms | 794 ms (est.) | 890 ms |
+| gopurs-nullable | 2278 ms | 743 ms | 612 ms (est.) | 705 ms |
+| gopurs-numbers | 2202 ms | 824 ms | 646 ms (est.) | 735 ms |
+| gopurs-ordered-collections | 8977 ms | 3603 ms | 2820 ms (est.) | 1475 ms |
+| gopurs-partial | 848 ms | 342 ms | 267 ms (est.) | 354 ms |
+| gopurs-prelude | 2971 ms | 1039 ms | 815 ms (est.) | 696 ms |
+| gopurs-random | 1611 ms | 559 ms | 438 ms (est.) | 556 ms |
+| gopurs-record | 1560 ms | 537 ms | 420 ms (est.) | 517 ms |
+| gopurs-refs | 1378 ms | 498 ms | 391 ms (est.) | 467 ms |
+| gopurs-run | 3967 ms | 1140 ms | 914 ms (est.) | 944 ms |
+| gopurs-spec | 13540 ms | 3952 ms | 3377 ms (est.) | 2389 ms |
+| gopurs-st | 2203 ms | 604 ms | 475 ms (est.) | 582 ms |
+| gopurs-strings | 4921 ms | 1468 ms | 1244 ms (est.) | 1135 ms |
+| gopurs-strings-extra | 1868 ms | 636 ms | 439 ms (est.) | 605 ms |
+| gopurs-unfoldable | 2082 ms | 715 ms | 561 ms (est.) | 618 ms |
+| gopurs-unsafe-coerce | 1600 ms | 549 ms | 428 ms (est.) | 529 ms |
+| gopurs-uuid | 5975 ms | 1807 ms | 1516 ms (est.) | 1336 ms |
+| gopurs-variant | 5051 ms | 2000 ms | 1473 ms (est.) | 1103 ms |
+| gopurs-yoga-json | 16143 ms | 5019 ms | 3978 ms (est.) | 2444 ms |
+| **Total gopurs-*** | 181.84 s | 60.11 s | 47.95 s (est.) | 43.97 s |
+| **Total** | 391.20 s | 119.21 s | 88.03 s (est.) | 67.61 s |
 
 <details>
 <summary>Technical reference: protocol, compiler changes, FFI overlays and estimation method</summary>
 
 ## Measurement protocol
 
-- **Campaign:** 51 corpora, 612 successful fresh-process compilations (153 warmups + 459 measured samples). Every project ran 4 interleaved rounds in rotating order (`go/js/dev`, `go/dev/js`, `dev/js/go`, `js/go/dev`); round 0 is warmup and rounds 1–3 are measured (median reported).
-- **Metric:** Internal `[gopurs] backend total: <N> ms` timer (excludes frontend `purs` / `spago`, compiler bootstrap, final `go build`, application execution, and process startup/exit).
-- **Cold-cache discipline:** Fresh generated Go output and fresh `.gopurs-cache` / `.cache` / `.purmeta` before every single run, cloned via APFS copy-on-write from the read-only 25 October frozen TAST archive. Operating-system page cache remains warm.
+- **51-project backend campaign:** 51 corpora, 612 successful fresh-process compilations (153 warmups + 459 measured samples). Every project ran 4 interleaved rounds in rotating order (`go/js/dev`, `go/dev/js`, `dev/js/go`, `js/go/dev`); round 0 is warmup and rounds 1–3 are measured (median reported). Metric: internal `[gopurs] backend total: <N> ms`.
+- **End-to-end `altbak.pub` campaign (`App` & `AppAll`):** 4 interleaved rounds (1 warmup + 3 measured, median wall-clock reported) with `GOPURS_DAEMON=0` (one-shot disk, no daemon), fresh `GOCACHE` on cold builds, warm `GOCACHE` on 1-file incremental edits, shared pure `.purs` sources, Rust `iris` frontend (`iris tcorefn compile` for `gopurs`, built-in `iris` for `googoo`), and `go build -buildvcs=false -pgo=off` (`-gcflags=all=-N -l` for `gopurs --dev`, `-mod=mod` for `googoo`).
 - **Workers & flags:** `GOPURS_GO_PACKAGES=1`, `GOPURS_GO_PACKAGE_OVERLAY=1`, `GOPURS_BUILD_MANIFEST=1`, `GOPURS_DAEMON=0`, `GOPURS_PIPELINE=1`, `GOPURS_JOBS=8`, `GOPURS_PREPARE_JOBS=8`, `GOPURS_PBO_JOBS=8`, `GOPURS_EMIT_JOBS=8`. Native Go Release and Go `--dev` explicitly set `GOGC=off` and `GOMEMLIMIT=16GiB`; `GOMAXPROCS` remains unset.
 - **Byte-exactness oracle:** On all 51/51 projects, generated Go file manifests match byte-for-byte across all JS Release and Go Release repetitions (8 runs/project), and independently across all Go `--dev` repetitions (4 runs/project).
 - **Machine:** Apple M4 Pro (14 logical CPUs, 48 GiB RAM), Node v24.8.0, `go version go1.27.0 darwin/arm64`.
 
 ## Key compiler changes reflected since 25 October 2026
 
-- **Whole-program `--main` module & declaration tree-shaking** (with FFI-aware reachability in `tools/build-cache/store.go` and `Gopurs.Driver.TreeShake`), cutting cold `gopurs-*` compilation times by ~2.8–3.0× across all hosts.
-- **Persistent `worker_threads` WASM FFI parser worker** on the JS host (`FfiSupport.js` / `ffi-runner.mjs`), eliminating hundreds of cold Node + Go WASM subprocess spawns per build.
-- **Bounded `AVar` DAG emitter drain** (`Gopurs.Emission`) removing closure retention and 16 GiB GC thrashing on large projects (`b8x` emitter drain reduced from >60 s to ~1 s).
-- **Adaptive Go package partitioning** (`tools/ffi-gen/packages.go`) preventing over-fragmentation on very large projects (`b8x`: ~180 packages / 357 files).
-- **Profile-gated PBO optimization & bounded `InlineAlways`** (`purescript-backend-optimizer`: `Convert.purs`, `Semantics.purs`), keeping `--dev` fast (`b8x --dev`: 53.61 s → 29.23 s) and bounding code expansion on `b8x` Release (69.10 s vs 78.04 s on Oct 25) without runtime regressions on the `altbak.pub` suite.
-- Note on `b8x` JS Release (146.39 s → 240.22 s): `b8x` compiles all 2,707 modules in batch mode (no `--main` tree-shaking), so the new Release optimization passes added since October execute single-threaded in V8 on the JS host, whereas the native Go host executes them in parallel across 8 workers and finishes 11.5% faster than October (69.10 s vs 78.04 s).
+- **Zero-`go/types` syntactic Go package planner (Verrou 1 / 12.3c)** (`tools/ffi-gen/packages_fast.go`, exported record field ABI `P_`/`PX_`, skipping `go list -deps -export` when the fast path applies).
+- **Delta incremental preparation & monomorphization (Verrou 2 / 12.2c)** (`Proof.permitsStructuralEdit`, `LookupTable.overrideModule`, local delta monomorphization).
+- **Compact binary-ASCII `Wire` v2 (`GW2`) cache codec & parallel `build-cache` disk I/O (12.2d)** (`Gopurs.Cache.Wire`, zero `Generic.Rep`/JSON on cache writes and hashing, zero-alloc `validateWireV2`, parallel `packWriter.flush`, bottom-up `syncDirectory`, `removeAllParallel`).
+- **Generated Go & native binary shrinkage (12.3d)**: stateless/alias `Get_*` without `sync.Once` (`-88%`), direct `FuncN(Call_X)` wrappers, `RegisterValueDict` for all-`Value` dictionaries, constant-folded `Maybe`/`Tuple`/`Either` boxing, `BoxStructPtrSlice`/`UnboxStructPtrSlice`/`BoxReboxedStructPtrSlice`/`UnboxReboxedStructPtrSlice`/`MapBoxSlice` (`-59%` IIFEs, `-15%` generated Go lines on self-host, `bin/gopurs-native` stripped `76.7 → 45 MiB`).
+- **Whole-program `--main` module & declaration tree-shaking**, **persistent `worker_threads` WASM FFI parser** on JS, **bounded `AVar` DAG emitter drain**, **profile-gated PBO & `--dev` optimization**, and **O(N²) elimination** in `purescript-backend-optimizer`.
 
 ## Minimal Go FFI overlays on frozen 25 October corpora
-
-The 25 October frozen TAST archive (`output/*/corefn.json`) is read-only and was used byte-identically for all 51 projects. Because strict reachable missing-FFI validation (`CheckMissingFFI`) was enabled in `gopurs` after 25 October, 4 pre-November library clones required only the missing handwritten `.go` FFI files that were later committed to those repositories (no TAST or `.purs` file was altered):
 
 | Package | Overlaid `.go` FFI file | SHA-256 | Provenance |
 | --- | --- | --- | --- |
@@ -116,15 +130,15 @@ The 25 October frozen TAST archive (`output/*/corefn.json`) is read-only and was
 
 ## Compiler artifact fingerprints
 
-- `gopurs` git HEAD: `6322c116eb97e0ad2c08ea98229baa4ec0e1c97c` (dirty: true)
-- `purescript-backend-optimizer` git HEAD: `e9c647d1dd0a8e7b1afe0d3ca1aee9a65b882ee9` (dirty: true)
+- `gopurs` git HEAD: `23eb1d21ca5c96333f0622721812910a8a555679` (dirty: true)
+- `purescript-backend-optimizer` git HEAD: `b3401e499b8651c065b334f04bfaaf3e32e3ecbc` (dirty: false)
 - `bin/gopurs` SHA-256: `b97918ee1f0dbf318f76b33ed0ce306f0db1bb53549feaa7329556a88219814c`
-- `bin/gopurs.js` SHA-256: `adb13251d582b110d6b9632109f010fac8db45783ef864f290b8f3fb10e4a7b9`
-- `bin/gopurs-native` SHA-256: `7cdcabc65c9341c00658c85b2dd01efd48a0a594e2b22e34b031001a99220dbe`
-- `tools/ffi_gen.wasm` SHA-256: `d3aa160a81d644654bfe932800cdc5cf7f6b14dd50119166183ef6fbc5b5bbf7`
+- `bin/gopurs.js` SHA-256: `765c8146a1f67b9d6da15606e74056813aca9c96643efe9e448d8253fec6cdc5`
+- `bin/gopurs-native` SHA-256: `5a196c66a1fd133c784ff12605bd51ebb4f38dc904ed7503e60e720f3fa8d088`
+- `tools/ffi_gen.wasm` SHA-256: `7fad72cfbc596699b4aba2b0c75c8e9b877d7d07fe50005d916161304312544b`
 - `tools/ffi-runner.mjs` SHA-256: `72f0d039e9d414e73c4394a34a53f4ffb651155cd1abba9c78d8a8a08cb4e1e1`
-- `tools/build-cache/store.go` SHA-256: `a7fa0279b2aa04ec735e6cff88bf4a04e511406f6c028e5d0d801675f8a24ffe`
-- `tools/build-cache/session.go` SHA-256: `f8d1187c0435c0185a50bb269cb985fd4f875d5e6ab21f4e9184f21c212dabc7`
+- `tools/build-cache/store.go` SHA-256: `e8f5d902e61a6e4f0acc7b3dd3c5c881c959c94dbf4ac8f30296208dcd62bcd6`
+- `tools/build-cache/session.go` SHA-256: `884a5d5f04b011fafaf2a53d53d59eff6d7e592c08438e54cf2d98ef84d30c86`
 
 ## Rust estimation
 
@@ -137,7 +151,7 @@ The 25 October frozen TAST archive (`output/*/corefn.json`) is read-only and was
 
 ## Evidence
 
-- [Measured samples, phase breakdowns, compiler hashes and estimation inputs](2026-12-02-gopurs-compilation-refresh.json).
+- [Measured samples, phase breakdowns, end-to-end timings, compiler hashes and estimation inputs](2026-12-02-gopurs-compilation-refresh.json).
 - Previous refresh report: [25 October 2026](2026-10-25-gopurs-compilation-refresh.md) (JSON SHA-256 `0381d61d58402ac0679d43421254b61a39eb323ffedd13ea4a776700d6f9912a`).
 
 </details>
