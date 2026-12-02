@@ -3,6 +3,17 @@
 ## Project goal
 This project is a **proof of concept** demonstrating the power of abstraction and portability offered by **PureScript**. The goal is to show how the exact same pure functional code (without any manual FFI) can be compiled and executed natively on radically different ecosystems. Backends consume either standard `CoreFn` or, for the local AOT backends, the typed `TAST/tcorefn` representation exported by a local PureScript fork (may be subject to an official PR soon).
 
+## Contents
+
+- [Core stresstest (pure computational)](#core-stresstest-benchmark-results-pure-computational) — [JavaScript](#javascript) · [Go](#go) · [Scheme](#scheme) · [Erlang](#erlang) · [PHP](#php) · [Rust](#rust) · [F#/C](#fc) · [Java](#java) · [Koka](#koka) · [Haskell](#haskell) · [OCaml](#ocaml) · [C++](#c) · [C (reference)](#c-reference)
+- [Extended (I/O, mutability, async)](#extended-benchmark-results-io-mutability-async) — [Extended results](#extended-results)
+- [Applications](#application-benchmark-results) — [... to Go (instead of JS)](#-to-go-instead-of-js)
+- [Rewrites](#rewrite-benchmark-results) — [From PHP](#from-php)
+- [Compilation times](#compilation-times)
+  - [... to anything](#-to-anything) — [Frontend (`purs` vs `iris`)](#frontend-purescript--corefn--tast-target-agnostic) · [Focus on `b8x` (JS vs Go end-to-end)](#focus-on-b8x-js-vs-go-end-to-end-compilation-2711-modules-testmain)
+  - [... to Go](#-to-go) — [Focus on `gopurs` & `googoo`](#focus-on-gopurs--googoo-where-compilation-works-on-both-sides)
+  - [... to Rust](#-to-rust)
+
 ## Comprehensive benchmarks
 The benchmark suite runs a **wide variety** of computationally intensive tasks: AST evaluation, massive list processing, tail call optimization, deep record updates... These tests apply massive **pressure** on the call stack, garbage collector, disk I/O, event loops, and runtime execution engines to measure the raw ability of the compiler and the underlying virtual machine. 
 
