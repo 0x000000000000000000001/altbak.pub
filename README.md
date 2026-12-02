@@ -333,17 +333,26 @@ JS Benchmark            | Hand-written PureScript<br>↓<br>[official](https://g
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | 302.78 μs | 243.54 μs | 205.02 μs | 127.43 μs |
 | ↳ /C | 0.53x | 0.43x | 0.36x | 0.22x |
 | ↳ /JS | — | 0.80x | 0.68x | 0.42x |
-| **Total** | <strong>247.78 ms</strong> | <strong>163.97 ms</strong> | <strong>86.73 ms</strong> | <strong>62.73 ms</strong> |
-| ↳ /C | <strong>10.64x</strong> | <strong>7.04x</strong> | <strong>3.72x</strong> | <strong>2.69x</strong> |
-| ↳ μ/C | <strong>243328.71x</strong> | <strong>167844.15x</strong> | <strong>203655.50x</strong> | <strong>26862.43x</strong> |
-| ↳ Q₂/C | <strong>30.66x</strong> | <strong>32.18x</strong> | <strong>10.41x</strong> | <strong>3.16x</strong> |
+| [map/union-with-asymmetric-2000](src/Test/MapUnionWithAsymmetric2000/MapUnionWithAsymmetric2000.purs) | 1662.02 μs | 1326.10 μs | 88.55 μs | 85.61 μs |
+| ↳ /C | 100.32x | 80.04x | 5.34x | 5.17x |
+| ↳ /JS | — | 0.80x | 0.053x | 0.052x |
+| [ast/traverse-state-2000](src/Test/AstTraverseState2000/AstTraverseState2000.purs) | 317.38 μs | 276.00 μs | 50.05 μs | 31.72 μs |
+| ↳ /C | 21.54x | 18.73x | 3.40x | 2.15x |
+| ↳ /JS | — | 0.87x | 0.16x | 0.10x |
+| [list/sort-guard-struct-1000](src/Test/ListSortGuardStruct1000/ListSortGuardStruct1000.purs) | 876.41 μs | 608.14 μs | 21.03 μs | 15.79 μs |
+| ↳ /C | 170.60x | 118.38x | 4.09x | 3.07x |
+| ↳ /JS | — | 0.69x | 0.024x | 0.018x |
+| **Total** | <strong>250.63 ms</strong> | <strong>166.18 ms</strong> | <strong>86.89 ms</strong> | <strong>62.86 ms</strong> |
+| ↳ /C | <strong>10.74x</strong> | <strong>7.12x</strong> | <strong>3.72x</strong> | <strong>2.69x</strong> |
+| ↳ μ/C | <strong>236444.80x</strong> | <strong>163095.89x</strong> | <strong>197891.79x</strong> | <strong>26102.27x</strong> |
+| ↳ Q₂/C | <strong>31.39x</strong> | <strong>33.58x</strong> | <strong>10.13x</strong> | <strong>3.15x</strong> |
 | ↳ Q₄/C | <strong>12384765.90x</strong> | <strong>9342588.52x</strong> | <strong>15428557.21x</strong> | <strong>2424744.54x</strong> |
-| ↳ G/C | <strong>73.56x</strong> | <strong>56.86x</strong> | <strong>25.06x</strong> | <strong>6.92x</strong> |
+| ↳ G/C | <strong>73.49x</strong> | <strong>56.84x</strong> | <strong>23.84x</strong> | <strong>6.77x</strong> |
 | ↳ /JS | — | <strong>0.66x</strong> | <strong>0.35x</strong> | <strong>0.25x</strong> |
-| ↳ μ/JS | — | <strong>0.83x</strong> | <strong>0.56x</strong> | <strong>0.23x</strong> |
-| ↳ Q₂/JS | — | <strong>0.83x</strong> | <strong>0.44x</strong> | <strong>0.10x</strong> |
+| ↳ μ/JS | — | <strong>0.83x</strong> | <strong>0.54x</strong> | <strong>0.22x</strong> |
+| ↳ Q₂/JS | — | <strong>0.83x</strong> | <strong>0.43x</strong> | <strong>0.10x</strong> |
 | ↳ Q₄/JS | — | <strong>2.10x</strong> | <strong>2.21x</strong> | <strong>1.94x</strong> |
-| ↳ G/JS | — | <strong>0.77x</strong> | <strong>0.34x</strong> | <strong>0.094x</strong> |
+| ↳ G/JS | — | <strong>0.77x</strong> | <strong>0.32x</strong> | <strong>0.092x</strong> |
 
 #### Go
 
@@ -671,38 +680,37 @@ Go Benchmark            | Hand-written PureScript<br>↓<br>[gopurs](https://git
 | [graph/bfs-topo-500](src/Test/GraphBfsTopo500/GraphBfsTopo500.purs) | 23.45 μs | 766.26 μs | 4868.08 μs | 36.03 μs | 36.05 μs | 1.85 μs |
 | ↳ /C | 14.25x | 465.67x | 2958.41x | 21.89x | 21.91x | 1.12x |
 | ↳ /JS | 0.070x | 2.29x | 14.52x | 0.11x | 0.11x | 0.0055x |
-| **Total (WIP gopurs / WIP googoo)** | <strong>0.098 ms</strong> | <strong>1.02 ms</strong> | <strong>12.63 ms</strong> | <strong>0.11 ms</strong> | <strong>0.059 ms</strong> | <strong>0.010 ms</strong> |
-| ↳ /C | <strong>11.98x</strong> | <strong>125.19x</strong> | <strong>1547.37x</strong> | <strong>13.40x</strong> | <strong>7.22x</strong> | <strong>1.28x</strong> |
-| ↳ μ/C | <strong>13.80x</strong> | <strong>185.99x</strong> | <strong>1936.99x</strong> | <strong>16.27x</strong> | <strong>9.94x</strong> | <strong>1.31x</strong> |
-| ↳ Q₂/C | <strong>14.25x</strong> | <strong>74.28x</strong> | <strong>2385.83x</strong> | <strong>21.89x</strong> | <strong>5.72x</strong> | <strong>1.12x</strong> |
-| ↳ Q₄/C | <strong>22.44x</strong> | <strong>465.67x</strong> | <strong>2958.41x</strong> | <strong>22.49x</strong> | <strong>21.91x</strong> | <strong>1.77x</strong> |
-| ↳ G/C | <strong>11.47x</strong> | <strong>85.41x</strong> | <strong>1487.97x</strong> | <strong>12.97x</strong> | <strong>6.49x</strong> | <strong>1.27x</strong> |
-| ↳ /JS | <strong>0.098x</strong> | <strong>1.02x</strong> | <strong>12.64x</strong> | <strong>0.11x</strong> | <strong>0.059x</strong> | <strong>0.010x</strong> |
-| ↳ μ/JS | <strong>0.16x</strong> | <strong>1.26x</strong> | <strong>18.46x</strong> | <strong>0.16x</strong> | <strong>0.092x</strong> | <strong>0.027x</strong> |
-| ↳ Q₂/JS | <strong>0.091x</strong> | <strong>1.20x</strong> | <strong>14.52x</strong> | <strong>0.11x</strong> | <strong>0.11x</strong> | <strong>0.0072x</strong> |
-| ↳ Q₄/JS | <strong>0.31x</strong> | <strong>2.29x</strong> | <strong>31.12x</strong> | <strong>0.30x</strong> | <strong>0.15x</strong> | <strong>0.069x</strong> |
-| ↳ G/JS | <strong>0.13x</strong> | <strong>0.94x</strong> | <strong>16.38x</strong> | <strong>0.14x</strong> | <strong>0.071x</strong> | <strong>0.014x</strong> |
-| **Total** | <strong>21.62 ms</strong> | <strong>673.09 ms</strong> | <strong>4956.85 ms</strong> | <strong>29.13 ms</strong> (n=100/103) | <strong>199.16 ms</strong> | <strong>36.41 ms</strong> |
-| ↳ /C | <strong>0.93x</strong> | <strong>28.90x</strong> | <strong>212.79x</strong> | <strong>4.83x</strong> | <strong>8.55x</strong> | <strong>1.56x</strong> |
-| ↳ μ/C | <strong>1.71x</strong> | <strong>1810.55x</strong> | <strong>5203984.49x</strong> | <strong>103142.90x</strong> | <strong>514316.95x</strong> | <strong>18937.78x</strong> |
-| ↳ Q₂/C | <strong>1.30x</strong> | <strong>9.58x</strong> | <strong>236.35x</strong> | <strong>4.35x</strong> | <strong>5.97x</strong> | <strong>1.93x</strong> |
-| ↳ Q₄/C | <strong>22.44x</strong> | <strong>154297.52x</strong> | <strong>455726459.60x</strong> | <strong>8240090.18x</strong> | <strong>40254303.21x</strong> | <strong>1917045.80x</strong> |
-| ↳ G/C | <strong>1.11x</strong> | <strong>12.26x</strong> | <strong>690.70x</strong> | <strong>9.38x</strong> | <strong>18.44x</strong> | <strong>4.61x</strong> |
-| ↳ /JS | <strong>0.087x</strong> | <strong>2.72x</strong> | <strong>20.01x</strong> | <strong>0.21x</strong> | <strong>0.80x</strong> | <strong>0.15x</strong> |
-| ↳ μ/JS | <strong>0.11x</strong> | <strong>1.37x</strong> | <strong>20.41x</strong> | <strong>1.07x</strong> | <strong>3.91x</strong> | <strong>3.53x</strong> |
-| ↳ Q₂/JS | <strong>0.035x</strong> | <strong>0.40x</strong> | <strong>9.72x</strong> | <strong>0.14x</strong> | <strong>0.29x</strong> | <strong>0.059x</strong> |
-| ↳ Q₄/JS | <strong>0.85x</strong> | <strong>32.04x</strong> | <strong>349.00x</strong> | <strong>78.53x</strong> | <strong>347.44x</strong> | <strong>347.48x</strong> |
-| ↳ G/JS | <strong>0.015x</strong> | <strong>0.17x</strong> | <strong>9.39x</strong> | <strong>0.12x</strong> | <strong>0.25x</strong> | <strong>0.063x</strong> |
-
-##### Compiler-derived Go microbenchmarks (Chantier 12 dogfooding)
-
-Added from profiling `gopurs-native` self-hosting on PureScript AST/optimizer workloads (`map/union-with-asymmetric-2000`, `ast/traverse-state-2000`, `list/sort-guard-struct-1000`; registered in `bin/benchmark/library-cases.json` and `src/AppLibrary.purs`, excluded from the 103-case C11-normalized total above until cross-runtime C11/Scheme/Rust campaigns are re-run):
-
-| Benchmark | Oracle | JS (V8) | `gopurs` Release (before) | `gopurs` Release (after) | `gopurs --dev` (after) | `googoo` |
-|---|---:|---:|---:|---:|---:|---:|
-| [map/union-with-asymmetric-2000](src/Test/MapUnionWithAsymmetric2000/MapUnionWithAsymmetric2000.purs) | `32411` | 1738.55 μs | 1570.15 μs | **69.79 μs** (22.5x faster, 0.040x /JS) | 70.20 μs | 941.03 μs |
-| [ast/traverse-state-2000](src/Test/AstTraverseState2000/AstTraverseState2000.purs) | `546564` | 327.03 μs | 1028.20 μs | **266.92 μs** (3.85x faster, 0.82x /JS) | 660.71 μs | 99.09 μs |
-| [list/sort-guard-struct-1000](src/Test/ListSortGuardStruct1000/ListSortGuardStruct1000.purs) | `197907` | 887.37 μs | 982.97 μs | **359.00 μs** (2.74x faster, 0.40x /JS) | 466.34 μs | 392.81 μs |
+| [map/union-with-asymmetric-2000](src/Test/MapUnionWithAsymmetric2000/MapUnionWithAsymmetric2000.purs) | 70.56 μs | 176.18 μs | 51964.79 μs | 870.96 μs | 38.17 μs | 38.02 μs |
+| ↳ /C | 4.26x | 10.63x | 3136.57x | 52.57x | 2.30x | 2.29x |
+| ↳ /JS | 0.042x | 0.11x | 31.27x | 0.52x | 0.023x | 0.023x |
+| [ast/traverse-state-2000](src/Test/AstTraverseState2000/AstTraverseState2000.purs) | 274.55 μs | 2122.35 μs | 5532.67 μs | 94.28 μs | 38.15 μs | 37.38 μs |
+| ↳ /C | 18.64x | 144.06x | 375.54x | 6.40x | 2.59x | 2.54x |
+| ↳ /JS | 0.87x | 6.69x | 17.43x | 0.30x | 0.12x | 0.12x |
+| [list/sort-guard-struct-1000](src/Test/ListSortGuardStruct1000/ListSortGuardStruct1000.purs) | 375.24 μs | 1014.16 μs | 13006.92 μs | 378.19 μs | 36.76 μs | 27.81 μs |
+| ↳ /C | 73.04x | 197.41x | 2531.90x | 73.62x | 7.16x | 5.41x |
+| ↳ /JS | 0.43x | 1.16x | 14.84x | 0.43x | 0.042x | 0.032x |
+| **Total (WIP gopurs / WIP googoo)** | <strong>0.82 ms</strong> | <strong>4.33 ms</strong> | <strong>83.14 ms</strong> | <strong>1.45 ms</strong> | <strong>0.17 ms</strong> | <strong>0.11 ms</strong> |
+| ↳ /C | <strong>18.34x</strong> | <strong>97.18x</strong> | <strong>1863.79x</strong> | <strong>32.57x</strong> | <strong>3.86x</strong> | <strong>2.55x</strong> |
+| ↳ μ/C | <strong>22.89x</strong> | <strong>151.68x</strong> | <strong>1975.84x</strong> | <strong>30.23x</strong> | <strong>6.98x</strong> | <strong>2.36x</strong> |
+| ↳ Q₂/C | <strong>16.44x</strong> | <strong>109.17x</strong> | <strong>2458.87x</strong> | <strong>22.19x</strong> | <strong>4.15x</strong> | <strong>2.03x</strong> |
+| ↳ Q₄/C | <strong>73.04x</strong> | <strong>465.67x</strong> | <strong>3136.57x</strong> | <strong>73.62x</strong> | <strong>21.91x</strong> | <strong>5.41x</strong> |
+| ↳ G/C | <strong>14.35x</strong> | <strong>75.71x</strong> | <strong>1463.49x</strong> | <strong>19.44x</strong> | <strong>4.76x</strong> | <strong>2.00x</strong> |
+| ↳ /JS | <strong>0.21x</strong> | <strong>1.12x</strong> | <strong>21.56x</strong> | <strong>0.38x</strong> | <strong>0.045x</strong> | <strong>0.029x</strong> |
+| ↳ μ/JS | <strong>0.30x</strong> | <strong>1.96x</strong> | <strong>19.82x</strong> | <strong>0.29x</strong> | <strong>0.078x</strong> | <strong>0.042x</strong> |
+| ↳ Q₂/JS | <strong>0.20x</strong> | <strong>1.18x</strong> | <strong>16.14x</strong> | <strong>0.30x</strong> | <strong>0.076x</strong> | <strong>0.027x</strong> |
+| ↳ Q₄/JS | <strong>0.87x</strong> | <strong>6.69x</strong> | <strong>31.27x</strong> | <strong>0.52x</strong> | <strong>0.15x</strong> | <strong>0.12x</strong> |
+| ↳ G/JS | <strong>0.18x</strong> | <strong>0.94x</strong> | <strong>18.13x</strong> | <strong>0.24x</strong> | <strong>0.059x</strong> | <strong>0.025x</strong> |
+| **Total** | <strong>22.34 ms</strong> | <strong>676.40 ms</strong> | <strong>5027.35 ms</strong> | <strong>30.47 ms</strong> (n=103/106) | <strong>199.27 ms</strong> | <strong>36.51 ms</strong> |
+| ↳ /C | <strong>0.96x</strong> | <strong>28.99x</strong> | <strong>215.48x</strong> | <strong>5.02x</strong> | <strong>8.54x</strong> | <strong>1.56x</strong> |
+| ↳ μ/C | <strong>2.56x</strong> | <strong>1762.63x</strong> | <strong>5056758.80x</strong> | <strong>100140.03x</strong> | <strong>499760.93x</strong> | <strong>18401.90x</strong> |
+| ↳ Q₂/C | <strong>1.31x</strong> | <strong>10.16x</strong> | <strong>255.50x</strong> | <strong>4.43x</strong> | <strong>5.95x</strong> | <strong>2.07x</strong> |
+| ↳ Q₄/C | <strong>73.04x</strong> | <strong>154297.52x</strong> | <strong>455726460.47x</strong> | <strong>8240090.18x</strong> | <strong>40254303.21x</strong> | <strong>1917045.80x</strong> |
+| ↳ G/C | <strong>1.20x</strong> | <strong>12.86x</strong> | <strong>705.24x</strong> | <strong>9.69x</strong> | <strong>17.59x</strong> | <strong>4.56x</strong> |
+| ↳ /JS | <strong>0.089x</strong> | <strong>2.70x</strong> | <strong>20.06x</strong> | <strong>0.21x</strong> | <strong>0.80x</strong> | <strong>0.15x</strong> |
+| ↳ μ/JS | <strong>0.12x</strong> | <strong>1.41x</strong> | <strong>20.40x</strong> | <strong>1.05x</strong> | <strong>3.80x</strong> | <strong>3.43x</strong> |
+| ↳ Q₂/JS | <strong>0.042x</strong> | <strong>0.43x</strong> | <strong>9.86x</strong> | <strong>0.15x</strong> | <strong>0.28x</strong> | <strong>0.059x</strong> |
+| ↳ Q₄/JS | <strong>0.87x</strong> | <strong>32.04x</strong> | <strong>345.65x</strong> | <strong>77.74x</strong> | <strong>347.44x</strong> | <strong>347.48x</strong> |
+| ↳ G/JS | <strong>0.016x</strong> | <strong>0.17x</strong> | <strong>9.60x</strong> | <strong>0.12x</strong> | <strong>0.24x</strong> | <strong>0.062x</strong> |
 
 #### Scheme
 
@@ -839,7 +847,10 @@ Scheme Benchmark        | Hand-written PureScript<br>↓<br>[pscm](https://githu
 | [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | — | — | — |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | — | — | — |
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | — | — | — |
-| **Total** | <strong>44.17 ms</strong> (n=14/103) | <strong>45.41 ms</strong> (n=14/103) | <strong>19.15 ms</strong> (n=14/103) |
+| [map/union-with-asymmetric-2000](src/Test/MapUnionWithAsymmetric2000/MapUnionWithAsymmetric2000.purs) | — | — | — |
+| [ast/traverse-state-2000](src/Test/AstTraverseState2000/AstTraverseState2000.purs) | — | — | — |
+| [list/sort-guard-struct-1000](src/Test/ListSortGuardStruct1000/ListSortGuardStruct1000.purs) | — | — | — |
+| **Total** | <strong>44.17 ms</strong> (n=14/106) | <strong>45.41 ms</strong> (n=14/106) | <strong>19.15 ms</strong> (n=14/106) |
 | ↳ /C | <strong>12.02x</strong> | <strong>12.36x</strong> | <strong>5.21x</strong> |
 | ↳ μ/C | <strong>1303740.93x</strong> | <strong>1829132.66x</strong> | <strong>419889.85x</strong> |
 | ↳ Q₂/C | <strong>289.25x</strong> | <strong>161.03x</strong> | <strong>12.15x</strong> |
@@ -986,7 +997,10 @@ Erlang Benchmark        | Hand-written PureScript<br>↓<br>[purerl](https://git
 | [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | — | — | — |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | — | — | — |
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | — | — | — |
-| **Total** | <strong>94.84 ms</strong> (n=14/103) | <strong>75.42 ms</strong> (n=14/103) | <strong>14.61 ms</strong> (n=14/103) |
+| [map/union-with-asymmetric-2000](src/Test/MapUnionWithAsymmetric2000/MapUnionWithAsymmetric2000.purs) | — | — | — |
+| [ast/traverse-state-2000](src/Test/AstTraverseState2000/AstTraverseState2000.purs) | — | — | — |
+| [list/sort-guard-struct-1000](src/Test/ListSortGuardStruct1000/ListSortGuardStruct1000.purs) | — | — | — |
+| **Total** | <strong>94.84 ms</strong> (n=14/106) | <strong>75.42 ms</strong> (n=14/106) | <strong>14.61 ms</strong> (n=14/106) |
 | ↳ /C | <strong>25.81x</strong> | <strong>20.52x</strong> | <strong>3.98x</strong> |
 | ↳ μ/C | <strong>4703951.24x</strong> | <strong>3695043.80x</strong> | <strong>625.04x</strong> |
 | ↳ Q₂/C | <strong>1065.13x</strong> | <strong>406.99x</strong> | <strong>8.32x</strong> |
@@ -1147,7 +1161,10 @@ PHP Benchmark           | Hand-written PureScript<br>↓<br>[phpurs](https://git
 | [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | — | — | — |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | — | — | — |
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | — | — | — |
-| **Total** | <strong>65.78 ms</strong> (n=14/103) | <strong>1064.43 ms</strong> (n=14/103) | <strong>202.55 ms</strong> (n=14/103) |
+| [map/union-with-asymmetric-2000](src/Test/MapUnionWithAsymmetric2000/MapUnionWithAsymmetric2000.purs) | — | — | — |
+| [ast/traverse-state-2000](src/Test/AstTraverseState2000/AstTraverseState2000.purs) | — | — | — |
+| [list/sort-guard-struct-1000](src/Test/ListSortGuardStruct1000/ListSortGuardStruct1000.purs) | — | — | — |
+| **Total** | <strong>65.78 ms</strong> (n=14/106) | <strong>1064.43 ms</strong> (n=14/106) | <strong>202.55 ms</strong> (n=14/106) |
 | ↳ /C | <strong>17.90x</strong> | <strong>289.66x</strong> | <strong>55.12x</strong> |
 | ↳ μ/C | <strong>600900.86x</strong> | <strong>34207689.48x</strong> | <strong>5441149.78x</strong> |
 | ↳ Q₂/C | <strong>5091.34x</strong> | <strong>7291.40x</strong> | <strong>110.62x</strong> |
@@ -1308,7 +1325,10 @@ Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://git
 | [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | — | — | — | — | — |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | — | — | — | — | — |
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | — | — | — | — | — |
-| **Total** | <strong>8.54 ms</strong> (n=14/103) | <strong>2455.35 ms</strong> (n=14/103) | <strong>99.28 ms</strong> (n=14/103) | <strong>53.73 ms</strong> (n=14/103) | <strong>28.31 ms</strong> (n=14/103) |
+| [map/union-with-asymmetric-2000](src/Test/MapUnionWithAsymmetric2000/MapUnionWithAsymmetric2000.purs) | — | — | — | — | — |
+| [ast/traverse-state-2000](src/Test/AstTraverseState2000/AstTraverseState2000.purs) | — | — | — | — | — |
+| [list/sort-guard-struct-1000](src/Test/ListSortGuardStruct1000/ListSortGuardStruct1000.purs) | — | — | — | — | — |
+| **Total** | <strong>8.54 ms</strong> (n=14/106) | <strong>2455.35 ms</strong> (n=14/106) | <strong>99.28 ms</strong> (n=14/106) | <strong>53.73 ms</strong> (n=14/106) | <strong>28.31 ms</strong> (n=14/106) |
 | ↳ /C | <strong>2.32x</strong> | <strong>668.17x</strong> | <strong>27.02x</strong> | <strong>14.62x</strong> | <strong>7.70x</strong> |
 | ↳ μ/C | <strong>13047.70x</strong> | <strong>108932385.20x</strong> | <strong>3022252.64x</strong> | <strong>1557719.36x</strong> | <strong>49.08x</strong> |
 | ↳ Q₂/C | <strong>15.24x</strong> | <strong>16214.74x</strong> | <strong>858.83x</strong> | <strong>25.34x</strong> | <strong>8.65x</strong> |
@@ -1469,7 +1489,10 @@ F#/C# Benchmark         | Hand-written PureScript<br>↓<br>[sharpurs](https://g
 | [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | — | — | — |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | — | — | — |
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | — | — | — |
-| **Total** | <strong>33.79 ms</strong> (n=14/103) | <strong>70.21 ms</strong> (n=14/103) | <strong>12.10 ms</strong> (n=14/103) |
+| [map/union-with-asymmetric-2000](src/Test/MapUnionWithAsymmetric2000/MapUnionWithAsymmetric2000.purs) | — | — | — |
+| [ast/traverse-state-2000](src/Test/AstTraverseState2000/AstTraverseState2000.purs) | — | — | — |
+| [list/sort-guard-struct-1000](src/Test/ListSortGuardStruct1000/ListSortGuardStruct1000.purs) | — | — | — |
+| **Total** | <strong>33.79 ms</strong> (n=14/106) | <strong>70.21 ms</strong> (n=14/106) | <strong>12.10 ms</strong> (n=14/106) |
 | ↳ /C | <strong>9.19x</strong> | <strong>19.11x</strong> | <strong>3.29x</strong> |
 | ↳ μ/C | <strong>724629.91x</strong> | <strong>2072342.23x</strong> | <strong>156780.91x</strong> |
 | ↳ Q₂/C | <strong>3952.77x</strong> | <strong>332.46x</strong> | <strong>20.84x</strong> |
@@ -1630,7 +1653,10 @@ Java Benchmark          | Hand-written PureScript<br>↓<br>[javapurs](https://g
 | [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | — | — | — |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | — | — | — |
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | — | — | — |
-| **Total** | <strong>17.28 ms</strong> (n=14/103) | <strong>35.21 ms</strong> (n=14/103) | <strong>11.88 ms</strong> (n=14/103) |
+| [map/union-with-asymmetric-2000](src/Test/MapUnionWithAsymmetric2000/MapUnionWithAsymmetric2000.purs) | — | — | — |
+| [ast/traverse-state-2000](src/Test/AstTraverseState2000/AstTraverseState2000.purs) | — | — | — |
+| [list/sort-guard-struct-1000](src/Test/ListSortGuardStruct1000/ListSortGuardStruct1000.purs) | — | — | — |
+| **Total** | <strong>17.28 ms</strong> (n=14/106) | <strong>35.21 ms</strong> (n=14/106) | <strong>11.88 ms</strong> (n=14/106) |
 | ↳ /C | <strong>4.70x</strong> | <strong>9.58x</strong> | <strong>3.23x</strong> |
 | ↳ μ/C | <strong>20843.86x</strong> | <strong>1432950.72x</strong> | <strong>64.60x</strong> |
 | ↳ Q₂/C | <strong>16.83x</strong> | <strong>130.61x</strong> | <strong>2.82x</strong> |
@@ -1777,7 +1803,10 @@ Koka Benchmark          | Hand-written Koka<br>↓<br>koka -O3 |
 | [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | — |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | — |
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | — |
-| **Total** | <strong>54.46 ms</strong> (n=14/103) |
+| [map/union-with-asymmetric-2000](src/Test/MapUnionWithAsymmetric2000/MapUnionWithAsymmetric2000.purs) | — |
+| [ast/traverse-state-2000](src/Test/AstTraverseState2000/AstTraverseState2000.purs) | — |
+| [list/sort-guard-struct-1000](src/Test/ListSortGuardStruct1000/ListSortGuardStruct1000.purs) | — |
+| **Total** | <strong>54.46 ms</strong> (n=14/106) |
 | ↳ /C | <strong>14.82x</strong> |
 | ↳ μ/C | <strong>2817441.05x</strong> |
 | ↳ Q₂/C | <strong>106.98x</strong> |
@@ -1924,7 +1953,10 @@ Haskell Benchmark       | Hand-written Haskell<br>↓<br>GHC -O2 |
 | [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | — |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | — |
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | — |
-| **Total** | <strong>16.69 ms</strong> (n=14/103) |
+| [map/union-with-asymmetric-2000](src/Test/MapUnionWithAsymmetric2000/MapUnionWithAsymmetric2000.purs) | — |
+| [ast/traverse-state-2000](src/Test/AstTraverseState2000/AstTraverseState2000.purs) | — |
+| [list/sort-guard-struct-1000](src/Test/ListSortGuardStruct1000/ListSortGuardStruct1000.purs) | — |
+| **Total** | <strong>16.69 ms</strong> (n=14/106) |
 | ↳ /C | <strong>4.54x</strong> |
 | ↳ μ/C | <strong>311069.87x</strong> |
 | ↳ Q₂/C | <strong>8.65x</strong> |
@@ -2071,7 +2103,10 @@ OCaml Benchmark         | Hand-written OCaml<br>↓<br>ocamlopt -O3 |
 | [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | — |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | — |
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | — |
-| **Total** | <strong>29.18 ms</strong> (n=14/103) |
+| [map/union-with-asymmetric-2000](src/Test/MapUnionWithAsymmetric2000/MapUnionWithAsymmetric2000.purs) | — |
+| [ast/traverse-state-2000](src/Test/AstTraverseState2000/AstTraverseState2000.purs) | — |
+| [list/sort-guard-struct-1000](src/Test/ListSortGuardStruct1000/ListSortGuardStruct1000.purs) | — |
+| **Total** | <strong>29.18 ms</strong> (n=14/106) |
 | ↳ /C | <strong>7.94x</strong> |
 | ↳ μ/C | <strong>1136542.40x</strong> |
 | ↳ Q₂/C | <strong>123.93x</strong> |
@@ -2218,7 +2253,10 @@ C++ Benchmark           | Hand-written PureScript<br>↓<br>[pscpp](https://gith
 | [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | — |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | — |
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | — |
-| **Total** | <strong>923.88 ms</strong> (n=14/103) |
+| [map/union-with-asymmetric-2000](src/Test/MapUnionWithAsymmetric2000/MapUnionWithAsymmetric2000.purs) | — | — | — |
+| [ast/traverse-state-2000](src/Test/AstTraverseState2000/AstTraverseState2000.purs) | — | — | — |
+| [list/sort-guard-struct-1000](src/Test/ListSortGuardStruct1000/ListSortGuardStruct1000.purs) | — | — | — |
+| **Total** | <strong>923.88 ms</strong> (n=14/106) |
 | ↳ /C | <strong>251.41x</strong> |
 | ↳ μ/C | <strong>18878486.21x</strong> |
 | ↳ Q₂/C | <strong>6824.03x</strong> |
@@ -2543,15 +2581,24 @@ C Benchmark             | [Hand-written imperative C](tmp/bench_native.c)<br>↓
 | [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | 566.41 μs |
 | ↳ /C | — |
 | ↳ /JS | 1.87x |
-| **Total** | <strong>23.29 ms</strong> |
+| [map/union-with-asymmetric-2000](src/Test/MapUnionWithAsymmetric2000/MapUnionWithAsymmetric2000.purs) | 16.57 μs |
+| ↳ /C | — |
+| ↳ /JS | 0.010x |
+| [ast/traverse-state-2000](src/Test/AstTraverseState2000/AstTraverseState2000.purs) | 14.73 μs |
+| ↳ /C | — |
+| ↳ /JS | 0.046x |
+| [list/sort-guard-struct-1000](src/Test/ListSortGuardStruct1000/ListSortGuardStruct1000.purs) | 5.14 μs |
+| ↳ /C | — |
+| ↳ /JS | 0.0059x |
+| **Total** | <strong>23.33 ms</strong> |
 | ↳ /C | — |
 | ↳ μ/C | — |
 | ↳ Q₂/C | — |
 | ↳ Q₄/C | — |
 | ↳ G/C | — |
-| ↳ /JS | <strong>0.094x</strong> |
-| ↳ μ/JS | <strong>0.22x</strong> |
-| ↳ Q₂/JS | <strong>0.033x</strong> |
+| ↳ /JS | <strong>0.093x</strong> |
+| ↳ μ/JS | <strong>0.21x</strong> |
+| ↳ Q₂/JS | <strong>0.032x</strong> |
 | ↳ Q₄/JS | <strong>5.79x</strong> |
 | ↳ G/JS | <strong>0.014x</strong> |
 
@@ -2761,10 +2808,7 @@ Benchmark   | [gopurs](https://github.com/0x000000000000000000001/gopurs) JS bin
 ↳ Q₄/JS | — | <strong>0.40x</strong> | <strong>0.42x</strong> | <strong>0.32x</strong>
 ↳ G/JS | — | <strong>0.33x</strong> | <strong>0.27x</strong> | <strong>0.26x</strong>
 
-##### End-to-end Go compilation on common corpus (`altbak.pub`: `App` / `AppAll`, one-shot disk)
-
-> [!NOTE]
-> [googoo](https://github.com/i-am-the-slime/iris-go-backend) is not listed as a column in the 51-project table above because it uses a single compilation profile (no `--dev` / `--release` split) and does not compile `b8x` or the `gopurs-*` FFI libraries. The table below compares both compilers apples-to-apples end-to-end (`frontend + backend + go build`, one-shot disk with `GOPURS_DAEMON=0`, no resident daemon) on the exact same pure `altbak.pub` sources (`App`: 14 core benchmarks; `AppAll`: full 106-benchmark suite). Median wall-clock time of 3 interleaved rounds after 1 warmup, with a fresh `GOCACHE` on cold builds and a warm `GOCACHE` on 1-file incremental edits (`iris` Rust frontend + `go build -buildvcs=false -pgo=off`; `gopurs` wall times include ~`0.49 s` macOS Mach-O startup for the 45 MiB native binary). Full protocol & samples in [2026-12-02-gopurs-compilation-refresh.md](docs/benchmark-results/2026-12-02-gopurs-compilation-refresh.md).
+##### Compared to [googoo](https://github.com/i-am-the-slime/iris-go-backend) (where its compilation works)
 
 Scenario (`fe + be + go build`) | `iris` + [gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | `iris` + [gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | [googoo](https://github.com/i-am-the-slime/iris-go-backend) (single profile)<br>+ `go build`
 --- | --- | --- | ---
