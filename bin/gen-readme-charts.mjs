@@ -574,10 +574,13 @@ function renderSvg(spec, mode) {
     ? fitLogAxis(minVal, maxVal, plotWidth, labelReservePx)
     : fitLinearAxis(maxVal, plotWidth, labelReservePx);
 
+  const firstBoldIdx = spec.highlight
+    ? rows.findIndex((r) => r.label === spec.highlight)
+    : 0;
   const coloredRows = rows.map((r, i) => ({
     ...r,
     color: assignColor(r.value, minVal, maxVal, isLog),
-    bold: spec.highlight ? r.label === spec.highlight : i === 0,
+    bold: i === firstBoldIdx,
   }));
 
   const font = `-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif`;

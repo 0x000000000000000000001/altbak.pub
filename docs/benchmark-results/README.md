@@ -9,6 +9,7 @@ For current figures, start with the [main tables](../../README.md).
 
 | Report | What to read it for |
 | --- | --- |
+| [Focus on `b8x` JS vs Go end-to-end refresh — 3 December](2026-12-03-to-anything-compilation.md) | Post-Chantier 15 interleaved 5-column end-to-end compilation on `b8x` (2,711 modules, `Test.Main`, `287/287` tests passing): `iris + gopurs --dev` `26.14 s` (`0.57x` vs JS), `iris + gopurs` Release `53.75 s` (`1.17x`). |
 | [Gopurs cold compilation refresh — 3 December](2026-12-03-gopurs-compilation-refresh.md) | Full 51-corpus cold compilation refresh (`b8x` + 50 `gopurs-*` libraries, 51/51 byte-identical JS/Go) + interleaved `gopurs` vs `googoo` end-to-end campaign (Chantier 15). |
 | [Gopurs cold compilation refresh — 2 December](2026-12-02-gopurs-compilation-refresh.md) | Full 51-corpus cold compilation refresh (`b8x` + 50 `gopurs-*` libraries), interleaved JS/Go/Dev medians with byte-identical Release oracles, Oct 25 baseline deltas and Rust estimates. |
 | [Native effect callbacks — 26 November](2026-11-26-go-native-callbacks.md) | Typed native entries for cached integer effects, preserved generic callbacks, all four Go/C indicators and three-path opaque-input proofs. |
