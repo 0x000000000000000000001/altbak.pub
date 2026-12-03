@@ -9,6 +9,8 @@ For current figures, start with the [main tables](../../README.md).
 
 | Report | What to read it for |
 | --- | --- |
+| [Focus on `b8x` JS vs Go end-to-end refresh — 3 December (Chantier 16)](2026-12-03-to-anything-compilation-c16.md) | Post-Chantier 16 interleaved 5-column end-to-end compilation on `b8x` (2,711 modules, `Test.Main`, `287/287` tests passing Rel & Dev): `iris + gopurs --dev` `24.53 s` (`0.51x` vs JS), `iris + gopurs` Release `39.28 s` (`0.81x` — faster than `purs → JS` even in Release). |
+| [Gopurs compilation refresh — 3 December (Chantier 16)](2026-12-03-gopurs-compilation-refresh-c16.md) | Full 51-corpus cold compilation refresh (`b8x` + 50 `gopurs-*` libraries, 51/51 byte-identical JS/Go, `--dev` `23.03 s` = `0.07x`) + interleaved `gopurs` vs `googoo` end-to-end campaign (`gopurs --dev` `4.80 s` vs `googoo` `4.73 s` = `1.02x`). |
 | [Focus on `b8x` JS vs Go end-to-end refresh — 3 December](2026-12-03-to-anything-compilation.md) | Post-Chantier 15 interleaved 5-column end-to-end compilation on `b8x` (2,711 modules, `Test.Main`, `287/287` tests passing): `iris + gopurs --dev` `26.14 s` (`0.57x` vs JS), `iris + gopurs` Release `53.75 s` (`1.17x`). |
 | [Gopurs cold compilation refresh — 3 December](2026-12-03-gopurs-compilation-refresh.md) | Full 51-corpus cold compilation refresh (`b8x` + 50 `gopurs-*` libraries, 51/51 byte-identical JS/Go) + interleaved `gopurs` vs `googoo` end-to-end campaign (Chantier 15). |
 | [Gopurs cold compilation refresh — 2 December](2026-12-02-gopurs-compilation-refresh.md) | Full 51-corpus cold compilation refresh (`b8x` + 50 `gopurs-*` libraries), interleaved JS/Go/Dev medians with byte-identical Release oracles, Oct 25 baseline deltas and Rust estimates. |

@@ -20,29 +20,31 @@
   <rect x="0.5" y="0.5" width="859" height="219" rx="12" fill="#0d1117" stroke="#30363d"/>
   <line x1="200.0" y1="18" x2="200.0" y2="186" stroke="#21262d" stroke-width="1"/>
   <text x="200.0" y="204" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e">0</text>
-  <line x1="358.0" y1="18" x2="358.0" y2="186" stroke="#21262d" stroke-width="1" stroke-dasharray="3 4"/>
-  <text x="358.0" y="204" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e">100</text>
-  <line x1="516.0" y1="18" x2="516.0" y2="186" stroke="#21262d" stroke-width="1" stroke-dasharray="3 4"/>
-  <text x="516.0" y="204" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e">200</text>
-  <line x1="674.0" y1="18" x2="674.0" y2="186" stroke="#21262d" stroke-width="1" stroke-dasharray="3 4"/>
-  <text x="674.0" y="204" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e">300</text>
+  <line x1="326.4" y1="18" x2="326.4" y2="186" stroke="#21262d" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="326.4" y="204" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e">100</text>
+  <line x1="452.8" y1="18" x2="452.8" y2="186" stroke="#21262d" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="452.8" y="204" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e">200</text>
+  <line x1="579.2" y1="18" x2="579.2" y2="186" stroke="#21262d" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="579.2" y="204" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e">300</text>
+  <line x1="705.6" y1="18" x2="705.6" y2="186" stroke="#21262d" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="705.6" y="204" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e">400</text>
   <line x1="832.0" y1="18" x2="832.0" y2="186" stroke="#21262d" stroke-width="1" stroke-dasharray="3 4"/>
-  <text x="832.0" y="204" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e">400 s</text>
+  <text x="832.0" y="204" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e">500 s</text>
   <text x="182" y="204" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">51 projects</text>
   <text x="186" y="46.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f0f6fc">gopurs Go --dev</text>
   <rect x="200" y="30.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="30.0" width="37.3" height="24" rx="6" fill="url(#grad-green)"/>
-  <text x="247.3" y="46.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f0f6fc">23.61 s</text>
+  <rect x="200" y="30.0" width="29.1" height="24" rx="6" fill="url(#grad-green)"/>
+  <text x="239.1" y="46.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f0f6fc">23.03 s</text>
   <text x="186" y="86.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">gopurs Rust host</text>
   <rect x="200" y="70.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="70.0" width="77.1" height="24" rx="6" fill="url(#grad-lime)"/>
-  <text x="287.1" y="86.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">48.78 s</text>
+  <rect x="200" y="70.0" width="62.9" height="24" rx="6" fill="url(#grad-lime)"/>
+  <text x="272.9" y="86.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">49.74 s</text>
   <text x="186" y="126.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">gopurs Go host</text>
   <rect x="200" y="110.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="110.0" width="106.9" height="24" rx="6" fill="url(#grad-yellow)"/>
-  <text x="316.9" y="126.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">67.63 s</text>
+  <rect x="200" y="110.0" width="87.0" height="24" rx="6" fill="url(#grad-yellow)"/>
+  <text x="297.0" y="126.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">68.81 s</text>
   <text x="186" y="166.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">gopurs JS host</text>
   <rect x="200" y="150.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="150.0" width="506.2" height="24" rx="6" fill="url(#grad-red)"/>
-  <text x="716.2" y="166.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">320.36 s</text>
+  <rect x="200" y="150.0" width="438.4" height="24" rx="6" fill="url(#grad-red)"/>
+  <text x="648.4" y="166.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">346.83 s</text>
 </svg>

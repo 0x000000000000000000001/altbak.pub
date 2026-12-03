@@ -39,22 +39,22 @@
   <text x="182" y="244" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#656d76">2,711 modules</text>
   <text x="186" y="46.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328">iris + gopurs --dev</text>
   <rect x="200" y="30.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="30.0" width="137.7" height="24" rx="6" fill="url(#grad-green)"/>
-  <text x="347.7" y="46.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1f2328">26.14 s</text>
-  <text x="186" y="86.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">purs → JS</text>
+  <rect x="200" y="30.0" width="129.2" height="24" rx="6" fill="url(#grad-green)"/>
+  <text x="339.2" y="46.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1f2328">24.53 s</text>
+  <text x="186" y="86.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">iris + gopurs</text>
   <rect x="200" y="70.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="70.0" width="241.8" height="24" rx="6" fill="url(#grad-lime)"/>
-  <text x="451.8" y="86.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">45.91 s</text>
-  <text x="186" y="126.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">iris + gopurs</text>
+  <rect x="200" y="70.0" width="206.9" height="24" rx="6" fill="url(#grad-lime)"/>
+  <text x="416.9" y="86.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">39.28 s</text>
+  <text x="186" y="126.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">purs → JS</text>
   <rect x="200" y="110.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="110.0" width="283.1" height="24" rx="6" fill="url(#grad-yellow)"/>
-  <text x="493.1" y="126.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">53.75 s</text>
+  <rect x="200" y="110.0" width="253.9" height="24" rx="6" fill="url(#grad-yellow)"/>
+  <text x="463.9" y="126.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">48.21 s</text>
   <text x="186" y="166.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">purs + gopurs --dev</text>
   <rect x="200" y="150.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="150.0" width="368.3" height="24" rx="6" fill="url(#grad-orange)"/>
-  <text x="578.3" y="166.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">69.93 s</text>
+  <rect x="200" y="150.0" width="370.2" height="24" rx="6" fill="url(#grad-orange)"/>
+  <text x="580.2" y="166.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">70.29 s</text>
   <text x="186" y="206.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">purs + gopurs</text>
   <rect x="200" y="190.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="190.0" width="513.1" height="24" rx="6" fill="url(#grad-red)"/>
-  <text x="723.1" y="206.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">97.42 s</text>
+  <rect x="200" y="190.0" width="459.7" height="24" rx="6" fill="url(#grad-red)"/>
+  <text x="669.7" y="206.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">87.29 s</text>
 </svg>
