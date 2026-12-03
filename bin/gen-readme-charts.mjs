@@ -535,7 +535,7 @@ function assignColor(v, minVal, maxVal, isLog) {
   const t = isLog
     ? (Math.log10(v) - Math.log10(minVal)) / (Math.log10(maxVal) - Math.log10(minVal))
     : (v - minVal) / (maxVal - minVal);
-  if (spread <= 1.8) return t <= 0.5 ? "lime" : "yellow";
+  if (spread <= 1.8) return ratio <= 1.5 ? "lime" : "yellow";
   if (isLog) {
     if (t < 0.30) return "lime";
     if (t < 0.54) return "yellow";
