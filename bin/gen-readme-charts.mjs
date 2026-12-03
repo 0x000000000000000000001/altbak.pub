@@ -174,37 +174,11 @@ function buildChartSpecs(tables) {
 
   const c14 = sum14Ms(cT, 1);
   const js14 = sum14Ms(jsT, 1);
-  const arista14 = sum14Ms(jsT, 2);
-  const gopurs14 = sum14Ms(goT, 1);
-  const googoo14 = sum14Ms(goT, 4);
 
   const n14 = common14.size;
   const n106 = countDataRows(cT);
 
   return [
-    {
-      id: "core-overview",
-      ariaLabel: `Core stresstest across all runtimes on ${n14} common tests (lower is better, log scale)`,
-      unit: "ms",
-      caption: `${n14} common tests`,
-      rows: [
-        { label: "gopurs (Go)",            value: gopurs14 },
-        { label: "C -O3 (ref)",            value: c14 },
-        { label: "purust (Rust, WIP)",     value: totalVal(rustT, 1, "ms") },
-        { label: "Haskell (GHC -O2)",      value: totalVal(hsT, 1, "ms") },
-        { label: "javapurs (Java, WIP)",   value: totalVal(javaT, 1, "ms") },
-        { label: "googoo (Go)",            value: googoo14 },
-        { label: "OCaml (ocamlopt)",       value: totalVal(mlT, 1, "ms") },
-        { label: "sharpurs (F#/C#, WIP)",  value: totalVal(fsT, 1, "ms") },
-        { label: "pscm (Scheme)",          value: totalVal(scmT, 1, "ms") },
-        { label: "Koka (-O3)",             value: totalVal(kokaT, 1, "ms") },
-        { label: "phpurs (PHP, WIP)",      value: totalVal(phpT, 1, "ms") },
-        { label: "backend-es (JS)",        value: arista14 },
-        { label: "purerl (Erlang)",        value: totalVal(erlT, 1, "ms") },
-        { label: "purs (JS)",              value: js14 },
-        { label: "pscpp (C++)",            value: totalVal(cppT, 1, "ms") },
-      ],
-    },
     {
       id: "core-javascript",
       ariaLabel: `JavaScript core benchmarks total across ${n106} tests (lower is better)`,

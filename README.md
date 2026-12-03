@@ -50,12 +50,6 @@ The benchmark suite runs a **wide variety** of computationally intensive tasks: 
 
 **Core tests (`src/`)** cover features common to all tested targets (`./bin/run`)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-overview-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-overview-light.svg">
-  <img alt="Core stresstest across all runtimes on 14 common tests (lower is better, log scale)" src="docs/assets/charts/core-overview-light.svg">
-</picture>
-
 #### JavaScript
 
 <picture>
