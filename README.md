@@ -27,7 +27,7 @@ This project is a **proof of concept** demonstrating the power of abstraction an
   - [From PHP](#from-php)
 - [Compilation times](#compilation-times)
   - [... to anything](#-to-anything)
-    - [Frontend (`purs` vs `iris` vs `mu`)](#frontend-purescript--corefn--tast-target-agnostic)
+    - [Frontend (`purs` vs `iris` vs `gopurs`)](#frontend-purescript--corefn--tast-target-agnostic)
     - [Focus on `b8x` (JS vs Go end-to-end)](#focus-on-b8x-js-vs-go-end-to-end-compilation-2711-modules-testmain)
   - [... to Go](#-to-go)
     - [Focus on `gopurs` & `googoo`](#focus-on-gopurs--googoo-where-compilation-works-on-both-sides)
@@ -2996,16 +2996,16 @@ Tool | Hand-written PHP<br>↓<br>Zend / FrankenPHP | Hand-written PureScript<br
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-frontend-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-frontend-light.svg">
-  <img alt="Frontend compilation time: iris vs mu vs purs TAST vs purs official (lower is better)" src="docs/assets/charts/compile-frontend-light.svg">
+  <img alt="Frontend compilation time: iris vs gopurs vs purs TAST vs purs official (lower is better)" src="docs/assets/charts/compile-frontend-light.svg">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-frontend-ratio-purs-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-frontend-ratio-purs-light.svg">
-  <img alt="Frontend compilation: iris vs mu vs purs TAST vs purs official — ratio vs purs (lower is better)" src="docs/assets/charts/compile-frontend-ratio-purs-light.svg">
+  <img alt="Frontend compilation: iris vs gopurs vs purs TAST vs purs official — ratio vs purs (lower is better)" src="docs/assets/charts/compile-frontend-ratio-purs-light.svg">
 </picture>
 
-Scenario | PS → JS,<br>`purs` official | PS → JS,<br>`purs` TAST fork | PS → JS,<br>[iris](https://github.com/purefunctor/purescript-iris) | PS → Go,<br>[mu](https://github.com/0x000000000000000000001/mu)
+Scenario | PS → JS,<br>`purs` official | PS → JS,<br>`purs` TAST fork | PS → JS,<br>[iris](https://github.com/purefunctor/purescript-iris) | PS → Go,<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)
 --- | --- | --- | --- | ---
 `altbak.pub` `App` (300 modules) — Cold | **2.52 s** | **1.85 s** | **0.16 s** | **0.36 s**
 ↳ /purs | — | 0.73x | 0.06x <sub>(0.15)</sub><br>0.08x <sub>(0.16)</sub> | 0.14x <sub>(0.15)</sub><br>0.20x <sub>(0.16)</sub>

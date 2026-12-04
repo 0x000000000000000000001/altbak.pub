@@ -353,7 +353,7 @@ function buildChartSpecs(tables) {
     [1, "PS → JS, purs official"],
     [2, "PS → JS, purs TAST fork"],
     [3, "PS → JS, iris"],
-    [4, "PS → Go, mu"],
+    [4, "PS → Go, gopurs"],
   ];
   const b8xCols = [
     [1, "purs → JS"],
@@ -571,7 +571,7 @@ function buildChartSpecs(tables) {
     ...makeTableRatios("rewrites-php", "Rewrite benchmarks (Go ext vs PHP)", rwPhpT, `${countDataRows(rwPhpT)} tools`, rwPhpCols, ["/PHP"]),
     {
       id: "compile-frontend",
-      ariaLabel: "Frontend compilation time: iris vs mu vs purs TAST vs purs official (lower is better)",
+      ariaLabel: "Frontend compilation time: iris vs gopurs vs purs TAST vs purs official (lower is better)",
       unit: "s",
       caption: `${countDataRows(feT)} scenarios`,
       rows: fromTotals(feT, "s", feCols),
