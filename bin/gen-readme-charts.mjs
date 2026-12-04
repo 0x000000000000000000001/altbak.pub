@@ -356,11 +356,11 @@ function buildChartSpecs(tables) {
     [4, "PS → IR, mu"],
   ];
   const b8xCols = [
-    [1, "PS → JS, purs"],
-    [2, "PS → JS, iris"],
-    [3, "PS → IR, mu"],
-    [4, "PS → Go, gopurs"],
-    [5, "PS → Go, gopurs --dev"],
+    [1, "PS → JS, purs", { color: "yellow" }],
+    [2, "PS → JS, iris", { color: "green" }],
+    [3, "PS → IR, mu", { color: "green" }],
+    [4, "PS → Go, gopurs", { color: "lime" }],
+    [5, "PS → Go, gopurs --dev", { color: "green" }],
   ];
   const compGoCols = [
     [1, "gopurs JS host"],
@@ -773,7 +773,7 @@ function renderSvg(spec, mode) {
     : 0;
   const coloredRows = rows.map((r, i) => ({
     ...r,
-    color: assignColor(r.value, minVal, maxVal, isLog),
+    color: r.color ?? assignColor(r.value, minVal, maxVal, isLog),
     bold: i === firstBoldIdx,
   }));
 
