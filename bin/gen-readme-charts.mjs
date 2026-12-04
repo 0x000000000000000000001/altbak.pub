@@ -353,7 +353,7 @@ function buildChartSpecs(tables) {
     [1, "PS → JS, purs official"],
     [2, "PS → JS, purs TAST fork"],
     [3, "PS → JS, iris"],
-    [4, "PS → Go, mu + gopurs"],
+    [4, "PS → Go, mu"],
   ];
   const b8xCols = [
     [1, "purs → JS"],
@@ -361,8 +361,8 @@ function buildChartSpecs(tables) {
     [3, "purs + gopurs --dev"],
     [4, "iris + gopurs"],
     [5, "iris + gopurs --dev"],
-    [6, "mu + gopurs"],
-    [7, "mu + gopurs --dev"],
+    [6, "gopurs"],
+    [7, "gopurs --dev"],
   ];
   const compGoCols = [
     [1, "gopurs JS host"],
@@ -373,8 +373,8 @@ function buildChartSpecs(tables) {
   const compGgCols = [
     [1, "iris + gopurs"],
     [2, "iris + gopurs --dev"],
-    [3, "mu + gopurs"],
-    [4, "mu + gopurs --dev"],
+    [3, "gopurs"],
+    [4, "gopurs --dev"],
     [5, "googoo"],
   ];
   const compRsCols = [
