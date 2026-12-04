@@ -30,8 +30,10 @@ const THEMES = {
     labelBold: "#f0f6fc",
     value: "#f0f6fc",
     valueMuted: "#b1bac4",
-    refLine: "#58a6ff",
-    refText: "#79c0ff",
+    refLine: "#ffffff",
+    refLineOpacity: "0.95",
+    refHalo: "#0d1117",
+    refText: "#ffffff",
   },
   light: {
     bg: "#ffffff",
@@ -43,8 +45,10 @@ const THEMES = {
     labelBold: "#1f2328",
     value: "#1f2328",
     valueMuted: "#424a53",
-    refLine: "#0969da",
-    refText: "#0969da",
+    refLine: "#1f2328",
+    refLineOpacity: "0.9",
+    refHalo: "#ffffff",
+    refText: "#1f2328",
   },
 };
 
@@ -821,21 +825,23 @@ function renderSvg(spec, mode) {
   }
 
   const refOverlay = [];
+  let refX = null;
   if (spec.refValue != null && spec.refLabel) {
     const refRelX = axis.toX(spec.refValue);
     const showRef = (refRelX >= 12 || (axis.isLog && refRelX >= -0.5)) && refRelX <= plotWidth + 0.5;
     if (showRef) {
-      const refX = plotLeft + Math.max(0, refRelX);
+      refX = plotLeft + Math.max(0, refRelX);
       const refAnchor = refRelX < 24 ? "start" : refRelX > plotWidth - 36 ? "end" : "middle";
       refOverlay.push(
-        `  <line x1="${refX.toFixed(1)}" y1="${padTop - 6}" x2="${refX.toFixed(1)}" y2="${axisY}" stroke="${th.refLine}" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 3"/>`,
+        `  <line x1="${refX.toFixed(1)}" y1="${padTop - 6}" x2="${refX.toFixed(1)}" y2="${axisY}" stroke="${th.refHalo}" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="4 3"/>`,
+        `  <line x1="${refX.toFixed(1)}" y1="${padTop - 6}" x2="${refX.toFixed(1)}" y2="${axisY}" stroke="${th.refLine}" stroke-opacity="${th.refLineOpacity}" stroke-width="1.5" stroke-dasharray="4 3"/>`,
         `  <text x="${refX.toFixed(1)}" y="22" text-anchor="${refAnchor}" font-family="${font}" font-size="11.5" font-weight="600" fill="${th.refText}">${esc(spec.refLabel)}</text>`
       );
     }
   }
 
-  const tracks = [];
-  const barFillsAndText = [];
+  const bars = [];
+  const rowTexts = [];
   coloredRows.forEach((row, i) => {
     const rowTop = padTop + i * rowPitch;
     const barY = rowTop + (rowPitch - barHeight) / 2;
@@ -850,10 +856,19 @@ function renderSvg(spec, mode) {
     const valEl = `  <text x="${valX.toFixed(1)}" y="${textY.toFixed(1)}" text-anchor="start" font-family="${mono}" font-size="${compact ? "12" : "12.5"}" font-weight="${row.bold ? "600" : "500"}" fill="${row.bold ? th.value : th.valueMuted}">${esc(valStr)}</text>`;
 
     if (refOverlay.length > 0) {
-      tracks.push(trackEl);
-      barFillsAndText.push(labelEl, fillEl, valEl);
+      bars.push(trackEl, fillEl);
+      rowTexts.push(labelEl);
+      const valW = valStr.length * (compact ? 7.2 : 7.6);
+      if (refX !== null && refX >= valX - 4 && refX <= valX + valW + 4) {
+        const bgX = valX - 3;
+        const bgW = Math.min(plotLeft + plotWidth - bgX, valW + 6);
+        rowTexts.push(
+          `  <rect x="${bgX.toFixed(1)}" y="${(barY + 2).toFixed(1)}" width="${bgW.toFixed(1)}" height="${barHeight - 4}" rx="3" fill="${th.track}"/>`
+        );
+      }
+      rowTexts.push(valEl);
     } else {
-      barFillsAndText.push(labelEl, trackEl, fillEl, valEl);
+      bars.push(labelEl, trackEl, fillEl, valEl);
     }
   });
 
@@ -865,9 +880,9 @@ function renderSvg(spec, mode) {
     `  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="12" fill="${th.bg}" stroke="${th.border}"/>`,
     ...gridLines,
     ...headerAndRef,
-    ...tracks,
+    ...bars,
     ...refOverlay,
-    ...barFillsAndText,
+    ...rowTexts,
     `</svg>`,
     "",
   ].join("\n");

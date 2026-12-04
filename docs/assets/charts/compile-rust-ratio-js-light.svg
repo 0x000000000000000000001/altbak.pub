@@ -27,13 +27,14 @@
   <text x="182" y="138" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#656d76">58 projects</text>
   <text x="186" y="22" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1f2328">Ratio /JS</text>
   <rect x="200" y="44.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="84.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <line x1="726.7" y1="30" x2="726.7" y2="120" stroke="#0969da" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <text x="726.7" y="22" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0969da">1× JS</text>
-  <text x="186" y="60.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328">purust Rust host</text>
   <rect x="200" y="44.0" width="210.7" height="24" rx="6" fill="url(#grad-green)"/>
+  <rect x="200" y="84.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
+  <rect x="200" y="84.0" width="526.7" height="24" rx="6" fill="url(#grad-red)"/>
+  <line x1="726.7" y1="30" x2="726.7" y2="120" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="4 3"/>
+  <line x1="726.7" y1="30" x2="726.7" y2="120" stroke="#1f2328" stroke-opacity="0.9" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="726.7" y="22" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2328">1× JS</text>
+  <text x="186" y="60.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328">purust Rust host</text>
   <text x="420.7" y="60.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1f2328">0.40x</text>
   <text x="186" y="100.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">purust JS host</text>
-  <rect x="200" y="84.0" width="526.7" height="24" rx="6" fill="url(#grad-red)"/>
   <text x="736.7" y="100.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">1.00x</text>
 </svg>

@@ -37,29 +37,30 @@
   <text x="182" y="298" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">106 tests · vs refs</text>
   <text x="186" y="22" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#f0f6fc">Ratio /C</text>
   <rect x="200" y="44.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="84.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="124.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="164.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="204.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="244.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <line x1="245.1" y1="30" x2="245.1" y2="280" stroke="#58a6ff" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <text x="245.1" y="22" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#79c0ff">1× C</text>
-  <text x="186" y="60.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">gopurs</text>
   <rect x="200" y="44.0" width="43.3" height="24" rx="6" fill="url(#grad-green)"/>
+  <rect x="200" y="84.0" width="632" height="24" rx="6" fill="#161b22"/>
+  <rect x="200" y="84.0" width="45.1" height="24" rx="6" fill="url(#grad-green)"/>
+  <rect x="200" y="124.0" width="632" height="24" rx="6" fill="#161b22"/>
+  <rect x="200" y="124.0" width="121.4" height="24" rx="6" fill="url(#grad-yellow)"/>
+  <rect x="200" y="164.0" width="632" height="24" rx="6" fill="#161b22"/>
+  <rect x="200" y="164.0" width="226.6" height="24" rx="6" fill="url(#grad-yellow)"/>
+  <rect x="200" y="204.0" width="632" height="24" rx="6" fill="#161b22"/>
+  <rect x="200" y="204.0" width="321.4" height="24" rx="6" fill="url(#grad-orange)"/>
+  <rect x="200" y="244.0" width="632" height="24" rx="6" fill="#161b22"/>
+  <rect x="200" y="244.0" width="484.8" height="24" rx="6" fill="url(#grad-red)"/>
+  <line x1="245.1" y1="30" x2="245.1" y2="280" stroke="#0d1117" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="4 3"/>
+  <line x1="245.1" y1="30" x2="245.1" y2="280" stroke="#ffffff" stroke-opacity="0.95" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="245.1" y="22" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">1× C</text>
+  <text x="186" y="60.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">gopurs</text>
   <text x="253.3" y="60.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">0.96x</text>
   <text x="186" y="100.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f0f6fc">C -O3 (ref)</text>
-  <rect x="200" y="84.0" width="45.1" height="24" rx="6" fill="url(#grad-green)"/>
   <text x="255.1" y="100.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f0f6fc">1.00x</text>
   <text x="186" y="140.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">JS FFI (imp.)</text>
-  <rect x="200" y="124.0" width="121.4" height="24" rx="6" fill="url(#grad-yellow)"/>
   <text x="331.4" y="140.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">2.69x</text>
   <text x="186" y="180.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">googoo (103/106)</text>
-  <rect x="200" y="164.0" width="226.6" height="24" rx="6" fill="url(#grad-yellow)"/>
   <text x="436.6" y="180.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">5.02x</text>
   <text x="186" y="220.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">backend-es</text>
-  <rect x="200" y="204.0" width="321.4" height="24" rx="6" fill="url(#grad-orange)"/>
   <text x="531.4" y="220.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">7.12x</text>
   <text x="186" y="260.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">purs JS</text>
-  <rect x="200" y="244.0" width="484.8" height="24" rx="6" fill="url(#grad-red)"/>
   <text x="694.8" y="260.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">10.74x</text>
 </svg>
