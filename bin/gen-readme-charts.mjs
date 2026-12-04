@@ -30,6 +30,8 @@ const THEMES = {
     labelBold: "#f0f6fc",
     value: "#f0f6fc",
     valueMuted: "#b1bac4",
+    refLine: "#58a6ff",
+    refText: "#79c0ff",
   },
   light: {
     bg: "#ffffff",
@@ -41,6 +43,8 @@ const THEMES = {
     labelBold: "#1f2328",
     value: "#1f2328",
     valueMuted: "#424a53",
+    refLine: "#0969da",
+    refText: "#0969da",
   },
 };
 
@@ -65,6 +69,16 @@ const parseTime = (cell) => {
   const ms = unit === "s" ? val * 1000 : unit === "ms" ? val : val / 1000;
   return { val, unit, ms, raw: clean };
 };
+
+const parseRatio = (cell) => {
+  const clean = stripHtml(cell);
+  if (clean === "—" || clean === "-") return { isRef: true, val: 1, display: "1.00x" };
+  const m = clean.match(/^([\d.]+)x\b/);
+  if (!m) return null;
+  return { isRef: false, val: Number.parseFloat(m[1]), display: `${m[1]}x` };
+};
+
+const fmtRatio = (v) => (v >= 0.1 ? `${v.toFixed(2)}x` : `${v.toPrecision(2)}x`);
 
 function parseTables(md) {
   const lines = md.split("\n");
@@ -95,10 +109,22 @@ const findTable = (tables, prefix) => {
   return t;
 };
 
-const totalRowOf = (table) => {
-  const row = [...table.rows].reverse().find((r) => /^Total(\s+Execution\s+Time)?$/i.test(stripHtml(r[0])));
-  if (!row) throw new Error(`Total row not found in table: ${table.heading}`);
-  return row;
+const totalRowIndexOf = (table) => {
+  for (let i = table.rows.length - 1; i >= 0; i--) {
+    if (/^Total(\s+Execution\s+Time)?$/i.test(stripHtml(table.rows[i][0]))) return i;
+  }
+  throw new Error(`Total row not found in table: ${table.heading}`);
+};
+
+const totalRowOf = (table) => table.rows[totalRowIndexOf(table)];
+
+const ratioRowOf = (table, ratioLabel) => {
+  const totIdx = totalRowIndexOf(table);
+  const target = `↳ ${ratioLabel}`;
+  for (let i = totIdx + 1; i < table.rows.length; i++) {
+    if (stripHtml(table.rows[i][0]) === target) return table.rows[i];
+  }
+  throw new Error(`Ratio row "${target}" not found in table: ${table.heading}`);
 };
 
 const countDataRows = (table) =>
@@ -172,11 +198,180 @@ function buildChartSpecs(tables) {
       ...opts,
     }));
 
+  const ratioVal = (table, ratioLabel, colIdx) => {
+    const row = ratioRowOf(table, ratioLabel);
+    const parsed = parseRatio(row[colIdx]);
+    if (!parsed) throw new Error(`No numeric ratio "${ratioLabel}" in ${table.heading} col ${colIdx}: ${row[colIdx]}`);
+    return { value: parsed.val, display: parsed.display };
+  };
+
+  const fromRatios = (table, ratioLabel, colDefs) =>
+    colDefs.map(([colIdx, label, opts = {}]) => ({
+      label,
+      ...ratioVal(table, ratioLabel, colIdx),
+      ...opts,
+    }));
+
   const c14 = sum14Ms(cT, 1);
   const js14 = sum14Ms(jsT, 1);
+  const js14OverC = { value: js14 / c14, display: fmtRatio(js14 / c14) };
+  const c14OverJs = { value: c14 / js14, display: fmtRatio(c14 / js14) };
 
   const n14 = common14.size;
   const n106 = countDataRows(cT);
+
+  const ratioMeta = (ratioLabel) => {
+    switch (ratioLabel) {
+      case "/C":
+        return { suffix: "ratio-c", title: "Ratio /C", refLabel: "1× C", ariaDesc: "ratio vs C (-O3)" };
+      case "/JS":
+        return { suffix: "ratio-js", title: "Ratio /JS", refLabel: "1× JS", ariaDesc: "ratio vs purs JS" };
+      case "/PHP":
+        return { suffix: "ratio-php", title: "Ratio /PHP", refLabel: "1× PHP", ariaDesc: "ratio vs PHP" };
+      case "/purs":
+        return { suffix: "ratio-purs", title: "Ratio /purs", refLabel: "1× purs", ariaDesc: "ratio vs purs official" };
+      case "gopurs/googoo":
+        return { suffix: "ratio-googoo", title: "Ratio /googoo", refLabel: "1× googoo", ariaDesc: "ratio vs googoo" };
+      default:
+        throw new Error(`Unknown ratio label: ${ratioLabel}`);
+    }
+  };
+
+  const makeTableRatios = (baseId, titlePrefix, table, caption, colDefs, ratioLabels) =>
+    ratioLabels.map((ratioLabel) => {
+      const m = ratioMeta(ratioLabel);
+      return {
+        id: `${baseId}-${m.suffix}`,
+        ariaLabel: `${titlePrefix} ${m.ariaDesc} (lower is better)`,
+        unit: "x",
+        title: m.title,
+        refValue: 1,
+        refLabel: m.refLabel,
+        caption,
+        rows: fromRatios(table, ratioLabel, colDefs),
+      };
+    });
+
+  const makeSingleLangRatios = (baseId, langName, highlightLabel, table, caption = `${n14} tests · vs refs`) => [
+    {
+      id: `${baseId}-ratio-c`,
+      ariaLabel: `${langName} vs C and purs JS across ${n14} tests — ratio vs C (-O3) (lower is better)`,
+      unit: "x",
+      title: "Ratio /C",
+      refValue: 1,
+      refLabel: "1× C",
+      caption,
+      highlight: highlightLabel,
+      rows: [
+        { label: "C -O3 (ref)", value: 1, display: "1.00x" },
+        { label: highlightLabel, ...ratioVal(table, "/C", 1) },
+        { label: "purs JS (ref)", ...js14OverC },
+      ],
+    },
+    {
+      id: `${baseId}-ratio-js`,
+      ariaLabel: `${langName} vs C and purs JS across ${n14} tests — ratio vs purs JS (lower is better)`,
+      unit: "x",
+      title: "Ratio /JS",
+      refValue: 1,
+      refLabel: "1× JS",
+      caption,
+      highlight: highlightLabel,
+      rows: [
+        { label: "C -O3 (ref)", ...c14OverJs },
+        { label: highlightLabel, ...ratioVal(table, "/JS", 1) },
+        { label: "purs JS (ref)", value: 1, display: "1.00x" },
+      ],
+    },
+  ];
+
+  const jsCols = [
+    [1, "purs official"],
+    [2, "Arista backend-es"],
+    [3, "JS FFI (FP)"],
+    [4, "JS FFI (imp.)"],
+  ];
+  const goCols = [
+    [1, "gopurs"],
+    [2, "gopurs --dev"],
+    [3, "psgo"],
+    [4, "googoo (103/106)"],
+    [5, "Go FFI (FP)"],
+    [6, "Go FFI (imp.)"],
+  ];
+  const scmCols = [
+    [1, "pscm (PureScript)"],
+    [2, "Scheme FFI (FP)"],
+    [3, "Scheme FFI"],
+  ];
+  const erlCols = [
+    [1, "purerl (PureScript)"],
+    [2, "Erlang FFI (FP)"],
+    [3, "Erlang FFI (imp.)"],
+  ];
+  const phpCols = [
+    [1, "phpurs (WIP)"],
+    [2, "PHP FFI (FP)"],
+    [3, "PHP FFI (imp.)"],
+  ];
+  const rustCols = [
+    [1, "purust (WIP)"],
+    [2, "sharpurs → Fable → Rust"],
+    [3, "F# → Fable → Rust"],
+    [4, "Rust FFI (FP)"],
+    [5, "Rust FFI (imp.)"],
+  ];
+  const fsCols = [
+    [1, "sharpurs (WIP)"],
+    [2, "F#/C# FFI (FP)"],
+    [3, "F#/C# FFI"],
+  ];
+  const javaCols = [
+    [1, "javapurs (WIP)"],
+    [2, "Java FFI (FP)"],
+    [3, "Java FFI (imp.)"],
+  ];
+  const extCols = [
+    [1, "purs JS"],
+    [2, "backend-es"],
+    [3, "gopurs (Go)"],
+    [4, "purust (Rust, WIP)"],
+  ];
+  const appGoCols = [
+    [1, "purs (JS)"],
+    [2, "gopurs (Go)"],
+  ];
+  const rwPhpCols = [
+    [1, "PHP (FrankenPHP)"],
+    [2, "gopurs (Go ext)"],
+  ];
+  const feCols = [
+    [1, "purs official (0.15.15)"],
+    [2, "purs TAST (0.15.16)"],
+    [3, "iris (Rust)"],
+  ];
+  const b8xCols = [
+    [1, "purs → JS"],
+    [2, "purs + gopurs"],
+    [3, "purs + gopurs --dev"],
+    [4, "iris + gopurs"],
+    [5, "iris + gopurs --dev"],
+  ];
+  const compGoCols = [
+    [1, "gopurs JS host"],
+    [2, "gopurs Go host"],
+    [3, "gopurs Go --dev"],
+    [4, "gopurs Rust host"],
+  ];
+  const compGgCols = [
+    [1, "iris + gopurs"],
+    [2, "iris + gopurs --dev"],
+    [3, "googoo"],
+  ];
+  const compRsCols = [
+    [1, "purust JS host"],
+    [2, "purust Rust host"],
+  ];
 
   return [
     {
@@ -184,95 +379,65 @@ function buildChartSpecs(tables) {
       ariaLabel: `JavaScript core benchmarks total across ${n106} tests (lower is better)`,
       unit: "ms",
       caption: `${n106} tests`,
-      rows: fromTotals(jsT, "ms", [
-        [1, "purs official"],
-        [2, "Arista backend-es"],
-        [3, "JS FFI (FP)"],
-        [4, "JS FFI (imp.)"],
-      ]),
+      rows: fromTotals(jsT, "ms", jsCols),
     },
+    ...makeTableRatios("core-javascript", `JavaScript core benchmarks (${n106} tests)`, jsT, `${n106} tests`, jsCols, ["/C", "/JS"]),
     {
       id: "core-go",
       ariaLabel: `Go core benchmarks total across ${n106} tests (lower is better, log scale)`,
       unit: "ms",
       caption: `${n106} tests`,
-      rows: fromTotals(goT, "ms", [
-        [1, "gopurs"],
-        [2, "gopurs --dev"],
-        [3, "psgo"],
-        [4, "googoo (103/106)"],
-        [5, "Go FFI (FP)"],
-        [6, "Go FFI (imp.)"],
-      ]),
+      rows: fromTotals(goT, "ms", goCols),
     },
+    ...makeTableRatios("core-go", `Go core benchmarks (${n106} tests)`, goT, `${n106} tests`, goCols, ["/C", "/JS"]),
     {
       id: "core-scheme",
       ariaLabel: `Scheme core benchmarks total across ${n14} tests (lower is better)`,
       unit: "ms",
       caption: `${n14} tests`,
-      rows: fromTotals(scmT, "ms", [
-        [1, "pscm (PureScript)"],
-        [2, "Scheme FFI (FP)"],
-        [3, "Scheme FFI"],
-      ]),
+      rows: fromTotals(scmT, "ms", scmCols),
     },
+    ...makeTableRatios("core-scheme", `Scheme core benchmarks (${n14} tests)`, scmT, `${n14} tests`, scmCols, ["/C", "/JS"]),
     {
       id: "core-erlang",
       ariaLabel: `Erlang core benchmarks total across ${n14} tests (lower is better)`,
       unit: "ms",
       caption: `${n14} tests`,
-      rows: fromTotals(erlT, "ms", [
-        [1, "purerl (PureScript)"],
-        [2, "Erlang FFI (FP)"],
-        [3, "Erlang FFI (imp.)"],
-      ]),
+      rows: fromTotals(erlT, "ms", erlCols),
     },
+    ...makeTableRatios("core-erlang", `Erlang core benchmarks (${n14} tests)`, erlT, `${n14} tests`, erlCols, ["/C", "/JS"]),
     {
       id: "core-php",
       ariaLabel: `PHP core benchmarks total across ${n14} tests (lower is better)`,
       unit: "ms",
       caption: `${n14} tests`,
-      rows: fromTotals(phpT, "ms", [
-        [1, "phpurs (WIP)"],
-        [2, "PHP FFI (FP)"],
-        [3, "PHP FFI (imp.)"],
-      ]),
+      rows: fromTotals(phpT, "ms", phpCols),
     },
+    ...makeTableRatios("core-php", `PHP core benchmarks (${n14} tests)`, phpT, `${n14} tests`, phpCols, ["/C", "/JS"]),
     {
       id: "core-rust",
       ariaLabel: `Rust core benchmarks total across ${n14} tests (lower is better, log scale)`,
       unit: "ms",
       caption: `${n14} tests`,
-      rows: fromTotals(rustT, "ms", [
-        [1, "purust (WIP)"],
-        [2, "sharpurs → Fable → Rust"],
-        [3, "F# → Fable → Rust"],
-        [4, "Rust FFI (FP)"],
-        [5, "Rust FFI (imp.)"],
-      ]),
+      rows: fromTotals(rustT, "ms", rustCols),
     },
+    ...makeTableRatios("core-rust", `Rust core benchmarks (${n14} tests)`, rustT, `${n14} tests`, rustCols, ["/C", "/JS"]),
     {
       id: "core-fsharp",
       ariaLabel: `F#/C# core benchmarks total across ${n14} tests (lower is better)`,
       unit: "ms",
       caption: `${n14} tests`,
-      rows: fromTotals(fsT, "ms", [
-        [1, "sharpurs (WIP)"],
-        [2, "F#/C# FFI (FP)"],
-        [3, "F#/C# FFI"],
-      ]),
+      rows: fromTotals(fsT, "ms", fsCols),
     },
+    ...makeTableRatios("core-fsharp", `F#/C# core benchmarks (${n14} tests)`, fsT, `${n14} tests`, fsCols, ["/C", "/JS"]),
     {
       id: "core-java",
       ariaLabel: `Java core benchmarks total across ${n14} tests (lower is better)`,
       unit: "ms",
       caption: `${n14} tests`,
-      rows: fromTotals(javaT, "ms", [
-        [1, "javapurs (WIP)"],
-        [2, "Java FFI (FP)"],
-        [3, "Java FFI (imp.)"],
-      ]),
+      rows: fromTotals(javaT, "ms", javaCols),
     },
+    ...makeTableRatios("core-java", `Java core benchmarks (${n14} tests)`, javaT, `${n14} tests`, javaCols, ["/C", "/JS"]),
     {
       id: "core-koka",
       ariaLabel: `Koka vs C and purs JS across ${n14} tests (lower is better)`,
@@ -285,6 +450,7 @@ function buildChartSpecs(tables) {
         { label: "purs JS (ref)", value: js14 },
       ],
     },
+    ...makeSingleLangRatios("core-koka", "Koka", "Koka (-O3)", kokaT),
     {
       id: "core-haskell",
       ariaLabel: `Haskell vs C and purs JS across ${n14} tests (lower is better)`,
@@ -297,6 +463,7 @@ function buildChartSpecs(tables) {
         { label: "purs JS (ref)",     value: js14 },
       ],
     },
+    ...makeSingleLangRatios("core-haskell", "Haskell", "Haskell (GHC -O2)", hsT),
     {
       id: "core-ocaml",
       ariaLabel: `OCaml vs C and purs JS across ${n14} tests (lower is better)`,
@@ -309,6 +476,7 @@ function buildChartSpecs(tables) {
         { label: "purs JS (ref)",    value: js14 },
       ],
     },
+    ...makeSingleLangRatios("core-ocaml", "OCaml", "OCaml (ocamlopt)", mlT),
     {
       id: "core-cpp",
       ariaLabel: `C++ pscpp vs C and purs JS across ${n14} tests (lower is better, log scale)`,
@@ -321,6 +489,7 @@ function buildChartSpecs(tables) {
         { label: "pscpp (C++)",   value: totalVal(cppT, 1, "ms") },
       ],
     },
+    ...makeSingleLangRatios("core-cpp", "C++ pscpp", "pscpp (C++)", cppT, `${n14} tests`),
     {
       id: "core-c-ref",
       ariaLabel: `C reference vs full-suite ${n106}-test targets (lower is better)`,
@@ -337,94 +506,105 @@ function buildChartSpecs(tables) {
       ],
     },
     {
+      id: "core-c-ref-ratio-c",
+      ariaLabel: `C reference vs full-suite ${n106}-test targets — ratio vs C (-O3) (lower is better)`,
+      unit: "x",
+      title: "Ratio /C",
+      refValue: 1,
+      refLabel: "1× C",
+      caption: `${n106} tests · vs refs`,
+      highlight: "C -O3 (ref)",
+      rows: [
+        { label: "gopurs",           ...ratioVal(goT, "/C", 1) },
+        { label: "C -O3 (ref)",      value: 1, display: "1.00x" },
+        { label: "googoo (103/106)", ...ratioVal(goT, "/C", 4) },
+        { label: "JS FFI (imp.)",    ...ratioVal(jsT, "/C", 4) },
+        { label: "backend-es",       ...ratioVal(jsT, "/C", 2) },
+        { label: "purs JS",          ...ratioVal(jsT, "/C", 1) },
+      ],
+    },
+    {
+      id: "core-c-ref-ratio-js",
+      ariaLabel: `C reference vs full-suite ${n106}-test targets — ratio vs purs JS (lower is better)`,
+      unit: "x",
+      title: "Ratio /JS",
+      refValue: 1,
+      refLabel: "1× JS",
+      caption: `${n106} tests · vs refs`,
+      highlight: "C -O3 (ref)",
+      rows: [
+        { label: "gopurs",           ...ratioVal(goT, "/JS", 1) },
+        { label: "C -O3 (ref)",      ...ratioVal(cT, "/JS", 1) },
+        { label: "googoo (103/106)", ...ratioVal(goT, "/JS", 4) },
+        { label: "JS FFI (imp.)",    ...ratioVal(jsT, "/JS", 4) },
+        { label: "backend-es",       ...ratioVal(jsT, "/JS", 2) },
+        { label: "purs JS",          value: 1, display: "1.00x" },
+      ],
+    },
+    {
       id: "extended",
       ariaLabel: "Extended benchmarks (I/O, mutability, async) total execution time (lower is better)",
       unit: "ms",
       caption: `${countDataRows(extT)} tests`,
-      rows: fromTotals(extT, "ms", [
-        [1, "purs JS"],
-        [2, "backend-es"],
-        [3, "gopurs (Go)"],
-        [4, "purust (Rust, WIP)"],
-      ]),
+      rows: fromTotals(extT, "ms", extCols),
     },
+    ...makeTableRatios("extended", "Extended benchmarks", extT, `${countDataRows(extT)} tests`, extCols, ["/JS"]),
     {
       id: "apps-go",
       ariaLabel: "Application benchmarks: PureScript to Go vs JS (lower is better)",
       unit: "s",
       caption: `${countDataRows(appGoT)} apps`,
-      rows: fromTotals(appGoT, "s", [
-        [1, "purs (JS)"],
-        [2, "gopurs (Go)"],
-      ]),
+      rows: fromTotals(appGoT, "s", appGoCols),
     },
+    ...makeTableRatios("apps-go", "Application benchmarks (Go vs JS)", appGoT, `${countDataRows(appGoT)} apps`, appGoCols, ["/JS"]),
     {
       id: "rewrites-php",
       ariaLabel: "Rewrite benchmarks: PureScript Go extension vs PHP (lower is better)",
       unit: "ms",
       caption: `${countDataRows(rwPhpT)} tools`,
-      rows: fromTotals(rwPhpT, "ms", [
-        [1, "PHP (FrankenPHP)"],
-        [2, "gopurs (Go ext)"],
-      ]),
+      rows: fromTotals(rwPhpT, "ms", rwPhpCols),
     },
+    ...makeTableRatios("rewrites-php", "Rewrite benchmarks (Go ext vs PHP)", rwPhpT, `${countDataRows(rwPhpT)} tools`, rwPhpCols, ["/PHP"]),
     {
       id: "compile-frontend",
       ariaLabel: "Frontend compilation time: iris vs purs TAST vs purs official (lower is better)",
       unit: "s",
       caption: `${countDataRows(feT)} scenarios`,
-      rows: fromTotals(feT, "s", [
-        [1, "purs official (0.15.15)"],
-        [2, "purs TAST (0.15.16)"],
-        [3, "iris (Rust)"],
-      ]),
+      rows: fromTotals(feT, "s", feCols),
     },
+    ...makeTableRatios("compile-frontend", "Frontend compilation", feT, `${countDataRows(feT)} scenarios`, feCols, ["/purs"]),
     {
       id: "compile-b8x",
       ariaLabel: "b8x end-to-end compilation time: JS vs Go across 2,711 modules (lower is better)",
       unit: "s",
       caption: "2,711 modules",
-      rows: fromTotals(b8xT, "s", [
-        [1, "purs → JS"],
-        [2, "purs + gopurs"],
-        [3, "purs + gopurs --dev"],
-        [4, "iris + gopurs"],
-        [5, "iris + gopurs --dev"],
-      ]),
+      rows: fromTotals(b8xT, "s", b8xCols),
     },
+    ...makeTableRatios("compile-b8x", "b8x end-to-end compilation", b8xT, "2,711 modules", b8xCols, ["/JS"]),
     {
       id: "compile-go",
       ariaLabel: "Go backend cold compilation time across projects (lower is better)",
       unit: "s",
       caption: `${countDataRows(compGoT)} projects`,
-      rows: fromTotals(compGoT, "s", [
-        [1, "gopurs JS host"],
-        [2, "gopurs Go host"],
-        [3, "gopurs Go --dev"],
-        [4, "gopurs Rust host"],
-      ]),
+      rows: fromTotals(compGoT, "s", compGoCols),
     },
+    ...makeTableRatios("compile-go", "Go backend cold compilation", compGoT, `${countDataRows(compGoT)} projects`, compGoCols, ["/JS"]),
     {
       id: "compile-gopurs-googoo",
       ariaLabel: "Go compilation focus: googoo vs gopurs (lower is better)",
       unit: "s",
       caption: `${countDataRows(compGgT)} scenarios`,
-      rows: fromTotals(compGgT, "s", [
-        [1, "iris + gopurs"],
-        [2, "iris + gopurs --dev"],
-        [3, "googoo"],
-      ]),
+      rows: fromTotals(compGgT, "s", compGgCols),
     },
+    ...makeTableRatios("compile-gopurs-googoo", "Go compilation focus (gopurs vs googoo)", compGgT, `${countDataRows(compGgT)} scenarios`, compGgCols, ["gopurs/googoo"]),
     {
       id: "compile-rust",
       ariaLabel: "Rust backend cold compilation time across projects (lower is better)",
       unit: "s",
       caption: `${countDataRows(compRsT)} projects`,
-      rows: fromTotals(compRsT, "s", [
-        [1, "purust JS host"],
-        [2, "purust Rust host"],
-      ]),
+      rows: fromTotals(compRsT, "s", compRsCols),
     },
+    ...makeTableRatios("compile-rust", "Rust backend cold compilation", compRsT, `${countDataRows(compRsT)} projects`, compRsCols, ["/JS"]),
   ];
 }
 
@@ -433,15 +613,15 @@ function buildChartSpecs(tables) {
 // ---------------------------------------------------------------------------
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-function fmtTick(v) {
+function fmtTick(v, isRatio = false) {
   if (v === 0) return "0";
-  if (v >= 1000 && v % 1000 === 0) return `${v / 1000}k`;
-  if (v < 1) return Number(v.toFixed(2)).toString();
+  if (!isRatio && v >= 1000 && v % 1000 === 0) return `${v / 1000}k`;
+  if (v < 1) return Number(v.toPrecision(2)).toString();
   return String(v);
 }
 
-function fitLinearAxis(maxVal, plotWidth, labelReservePx) {
-  const minAxisMax = maxVal * (plotWidth / (plotWidth - labelReservePx));
+function fitLinearAxis(maxVal, plotWidth, labelReservePx, minFloorAxisMax = 0) {
+  const minAxisMax = Math.max(maxVal * (plotWidth / (plotWidth - labelReservePx)), minFloorAxisMax);
   const rawStep = minAxisMax / 5;
   const mag = 10 ** Math.floor(Math.log10(rawStep));
   const candidates = [1, 2, 2.5, 5, 10];
@@ -476,7 +656,7 @@ function fitLinearAxis(maxVal, plotWidth, labelReservePx) {
 function fitLogAxis(minVal, maxVal, plotWidth, labelReservePx) {
   // Choose a clean 1x or 3x 10^k floor strictly below minVal with visible head start
   const niceLogPoints = [];
-  for (let exp = -2; exp <= 6; exp++) {
+  for (let exp = -3; exp <= 6; exp++) {
     niceLogPoints.push(10 ** exp);
     niceLogPoints.push(3 * 10 ** exp);
   }
@@ -523,6 +703,7 @@ function fitLogAxis(minVal, maxVal, plotWidth, labelReservePx) {
   return {
     isLog: true,
     ticks,
+    axisMin: floorVal,
     axisMax: ceilVal,
     toX: (v) => ((Math.log10(v) - finalLogMin) / (finalLogMax - finalLogMin)) * plotWidth,
   };
@@ -548,16 +729,23 @@ function assignColor(v, minVal, maxVal, isLog) {
   return "lime";
 }
 
+function formatRowValue(row, unit) {
+  if (row.display) return row.display;
+  if (unit === "x") return fmtRatio(row.value);
+  return `${row.value.toFixed(2)} ${unit}`;
+}
+
 function renderSvg(spec, mode) {
   const th = THEMES[mode];
   const rows = [...spec.rows].sort((a, b) => a.value - b.value);
   const minVal = rows[0].value;
   const maxVal = rows[rows.length - 1].value;
   const isLog = maxVal / minVal > 40;
+  const isRatio = spec.unit === "x";
   const fullCaption = [spec.caption, isLog ? "log scale" : ""].filter(Boolean).join(" · ");
 
   const width = 860;
-  const padTop = 22;
+  const padTop = spec.title ? 36 : 22;
   const padBottom = 38;
   const compact = rows.length >= 10;
   const rowPitch = compact ? 34 : 40;
@@ -568,11 +756,12 @@ function renderSvg(spec, mode) {
   const height = padTop + rowsHeight + padBottom;
   const axisY = padTop + rowsHeight + 4;
 
-  const maxValStr = `${maxVal.toFixed(2)} ${spec.unit}`;
+  const maxRow = rows[rows.length - 1];
+  const maxValStr = formatRowValue(maxRow, spec.unit);
   const labelReservePx = maxValStr.length * 7.8 + 28;
   const axis = isLog
     ? fitLogAxis(minVal, maxVal, plotWidth, labelReservePx)
-    : fitLinearAxis(maxVal, plotWidth, labelReservePx);
+    : fitLinearAxis(maxVal, plotWidth, labelReservePx, spec.refValue || 0);
 
   const firstBoldIdx = spec.highlight
     ? rows.findIndex((r) => r.label === spec.highlight)
@@ -598,6 +787,7 @@ function renderSvg(spec, mode) {
     );
   }
 
+  const unitSuffix = isRatio ? "x" : ` ${spec.unit}`;
   const gridLines = [];
   for (let idx = 0; idx < axis.ticks.length; idx++) {
     const tick = axis.ticks[idx];
@@ -605,7 +795,7 @@ function renderSvg(spec, mode) {
     const isLast = idx === axis.ticks.length - 1;
     const x = plotLeft + axis.toX(tick);
     const anchor = isLast ? "end" : "middle";
-    const tickLabel = `${fmtTick(tick)}${isLast ? " " + spec.unit : ""}`;
+    const tickLabel = `${fmtTick(tick, isRatio)}${isLast ? unitSuffix : ""}`;
     gridLines.push(
       `  <line x1="${x.toFixed(1)}" y1="${padTop - 4}" x2="${x.toFixed(1)}" y2="${axisY}" stroke="${th.grid}" stroke-width="1"${!isFirst ? ' stroke-dasharray="3 4"' : ""}/>`,
       `  <text x="${x.toFixed(1)}" y="${axisY + 18}" text-anchor="${anchor}" font-family="${font}" font-size="11.5" fill="${th.axisText}">${tickLabel}</text>`
@@ -618,21 +808,48 @@ function renderSvg(spec, mode) {
     );
   }
 
-  const bars = [];
+  const headerAndRef = [];
+  if (spec.title) {
+    headerAndRef.push(
+      `  <text x="${plotLeft - 14}" y="22" text-anchor="end" font-family="${font}" font-size="12" font-weight="600" fill="${th.labelBold}">${esc(spec.title)}</text>`
+    );
+  }
+
+  const refOverlay = [];
+  if (spec.refValue != null && spec.refLabel) {
+    const refRelX = axis.toX(spec.refValue);
+    const showRef = (refRelX >= 12 || (axis.isLog && refRelX >= -0.5)) && refRelX <= plotWidth + 0.5;
+    if (showRef) {
+      const refX = plotLeft + Math.max(0, refRelX);
+      const refAnchor = refRelX < 24 ? "start" : refRelX > plotWidth - 36 ? "end" : "middle";
+      refOverlay.push(
+        `  <line x1="${refX.toFixed(1)}" y1="${padTop - 6}" x2="${refX.toFixed(1)}" y2="${axisY}" stroke="${th.refLine}" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="4 3"/>`,
+        `  <text x="${refX.toFixed(1)}" y="22" text-anchor="${refAnchor}" font-family="${font}" font-size="11.5" font-weight="600" fill="${th.refText}">${esc(spec.refLabel)}</text>`
+      );
+    }
+  }
+
+  const tracks = [];
+  const barFillsAndText = [];
   coloredRows.forEach((row, i) => {
     const rowTop = padTop + i * rowPitch;
     const barY = rowTop + (rowPitch - barHeight) / 2;
     const textY = barY + barHeight / 2 + 4.3;
     const barW = Math.max(axis.toX(row.value), 8);
     const valX = plotLeft + barW + 10;
-    const valStr = `${row.value.toFixed(2)} ${spec.unit}`;
+    const valStr = formatRowValue(row, spec.unit);
 
-    bars.push(
-      `  <text x="${plotLeft - 14}" y="${textY.toFixed(1)}" text-anchor="end" font-family="${font}" font-size="${compact ? "12.5" : "13"}" font-weight="${row.bold ? "600" : "400"}" fill="${row.bold ? th.labelBold : th.label}">${esc(row.label)}</text>`,
-      `  <rect x="${plotLeft}" y="${barY.toFixed(1)}" width="${plotWidth}" height="${barHeight}" rx="${compact ? "5" : "6"}" fill="${th.track}"/>`,
-      `  <rect x="${plotLeft}" y="${barY.toFixed(1)}" width="${barW.toFixed(1)}" height="${barHeight}" rx="${compact ? "5" : "6"}" fill="url(#grad-${row.color})"/>`,
-      `  <text x="${valX.toFixed(1)}" y="${textY.toFixed(1)}" text-anchor="start" font-family="${mono}" font-size="${compact ? "12" : "12.5"}" font-weight="${row.bold ? "600" : "500"}" fill="${row.bold ? th.value : th.valueMuted}">${esc(valStr)}</text>`
-    );
+    const labelEl = `  <text x="${plotLeft - 14}" y="${textY.toFixed(1)}" text-anchor="end" font-family="${font}" font-size="${compact ? "12.5" : "13"}" font-weight="${row.bold ? "600" : "400"}" fill="${row.bold ? th.labelBold : th.label}">${esc(row.label)}</text>`;
+    const trackEl = `  <rect x="${plotLeft}" y="${barY.toFixed(1)}" width="${plotWidth}" height="${barHeight}" rx="${compact ? "5" : "6"}" fill="${th.track}"/>`;
+    const fillEl = `  <rect x="${plotLeft}" y="${barY.toFixed(1)}" width="${barW.toFixed(1)}" height="${barHeight}" rx="${compact ? "5" : "6"}" fill="url(#grad-${row.color})"/>`;
+    const valEl = `  <text x="${valX.toFixed(1)}" y="${textY.toFixed(1)}" text-anchor="start" font-family="${mono}" font-size="${compact ? "12" : "12.5"}" font-weight="${row.bold ? "600" : "500"}" fill="${row.bold ? th.value : th.valueMuted}">${esc(valStr)}</text>`;
+
+    if (refOverlay.length > 0) {
+      tracks.push(trackEl);
+      barFillsAndText.push(labelEl, fillEl, valEl);
+    } else {
+      barFillsAndText.push(labelEl, trackEl, fillEl, valEl);
+    }
   });
 
   return [
@@ -642,7 +859,10 @@ function renderSvg(spec, mode) {
     `  </defs>`,
     `  <rect x="0.5" y="0.5" width="${width - 1}" height="${height - 1}" rx="12" fill="${th.bg}" stroke="${th.border}"/>`,
     ...gridLines,
-    ...bars,
+    ...headerAndRef,
+    ...tracks,
+    ...refOverlay,
+    ...barFillsAndText,
     `</svg>`,
     "",
   ].join("\n");
@@ -663,9 +883,11 @@ for (const spec of specs) {
   const spread = sorted[sorted.length - 1].value / sorted[0].value;
   const isLog = spread > 40;
   const cap = [spec.caption, isLog ? "log scale" : ""].filter(Boolean).join(" · ");
+  const minDisp = formatRowValue(sorted[0], spec.unit);
+  const maxDisp = formatRowValue(sorted[sorted.length - 1], spec.unit);
   console.log(
-    `${spec.id.padEnd(22)} ${String(sorted.length).padStart(2)} bars  ` +
-    `${sorted[0].value.toFixed(2).padStart(7)}..${sorted[sorted.length - 1].value.toFixed(2).padStart(8)} ${spec.unit.padEnd(2)}  ` +
+    `${spec.id.padEnd(36)} ${String(sorted.length).padStart(2)} bars  ` +
+    `${minDisp.padStart(10)} .. ${maxDisp.padEnd(10)}  ` +
     `(${spread.toFixed(1).padStart(5)}x${isLog ? " LOG" : " lin"})  [${cap}]`
   );
 }
