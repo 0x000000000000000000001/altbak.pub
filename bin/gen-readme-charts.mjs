@@ -350,16 +350,17 @@ function buildChartSpecs(tables) {
     [2, "gopurs (Go ext)"],
   ];
   const feCols = [
-    [1, "PS → JS, purs official"],
-    [2, "PS → JS, purs TAST fork"],
-    [3, "PS → JS, iris"],
-    [4, "PS → Go, gopurs"],
+    [1, "PS → IR, purs official"],
+    [2, "PS → IR, purs TAST fork"],
+    [3, "PS → IR, iris TAST fork"],
+    [4, "PS → IR, mu"],
   ];
   const b8xCols = [
-    [1, "purs → JS"],
-    [2, "iris → JS"],
-    [3, "gopurs"],
-    [4, "gopurs --dev"],
+    [1, "PS → JS, purs"],
+    [2, "PS → JS, iris"],
+    [3, "PS → IR, mu"],
+    [4, "PS → Go, gopurs"],
+    [5, "PS → Go, gopurs --dev"],
   ];
   const compGoCols = [
     [1, "gopurs JS host"],
@@ -571,7 +572,7 @@ function buildChartSpecs(tables) {
     ...makeTableRatios("rewrites-php", "Rewrite benchmarks (Go ext vs PHP)", rwPhpT, `${countDataRows(rwPhpT)} tools`, rwPhpCols, ["/PHP"]),
     {
       id: "compile-frontend",
-      ariaLabel: "Frontend compilation time: iris vs gopurs vs purs TAST vs purs official (lower is better)",
+      ariaLabel: "Frontend compilation time: mu vs iris TAST fork vs purs TAST fork vs purs official (lower is better)",
       unit: "s",
       caption: `${countDataRows(feT)} scenarios`,
       rows: fromTotals(feT, "s", feCols),

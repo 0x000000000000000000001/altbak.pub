@@ -27,7 +27,7 @@ This project is a **proof of concept** demonstrating the power of abstraction an
   - [From PHP](#from-php)
 - [Compilation times](#compilation-times)
   - [... to anything](#-to-anything)
-    - [Frontend (`purs` vs `iris` vs `gopurs`)](#frontend-purescript--corefn--tast-target-agnostic)
+    - [Frontend (`purs` vs `iris` vs `mu`)](#frontend-purescript--corefn--tast-target-agnostic)
     - [Focus on `b8x` (JS vs Go end-to-end)](#focus-on-b8x-js-vs-go-end-to-end-compilation-2711-modules-testmain)
   - [... to Go](#-to-go)
     - [Focus on `gopurs` & `googoo`](#focus-on-gopurs--googoo-where-compilation-works-on-both-sides)
@@ -2996,16 +2996,16 @@ Tool | Hand-written PHP<br>↓<br>Zend / FrankenPHP | Hand-written PureScript<br
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-frontend-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-frontend-light.svg">
-  <img alt="Frontend compilation time: iris vs gopurs vs purs TAST vs purs official (lower is better)" src="docs/assets/charts/compile-frontend-light.svg">
+  <img alt="Frontend compilation time: mu vs iris TAST fork vs purs TAST fork vs purs official (lower is better)" src="docs/assets/charts/compile-frontend-light.svg">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-frontend-ratio-purs-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-frontend-ratio-purs-light.svg">
-  <img alt="Frontend compilation: iris vs gopurs vs purs TAST vs purs official — ratio vs purs (lower is better)" src="docs/assets/charts/compile-frontend-ratio-purs-light.svg">
+  <img alt="Frontend compilation: mu vs iris TAST fork vs purs TAST fork vs purs official — ratio vs purs (lower is better)" src="docs/assets/charts/compile-frontend-ratio-purs-light.svg">
 </picture>
 
-Scenario | PS → JS,<br>`purs` official | PS → JS,<br>`purs` TAST fork | PS → JS,<br>[iris](https://github.com/purefunctor/purescript-iris) | PS → Go,<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)
+Scenario | PS → IR,<br>`purs` official | PS → IR,<br>`purs` TAST fork | PS → IR,<br>[iris](https://github.com/purefunctor/purescript-iris) TAST fork | PS → IR,<br>[mu](https://github.com/0x000000000000000000001/mu)
 --- | --- | --- | --- | ---
 `altbak.pub` `App` (300 modules) — Cold | **2.52 s** | **1.85 s** | **0.16 s** | **0.36 s**
 ↳ /purs | — | 0.73x | 0.06x <sub>(0.15)</sub><br>0.08x <sub>(0.16)</sub> | 0.14x <sub>(0.15)</sub><br>0.20x <sub>(0.16)</sub>
@@ -3038,22 +3038,22 @@ Scenario | PS → JS,<br>`purs` official | PS → JS,<br>`purs` TAST fork | PS �
   <img alt="b8x end-to-end compilation: JS vs Go across 2,711 modules — ratio vs JS (lower is better)" src="docs/assets/charts/compile-b8x-ratio-js-light.svg">
 </picture>
 
-Scenario (`fe + be + go build`) | `purs` → JS<br>(unoptimized) | [iris](https://github.com/purefunctor/purescript-iris) → JS<br>(unoptimized) | [gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | [gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l`
---- | --- | --- | --- | ---
-Cold (fresh `output/` & `GOCACHE`) | **25.92 s** | **2.72 s** | **29.37 s**<br><sub>3.33 s + 14.65 s + 11.28 s</sub> | **15.35 s**<br><sub>3.21 s + 5.64 s + 6.50 s</sub>
-↳ /JS | — | 0.10x | 1.13x | 0.59x
-Inc 1-file — entry literal (`Test.Main`) | **1.13 s** | **2.39 s** | **2.47 s**<br><sub>0.25 s + 1.44 s + 0.77 s</sub> | **2.05 s**<br><sub>0.26 s + 1.20 s + 0.58 s</sub>
-↳ /JS | — | 2.12x | 2.18x | 1.81x
-Inc 1-file — entry structural export (`Test.Main`) | **1.14 s** | **2.33 s** | **1.09 s**<br><sub>0.26 s + 0.69 s + 0.14 s</sub> | **0.81 s**<br><sub>0.26 s + 0.42 s + 0.13 s</sub>
-↳ /JS | — | 2.05x | 0.96x | 0.71x
-Inc 1-file — shared utility (`Util.Json.String`) | **20.02 s** | **2.35 s** | **5.44 s**<br><sub>0.17 s + 3.03 s + 2.25 s</sub> | **3.57 s**<br><sub>0.17 s + 1.09 s + 2.30 s</sub>
-↳ /JS | — | 0.12x | 0.27x | 0.18x
-**Total** | <strong>48.21 s</strong> | <strong>9.80 s</strong> | <strong>38.37 s</strong> | <strong>21.78 s</strong>
-↳ /JS | — | <strong>0.20x</strong> | <strong>0.80x</strong> | <strong>0.45x</strong>
-↳ μ/JS | — | <strong>1.10x</strong> | <strong>1.14x</strong> | <strong>0.82x</strong>
-↳ Q₂/JS | — | <strong>1.08x</strong> | <strong>1.05x</strong> | <strong>0.65x</strong>
-↳ Q₄/JS | — | <strong>2.12x</strong> | <strong>2.18x</strong> | <strong>1.81x</strong>
-↳ G/JS | — | <strong>0.48x</strong> | <strong>0.90x</strong> | <strong>0.61x</strong>
+Scenario (`fe + be + go build`) | PS → JS,<br>`purs`<br>(unoptimized) | PS → JS,<br>[iris](https://github.com/purefunctor/purescript-iris)<br>(unoptimized) | PS → IR,<br>[mu](https://github.com/0x000000000000000000001/mu)<br>(TAST) | PS → Go,<br>[gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | PS → Go,<br>[gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l`
+--- | --- | --- | --- | --- | ---
+Cold (fresh `output/` & `GOCACHE`) | **25.92 s** | **2.72 s** | **5.75 s** | **29.37 s**<br><sub>3.33 s + 14.65 s + 11.28 s</sub> | **15.35 s**<br><sub>3.21 s + 5.64 s + 6.50 s</sub>
+↳ /JS | — | 0.10x | 0.22x | 1.13x | 0.59x
+Inc 1-file — entry literal (`Test.Main`) | **1.13 s** | **2.39 s** | **0.47 s** | **2.47 s**<br><sub>0.25 s + 1.44 s + 0.77 s</sub> | **2.05 s**<br><sub>0.26 s + 1.20 s + 0.58 s</sub>
+↳ /JS | — | 2.12x | 0.42x | 2.18x | 1.81x
+Inc 1-file — entry structural export (`Test.Main`) | **1.14 s** | **2.33 s** | **0.46 s** | **1.09 s**<br><sub>0.26 s + 0.69 s + 0.14 s</sub> | **0.81 s**<br><sub>0.26 s + 0.42 s + 0.13 s</sub>
+↳ /JS | — | 2.05x | 0.40x | 0.96x | 0.71x
+Inc 1-file — shared utility (`Util.Json.String`) | **20.02 s** | **2.35 s** | **0.36 s** | **5.44 s**<br><sub>0.17 s + 3.03 s + 2.25 s</sub> | **3.57 s**<br><sub>0.17 s + 1.09 s + 2.30 s</sub>
+↳ /JS | — | 0.12x | 0.02x | 0.27x | 0.18x
+**Total** | <strong>48.21 s</strong> | <strong>9.80 s</strong> | <strong>7.04 s</strong> | <strong>38.37 s</strong> | <strong>21.78 s</strong>
+↳ /JS | — | <strong>0.20x</strong> | <strong>0.15x</strong> | <strong>0.80x</strong> | <strong>0.45x</strong>
+↳ μ/JS | — | <strong>1.10x</strong> | <strong>0.26x</strong> | <strong>1.14x</strong> | <strong>0.82x</strong>
+↳ Q₂/JS | — | <strong>1.08x</strong> | <strong>0.31x</strong> | <strong>1.05x</strong> | <strong>0.65x</strong>
+↳ Q₄/JS | — | <strong>2.12x</strong> | <strong>0.42x</strong> | <strong>2.18x</strong> | <strong>1.81x</strong>
+↳ G/JS | — | <strong>0.48x</strong> | <strong>0.16x</strong> | <strong>0.90x</strong> | <strong>0.61x</strong>
 
 #### ... to Go
 
