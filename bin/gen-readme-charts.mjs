@@ -350,10 +350,10 @@ function buildChartSpecs(tables) {
     [2, "gopurs (Go ext)"],
   ];
   const feCols = [
-    [1, "purs official (0.15.15)"],
-    [2, "purs TAST (0.15.16)"],
-    [3, "iris (Rust)"],
-    [4, "mu (PureScript → Go)"],
+    [1, "PS → JS, purs official"],
+    [2, "PS → JS, purs TAST fork"],
+    [3, "PS → JS, iris"],
+    [4, "PS → Go, mu + gopurs"],
   ];
   const b8xCols = [
     [1, "purs → JS"],
