@@ -39,20 +39,20 @@
   <text x="182" y="244" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#656d76">2,711 modules</text>
   <text x="186" y="46.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328">PS → IR, mu</text>
   <rect x="200" y="30.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="30.0" width="74.2" height="24" rx="6" fill="url(#grad-green)"/>
-  <text x="284.2" y="46.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1f2328">7.04 s</text>
+  <rect x="200" y="30.0" width="54.9" height="24" rx="6" fill="url(#grad-green)"/>
+  <text x="264.9" y="46.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1f2328">5.21 s</text>
   <text x="186" y="86.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">PS → JS, iris</text>
   <rect x="200" y="70.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
   <rect x="200" y="70.0" width="103.2" height="24" rx="6" fill="url(#grad-lime)"/>
   <text x="313.2" y="86.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">9.80 s</text>
   <text x="186" y="126.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">PS → Go, gopurs --dev</text>
   <rect x="200" y="110.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="110.0" width="229.4" height="24" rx="6" fill="url(#grad-yellow)"/>
-  <text x="439.4" y="126.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">21.78 s</text>
+  <rect x="200" y="110.0" width="154.2" height="24" rx="6" fill="url(#grad-yellow)"/>
+  <text x="364.2" y="126.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">14.64 s</text>
   <text x="186" y="166.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">PS → Go, gopurs</text>
   <rect x="200" y="150.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="150.0" width="404.2" height="24" rx="6" fill="url(#grad-orange)"/>
-  <text x="614.2" y="166.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">38.37 s</text>
+  <rect x="200" y="150.0" width="355.6" height="24" rx="6" fill="url(#grad-orange)"/>
+  <text x="565.6" y="166.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">33.76 s</text>
   <text x="186" y="206.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">PS → JS, purs</text>
   <rect x="200" y="190.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
   <rect x="200" y="190.0" width="507.8" height="24" rx="6" fill="url(#grad-red)"/>
