@@ -357,12 +357,9 @@ function buildChartSpecs(tables) {
   ];
   const b8xCols = [
     [1, "purs → JS"],
-    [2, "purs + gopurs"],
-    [3, "purs + gopurs --dev"],
-    [4, "iris + gopurs"],
-    [5, "iris + gopurs --dev"],
-    [6, "gopurs"],
-    [7, "gopurs --dev"],
+    [2, "iris → JS"],
+    [3, "gopurs"],
+    [4, "gopurs --dev"],
   ];
   const compGoCols = [
     [1, "gopurs JS host"],
@@ -371,11 +368,9 @@ function buildChartSpecs(tables) {
     [4, "gopurs Rust host"],
   ];
   const compGgCols = [
-    [1, "iris + gopurs"],
-    [2, "iris + gopurs --dev"],
-    [3, "gopurs"],
-    [4, "gopurs --dev"],
-    [5, "googoo"],
+    [1, "gopurs"],
+    [2, "gopurs --dev"],
+    [3, "googoo"],
   ];
   const compRsCols = [
     [1, "purust JS host"],

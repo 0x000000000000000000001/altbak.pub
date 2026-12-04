@@ -3038,22 +3038,22 @@ Scenario | PS → JS,<br>`purs` official | PS → JS,<br>`purs` TAST fork | PS �
   <img alt="b8x end-to-end compilation: JS vs Go across 2,711 modules — ratio vs JS (lower is better)" src="docs/assets/charts/compile-b8x-ratio-js-light.svg">
 </picture>
 
-Scenario (`fe + be + go build`) | `purs` → JS<br>(unoptimized) | `purs`<br>+ [gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | `purs`<br>+ [gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | [iris](https://github.com/purefunctor/purescript-iris)<br>+ [gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | [iris](https://github.com/purefunctor/purescript-iris)<br>+ [gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | [gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | [gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l`
---- | --- | --- | --- | --- | --- | --- | ---
-Cold (fresh `output/` & `GOCACHE`) | **25.92 s** | **53.26 s**<br><sub>29.90 s + 12.08 s + 11.23 s</sub> | **40.16 s**<br><sub>29.19 s + 4.89 s + 5.94 s</sub> | **26.07 s**<br><sub>4.66 s + 10.54 s + 10.81 s</sub> | **14.07 s**<br><sub>4.61 s + 3.39 s + 5.97 s</sub> | **29.37 s**<br><sub>3.33 s + 14.65 s + 11.28 s</sub> | **15.35 s**<br><sub>3.21 s + 5.64 s + 6.50 s</sub>
-↳ /JS | — | 2.05x | 1.55x | 1.01x | 0.54x | 1.13x | 0.59x
-Inc 1-file — entry literal (`Test.Main`) | **1.13 s** | **2.50 s**<br><sub>1.16 s + 0.55 s + 0.78 s</sub> | **2.23 s**<br><sub>1.16 s + 0.50 s + 0.56 s</sub> | **2.49 s**<br><sub>1.21 s + 0.55 s + 0.73 s</sub> | **2.32 s**<br><sub>1.22 s + 0.52 s + 0.60 s</sub> | **2.47 s**<br><sub>0.25 s + 1.44 s + 0.77 s</sub> | **2.05 s**<br><sub>0.26 s + 1.20 s + 0.58 s</sub>
-↳ /JS | — | 2.22x | 1.97x | 2.20x | 2.06x | 2.18x | 1.81x
-Inc 1-file — entry structural export (`Test.Main`) | **1.14 s** | **1.82 s**<br><sub>1.14 s + 0.55 s + 0.14 s</sub> | **1.77 s**<br><sub>1.14 s + 0.51 s + 0.13 s</sub> | **1.95 s**<br><sub>1.24 s + 0.57 s + 0.14 s</sub> | **1.84 s**<br><sub>1.21 s + 0.50 s + 0.13 s</sub> | **1.09 s**<br><sub>0.26 s + 0.69 s + 0.14 s</sub> | **0.81 s**<br><sub>0.26 s + 0.42 s + 0.13 s</sub>
-↳ /JS | — | 1.60x | 1.55x | 1.71x | 1.61x | 0.96x | 0.71x
-Inc 1-file — shared utility (`Util.Json.String`) | **20.02 s** | **29.71 s**<br><sub>22.80 s + 3.63 s + 3.37 s</sub> | **26.13 s**<br><sub>23.05 s + 1.05 s + 2.01 s</sub> | **8.77 s**<br><sub>4.03 s + 2.33 s + 2.39 s</sub> | **6.29 s**<br><sub>4.01 s + 1.06 s + 1.24 s</sub> | **5.44 s**<br><sub>0.17 s + 3.03 s + 2.25 s</sub> | **3.57 s**<br><sub>0.17 s + 1.09 s + 2.30 s</sub>
-↳ /JS | — | 1.48x | 1.31x | 0.44x | 0.31x | 0.27x | 0.18x
-**Total** | <strong>48.21 s</strong> | <strong>87.29 s</strong> | <strong>70.29 s</strong> | <strong>39.28 s</strong> | <strong>24.53 s</strong> | <strong>38.37 s</strong> | <strong>21.78 s</strong>
-↳ /JS | — | <strong>1.81x</strong> | <strong>1.46x</strong> | <strong>0.81x</strong> | <strong>0.51x</strong> | <strong>0.80x</strong> | <strong>0.45x</strong>
-↳ μ/JS | — | <strong>1.84x</strong> | <strong>1.59x</strong> | <strong>1.34x</strong> | <strong>1.13x</strong> | <strong>1.14x</strong> | <strong>0.82x</strong>
-↳ Q₂/JS | — | <strong>1.83x</strong> | <strong>1.55x</strong> | <strong>1.36x</strong> | <strong>1.08x</strong> | <strong>1.05x</strong> | <strong>0.65x</strong>
-↳ Q₄/JS | — | <strong>2.22x</strong> | <strong>1.97x</strong> | <strong>2.20x</strong> | <strong>2.06x</strong> | <strong>2.18x</strong> | <strong>1.81x</strong>
-↳ G/JS | — | <strong>1.81x</strong> | <strong>1.58x</strong> | <strong>1.13x</strong> | <strong>0.87x</strong> | <strong>0.90x</strong> | <strong>0.61x</strong>
+Scenario (`fe + be + go build`) | `purs` → JS<br>(unoptimized) | [iris](https://github.com/purefunctor/purescript-iris) → JS<br>(unoptimized) | [gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | [gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l`
+--- | --- | --- | --- | ---
+Cold (fresh `output/` & `GOCACHE`) | **25.92 s** | **2.72 s** | **29.37 s**<br><sub>3.33 s + 14.65 s + 11.28 s</sub> | **15.35 s**<br><sub>3.21 s + 5.64 s + 6.50 s</sub>
+↳ /JS | — | 0.10x | 1.13x | 0.59x
+Inc 1-file — entry literal (`Test.Main`) | **1.13 s** | **2.39 s** | **2.47 s**<br><sub>0.25 s + 1.44 s + 0.77 s</sub> | **2.05 s**<br><sub>0.26 s + 1.20 s + 0.58 s</sub>
+↳ /JS | — | 2.12x | 2.18x | 1.81x
+Inc 1-file — entry structural export (`Test.Main`) | **1.14 s** | **2.33 s** | **1.09 s**<br><sub>0.26 s + 0.69 s + 0.14 s</sub> | **0.81 s**<br><sub>0.26 s + 0.42 s + 0.13 s</sub>
+↳ /JS | — | 2.05x | 0.96x | 0.71x
+Inc 1-file — shared utility (`Util.Json.String`) | **20.02 s** | **2.35 s** | **5.44 s**<br><sub>0.17 s + 3.03 s + 2.25 s</sub> | **3.57 s**<br><sub>0.17 s + 1.09 s + 2.30 s</sub>
+↳ /JS | — | 0.12x | 0.27x | 0.18x
+**Total** | <strong>48.21 s</strong> | <strong>9.80 s</strong> | <strong>38.37 s</strong> | <strong>21.78 s</strong>
+↳ /JS | — | <strong>0.20x</strong> | <strong>0.80x</strong> | <strong>0.45x</strong>
+↳ μ/JS | — | <strong>1.10x</strong> | <strong>1.14x</strong> | <strong>0.82x</strong>
+↳ Q₂/JS | — | <strong>1.08x</strong> | <strong>1.05x</strong> | <strong>0.65x</strong>
+↳ Q₄/JS | — | <strong>2.12x</strong> | <strong>2.18x</strong> | <strong>1.81x</strong>
+↳ G/JS | — | <strong>0.48x</strong> | <strong>0.90x</strong> | <strong>0.61x</strong>
 
 #### ... to Go
 
@@ -3200,37 +3200,37 @@ Benchmark   | [gopurs](https://github.com/0x000000000000000000001/gopurs) JS bin
   <img alt="Go compilation focus: googoo vs gopurs — ratio vs googoo (lower is better)" src="docs/assets/charts/compile-gopurs-googoo-ratio-googoo-light.svg">
 </picture>
 
-Scenario (`fe + be + go build`) | [iris](https://github.com/purefunctor/purescript-iris)<br>+ [gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | [iris](https://github.com/purefunctor/purescript-iris)<br>+ [gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | [gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | [gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | [googoo](https://github.com/i-am-the-slime/iris-go-backend) ([iris](https://github.com/purefunctor/purescript-iris) fork)<br>+ `go build`
---- | --- | --- | --- | --- | ---
-`App` (14 core) — Cold (fresh `GOCACHE`) | **1.91 s**<br><sub>0.16 s + 0.28 s + 1.46 s</sub> | **1.51 s**<br><sub>0.16 s + 0.19 s + 1.16 s</sub> | **1.89 s**<br><sub>0.17 s + 0.25 s + 1.47 s</sub> | **1.47 s**<br><sub>0.17 s + 0.16 s + 1.15 s</sub> | **1.60 s**<br><sub>0.12 s + 1.49 s</sub>
-↳ gopurs/googoo | 1.19x | 0.94x | 1.18x | 0.92x | —
-↳ googoo/gopurs | — | — | — | — | 0.84x <sub>(iris Rel)</sub><br>1.06x <sub>(iris --dev)</sub><br>0.84x <sub>(gopurs Rel)</sub><br>1.09x <sub>(gopurs --dev)</sub>
-`App` (14 core) — Inc 1-file (literal edit) | **0.32 s**<br><sub>0.07 s + 0.13 s + 0.14 s</sub> | **0.30 s**<br><sub>0.07 s + 0.12 s + 0.12 s</sub> | **0.27 s**<br><sub>0.02 s + 0.11 s + 0.14 s</sub> | **0.30 s**<br><sub>0.02 s + 0.16 s + 0.11 s</sub> | **0.22 s**<br><sub>0.11 s + 0.11 s</sub>
-↳ gopurs/googoo | 1.48x | 1.38x | 1.24x | 1.35x | —
-↳ googoo/gopurs | — | — | — | — | 0.68x <sub>(iris Rel)</sub><br>0.72x <sub>(iris --dev)</sub><br>0.80x <sub>(gopurs Rel)</sub><br>0.74x <sub>(gopurs --dev)</sub>
-`App` (14 core) — Inc 1-file (structural export) | **0.22 s**<br><sub>0.06 s + 0.11 s + 0.04 s</sub> | **0.21 s**<br><sub>0.07 s + 0.10 s + 0.04 s</sub> | **0.18 s**<br><sub>0.02 s + 0.12 s + 0.04 s</sub> | **0.14 s**<br><sub>0.02 s + 0.08 s + 0.04 s</sub> | **0.16 s**<br><sub>0.12 s + 0.05 s</sub>
-↳ gopurs/googoo | 1.33x | 1.28x | 1.11x | 0.89x | —
-↳ googoo/gopurs | — | — | — | — | 0.75x <sub>(iris Rel)</sub><br>0.78x <sub>(iris --dev)</sub><br>0.90x <sub>(gopurs Rel)</sub><br>1.12x <sub>(gopurs --dev)</sub>
-`AppAll` (106 total) — Cold (fresh `GOCACHE`) | **3.13 s**<br><sub>0.17 s + 0.82 s + 2.14 s</sub> | **2.10 s**<br><sub>0.18 s + 0.43 s + 1.49 s</sub> | **3.00 s**<br><sub>0.27 s + 0.75 s + 1.99 s</sub> | **2.34 s**<br><sub>0.28 s + 0.43 s + 1.62 s</sub> | **1.96 s**<br><sub>0.28 s + 1.69 s</sub>
-↳ gopurs/googoo | 1.59x | 1.07x | 1.53x | 1.19x | —
-↳ googoo/gopurs | — | — | — | — | 0.63x <sub>(iris Rel)</sub><br>0.93x <sub>(iris --dev)</sub><br>0.65x <sub>(gopurs Rel)</sub><br>0.84x <sub>(gopurs --dev)</sub>
-`AppAll` (106 total) — Inc 1-file (literal edit) | **0.39 s**<br><sub>0.10 s + 0.14 s + 0.15 s</sub> | **0.39 s**<br><sub>0.10 s + 0.13 s + 0.15 s</sub> | **0.31 s**<br><sub>0.04 s + 0.12 s + 0.15 s</sub> | **0.31 s**<br><sub>0.04 s + 0.12 s + 0.15 s</sub> | **0.43 s**<br><sub>0.27 s + 0.16 s</sub>
-↳ gopurs/googoo | 0.91x | 0.91x | 0.72x | 0.72x | —
-↳ googoo/gopurs | — | — | — | — | 1.10x <sub>(iris Rel)</sub><br>1.10x <sub>(iris --dev)</sub><br>1.39x <sub>(gopurs Rel)</sub><br>1.39x <sub>(gopurs --dev)</sub>
-`AppAll` (106 total) — Inc 1-file (structural export) | **0.28 s**<br><sub>0.10 s + 0.14 s + 0.05 s</sub> | **0.28 s**<br><sub>0.10 s + 0.13 s + 0.05 s</sub> | **0.21 s**<br><sub>0.04 s + 0.13 s + 0.05 s</sub> | **0.19 s**<br><sub>0.04 s + 0.11 s + 0.05 s</sub> | **0.35 s**<br><sub>0.27 s + 0.07 s</sub>
-↳ gopurs/googoo | 0.82x | 0.82x | 0.60x | 0.54x | —
-↳ googoo/gopurs | — | — | — | — | 1.22x <sub>(iris Rel)</sub><br>1.23x <sub>(iris --dev)</sub><br>1.66x <sub>(gopurs Rel)</sub><br>1.84x <sub>(gopurs --dev)</sub>
-**Total** | <strong>6.25 s</strong> | <strong>4.80 s</strong> | <strong>5.87 s</strong> | <strong>4.75 s</strong> | <strong>4.73 s</strong>
-↳ gopurs/googoo | <strong>1.32x</strong> | <strong>1.02x</strong> | <strong>1.24x</strong> | <strong>1.00x</strong> | —
-↳ μ(gopurs/googoo) | <strong>1.22x</strong> | <strong>1.07x</strong> | <strong>1.06x</strong> | <strong>0.94x</strong> | —
-↳ Q₂(gopurs/googoo) | <strong>1.26x</strong> | <strong>1.01x</strong> | <strong>1.15x</strong> | <strong>0.91x</strong> | —
-↳ Q₄(gopurs/googoo) | <strong>1.59x</strong> | <strong>1.38x</strong> | <strong>1.53x</strong> | <strong>1.35x</strong> | —
-↳ G(gopurs/googoo) | <strong>1.19x</strong> | <strong>1.05x</strong> | <strong>1.01x</strong> | <strong>0.90x</strong> | —
-↳ googoo/gopurs | — | — | — | — | <strong>0.76x</strong> <sub>(iris Rel)</sub><br><strong>0.99x</strong> <sub>(iris --dev)</sub><br><strong>0.81x</strong> <sub>(gopurs Rel)</sub><br><strong>1.00x</strong> <sub>(gopurs --dev)</sub>
-↳ μ(googoo/gopurs) | — | — | — | — | <strong>0.87x</strong> <sub>(iris Rel)</sub><br><strong>0.97x</strong> <sub>(iris --dev)</sub><br><strong>1.04x</strong> <sub>(gopurs Rel)</sub><br><strong>1.17x</strong> <sub>(gopurs --dev)</sub>
-↳ Q₂(googoo/gopurs) | — | — | — | — | <strong>0.79x</strong> <sub>(iris Rel)</sub><br><strong>1.00x</strong> <sub>(iris --dev)</sub><br><strong>0.87x</strong> <sub>(gopurs Rel)</sub><br><strong>1.10x</strong> <sub>(gopurs --dev)</sub>
-↳ Q₄(googoo/gopurs) | — | — | — | — | <strong>1.22x</strong> <sub>(iris Rel)</sub><br><strong>1.23x</strong> <sub>(iris --dev)</sub><br><strong>1.66x</strong> <sub>(gopurs Rel)</sub><br><strong>1.84x</strong> <sub>(gopurs --dev)</sub>
-↳ G(googoo/gopurs) | — | — | — | — | <strong>0.84x</strong> <sub>(iris Rel)</sub><br><strong>0.96x</strong> <sub>(iris --dev)</sub><br><strong>0.99x</strong> <sub>(gopurs Rel)</sub><br><strong>1.12x</strong> <sub>(gopurs --dev)</sub>
+Scenario (`fe + be + go build`) | [gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | [gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | [googoo](https://github.com/i-am-the-slime/iris-go-backend) ([iris](https://github.com/purefunctor/purescript-iris) fork)<br>+ `go build`
+--- | --- | --- | ---
+`App` (14 core) — Cold (fresh `GOCACHE`) | **1.89 s**<br><sub>0.17 s + 0.25 s + 1.47 s</sub> | **1.47 s**<br><sub>0.17 s + 0.16 s + 1.15 s</sub> | **1.60 s**<br><sub>0.12 s + 1.49 s</sub>
+↳ gopurs/googoo | 1.18x | 0.92x | —
+↳ googoo/gopurs | — | — | 0.84x <sub>(Rel)</sub><br>1.09x <sub>(--dev)</sub>
+`App` (14 core) — Inc 1-file (literal edit) | **0.27 s**<br><sub>0.02 s + 0.11 s + 0.14 s</sub> | **0.30 s**<br><sub>0.02 s + 0.16 s + 0.11 s</sub> | **0.22 s**<br><sub>0.11 s + 0.11 s</sub>
+↳ gopurs/googoo | 1.24x | 1.35x | —
+↳ googoo/gopurs | — | — | 0.80x <sub>(Rel)</sub><br>0.74x <sub>(--dev)</sub>
+`App` (14 core) — Inc 1-file (structural export) | **0.18 s**<br><sub>0.02 s + 0.12 s + 0.04 s</sub> | **0.14 s**<br><sub>0.02 s + 0.08 s + 0.04 s</sub> | **0.16 s**<br><sub>0.12 s + 0.05 s</sub>
+↳ gopurs/googoo | 1.11x | 0.89x | —
+↳ googoo/gopurs | — | — | 0.90x <sub>(Rel)</sub><br>1.12x <sub>(--dev)</sub>
+`AppAll` (106 total) — Cold (fresh `GOCACHE`) | **3.00 s**<br><sub>0.27 s + 0.75 s + 1.99 s</sub> | **2.34 s**<br><sub>0.28 s + 0.43 s + 1.62 s</sub> | **1.96 s**<br><sub>0.28 s + 1.69 s</sub>
+↳ gopurs/googoo | 1.53x | 1.19x | —
+↳ googoo/gopurs | — | — | 0.65x <sub>(Rel)</sub><br>0.84x <sub>(--dev)</sub>
+`AppAll` (106 total) — Inc 1-file (literal edit) | **0.31 s**<br><sub>0.04 s + 0.12 s + 0.15 s</sub> | **0.31 s**<br><sub>0.04 s + 0.12 s + 0.15 s</sub> | **0.43 s**<br><sub>0.27 s + 0.16 s</sub>
+↳ gopurs/googoo | 0.72x | 0.72x | —
+↳ googoo/gopurs | — | — | 1.39x <sub>(Rel)</sub><br>1.39x <sub>(--dev)</sub>
+`AppAll` (106 total) — Inc 1-file (structural export) | **0.21 s**<br><sub>0.04 s + 0.13 s + 0.05 s</sub> | **0.19 s**<br><sub>0.04 s + 0.11 s + 0.05 s</sub> | **0.35 s**<br><sub>0.27 s + 0.07 s</sub>
+↳ gopurs/googoo | 0.60x | 0.54x | —
+↳ googoo/gopurs | — | — | 1.66x <sub>(Rel)</sub><br>1.84x <sub>(--dev)</sub>
+**Total** | <strong>5.87 s</strong> | <strong>4.75 s</strong> | <strong>4.73 s</strong>
+↳ gopurs/googoo | <strong>1.24x</strong> | <strong>1.00x</strong> | —
+↳ μ(gopurs/googoo) | <strong>1.06x</strong> | <strong>0.94x</strong> | —
+↳ Q₂(gopurs/googoo) | <strong>1.15x</strong> | <strong>0.91x</strong> | —
+↳ Q₄(gopurs/googoo) | <strong>1.53x</strong> | <strong>1.35x</strong> | —
+↳ G(gopurs/googoo) | <strong>1.01x</strong> | <strong>0.90x</strong> | —
+↳ googoo/gopurs | — | — | <strong>0.81x</strong> <sub>(Rel)</sub><br><strong>1.00x</strong> <sub>(--dev)</sub>
+↳ μ(googoo/gopurs) | — | — | <strong>1.04x</strong> <sub>(Rel)</sub><br><strong>1.17x</strong> <sub>(--dev)</sub>
+↳ Q₂(googoo/gopurs) | — | — | <strong>0.87x</strong> <sub>(Rel)</sub><br><strong>1.10x</strong> <sub>(--dev)</sub>
+↳ Q₄(googoo/gopurs) | — | — | <strong>1.66x</strong> <sub>(Rel)</sub><br><strong>1.84x</strong> <sub>(--dev)</sub>
+↳ G(googoo/gopurs) | — | — | <strong>0.99x</strong> <sub>(Rel)</sub><br><strong>1.12x</strong> <sub>(--dev)</sub>
 
 #### ... to Rust
 
