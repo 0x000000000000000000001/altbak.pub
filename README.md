@@ -3005,7 +3005,7 @@ Tool | Hand-written PHP<br>↓<br>Zend / FrankenPHP | Hand-written PureScript<br
   <img alt="Frontend compilation: iris vs mu vs purs TAST vs purs official — ratio vs purs (lower is better)" src="docs/assets/charts/compile-frontend-ratio-purs-light.svg">
 </picture>
 
-Scenario | PureScript → JS<br>`purs` official | PureScript → JS<br>`purs` TAST fork | PureScript → JS<br>[iris](https://github.com/purefunctor/purescript-iris) | PureScript → Go<br>[mu](https://github.com/0x000000000000000000001/mu) + [gopurs](https://github.com/0x000000000000000000001/gopurs)
+Scenario | PureScript → JS,<br>`purs` official | PureScript → JS,<br>`purs` TAST fork | PureScript → JS,<br>[iris](https://github.com/purefunctor/purescript-iris) | PureScript → Go,<br>[mu](https://github.com/0x000000000000000000001/mu) + [gopurs](https://github.com/0x000000000000000000001/gopurs)
 --- | --- | --- | --- | ---
 `altbak.pub` `App` (300 modules) — Cold | **2.52 s** | **1.85 s** | **0.16 s** | **0.61 s**
 ↳ /purs | — | 0.73x | 0.06x <sub>(0.15)</sub><br>0.08x <sub>(0.16)</sub> | 0.24x <sub>(0.15)</sub><br>0.33x <sub>(0.16)</sub>
