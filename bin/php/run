@@ -63,27 +63,37 @@ fi
 
 if [ "$CLEAN" == "1" ]; then
   echo '=== Rebuilding phpurs backend ==='
-  # The host tool is JavaScript. Pin its compiler independently of the caller's
-  # PATH and of the TAST compiler used for the benchmark program below.
-  HOST_PURS="$PWD/run/bak/js/node_modules/purescript/purs.bin"
-  if [ ! -x "$HOST_PURS" ]; then
-    echo "Missing host compiler: $HOST_PURS" >&2
-    exit 1
+  if [ "${PHPURS_JS:-0}" == "1" ]; then
+    # Legacy JS host rebuild using pinned stock host compiler.
+    HOST_PURS="$PWD/run/bak/js/node_modules/purescript/purs.bin"
+    if [ ! -x "$HOST_PURS" ]; then
+      echo "Missing host compiler: $HOST_PURS" >&2
+      exit 1
+    fi
+    HOST_BIN=$(mktemp -d "${TMPDIR:-/tmp}/phpurs-host.XXXXXX")
+    cleanup() { rm -rf "$HOST_BIN"; }
+    trap cleanup EXIT
+    ln -s "$HOST_PURS" "$HOST_BIN/purs"
+    ln -s "$PWD/run/bak/js/node_modules/.bin/spago" "$HOST_BIN/spago"
+    (
+      cd ../phpurs/phpurs
+      export PATH="$HOST_BIN:$PWD/node_modules/.bin:$PATH"
+      echo "Host compiler: $HOST_PURS ($(purs --version))"
+      spago build
+      node tools/bundle.mjs
+    )
+    cleanup
+    trap - EXIT
+  else
+    PBO_ENV=()
+    if [ -z "${PHPURS_PBO_DIR:-}" ] && [ "$(basename "$PWD")" = "altbak.pub-phpurs" ] && [ -d "$PWD/../purescript-backend-optimizer-phpurs" ]; then
+      PBO_ENV=(PHPURS_PBO_DIR="$PWD/../purescript-backend-optimizer-phpurs")
+    fi
+    (
+      cd ../phpurs/phpurs
+      env "${PBO_ENV[@]}" bash tools/build-native.sh
+    )
   fi
-  HOST_BIN=$(mktemp -d "${TMPDIR:-/tmp}/phpurs-host.XXXXXX")
-  cleanup() { rm -rf "$HOST_BIN"; }
-  trap cleanup EXIT
-  ln -s "$HOST_PURS" "$HOST_BIN/purs"
-  ln -s "$PWD/run/bak/js/node_modules/.bin/spago" "$HOST_BIN/spago"
-  (
-    cd ../phpurs/phpurs
-    export PATH="$HOST_BIN:$PWD/node_modules/.bin:$PATH"
-    echo "Host compiler: $HOST_PURS ($(purs --version))"
-    spago build
-    node tools/bundle.mjs
-  )
-  cleanup
-  trap - EXIT
 fi
 
 if [ "$BUILD_ONLY" == "1" ]; then

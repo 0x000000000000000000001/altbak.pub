@@ -13,6 +13,8 @@ import sys
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'bin/benchmark'))
+sys.path.insert(0, str(ROOT / 'bin/native'))
+import driver as native_common
 from validate import expected_cases, validate_output
 from library_suite import is_library_source
 
@@ -38,12 +40,16 @@ def inputs():
              if p.is_file() and p.suffix in {'.purs', '.php'}
              and (base != 'src' or not is_library_source(p.relative_to(ROOT / 'src')))]
     backend = ROOT.parent / 'phpurs/phpurs/bin'
-    paths += [backend / 'phpurs', backend / 'phpurs.js', Path(__file__),
+    paths += [p for p in [backend / 'phpurs', backend / 'phpurs.js', backend / 'phpurs-native'] if p.is_file()]
+    spago_lock = ROOT / 'run/bak/php/spago.lock'
+    paths += [Path(__file__), ROOT / 'bin/native/driver.py',
               ROOT / 'bin/php/run', ROOT / 'bin/php/composer.phar', ROOT / 'bin/php/composer-state.php',
               ROOT / 'bin/benchmark/validate.py', ROOT / 'bin/benchmark/library_suite.py',
               ROOT / 'bin/benchmark/library-cases.json',
               ROOT / 'test/native/php/generated.py', ROOT / 'test/native/oracle.py',
-              ROOT / 'run/bak/php/spago.php.yaml', ROOT / 'run/bak/php/composer.json',
+              ROOT / 'run/bak/php/spago.php.yaml',
+              *([spago_lock] if spago_lock.is_file() else []),
+              ROOT / 'run/bak/php/composer.json',
               ROOT / 'run/bak/php/composer.lock']
     return {str(p): digest(p) for p in sorted(paths)}
 
@@ -175,7 +181,7 @@ def prepare(directory, args):
     directory.mkdir(parents=True, exist_ok=True)
     marker.write_text(identity)
     (directory / 'manifest.json').unlink(missing_ok=True)
-    for name in ['src', 'output', 'opcache']:
+    for name in ['src', 'output', 'opcache', 'logs']:
         target = directory / name
         if target.is_symlink():
             target.unlink()
@@ -214,6 +220,7 @@ main = void $ runBench Case.describe Case.act
     config = re.sub(r'(?m)^(\s*(?:path|cmd):\s*)"([^"\n]+)"',
                     lambda m: m[1] + json.dumps(str((ROOT / m[2]).resolve())), source.read_text())
     (directory / 'spago.yaml').write_text(config)
+    native_common.prepare_spago_cache(directory, 'php')
     for name in ['composer.json', 'composer.lock']:
         shutil.copy2(ROOT / 'run/bak/php' / name, directory / name)
     (directory / 'opcache').mkdir(exist_ok=True)
@@ -294,8 +301,20 @@ def main():
     entry = prepare(directory, args)
     logs = directory / 'logs'
     logs.mkdir(exist_ok=True)
-    commands = [logged(['spago', 'build', '--backend-args', '--main ' + entry],
-                       directory, logs / 'spago.log', env)]
+    use_legacy_spago = (env.get('PURS_IRIS') == '1'
+                        or env.get('PHPURS_LEGACY_SPAGO') == '1'
+                        or env.get('PHPURS_JS') == '1')
+    commands = []
+    if use_legacy_spago:
+        commands.append(logged(['spago', 'build', '--backend-args', '--main ' + entry],
+                               directory, logs / 'spago.log', env))
+    else:
+        if not native_common.spago_cache_ready(directory):
+            (directory / 'spago.lock').unlink(missing_ok=True)
+            commands.append(logged(['spago', 'fetch'], directory, logs / 'spago-fetch.log', env))
+        backend = ROOT.parent / 'phpurs/phpurs/bin/phpurs'
+        commands.append(logged([backend, '--spago', '--main', entry],
+                               directory, logs / 'backend.log', env))
     if not (directory / 'output' / entry / 'main.mod.php').is_file():
         raise RuntimeError(f'Phpurs did not generate {entry}/main.mod.php')
     composer = prepare_composer(directory, php, env, logs / 'composer.log')

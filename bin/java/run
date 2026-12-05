@@ -33,11 +33,15 @@ def inputs():
         paths.extend(path for path in (ROOT / base).rglob('*')
                      if path.is_file() and path.suffix in {'.purs', '.java'}
                      and (base != 'src' or not is_library_source(path.relative_to(ROOT / 'src'))))
+    backend_bin = ROOT.parent / 'javapurs/javapurs/bin'
+    spago_lock = ROOT / 'run/bak/java/spago.lock'
     paths += [Path(__file__).resolve(), ROOT / 'bin/native/driver.py', ROOT / 'bin/benchmark/validate.py',
               ROOT / 'bin/benchmark/library_suite.py',
               ROOT / 'bin/benchmark/library-cases.json',
-              ROOT / 'run/bak/java/spago.java.yaml', ROOT.parent / 'javapurs/javapurs/bin/javapurs',
-              ROOT.parent / 'javapurs/javapurs/bin/javapurs.js']
+              ROOT / 'run/bak/java/spago.java.yaml',
+              *([spago_lock] if spago_lock.is_file() else []),
+              *(p for p in [backend_bin / 'javapurs', backend_bin / 'javapurs.js', backend_bin / 'javapurs-native']
+                if p.is_file())]
     return {str(path):common.digest(path) for path in sorted(paths)}
 
 
@@ -71,7 +75,7 @@ def main():
     actions=parser.add_mutually_exclusive_group()
     actions.add_argument('--build-only',action='store_true')
     actions.add_argument('--run-only',action='store_true')
-    parser.add_argument('-c','--clean',action='store_true',help='clean only this marked Java workspace')
+    parser.add_argument('-c','--clean',action='store_true',help='rebuild javapurs compiler and clean this marked Java workspace')
     parser.add_argument('--build-dir',type=Path)
     args=parser.parse_args()
     if args.test:
@@ -94,9 +98,9 @@ def main():
              'javac_flags':shlex.split(env.get('JAVAC_OPTS','')),
              'inherited_jvm_options':{key:env.get(key,'') for key in ['JAVA_TOOL_OPTIONS','JDK_JAVA_OPTIONS','_JAVA_OPTIONS']}}
     print(f'java: mode={args.mode}, profile={json.dumps(profile,sort_keys=True)}',flush=True)
-    fingerprint=inputs()
     manifest_path=directory/'manifest.json'
     if args.run_only:
+        fingerprint=inputs()
         manifest=json.loads(manifest_path.read_text())
         for name,value in {'language':'java','mode':args.mode,'test':args.test,'expected':args.expected,
                            'profile':profile,'inputs':fingerprint}.items():
@@ -113,9 +117,28 @@ def main():
     generated=directory/'output/java'
     classes=generated/'classes'
     logs=directory/'logs'; logs.mkdir(exist_ok=True)
-    commands=[common.logged(['spago','build'],directory,logs/'spago.log',env)]
+    commands=[]
+    if args.clean:
+        backend_directory=ROOT.parent/'javapurs/javapurs'
+        if env.get('JAVAPURS_JS')=='1':
+            commands.append(common.logged(['./bin/build'],backend_directory,logs/'compiler-build.log',env))
+        elif (backend_directory/'tools/build-native.sh').is_file():
+            commands.append(common.logged(['bash','tools/build-native.sh'],backend_directory,
+                                          logs/'compiler-build.log',common.compiler_build_env('javapurs',env)))
+    # --clean changes compiler artifacts; record fingerprint after rebuilding.
+    fingerprint=inputs()
     backend=ROOT.parent/'javapurs/javapurs/bin/javapurs'
-    commands.append(common.logged([backend,'--main',entry],directory,logs/'backend.log',env))
+    use_legacy_spago=(env.get('PURS_IRIS')=='1'
+                      or env.get('JAVAPURS_LEGACY_SPAGO')=='1'
+                      or env.get('JAVAPURS_JS')=='1')
+    if use_legacy_spago:
+        commands.append(common.logged(['spago','build'],directory,logs/'spago.log',env))
+        commands.append(common.logged([backend,'--main',entry],directory,logs/'backend.log',env))
+    else:
+        if not common.spago_cache_ready(directory):
+            (directory/'spago.lock').unlink(missing_ok=True)
+            commands.append(common.logged(['spago','fetch'],directory,logs/'spago-fetch.log',env))
+        commands.append(common.logged([backend,'--spago','--main',entry],directory,logs/'backend.log',env))
     if not (generated/'MainRun.java').is_file():
         raise RuntimeError('Javapurs did not generate output/java/MainRun.java')
     commands.append(common.logged([profile['javac'],*profile['javac_flags'],'-d',classes,

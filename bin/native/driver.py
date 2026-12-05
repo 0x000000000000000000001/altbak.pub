@@ -53,8 +53,9 @@ def inputs(language, mode="pure", include_library=False):
     for path in [backend / backend_name, backend / (backend_name + '.js'), backend / (backend_name + '-native')]:
         if path.is_file():
             result[str(path)] = digest(path)
+    spago_lock = ROOT / f'run/bak/{language}/spago.lock'
     for path in [ROOT / f'run/bak/{language}/spago.{language}.yaml',
-                 *( [ROOT / 'run/bak/go/spago.lock'] if language == 'go' and (ROOT / 'run/bak/go/spago.lock').is_file() else [] ),
+                 *([spago_lock] if spago_lock.is_file() else []),
                  Path(__file__), ROOT / f'bin/{language}/run', ROOT / 'bin/benchmark/validate.py',
                  ROOT / 'bin/benchmark/go_profile.py', ROOT / 'bin/benchmark/library_suite.py',
                  ROOT / 'bin/benchmark/library-cases.json']:
@@ -108,7 +109,27 @@ def yaml_direct_dependencies(config):
     return re.findall(r'(?m)^    - ([^\n]+)$', match[1])
 
 
-def go_spago_cache_ready(directory):
+PBO_ENV_VAR = {
+    'gopurs': 'GOPURS_PBO_DIR',
+    'purust': 'PURUST_PBO_DIR',
+    'phpurs': 'PHPURS_PBO_DIR',
+    'sharpurs': 'SHARPURS_PBO_DIR',
+    'javapurs': 'JAVAPURS_PBO_DIR',
+}
+
+
+def compiler_build_env(backend_name, env):
+    """When invoked from altbak.pub-<backend>, point PBO to purescript-backend-optimizer-<backend>."""
+    build_env = dict(env)
+    var = PBO_ENV_VAR.get(backend_name)
+    if var and not build_env.get(var) and ROOT.name == f'altbak.pub-{backend_name}':
+        worktree_pbo = ROOT.parent / f'purescript-backend-optimizer-{backend_name}'
+        if worktree_pbo.is_dir():
+            build_env[var] = str(worktree_pbo)
+    return build_env
+
+
+def spago_cache_ready(directory):
     """Return True if spago.lock and .spago/p cover all direct and transitive dependencies."""
     yaml_path = directory / 'spago.yaml'
     lock_path = directory / 'spago.lock'
@@ -164,17 +185,17 @@ def go_spago_cache_ready(directory):
     return True
 
 
-def prepare_go_spago_cache(directory, include_library=False):
+def prepare_spago_cache(directory, language, include_library=False):
     """Populate .spago/ and resolved spago.lock so embedded mu needs zero spago/purs."""
-    cached_spago = ROOT / 'run/bak/go/spago'
+    cached_spago = ROOT / f'run/bak/{language}/spago'
     target_spago = directory / '.spago'
     if cached_spago.is_dir() and not target_spago.exists():
         shutil.copytree(cached_spago, target_spago)
     if include_library:
-        return go_spago_cache_ready(directory)
-    source_lock = ROOT / 'run/bak/go/spago.lock'
+        return spago_cache_ready(directory)
+    source_lock = ROOT / f'run/bak/{language}/spago.lock'
     if not source_lock.is_file():
-        return go_spago_cache_ready(directory)
+        return spago_cache_ready(directory)
     lock = json.loads(source_lock.read_text())
     workspace = lock.get('workspace') or {}
     for entry in (workspace.get('extra_packages') or {}).values():
@@ -184,7 +205,7 @@ def prepare_go_spago_cache(directory, include_library=False):
         if isinstance(entry, dict) and entry.get('type') == 'local' and isinstance(entry.get('path'), str):
             entry['path'] = str((ROOT / entry['path']).resolve())
     (directory / 'spago.lock').write_text(json.dumps(lock, indent=2) + '\n')
-    return go_spago_cache_ready(directory)
+    return spago_cache_ready(directory)
 
 
 def sync_embedded_runtime(backend_directory):
@@ -290,8 +311,7 @@ main = void $ runBench Case.describe Case.act
     if include_library:
         config = library_config(config)
     (directory / 'spago.yaml').write_text(config)
-    if language == 'go':
-        prepare_go_spago_cache(directory, include_library=include_library)
+    prepare_spago_cache(directory, language, include_library=include_library)
     # An independent lock/cache is kept per mode; no root links or config files are changed.
     return entry
 
@@ -420,22 +440,30 @@ def main():
                 if env.get('GOPURS_BOOTSTRAP_STAGES') != '2':
                     bootstrap_cmd.insert(2, '--once')
                 commands.append(logged(bootstrap_cmd, backend_directory,
-                                       logs / 'compiler-build.log', env))
+                                       logs / 'compiler-build.log', compiler_build_env('gopurs', env)))
             else:
                 commands.append(logged(['npm', 'run', 'build:native', '--silent'], backend_directory,
-                                       logs / 'compiler-build.log', env))
+                                       logs / 'compiler-build.log', compiler_build_env('gopurs', env)))
         else:
-            commands.append(logged(['npm', 'run', 'build', '--silent'], backend_directory,
-                                   logs / 'compiler-build.log', env))
+            if env.get('PURUST_JS') == '1':
+                commands.append(logged(['npm', 'run', 'build', '--silent'], backend_directory,
+                                       logs / 'compiler-build.log', env))
+            elif (backend_directory / 'tools/build-native.sh').is_file():
+                commands.append(logged(['bash', 'tools/build-native.sh'], backend_directory,
+                                       logs / 'compiler-build.log', compiler_build_env('purust', env)))
+            else:
+                commands.append(logged(['npm', 'run', 'build:native', '--silent'], backend_directory,
+                                       logs / 'compiler-build.log', compiler_build_env('purust', env)))
     # --clean changes the compiler artifacts; record them after rebuilding.
     fingerprint = inputs(args.language, args.mode, args.include_library)
-    use_legacy_spago = (args.language != 'go'
-                        or env.get('PURS_IRIS') == '1'
-                        or env.get('GOPURS_LEGACY_SPAGO') == '1'
-                        or env.get('GOPURS_JS') == '1')
-    if args.language == 'go' and not use_legacy_spago:
+    use_legacy_spago = (
+        env.get('PURS_IRIS') == '1'
+        or (args.language == 'go' and (env.get('GOPURS_LEGACY_SPAGO') == '1' or env.get('GOPURS_JS') == '1'))
+        or (args.language == 'rust' and (env.get('PURUST_LEGACY_SPAGO') == '1' or env.get('PURUST_JS') == '1'))
+    )
+    if not use_legacy_spago:
         # Ensure .spago/p and spago.lock cover all spago.yaml dependencies (fetch only, never purs).
-        if not go_spago_cache_ready(directory):
+        if not spago_cache_ready(directory):
             (directory / 'spago.lock').unlink(missing_ok=True)
             commands.append(logged(['spago', 'fetch'], directory, logs / 'spago-fetch.log', env))
     if use_legacy_spago:
@@ -498,7 +526,8 @@ def main():
         toolchain = subprocess.check_output(['go', 'version'], text=True, env=env).strip()
     else:
         backend = ROOT.parent / 'purust/purust/bin/purust'
-        command = [backend, '--main', entry, '--source', 'output', '--out', 'output/purust_output']
+        command = [backend, *([] if use_legacy_spago else ['--spago']),
+                   '--main', entry, '--source', 'output', '--out', 'output/purust_output']
         if args.mode == 'x':
             command.append('--threaded')
         commands.append(logged(command, directory, logs / 'backend.log', env))

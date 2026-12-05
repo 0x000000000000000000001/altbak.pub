@@ -13,6 +13,9 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(ROOT / "bin/native"))
+import driver as native_common
 HELPERS = runpy.run_path(str(ROOT / "bin/js/driver.py"))
 VALIDATOR = runpy.run_path(str(ROOT / "bin/benchmark/validate.py"))
 from library_suite import is_library_source
@@ -34,7 +37,8 @@ def options():
     actions.add_argument("--run-only", action="store_true")
     parser.add_argument("--artifact", type=Path)
     parser.add_argument("--expected")
-    parser.add_argument("-c", "--clean", action="store_true", help="All builds already use a fresh directory")
+    parser.add_argument("-c", "--clean", action="store_true",
+                        help="Rebuild sharpurs compiler (all builds already use a fresh directory)")
     args = parser.parse_args()
     if args.clean and args.run_only:
         parser.error("--clean conflicts with --run-only")
@@ -61,13 +65,27 @@ def snapshot(work, args):
     shutil.copytree(ROOT / "run/bak/sharp/spago/p", dependencies)
     config = (ROOT / "run/bak/sharp/spago.sharp.yaml").read_text()
     providers = re.findall(r'(?m)^    ([a-z0-9-]+):\n      path: "([^"\n]+)"', config)
+    local_targets = {}
     for name, relative in providers:
         original = (ROOT / relative).resolve()
         target = dependencies / ("local-" + name)
         shutil.copytree(original / "src", target / "src")
+        rel_target = str(target.relative_to(work))
+        local_targets[name] = rel_target
         config = config.replace('path: "' + relative + '"',
-                                'path: "' + str(target.relative_to(work)) + '"')
+                                'path: "' + rel_target + '"')
     (work / "spago.yaml").write_text(config)
+    source_lock = ROOT / "run/bak/sharp/spago.lock"
+    if source_lock.is_file():
+        lock = json.loads(source_lock.read_text())
+        workspace = lock.get("workspace") or {}
+        for name, entry in (workspace.get("extra_packages") or {}).items():
+            if isinstance(entry, dict) and isinstance(entry.get("path"), str):
+                entry["path"] = local_targets.get(name, str((ROOT / entry["path"]).resolve()))
+        for name, entry in (lock.get("packages") or {}).items():
+            if isinstance(entry, dict) and entry.get("type") == "local" and isinstance(entry.get("path"), str):
+                entry["path"] = local_targets.get(name, str((ROOT / entry["path"]).resolve()))
+        (work / "spago.lock").write_text(json.dumps(lock, indent=2) + "\n")
 
 
 def build(work, args, env, dotnet):
@@ -75,14 +93,33 @@ def build(work, args, env, dotnet):
     entry = {"pure": "App", "ffi": "AppFFI", "fficc": "AppFFICheatcode",
              "test": "AppX", "x": "AppX"}[args.mode]
     commands = []
-    sources = HELPERS["source_closure"](work, entry, "sharp")
+    if args.clean:
+        backend_directory = ROOT.parent / "sharpurs/sharpurs"
+        if env.get("SHARPURS_JS") == "1":
+            commands.append(native_common.logged(["npm", "run", "build", "--silent"], backend_directory,
+                                                 work / "compiler-build.log", env))
+        elif (backend_directory / "tools/build-native.sh").is_file():
+            commands.append(native_common.logged(["bash", "tools/build-native.sh"], backend_directory,
+                                                 work / "compiler-build.log",
+                                                 native_common.compiler_build_env("sharpurs", env)))
     command = HELPERS["command"]
-    command(["purs", "compile", "--codegen", "corefn", *sources], work, env, "purs", commands)
-    typed = json.loads((work / "output" / entry / "corefn.json").read_text())
-    if "dataDecls" not in typed or "classDecls" not in typed:
-        raise RuntimeError("Sharpurs requires the fork's typed CoreFn; ordinary CoreFn was generated")
     backend = ROOT.parent / "sharpurs/sharpurs/bin/sharpurs"
-    command([str(backend), "--main", entry], work, env, "sharpurs", commands)
+    use_legacy_purs = (env.get("PURS_IRIS") == "1"
+                       or env.get("SHARPURS_LEGACY_PURS") == "1"
+                       or env.get("SHARPURS_LEGACY_SPAGO") == "1"
+                       or env.get("SHARPURS_JS") == "1")
+    if use_legacy_purs:
+        sources = HELPERS["source_closure"](work, entry, "sharp")
+        command(["purs", "compile", "--codegen", "corefn", *sources], work, env, "purs", commands)
+        typed = json.loads((work / "output" / entry / "corefn.json").read_text())
+        if "dataDecls" not in typed or "classDecls" not in typed:
+            raise RuntimeError("Sharpurs requires the fork's typed CoreFn; ordinary CoreFn was generated")
+        command([str(backend), "--main", entry], work, env, "sharpurs", commands)
+    else:
+        if not native_common.spago_cache_ready(work):
+            (work / "spago.lock").unlink(missing_ok=True)
+            command(["spago", "fetch"], work, env, "spago-fetch", commands)
+        command([str(backend), "--spago", "--main", entry], work, env, "sharpurs", commands)
     project = work / "output/Main/Program.fsproj"
     if not project.is_file():
         raise RuntimeError("Sharpurs did not generate Program.fsproj")
@@ -92,10 +129,13 @@ def build(work, args, env, dotnet):
     program = work / "binary/Program.dll"
     if not program.is_file():
         raise RuntimeError("No compiled Program.dll")
+    backend_artifact = backend.with_name("sharpurs-native")
+    if env.get("SHARPURS_JS") == "1" or not backend_artifact.is_file():
+        backend_artifact = backend.with_suffix(".js")
     manifest = {"mode": args.mode, "test": args.test, "expected": args.expected,
                 "entry": entry, "commands": commands, "profile": "Release; Optimize=true",
                 "dotnet": subprocess.check_output([dotnet, "--version"], text=True).strip(),
-                "backend_sha256": digest(backend.with_suffix(".js")),
+                "backend_sha256": digest(backend_artifact),
                 "source_sha256": {str(path.relative_to(work)): digest(path)
                                   for directory in [work / "src", work / ".spago", work / "output/Main"]
                                   for path in directory.rglob("*")
