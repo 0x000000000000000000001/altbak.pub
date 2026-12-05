@@ -54,6 +54,7 @@ def inputs(language, mode="pure", include_library=False):
         if path.is_file():
             result[str(path)] = digest(path)
     for path in [ROOT / f'run/bak/{language}/spago.{language}.yaml',
+                 *( [ROOT / 'run/bak/go/spago.lock'] if language == 'go' and (ROOT / 'run/bak/go/spago.lock').is_file() else [] ),
                  Path(__file__), ROOT / f'bin/{language}/run', ROOT / 'bin/benchmark/validate.py',
                  ROOT / 'bin/benchmark/go_profile.py', ROOT / 'bin/benchmark/library_suite.py',
                  ROOT / 'bin/benchmark/library-cases.json']:
@@ -61,7 +62,9 @@ def inputs(language, mode="pure", include_library=False):
     if language == 'go':
         ports = go_dependency_ports((ROOT / 'run/bak/go/spago.go.yaml').read_text(), ROOT)
         if ports:
-            for path in [go_dependency_helper(), *(port / 'go-dependencies.json' for port in ports)]:
+            helper = go_dependency_helper()
+            helper_paths = [helper] if helper.is_file() else []
+            for path in [*helper_paths, *(port / 'go-dependencies.json' for port in ports)]:
                 result[str(path)] = digest(path)
     if include_library:
         result.update(library_inputs(mode))
@@ -98,6 +101,137 @@ def profile(language, args, env):
             or key in {'RUSTFLAGS', 'CARGO_ENCODED_RUSTFLAGS'}}
 
 
+def yaml_direct_dependencies(config):
+    match = re.search(r'(?m)^  dependencies:\n((?:    - [^\n]+\n)*)', config)
+    if match is None:
+        return []
+    return re.findall(r'(?m)^    - ([^\n]+)$', match[1])
+
+
+def go_spago_cache_ready(directory):
+    """Return True if spago.lock and .spago/p cover all direct and transitive dependencies."""
+    yaml_path = directory / 'spago.yaml'
+    lock_path = directory / 'spago.lock'
+    if not (yaml_path.is_file() and lock_path.is_file() and (directory / '.spago/p').is_dir()):
+        return False
+    try:
+        lock = json.loads(lock_path.read_text())
+    except (OSError, ValueError):
+        return False
+    ws_pkgs = (lock.get('workspace') or {}).get('packages') or {}
+    pkgs = lock.get('packages') or {}
+    yaml_deps = set(yaml_direct_dependencies(yaml_path.read_text()))
+    if not ws_pkgs:
+        return False
+    seeds = set()
+    for pkg in ws_pkgs.values():
+        if isinstance(pkg, dict) and isinstance(pkg.get('core'), dict):
+            core = pkg['core']
+            seeds.update(core.get('build_plan') or core.get('dependencies') or [])
+    if not yaml_deps.issubset(seeds):
+        return False
+    visited = set()
+    queue = list(seeds)
+    while queue:
+        name = queue.pop()
+        if name in visited:
+            continue
+        visited.add(name)
+        if name in ws_pkgs:
+            continue
+        entry = pkgs.get(name)
+        if not isinstance(entry, dict):
+            return False
+        pkg_type = entry.get('type')
+        if pkg_type == 'local':
+            p = entry.get('path')
+            if not isinstance(p, str) or not (directory / p).is_dir():
+                return False
+        elif pkg_type == 'registry':
+            ver = entry.get('version')
+            if not isinstance(ver, str) or not (directory / '.spago/p' / f'{name}-{ver}').is_dir():
+                return False
+        elif pkg_type == 'git':
+            rev = entry.get('rev')
+            if not isinstance(rev, str):
+                return False
+            if not ((directory / '.spago/p' / name / rev).is_dir()
+                    or (directory / '.spago/p' / f'{name}-{rev}').is_dir()):
+                return False
+        for dep in entry.get('dependencies') or []:
+            if dep not in visited:
+                queue.append(dep)
+    return True
+
+
+def prepare_go_spago_cache(directory, include_library=False):
+    """Populate .spago/ and resolved spago.lock so embedded mu needs zero spago/purs."""
+    cached_spago = ROOT / 'run/bak/go/spago'
+    target_spago = directory / '.spago'
+    if cached_spago.is_dir() and not target_spago.exists():
+        shutil.copytree(cached_spago, target_spago)
+    if include_library:
+        return go_spago_cache_ready(directory)
+    source_lock = ROOT / 'run/bak/go/spago.lock'
+    if not source_lock.is_file():
+        return go_spago_cache_ready(directory)
+    lock = json.loads(source_lock.read_text())
+    workspace = lock.get('workspace') or {}
+    for entry in (workspace.get('extra_packages') or {}).values():
+        if isinstance(entry, dict) and isinstance(entry.get('path'), str):
+            entry['path'] = str((ROOT / entry['path']).resolve())
+    for entry in (lock.get('packages') or {}).values():
+        if isinstance(entry, dict) and entry.get('type') == 'local' and isinstance(entry.get('path'), str):
+            entry['path'] = str((ROOT / entry['path']).resolve())
+    (directory / 'spago.lock').write_text(json.dumps(lock, indent=2) + '\n')
+    return go_spago_cache_ready(directory)
+
+
+def sync_embedded_runtime(backend_directory):
+    """Keep src/Gopurs/Runtime/{Source,Simd}.{go,js} in sync with runtime/* without Node."""
+    pkg = json.loads((backend_directory / 'package.json').read_text())
+    version = pkg.get('version') if isinstance(pkg.get('version'), str) and pkg.get('version') else '0.0.0'
+    runtime = (backend_directory / 'runtime/runtime.go').read_text()
+    header = (
+        '// Generated by tools/build/embed-runtime.mjs from runtime/runtime.go and package.json.\n'
+        '// Edit the Go source, then run npm run build.\n'
+    )
+    rt_json = json.dumps(runtime, ensure_ascii=False)
+    ver_json = json.dumps(version, ensure_ascii=False)
+    targets = [
+        (backend_directory / 'src/Gopurs/Runtime/Source.js',
+         header + f'export const runtimeGoCode = {rt_json};\nexport const gopursVersion = {ver_json};\n'),
+        (backend_directory / 'src/Gopurs/Runtime/Source.go',
+         header + f'package Gopurs_Runtime_Source\n\nvar RuntimeGoCode = {rt_json}\nvar GopursVersion = {ver_json}\n'),
+    ]
+    simd_specs = [
+        ('simdAsmGoCode', 'SimdAsmGoCode', 'simd_asm.go'),
+        ('simdGenericGoCode', 'SimdGenericGoCode', 'simd_generic.go'),
+        ('simdArm64AsmCode', 'SimdArm64AsmCode', 'simd_arm64.s'),
+        ('simdAmd64AsmCode', 'SimdAmd64AsmCode', 'simd_amd64.s'),
+    ]
+    simd_entries = [(js_name, go_name, json.dumps((backend_directory / 'runtime' / fname).read_text(), ensure_ascii=False))
+                    for js_name, go_name, fname in simd_specs]
+    simd_header = (
+        '// Generated by tools/build/embed-runtime.mjs from runtime/simd_*.\n'
+        '// Edit the runtime SIMD sources, then run npm run build.\n'
+    )
+    targets.extend([
+        (backend_directory / 'src/Gopurs/Runtime/Simd.js',
+         simd_header + ''.join(f'export const {js_name} = {val};\n' for js_name, _, val in simd_entries)),
+        (backend_directory / 'src/Gopurs/Runtime/Simd.go',
+         simd_header + 'package Gopurs_Runtime_Simd\n\n'
+         + ''.join(f'var {go_name} = {val}\n' for _, go_name, val in simd_entries)),
+    ])
+    updated = []
+    for path, expected in targets:
+        previous = path.read_text() if path.is_file() else None
+        if previous != expected:
+            path.write_text(expected)
+            updated.append(path)
+    return updated
+
+
 def prepare(directory, language, args):
     include_library = getattr(args, 'include_library', False)
     marker = directory / '.altbak-native-workspace'
@@ -112,7 +246,7 @@ def prepare(directory, language, args):
     marker.write_text(identity)
     # Invalidate the previous build before touching its inputs; retain dependency caches.
     (directory / 'manifest.json').unlink(missing_ok=True)
-    for name in ['src', 'output']:
+    for name in ['src', 'output', 'logs']:
         target = directory / name
         if target.is_symlink():
             target.unlink()
@@ -156,6 +290,8 @@ main = void $ runBench Case.describe Case.act
     if include_library:
         config = library_config(config)
     (directory / 'spago.yaml').write_text(config)
+    if language == 'go':
+        prepare_go_spago_cache(directory, include_library=include_library)
     # An independent lock/cache is kept per mode; no root links or config files are changed.
     return entry
 
@@ -270,45 +406,80 @@ def main():
     if args.clean:
         backend_name = 'gopurs' if args.language == 'go' else 'purust'
         backend_directory = ROOT.parent / backend_name / backend_name
-        build_script = 'build'
         if args.language == 'go':
-            # bin/gopurs defaults to native Go; rebuilding JS alone leaves its
-            # embedded runtime stale when the sibling Go FFI has changed.
-            if env.get('GOPURS_RUST') == '1':
-                build_script = 'build:rust'
-            elif env.get('GOPURS_JS') != '1':
-                build_script = 'build:native'
-        commands.append(logged(['npm', 'run', build_script, '--silent'], backend_directory,
-                               logs / 'compiler-build.log', env))
+            if env.get('GOPURS_JS') == '1':
+                commands.append(logged(['npm', 'run', 'build', '--silent'], backend_directory,
+                                       logs / 'compiler-build.log', env))
+            elif (env.get('GOPURS_LEGACY_BOOTSTRAP') != '1'
+                  and (backend_directory / 'bin/gopurs-native').is_file()
+                  and os.access(backend_directory / 'bin/gopurs-native', os.X_OK)
+                  and (backend_directory / 'tools/bootstrap-selfhosted.sh').is_file()):
+                # Pure self-hosted Go bootstrap using embedded mu + PBO (zero purs/spago/node).
+                sync_embedded_runtime(backend_directory)
+                bootstrap_cmd = ['bash', 'tools/bootstrap-selfhosted.sh', '--install']
+                if env.get('GOPURS_BOOTSTRAP_STAGES') != '2':
+                    bootstrap_cmd.insert(2, '--once')
+                commands.append(logged(bootstrap_cmd, backend_directory,
+                                       logs / 'compiler-build.log', env))
+            else:
+                commands.append(logged(['npm', 'run', 'build:native', '--silent'], backend_directory,
+                                       logs / 'compiler-build.log', env))
+        else:
+            commands.append(logged(['npm', 'run', 'build', '--silent'], backend_directory,
+                                   logs / 'compiler-build.log', env))
     # --clean changes the compiler artifacts; record them after rebuilding.
     fingerprint = inputs(args.language, args.mode, args.include_library)
-    spago_env = env
-    if env.get('PURS_IRIS') == '1':
-        iris_shim = Path(env.get('PURS_IRIS_SHIM') or (ROOT.parent / 'purescript-iris/tools/iris-purs-shim'))
-        if not (iris_shim.is_file() and os.access(iris_shim, os.X_OK)):
-            raise RuntimeError(f'PURS_IRIS=1 requires executable iris shim: {iris_shim}')
-        iris_bin = directory / '.iris-bin'
-        iris_bin.mkdir(exist_ok=True)
-        iris_purs = iris_bin / 'purs'
-        iris_purs.unlink(missing_ok=True)
-        iris_purs.symlink_to(iris_shim.resolve())
-        spago_env = dict(env, PATH=str(iris_bin) + os.pathsep + env['PATH'])
-        print(f'[altbak/{args.language}] Frontend: iris ({iris_shim})', flush=True)
-    commands.append(logged(['spago', 'build'], directory, logs / 'spago.log', spago_env))
+    use_legacy_spago = (args.language != 'go'
+                        or env.get('PURS_IRIS') == '1'
+                        or env.get('GOPURS_LEGACY_SPAGO') == '1'
+                        or env.get('GOPURS_JS') == '1')
+    if args.language == 'go' and not use_legacy_spago:
+        # Ensure .spago/p and spago.lock cover all spago.yaml dependencies (fetch only, never purs).
+        if not go_spago_cache_ready(directory):
+            (directory / 'spago.lock').unlink(missing_ok=True)
+            commands.append(logged(['spago', 'fetch'], directory, logs / 'spago-fetch.log', env))
+    if use_legacy_spago:
+        spago_env = env
+        if env.get('PURS_IRIS') == '1':
+            iris_shim = Path(env.get('PURS_IRIS_SHIM') or (ROOT.parent / 'purescript-iris/tools/iris-purs-shim'))
+            if not (iris_shim.is_file() and os.access(iris_shim, os.X_OK)):
+                raise RuntimeError(f'PURS_IRIS=1 requires executable iris shim: {iris_shim}')
+            iris_bin = directory / '.iris-bin'
+            iris_bin.mkdir(exist_ok=True)
+            iris_purs = iris_bin / 'purs'
+            iris_purs.unlink(missing_ok=True)
+            iris_purs.symlink_to(iris_shim.resolve())
+            spago_env = dict(env, PATH=str(iris_bin) + os.pathsep + env['PATH'])
+            print(f'[altbak/{args.language}] Frontend: iris ({iris_shim})', flush=True)
+        commands.append(logged(['spago', 'build'], directory, logs / 'spago.log', spago_env))
     if args.language == 'go':
         backend = ROOT.parent / 'gopurs/gopurs/bin/gopurs'
         project = directory / 'output'
-        ports = go_dependency_ports((directory / 'spago.yaml').read_text(), directory)
-        if ports:
-            # Package/overlay exports run go list -mod=readonly inside gopurs.
-            # Prepare exact declared versions after cleanup and before that call.
-            commands.append(logged(['node', go_dependency_helper(), project, *ports],
-                                   directory, logs / 'go-dependencies.log', env))
-        commands.append(logged([backend, '--main', entry, *(['--dev'] if args.dev else [])],
-                               directory, logs / 'backend.log', env))
-        if not (project / 'main/main.go').is_file():
-            raise RuntimeError('Gopurs did not generate main/main.go')
-        commands.append(logged(['go', 'mod', 'tidy'], project, logs / 'modules.log', env))
+        if use_legacy_spago:
+            ports = go_dependency_ports((directory / 'spago.yaml').read_text(), directory)
+            if ports:
+                # Package/overlay exports run go list -mod=readonly inside gopurs.
+                # Prepare exact declared versions after cleanup and before that call.
+                commands.append(logged(['node', go_dependency_helper(), project, *ports],
+                                       directory, logs / 'go-dependencies.log', env))
+            commands.append(logged([backend, '--main', entry, *(['--dev'] if args.dev else [])],
+                                   directory, logs / 'backend.log', env))
+            if not (project / 'main/main.go').is_file():
+                raise RuntimeError('Gopurs did not generate main/main.go')
+            commands.append(logged(['go', 'mod', 'tidy'], project, logs / 'modules.log', env))
+        elif not args.dev and not args.pgo:
+            # Autonomous single-command build: embedded mu + PBO + Go codegen + go build.
+            commands.append(logged([backend, '--spago', '--main', entry, '-o', binary],
+                                   directory, logs / 'backend.log', env))
+            if not (project / 'main/main.go').is_file():
+                raise RuntimeError('Gopurs did not generate main/main.go')
+        else:
+            # Embedded mu + PBO + Go codegen (zero purs/spago/node); keep driver go build
+            # for --dev (-gcflags=gopurs/output/...=-N -l) and --pgo training passes.
+            commands.append(logged([backend, '--spago', '--main', entry, *(['--dev'] if args.dev else [])],
+                                   directory, logs / 'backend.log', env))
+            if not (project / 'main/main.go').is_file():
+                raise RuntimeError('Gopurs did not generate main/main.go')
         profile_path = args.pgo_profile
         if args.pgo and profile_path is None:
             commands.append(logged(['go', 'build', *config['go_build_flags'], '-pgo=off',
@@ -320,9 +491,10 @@ def main():
             execute(directory / 'training', directory, training_env, args, 'training-results')
             if not profile_path.is_file() or not profile_path.stat().st_size:
                 raise RuntimeError('PGO training produced no profile')
-        commands.append(logged(['go', 'build', *config['go_build_flags'],
-                                '-pgo=' + (str(profile_path) if profile_path else 'off'),
-                                '-o', binary, './main'], project, logs / 'build.log', env))
+        if use_legacy_spago or args.dev or args.pgo:
+            commands.append(logged(['go', 'build', *config['go_build_flags'],
+                                    '-pgo=' + (str(profile_path) if profile_path else 'off'),
+                                    '-o', binary, './main'], project, logs / 'build.log', env))
         toolchain = subprocess.check_output(['go', 'version'], text=True, env=env).strip()
     else:
         backend = ROOT.parent / 'purust/purust/bin/purust'
