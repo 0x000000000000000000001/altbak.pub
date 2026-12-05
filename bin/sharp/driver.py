@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT / "bin/native"))
 import driver as native_common
 HELPERS = runpy.run_path(str(ROOT / "bin/js/driver.py"))
 VALIDATOR = runpy.run_path(str(ROOT / "bin/benchmark/validate.py"))
-from library_suite import is_library_source
+from library_suite import is_library_source, library_cases, library_config, library_inputs
 
 
 def digest(path):
@@ -26,12 +26,14 @@ def digest(path):
 
 
 def options():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--ffi", action="store_true")
     modes.add_argument("--fficc", action="store_true")
     modes.add_argument("--test")
     modes.add_argument("--x", action="store_true")
+    parser.add_argument("--wip-included", action="store_true",
+                        help="Include WIP library cases after the core benchmarks")
     actions = parser.add_mutually_exclusive_group()
     actions.add_argument("--build-only", action="store_true")
     actions.add_argument("--run-only", action="store_true")
@@ -46,6 +48,11 @@ def options():
         parser.error("--artifact requires --run-only")
     args.test = args.test.removeprefix("Test.") if args.test else None
     args.mode = "test" if args.test else "x" if args.x else "ffi" if args.ffi else "fficc" if args.fficc else "pure"
+    args.include_library = args.wip_included
+    if args.include_library and args.mode not in {"pure", "ffi", "fficc"}:
+        parser.error("--wip-included requires the core, FFI or imperative FFI suite")
+    if args.include_library:
+        library_cases()
     VALIDATOR["expected_cases"](args.mode, args.test, args.expected)
     return args
 
@@ -74,6 +81,8 @@ def snapshot(work, args):
         local_targets[name] = rel_target
         config = config.replace('path: "' + relative + '"',
                                 'path: "' + rel_target + '"')
+    if args.include_library:
+        config = library_config(config)
     (work / "spago.yaml").write_text(config)
     source_lock = ROOT / "run/bak/sharp/spago.lock"
     if source_lock.is_file():
@@ -89,9 +98,12 @@ def snapshot(work, args):
 
 
 def build(work, args, env, dotnet):
+    library_fingerprint = library_inputs(args.mode) if args.include_library else None
     snapshot(work, args)
     entry = {"pure": "App", "ffi": "AppFFI", "fficc": "AppFFICheatcode",
              "test": "AppX", "x": "AppX"}[args.mode]
+    if args.include_library:
+        entry = "AppAll"
     commands = []
     if args.clean:
         backend_directory = ROOT.parent / "sharpurs/sharpurs"
@@ -133,6 +145,7 @@ def build(work, args, env, dotnet):
     if env.get("SHARPURS_JS") == "1" or not backend_artifact.is_file():
         backend_artifact = backend.with_suffix(".js")
     manifest = {"mode": args.mode, "test": args.test, "expected": args.expected,
+                "include_library": args.include_library,
                 "entry": entry, "commands": commands, "profile": "Release; Optimize=true",
                 "dotnet": subprocess.check_output([dotnet, "--version"], text=True).strip(),
                 "backend_sha256": digest(backend_artifact),
@@ -142,6 +155,10 @@ def build(work, args, env, dotnet):
                                   if path.is_file() and path.suffix in {".purs", ".fs", ".cs", ".fsproj", ".csproj"}},
                 "binary_sha256": {str(path.relative_to(work)): digest(path)
                                   for path in (work / "binary").rglob("*") if path.is_file()}}
+    if args.include_library:
+        if library_fingerprint != library_inputs(args.mode):
+            raise RuntimeError("Library sources or oracles changed during build; no artifact was accepted")
+        manifest["library_inputs"] = library_fingerprint
     (work / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 
@@ -150,6 +167,10 @@ def execute(work, args, env, dotnet):
     for key in ["mode", "test", "expected"]:
         if manifest[key] != getattr(args, key):
             raise RuntimeError(f"Artifact {key} differs from the requested run")
+    if manifest.get("include_library", False) != args.include_library:
+        raise RuntimeError("Artifact WIP selection differs; rebuild without --run-only")
+    if args.include_library and manifest.get("library_inputs") != library_inputs(args.mode):
+        raise RuntimeError("Library sources or oracles changed; rebuild without --run-only")
     if manifest["dotnet"] != subprocess.check_output([dotnet, "--version"], text=True).strip():
         raise RuntimeError("dotnet version changed since build")
     for path, expected in manifest["binary_sha256"].items():
@@ -164,7 +185,8 @@ def execute(work, args, env, dotnet):
         print(result.stderr, end="", file=sys.stderr)
     if result.returncode:
         raise RuntimeError(f"F# benchmark exited {result.returncode}")
-    checked = VALIDATOR["validate_output"](result.stdout, args.mode, args.test, args.expected)
+    checked = VALIDATOR["validate_output"](result.stdout, args.mode, args.test, args.expected,
+                                           include_library=args.include_library)
     (work / "validated.json").write_text(json.dumps(checked, indent=2) + "\n")
     print(f"Validated output: {work / 'validated.json'}", file=sys.stderr)
 
@@ -178,11 +200,14 @@ def main():
     dotnet = env.get("DOTNET") or shutil.which("dotnet") or str(Path.home() / ".dotnet/dotnet")
     store = ROOT / "run/bak/sharp/output-runs"
     store.mkdir(parents=True, exist_ok=True)
-    pointer = store / ("latest-" + args.mode + ("-" + args.test if args.test else "") + ".json")
+    key = args.mode + ("-" + args.test if args.test else "")
+    if args.include_library:
+        key += "-wip-included"
+    pointer = store / ("latest-" + key + ".json")
     if args.run_only:
         work = args.artifact.resolve() if args.artifact else Path(json.loads(pointer.read_text())["artifact"])
     else:
-        work = Path(tempfile.mkdtemp(prefix=args.mode + "-", dir=store))
+        work = Path(tempfile.mkdtemp(prefix=key + "-", dir=store))
         print(f"Artifact: {work}", flush=True)
         build(work, args, env, dotnet)
         pointer.write_text(json.dumps({"artifact": str(work)}) + "\n")
