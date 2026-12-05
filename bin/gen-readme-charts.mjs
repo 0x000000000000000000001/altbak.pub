@@ -330,6 +330,9 @@ function buildChartSpecs(tables) {
     [2, "F#/C# FFI (FP)"],
     [3, "F#/C# FFI"],
   ];
+  // Library coverage differs between PureScript and the FFI columns. Compare
+  // their common core population even when the table's overall total expands.
+  const fsCore = fsCols.map(([column, label]) => ({ label, value: sum14Ms(fsT, column) }));
   const javaCols = [
     [1, "javapurs (WIP)"],
     [2, "Java FFI (FP)"],
@@ -431,10 +434,19 @@ function buildChartSpecs(tables) {
       id: "core-fsharp",
       ariaLabel: `F#/C# core benchmarks total across ${n14} tests (lower is better)`,
       unit: "ms",
-      caption: `${n14} tests`,
-      rows: fromTotals(fsT, "ms", fsCols),
+      caption: `${n14} common core tests · library excluded`,
+      rows: fsCore,
     },
-    ...makeTableRatios("core-fsharp", `F#/C# core benchmarks (${n14} tests)`, fsT, `${n14} tests`, fsCols, ["/C", "/JS"]),
+    ...[["/C", c14], ["/JS", js14]].map(([ratioLabel, reference]) => {
+      const meta = ratioMeta(ratioLabel);
+      return {
+        id: `core-fsharp-${meta.suffix}`,
+        ariaLabel: `F#/C# core benchmarks (${n14} common tests) ${meta.ariaDesc} (lower is better)`,
+        unit: "x", title: meta.title, refValue: 1, refLabel: meta.refLabel,
+        caption: `${n14} common core tests · library excluded`,
+        rows: fsCore.map(({ label, value }) => ({ label, value: value / reference, display: fmtRatio(value / reference) })),
+      };
+    }),
     {
       id: "core-java",
       ariaLabel: `Java core benchmarks total across ${n14} tests (lower is better)`,
