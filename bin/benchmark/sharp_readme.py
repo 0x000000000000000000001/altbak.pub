@@ -3,6 +3,7 @@
 
 Input is a measure.aggregate result (14 core cases plus its 89-case library),
 or that result under --result-key in a larger archived comparison.
+Optional ffi and fficc archive entries refresh their 14 core measurements.
 """
 import argparse
 import json
@@ -82,7 +83,7 @@ def original_total(lines, label):
     return cells, ratios
 
 
-def render(original, result, archive_link):
+def render(original, result, archive_link, ffi=None, fficc=None):
     verify('sharp-pure', result)
     if result['mode'] != 'pure' or 'library' not in result:
         raise ValueError('Expected a complete pure campaign with the library section')
@@ -93,6 +94,13 @@ def render(original, result, archive_link):
     labels = ROWS + libraries
     times = dict(zip(ROWS, result['times_us']))
     times.update(zip(libraries, result['library']['times_us']))
+    ffi_times = []
+    for mode, candidate in [('ffi', ffi), ('fficc', fficc)]:
+        if candidate is not None:
+            verify('sharp-' + mode, candidate)
+            if candidate['mode'] != mode:
+                raise ValueError('Expected ' + mode + ' measurements')
+        ffi_times.append(None if candidate is None else dict(zip(ROWS, candidate['times_us'])))
     references = {key: reference_times(original, title, labels)
                   for key, title in [('C', 'C (reference)'), ('JS', 'JavaScript')]}
     found = section_lines(original, 'F#/C#')
@@ -125,22 +133,42 @@ def render(original, result, archive_link):
     def measured(label, library=False):
         cells, old_ratios = existing[label]
         trailing = ['—', '—'] if library else cells[2:]
+        if not library:
+            for index, values in enumerate(ffi_times):
+                if values is not None:
+                    trailing[index] = format_number(values[label]) + ' μs'
         output.append(row([cells[0], format_number(times[label]) + ' μs', *trailing]))
         for reference in ['C', 'JS']:
             metric = '↳ /' + reference
             old = ['—', '—'] if library else old_ratios[metric][1:]
+            if not library:
+                for index, values in enumerate(ffi_times):
+                    if values is not None:
+                        old[index] = format_number(values[label] / references[reference][label]) + 'x'
             output.append(row([metric, format_number(times[label] / references[reference][label]) + 'x', *old]))
+
+    def total_cell(values, count):
+        text = '<strong>' + format_number(sum(values.values()) / 1000) + ' ms</strong>'
+        return text + (f' (n={len(values)}/{len(existing)})' if count else '')
 
     def total(label, population, old=None, count=False):
         values = {name: times[name] for name in population}
-        text = '<strong>' + format_number(sum(values.values()) / 1000) + ' ms</strong>'
-        if count:
-            text += f' (n={len(population)}/{len(existing)})'
-        output.append(row([label, text, *(old[0][2:] if old else ['—', '—'])]))
+        trailing = old[0][2:] if old else ['—', '—']
+        if old:
+            for index, fresh in enumerate(ffi_times):
+                if fresh is not None:
+                    trailing[index] = total_cell(fresh, count)
+        output.append(row([label, total_cell(values, count), *trailing]))
         for reference in ['C', 'JS']:
+            ffi_metrics = [None if fresh is None else metrics(fresh, references[reference])
+                           for fresh in ffi_times]
             for statistic, value in metrics(values, references[reference]).items():
                 metric = '↳ ' + ('' if statistic == '/' else statistic) + '/' + reference
                 trailing = old[1][metric][1:] if old else ['—', '—']
+                if old:
+                    for index, fresh in enumerate(ffi_metrics):
+                        if fresh is not None:
+                            trailing[index] = '<strong>' + format_number(fresh[statistic]) + 'x</strong>'
                 output.append(row([metric, '<strong>' + format_number(value) + 'x</strong>', *trailing]))
 
     for label in ROWS:
@@ -167,11 +195,11 @@ def main():
     result = archive[args.result_key] if args.result_key else archive
     original = args.readme.read_text()
     archive_link = os.path.relpath(args.campaign.resolve(), args.readme.resolve().parent)
-    updated = render(original, result, archive_link)
+    updated = render(original, result, archive_link, archive.get('ffi'), archive.get('fficc'))
     if args.readme.read_text() != original:
         raise RuntimeError('README changed while preparing publication')
     args.readme.write_text(updated)
-    print('Published the validated Sharpurs column; other backend sections and FFI measurements preserved.')
+    print('Published validated Sharpurs measurements; other backend sections preserved.')
 
 
 if __name__ == '__main__':

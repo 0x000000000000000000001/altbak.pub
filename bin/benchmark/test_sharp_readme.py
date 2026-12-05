@@ -63,6 +63,25 @@ class SharpReadmeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             render(self.original, bad, 'measurements.json')
 
+    def test_optional_ffi_columns_keep_their_own_population(self):
+        ffi, fficc = measurements('ffi'), measurements('fficc')
+        updated = render(self.original, self.result, 'measurements.json', ffi, fficc)
+        _, lines = section_lines(updated, 'F#/C#')
+        core = next(line for line in lines if line.startswith('| [AST Evaluation]'))
+        self.assertEqual(core.split('|')[2:5], [' 2.00 μs ', ' 2.00 μs ', ' 2.00 μs '])
+        total = next(line for line in lines if line.startswith('| **Total** |'))
+        self.assertIn('(n=103/106)', total)
+        self.assertEqual(total.count('0.21 ms</strong> (n=14/106)'), 2)
+        library = next(line for line in lines if line.startswith('| **Total WIP library** |'))
+        self.assertTrue(library.endswith('| — | — |'))
+        self.assertEqual(updated, render(updated, self.result, 'measurements.json', ffi, fficc))
+        bad = copy.deepcopy(ffi)
+        bad['process_runs'][0]['values'][0] = 'incorrect'
+        with self.assertRaises(ValueError):
+            render(self.original, self.result, 'measurements.json', bad, fficc)
+        with self.assertRaises(ValueError):
+            render(self.original, self.result, 'measurements.json', fficc, ffi)
+
 
 if __name__ == '__main__':
     unittest.main()
