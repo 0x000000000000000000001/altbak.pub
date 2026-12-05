@@ -57,7 +57,15 @@ class SharpRunner(unittest.TestCase):
                     path.write_text(path.name)
             cache = root / "run/bak/sharp"
             (cache / "spago/p").mkdir(parents=True)
-            (cache / "spago.sharp.yaml").write_text("package:\n  dependencies:\n    - prelude\n")
+            port = root / "port"
+            (port / "src").mkdir(parents=True)
+            (port / "src/Port.purs").write_text("module Port where\n")
+            (port / "spago.yaml").write_text(
+                "package:\n  name: prelude\n  dependencies:\n    - control\n"
+                "workspace:\n  extraPackages:\n    control:\n      path: ../outside\n")
+            (cache / "spago.sharp.yaml").write_text(
+                'package:\n  dependencies:\n    - prelude\nworkspace:\n'
+                '  extraPackages:\n    prelude:\n      path: "port"\n')
             with patch.object(driver, "ROOT", root), \
                     patch.dict(driver.HELPERS["snapshot_sources"].__globals__, ROOT=root), \
                     patch.object(library_suite, "SOURCE_ROOT", source):
@@ -69,6 +77,10 @@ class SharpRunner(unittest.TestCase):
                     self.assertEqual(native, ["ArrayMap10000" + suffix + ext for ext in [".cs", ".fs", ".purs"]])
                     config = (work / "spago.yaml").read_text()
                     self.assertIn("    - foreign-object\n", config)
+                    local = (work / ".spago/p/local-prelude/spago.yaml").read_text()
+                    self.assertIn("    - control\n", local)
+                    self.assertNotIn("workspace:", local)
+                    self.assertIn('path: ".spago/p/local-prelude"', config)
                     if suffix:
                         self.assertIn("import App" + suffix + " as Core", (work / "src/AppAll.purs").read_text())
                 core = root / "core"

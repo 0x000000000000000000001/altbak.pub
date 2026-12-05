@@ -77,6 +77,12 @@ def snapshot(work, args):
         original = (ROOT / relative).resolve()
         target = dependencies / ("local-" + name)
         shutil.copytree(original / "src", target / "src")
+        # A cache miss makes Spago resolve local package dependencies again.
+        # Preserve their package declarations without importing sibling workspace
+        # overrides: the private root config owns those paths and package versions.
+        package_config = (original / "spago.yaml").read_text()
+        package_config = re.split(r"(?m)^workspace:\s*$", package_config, maxsplit=1)[0]
+        (target / "spago.yaml").write_text(package_config)
         rel_target = str(target.relative_to(work))
         local_targets[name] = rel_target
         config = config.replace('path: "' + relative + '"',
@@ -152,7 +158,7 @@ def build(work, args, env, dotnet):
                 "source_sha256": {str(path.relative_to(work)): digest(path)
                                   for directory in [work / "src", work / ".spago", work / "output/Main"]
                                   for path in directory.rglob("*")
-                                  if path.is_file() and path.suffix in {".purs", ".fs", ".cs", ".fsproj", ".csproj"}},
+                                  if path.is_file() and path.suffix in {".purs", ".fs", ".cs", ".fsproj", ".csproj", ".yaml"}},
                 "binary_sha256": {str(path.relative_to(work)): digest(path)
                                   for path in (work / "binary").rglob("*") if path.is_file()}}
     if args.include_library:
