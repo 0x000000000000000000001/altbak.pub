@@ -1498,8 +1498,6 @@ Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://git
   <img alt="F#/C# core benchmarks ratio vs JS (lower is better)" src="docs/assets/charts/core-fsharp-ratio-js-light.svg">
 </picture>
 
-<sub>Sharpurs runtime campaign: median per case of three processes, best of ten calibrated batches; 14 core + 89 library results validated. [Measurements](docs/benchmark-results/2026-12-06-sharpurs-aliases-thunk.json). The core and library subtotals are separate; charts compare the 14 common core cases. FFI library adapters and the three F# diagnostic drivers are not implemented. /C and /JS use the matching published README timings (rounded); Q₄ is the maximum ratio.</sub>
-
 F#/C# Benchmark         | Hand-written PureScript<br>↓<br>[sharpurs](https://github.com/0x000000000000000000001/sharpurs) (WIP)<br>↓<br>F#/C#<br>↓<br>dotnet -Release | Hand-written FP-style F#/C# FFI<br>↓<br>[sharpurs](https://github.com/0x000000000000000000001/sharpurs) (WIP)<br>↓<br>F#/C#<br>↓<br>dotnet -Release | Hand-written F#/C# FFI<br>↓<br>[sharpurs](https://github.com/0x000000000000000000001/sharpurs) (WIP)<br>↓<br>F#/C#<br>↓<br>dotnet -Release |
 ----------------------- | ------------------------- | ------------------------- | ------------------------------- |
 |  | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |  |  |
@@ -3247,8 +3245,6 @@ Inc 1-file — shared utility (`Util.Json.String`) | **20.02 s** | **2.35 s** | 
 ↳ Q₄/JS | — | <strong>2.12x</strong> | <strong>0.19x</strong> | <strong>1.20x</strong> | <strong>0.75x</strong>
 ↳ G/JS | — | <strong>0.48x</strong> | <strong>0.08x</strong> | <strong>0.51x</strong> | <strong>0.24x</strong>
 
-<sub>One-shot CLI (`GOPURS_DAEMON=0`, 1 warmup + 5 measured medians, fresh empty `GOCACHE` on every Cold round; 287/287 `Test.Main` passing). `gopurs` uses its unified `--build -o <bin>` path (overlapping `go.mod`/stdlib pre-warm into `GOCACHE` during `mu` + codegen; `--dev` passes `-gcflags="all=-N -l" -ldflags="-s -w"`, Release uses default `go build`). Archive: [`2026-12-04-gopurs-dev-perf-p3b.json`](docs/benchmark-results/2026-12-04-gopurs-dev-perf-p3b.json).</sub>
-
 #### ... to Go
 
 <picture>
@@ -3425,8 +3421,6 @@ Scenario (`fe + be + go build`) | [gopurs](https://github.com/0x0000000000000000
 ↳ Q₂(googoo/gopurs) | — | — | <strong>1.16x</strong> <sub>(Rel)</sub><br><strong>1.46x</strong> <sub>(--dev)</sub>
 ↳ Q₄(googoo/gopurs) | — | — | <strong>2.78x</strong> <sub>(Rel)</sub><br><strong>3.20x</strong> <sub>(--dev)</sub>
 ↳ G(googoo/gopurs) | — | — | <strong>1.26x</strong> <sub>(Rel)</sub><br><strong>1.55x</strong> <sub>(--dev)</sub>
-
-<sub>`gopurs` measured via unified one-shot `--build -o <bin>` (`GOPURS_DAEMON=0`, 1 warmup + 5 measured medians, fresh empty `GOCACHE` on Cold; `--dev` uses `-gcflags="all=-N -l" -ldflags="-s -w"`, Release uses default `go build`). Archive: [`2026-12-04-gopurs-dev-perf-p3b.json`](docs/benchmark-results/2026-12-04-gopurs-dev-perf-p3b.json).</sub>
 
 #### ... to Rust
 
