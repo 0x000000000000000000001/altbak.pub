@@ -325,6 +325,7 @@ function buildChartSpecs(tables) {
     [4, "Rust FFI (FP)"],
     [5, "Rust FFI (imp.)"],
   ];
+  const rustCore = rustCols.map(([column, label]) => ({ label, value: sum14Ms(rustT, column) }));
   const fsCols = [
     [1, "sharpurs (WIP)"],
     [2, "F#/C# FFI (FP)"],
@@ -426,10 +427,19 @@ function buildChartSpecs(tables) {
       id: "core-rust",
       ariaLabel: `Rust core benchmarks total across ${n14} tests (lower is better, log scale)`,
       unit: "ms",
-      caption: `${n14} tests`,
-      rows: fromTotals(rustT, "ms", rustCols),
+      caption: `${n14} common core tests · library excluded`,
+      rows: rustCore,
     },
-    ...makeTableRatios("core-rust", `Rust core benchmarks (${n14} tests)`, rustT, `${n14} tests`, rustCols, ["/C", "/JS"]),
+    ...[["/C", c14], ["/JS", js14]].map(([ratioLabel, reference]) => {
+      const meta = ratioMeta(ratioLabel);
+      return {
+        id: `core-rust-${meta.suffix}`,
+        ariaLabel: `Rust core benchmarks (${n14} common tests) ${meta.ariaDesc} (lower is better, log scale)`,
+        unit: "x", title: meta.title, refValue: 1, refLabel: meta.refLabel,
+        caption: `${n14} common core tests · library excluded`,
+        rows: rustCore.map(({ label, value }) => ({ label, value: value / reference, display: fmtRatio(value / reference) })),
+      };
+    }),
     {
       id: "core-fsharp",
       ariaLabel: `F#/C# core benchmarks total across ${n14} tests (lower is better)`,
@@ -518,6 +528,7 @@ function buildChartSpecs(tables) {
         { label: "C -O3 (ref)",      value: totalVal(cT, 1, "ms") },
         { label: "googoo (103/106)", value: totalVal(goT, 4, "ms") },
         { label: "JS FFI (imp.)",    value: totalVal(jsT, 4, "ms") },
+        { label: "purust",           value: totalVal(rustT, 1, "ms") },
         { label: "backend-es",       value: totalVal(jsT, 2, "ms") },
         { label: "purs JS",          value: totalVal(jsT, 1, "ms") },
       ],
@@ -536,6 +547,7 @@ function buildChartSpecs(tables) {
         { label: "C -O3 (ref)",      value: 1, display: "1.00x" },
         { label: "googoo (103/106)", ...ratioVal(goT, "/C", 4) },
         { label: "JS FFI (imp.)",    ...ratioVal(jsT, "/C", 4) },
+        { label: "purust",           ...ratioVal(rustT, "/C", 1) },
         { label: "backend-es",       ...ratioVal(jsT, "/C", 2) },
         { label: "purs JS",          ...ratioVal(jsT, "/C", 1) },
       ],
@@ -554,6 +566,7 @@ function buildChartSpecs(tables) {
         { label: "C -O3 (ref)",      ...ratioVal(cT, "/JS", 1) },
         { label: "googoo (103/106)", ...ratioVal(goT, "/JS", 4) },
         { label: "JS FFI (imp.)",    ...ratioVal(jsT, "/JS", 4) },
+        { label: "purust",           ...ratioVal(rustT, "/JS", 1) },
         { label: "backend-es",       ...ratioVal(jsT, "/JS", 2) },
         { label: "purs JS",          value: 1, display: "1.00x" },
       ],

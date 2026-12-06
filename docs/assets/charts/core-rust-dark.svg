@@ -34,11 +34,11 @@
   <text x="738.2" y="244" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e">3k</text>
   <line x1="832.0" y1="18" x2="832.0" y2="226" stroke="#21262d" stroke-width="1" stroke-dasharray="3 4"/>
   <text x="832.0" y="244" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8b949e">10k ms</text>
-  <text x="182" y="244" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">14 tests · log scale</text>
+  <text x="182" y="244" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">14 common core tests · library excluded · log scale</text>
   <text x="186" y="46.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f0f6fc">purust (WIP)</text>
   <rect x="200" y="30.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="30.0" width="81.5" height="24" rx="6" fill="url(#grad-green)"/>
-  <text x="291.5" y="46.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f0f6fc">8.54 ms</text>
+  <rect x="200" y="30.0" width="81.9" height="24" rx="6" fill="url(#grad-green)"/>
+  <text x="291.9" y="46.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f0f6fc">8.59 ms</text>
   <text x="186" y="86.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">Rust FFI (imp.)</text>
   <rect x="200" y="70.0" width="632" height="24" rx="6" fill="#161b22"/>
   <rect x="200" y="70.0" width="174.9" height="24" rx="6" fill="url(#grad-lime)"/>
