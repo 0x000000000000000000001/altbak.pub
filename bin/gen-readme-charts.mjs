@@ -122,22 +122,54 @@ const totalRowIndexOf = (table) => {
 
 const totalRowOf = (table) => table.rows[totalRowIndexOf(table)];
 
-const ratioRowOf = (table, ratioLabel) => {
-  const totIdx = totalRowIndexOf(table);
+const ratioRowAt = (table, totIdx, ratioLabel) => {
   const target = `↳ ${ratioLabel}`;
   for (let i = totIdx + 1; i < table.rows.length; i++) {
-    if (stripHtml(table.rows[i][0]) === target) return table.rows[i];
+    const first = stripHtml(table.rows[i][0]);
+    if (first === target) return table.rows[i];
+    if (!first.startsWith("↳")) break;
   }
-  throw new Error(`Ratio row "${target}" not found in table: ${table.heading}`);
+  throw new Error(`Ratio row "${target}" not found after row ${totIdx} in table: ${table.heading}`);
 };
 
-const countDataRows = (table) =>
-  table.rows.filter((r) => {
+const ratioRowOf = (table, ratioLabel) => ratioRowAt(table, totalRowIndexOf(table), ratioLabel);
+
+const countDataRows = (table, endIdx = table.rows.length) =>
+  table.rows.slice(0, endIdx).filter((r) => {
     const first = stripHtml(r[0]);
     if (!first || first.startsWith("↳") || /^Total\b/i.test(first)) return false;
     // Count only non-empty benchmark rows (ignore Backlog or pure-separator rows)
     return r.slice(1).some((c) => parseTime(c) !== null);
   }).length;
+
+// Select the Stable subtotal row when a table has >= 1 Stable benchmark;
+// otherwise fall back to its overall WIP / Total row.
+const statusSelectionOf = (table) => {
+  for (let i = 0; i < table.rows.length; i++) {
+    const first = stripHtml(table.rows[i][0]);
+    if (/^Total Stable$/i.test(first) || /^Total\s*\(\s*Stable\b/i.test(first)) {
+      const count = countDataRows(table, i);
+      if (count > 0) {
+        return { rowIndex: i, kind: "Stable", count, caption: "stable" };
+      }
+    }
+  }
+  const hasWipBanner = table.rows.some((r) =>
+    stripHtml(r[0]) === "" && /\bWIP\b/.test(stripHtml(r[1] || ""))
+  );
+  const count = countDataRows(table);
+  return {
+    rowIndex: totalRowIndexOf(table),
+    kind: hasWipBanner ? "WIP" : "all",
+    count,
+    caption: hasWipBanner ? "wip" : `${count} tests`,
+  };
+};
+
+const withCoverageLabel = (baseLabel, cell) => {
+  const m = stripHtml(cell).match(/\(n=(\d+\/\d+)\)/);
+  return m ? `${baseLabel} (${m[1]})` : baseLabel;
+};
 
 // ---------------------------------------------------------------------------
 // 2. Build the 22 chart specs dynamically from parsed README data
@@ -188,33 +220,41 @@ function buildChartSpecs(tables) {
     return sum;
   };
 
-  const totalVal = (table, colIdx, targetUnit) => {
-    const row = totalRowOf(table);
+  const totalValAt = (table, rowIndex, colIdx, targetUnit) => {
+    const row = table.rows[rowIndex];
     const t = parseTime(row[colIdx]);
-    if (!t) throw new Error(`No numeric Total in ${table.heading} col ${colIdx}: ${row[colIdx]}`);
+    if (!t) throw new Error(`No numeric Total at row ${rowIndex} in ${table.heading} col ${colIdx}: ${row[colIdx]}`);
     return targetUnit === "s" ? t.ms / 1000 : t.ms;
   };
 
-  const fromTotals = (table, unit, colDefs) =>
-    colDefs.map(([colIdx, label, opts = {}]) => ({
-      label,
-      value: totalVal(table, colIdx, unit),
+  const totalVal = (table, colIdx, targetUnit) => totalValAt(table, totalRowIndexOf(table), colIdx, targetUnit);
+
+  const fromTotals = (table, unit, colDefs, rowIndex = totalRowIndexOf(table)) => {
+    const row = table.rows[rowIndex];
+    return colDefs.map(([colIdx, label, opts = {}]) => ({
+      label: opts.keepLabel ? label : withCoverageLabel(label, row[colIdx]),
+      value: totalValAt(table, rowIndex, colIdx, unit),
       ...opts,
     }));
+  };
 
-  const ratioVal = (table, ratioLabel, colIdx) => {
-    const row = ratioRowOf(table, ratioLabel);
+  const ratioValAt = (table, rowIndex, ratioLabel, colIdx) => {
+    const row = ratioRowAt(table, rowIndex, ratioLabel);
     const parsed = parseRatio(row[colIdx]);
     if (!parsed) throw new Error(`No numeric ratio "${ratioLabel}" in ${table.heading} col ${colIdx}: ${row[colIdx]}`);
     return { value: parsed.val, display: parsed.display };
   };
 
-  const fromRatios = (table, ratioLabel, colDefs) =>
-    colDefs.map(([colIdx, label, opts = {}]) => ({
-      label,
-      ...ratioVal(table, ratioLabel, colIdx),
+  const ratioVal = (table, ratioLabel, colIdx) => ratioValAt(table, totalRowIndexOf(table), ratioLabel, colIdx);
+
+  const fromRatios = (table, ratioLabel, colDefs, rowIndex = totalRowIndexOf(table)) => {
+    const row = table.rows[rowIndex];
+    return colDefs.map(([colIdx, label, opts = {}]) => ({
+      label: opts.keepLabel ? label : withCoverageLabel(label, row[colIdx]),
+      ...ratioValAt(table, rowIndex, ratioLabel, colIdx),
       ...opts,
     }));
+  };
 
   const c14 = sum14Ms(cT, 1);
   const js14 = sum14Ms(jsT, 1);
@@ -241,7 +281,7 @@ function buildChartSpecs(tables) {
     }
   };
 
-  const makeTableRatios = (baseId, titlePrefix, table, caption, colDefs, ratioLabels) =>
+  const makeTableRatios = (baseId, titlePrefix, table, caption, colDefs, ratioLabels, rowIndex = totalRowIndexOf(table)) =>
     ratioLabels.map((ratioLabel) => {
       const m = ratioMeta(ratioLabel);
       return {
@@ -252,9 +292,23 @@ function buildChartSpecs(tables) {
         refValue: 1,
         refLabel: m.refLabel,
         caption,
-        rows: fromRatios(table, ratioLabel, colDefs),
+        rows: fromRatios(table, ratioLabel, colDefs, rowIndex),
       };
     });
+
+  const makeStatusCharts = (baseId, titlePrefix, table, colDefs, ratioLabels = ["/C", "/JS"]) => {
+    const sel = statusSelectionOf(table);
+    return [
+      {
+        id: baseId,
+        ariaLabel: `${titlePrefix} (${sel.caption}, lower is better)`,
+        unit: "ms",
+        caption: sel.caption,
+        rows: fromTotals(table, "ms", colDefs, sel.rowIndex),
+      },
+      ...makeTableRatios(baseId, `${titlePrefix} (${sel.caption})`, table, sel.caption, colDefs, ratioLabels, sel.rowIndex),
+    ];
+  };
 
   const makeSingleLangRatios = (baseId, langName, highlightLabel, table, caption = `${n14} tests · vs refs`) => [
     {
@@ -299,7 +353,7 @@ function buildChartSpecs(tables) {
     [1, "gopurs"],
     [2, "gopurs --dev"],
     [3, "psgo"],
-    [4, "googoo (103/106)"],
+    [4, "googoo"],
     [5, "Go FFI (FP)"],
     [6, "Go FFI (imp.)"],
   ];
@@ -319,21 +373,17 @@ function buildChartSpecs(tables) {
     [3, "PHP FFI (imp.)"],
   ];
   const rustCols = [
-    [1, "purust (WIP)"],
-    [2, "sharpurs → Fable → Rust"],
-    [3, "F# → Fable → Rust"],
+    [1, "purust"],
+    [2, "sharpurs→Fable"],
+    [3, "F#→Fable"],
     [4, "Rust FFI (FP)"],
     [5, "Rust FFI (imp.)"],
   ];
-  const rustCore = rustCols.map(([column, label]) => ({ label, value: sum14Ms(rustT, column) }));
   const fsCols = [
     [1, "sharpurs (WIP)"],
     [2, "F#/C# FFI (FP)"],
     [3, "F#/C# FFI"],
   ];
-  // Library coverage differs between PureScript and the FFI columns. Compare
-  // their common core population even when the table's overall total expands.
-  const fsCore = fsCols.map(([column, label]) => ({ label, value: sum14Ms(fsT, column) }));
   const javaCols = [
     [1, "javapurs (WIP)"],
     [2, "Java FFI (FP)"],
@@ -383,88 +433,14 @@ function buildChartSpecs(tables) {
   ];
 
   return [
-    {
-      id: "core-javascript",
-      ariaLabel: `JavaScript core benchmarks total across ${n106} tests (lower is better)`,
-      unit: "ms",
-      caption: `${n106} tests`,
-      rows: fromTotals(jsT, "ms", jsCols),
-    },
-    ...makeTableRatios("core-javascript", `JavaScript core benchmarks (${n106} tests)`, jsT, `${n106} tests`, jsCols, ["/C", "/JS"]),
-    {
-      id: "core-go",
-      ariaLabel: `Go core benchmarks total across ${n106} tests (lower is better, log scale)`,
-      unit: "ms",
-      caption: `${n106} tests`,
-      rows: fromTotals(goT, "ms", goCols),
-    },
-    ...makeTableRatios("core-go", `Go core benchmarks (${n106} tests)`, goT, `${n106} tests`, goCols, ["/C", "/JS"]),
-    {
-      id: "core-scheme",
-      ariaLabel: `Scheme core benchmarks total across ${n14} tests (lower is better)`,
-      unit: "ms",
-      caption: `${n14} tests`,
-      rows: fromTotals(scmT, "ms", scmCols),
-    },
-    ...makeTableRatios("core-scheme", `Scheme core benchmarks (${n14} tests)`, scmT, `${n14} tests`, scmCols, ["/C", "/JS"]),
-    {
-      id: "core-erlang",
-      ariaLabel: `Erlang core benchmarks total across ${n14} tests (lower is better)`,
-      unit: "ms",
-      caption: `${n14} tests`,
-      rows: fromTotals(erlT, "ms", erlCols),
-    },
-    ...makeTableRatios("core-erlang", `Erlang core benchmarks (${n14} tests)`, erlT, `${n14} tests`, erlCols, ["/C", "/JS"]),
-    {
-      id: "core-php",
-      ariaLabel: `PHP core benchmarks total across ${n106} tests (lower is better)`,
-      unit: "ms",
-      caption: `${n106} tests`,
-      rows: fromTotals(phpT, "ms", phpCols),
-    },
-    ...makeTableRatios("core-php", `PHP core benchmarks (${n106} tests)`, phpT, `${n106} tests`, phpCols, ["/C", "/JS"]),
-    {
-      id: "core-rust",
-      ariaLabel: `Rust core benchmarks total across ${n14} tests (lower is better, log scale)`,
-      unit: "ms",
-      caption: `${n14} common core tests · library excluded`,
-      rows: rustCore,
-    },
-    ...[["/C", c14], ["/JS", js14]].map(([ratioLabel, reference]) => {
-      const meta = ratioMeta(ratioLabel);
-      return {
-        id: `core-rust-${meta.suffix}`,
-        ariaLabel: `Rust core benchmarks (${n14} common tests) ${meta.ariaDesc} (lower is better, log scale)`,
-        unit: "x", title: meta.title, refValue: 1, refLabel: meta.refLabel,
-        caption: `${n14} common core tests · library excluded`,
-        rows: rustCore.map(({ label, value }) => ({ label, value: value / reference, display: fmtRatio(value / reference) })),
-      };
-    }),
-    {
-      id: "core-fsharp",
-      ariaLabel: `F#/C# core benchmarks total across ${n14} tests (lower is better)`,
-      unit: "ms",
-      caption: `${n14} common core tests · library excluded`,
-      rows: fsCore,
-    },
-    ...[["/C", c14], ["/JS", js14]].map(([ratioLabel, reference]) => {
-      const meta = ratioMeta(ratioLabel);
-      return {
-        id: `core-fsharp-${meta.suffix}`,
-        ariaLabel: `F#/C# core benchmarks (${n14} common tests) ${meta.ariaDesc} (lower is better)`,
-        unit: "x", title: meta.title, refValue: 1, refLabel: meta.refLabel,
-        caption: `${n14} common core tests · library excluded`,
-        rows: fsCore.map(({ label, value }) => ({ label, value: value / reference, display: fmtRatio(value / reference) })),
-      };
-    }),
-    {
-      id: "core-java",
-      ariaLabel: `Java core benchmarks total across ${n14} tests (lower is better)`,
-      unit: "ms",
-      caption: `${n14} tests`,
-      rows: fromTotals(javaT, "ms", javaCols),
-    },
-    ...makeTableRatios("core-java", `Java core benchmarks (${n14} tests)`, javaT, `${n14} tests`, javaCols, ["/C", "/JS"]),
+    ...makeStatusCharts("core-javascript", "JavaScript benchmarks", jsT, jsCols),
+    ...makeStatusCharts("core-go", "Go benchmarks", goT, goCols),
+    ...makeStatusCharts("core-scheme", "Scheme benchmarks", scmT, scmCols),
+    ...makeStatusCharts("core-erlang", "Erlang benchmarks", erlT, erlCols),
+    ...makeStatusCharts("core-php", "PHP benchmarks", phpT, phpCols),
+    ...makeStatusCharts("core-rust", "Rust benchmarks", rustT, rustCols),
+    ...makeStatusCharts("core-fsharp", "F#/C# benchmarks", fsT, fsCols),
+    ...makeStatusCharts("core-java", "Java benchmarks", javaT, javaCols),
     {
       id: "core-koka",
       ariaLabel: `Koka vs C and purs JS across ${n14} tests (lower is better)`,

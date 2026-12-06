@@ -42,6 +42,8 @@ The benchmark suite runs a **wide variety** of computationally intensive tasks: 
 > **Legend**
 >
 > - **Status:** **Stable** = optimized · **WIP** = in progress · **Backlog** = unmeasured.
+> - **Charts (SVGs):** each target section's charts cover its **Stable** benchmarks (or **WIP** when a section has 0 Stable benchmarks); the `C (reference)` summary compares full-suite totals.
+> - **Runners (`bin/*/run`):** run **Stable** benchmarks by default; pass `--wip-included` to include **WIP**.
 > - **Ratios:** `/C` (idiomatic C11, `clang -O3`) · `/JS` (1st JS column) · `/PHP` (PHP reference) — **`< 1x` faster, `> 1x` slower**.
 > - **Stats:** `μ` = mean · `Q₂` = median · `G` = geometric mean · `Q₄` = max (worst case) — matched cases only, from raw timings.
 > - **Totals:** sum of per-test medians (Backlog excluded).
@@ -50,7 +52,7 @@ The benchmark suite runs a **wide variety** of computationally intensive tasks: 
 
 ### Core stresstest benchmark results (pure computational)
 
-**Core tests (`src/`)** cover features common to all tested targets (`./bin/run`)
+**Pure computational tests (`src/`)** run each target's **Stable** benchmarks by default (`./bin/<target>/run`), or **Stable + WIP** with `--wip-included`.
 
 #### JavaScript
 
@@ -1492,7 +1494,7 @@ PHP Benchmark           | Hand-written PureScript<br>↓<br>[phpurs](https://git
 
 Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust) (WIP)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written PureScript<br>↓<br>[sharpurs](https://github.com/0x000000000000000000001/sharpurs) (WIP)<br>↓<br>F# (adapted)<br>↓<br>[Fable (patched)](https://github.com/fable-compiler/fable)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written F#<br>↓<br>[Fable](https://github.com/fable-compiler/fable)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written FP-style Rust FFI<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust) (WIP)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written imperative Rust FFI<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust) (WIP)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO |
 ----------------------- | ------------------------- | -------------------------- | ------------------------------ | ------------------------ | ------------------------------ |
-|  | <div align="center">**Stable**<br>↓</div> | <div align="center">**WIP**<br>↓</div> |  |  |  |
+|  | <div align="center">**Stable**<br>↓</div> |  |  |  |  |
 | [Fibonacci](src/Test/Fib/Fib.purs) | 0.12 μs | 11.78 μs | 0.090 μs | 0.12 μs | 0.10 μs |
 | ↳ /C | 1.50x | 150.71x | 1.15x | 1.54x | 1.28x |
 | ↳ /JS | 0.39x | 38.82x | 0.30x | 0.40x | 0.33x |
@@ -1517,7 +1519,7 @@ Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://git
 | [JSON to Typed AST](src/Test/JsonTypedAst/JsonTypedAst.purs) | 11947.54 μs | — | — | — | — |
 | ↳ /C | 1.13x | — | — | — | — |
 | ↳ /JS | 0.15x | — | — | — | — |
-| **Total**<br>(Stable purust<br>/ WIP sharpurs) | <strong>13.61 ms</strong> | <strong>659.84 ms</strong> (n=3/8) | <strong>50.88 ms</strong> (n=3/8) | <strong>28.76 ms</strong> (n=3/8) | <strong>28.27 ms</strong> (n=3/8) |
+| **Total Stable** | <strong>13.61 ms</strong> | <strong>659.84 ms</strong> (n=3/8) | <strong>50.88 ms</strong> (n=3/8) | <strong>28.76 ms</strong> (n=3/8) | <strong>28.27 ms</strong> (n=3/8) |
 | ↳ /C | <strong>0.94x</strong> | <strong>181.33x</strong> | <strong>13.98x</strong> | <strong>7.90x</strong> | <strong>7.77x</strong> |
 | ↳ μ/C | <strong>1.01x</strong> | <strong>123.77x</strong> | <strong>5.38x</strong> | <strong>3.54x</strong> | <strong>3.40x</strong> |
 | ↳ Q₂/C | <strong>1.05x</strong> | <strong>151.03x</strong> | <strong>1.15x</strong> | <strong>1.54x</strong> | <strong>1.28x</strong> |
@@ -1528,7 +1530,7 @@ Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://git
 | ↳ Q₂/JS | <strong>0.25x</strong> | <strong>9.36x</strong> | <strong>0.30x</strong> | <strong>0.34x</strong> | <strong>0.33x</strong> |
 | ↳ Q₄/JS | <strong>0.94x</strong> | <strong>39.27x</strong> | <strong>0.60x</strong> | <strong>0.40x</strong> | <strong>0.34x</strong> |
 | ↳ G/JS | <strong>0.19x</strong> | <strong>14.22x</strong> | <strong>0.35x</strong> | <strong>0.34x</strong> | <strong>0.31x</strong> |
-|  | <div align="center">**WIP**<br>↓</div> | <div align="center">**WIP**<br>↓</div> |  |  |  |
+|  | <div align="center">**WIP**<br>↓</div> |  |  |  |  |
 | [AST Evaluation](src/Test/AstTree/AstTree.purs) | 0.24 μs | 3.68 μs | 0.23 μs | 0.22 μs | 0.23 μs |
 | ↳ /C | 2.53x | 38.20x | 2.39x | 2.28x | 2.39x |
 | ↳ /JS | 0.93x | 14.30x | 0.89x | 0.85x | 0.89x |
@@ -1823,7 +1825,7 @@ Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://git
 | [JSON Decoding](src/Test/JsonDecoding/JsonDecoding.purs) | 1087.42 μs | — | — | — | — |
 | ↳ /C | 1.65x | — | — | — | — |
 | ↳ /JS | 0.12x | — | — | — | — |
-| **Total**<br>(WIP purust<br>/ WIP sharpurs) | <strong>23.35 ms</strong> | <strong>1795.50 ms</strong> (n=11/98) | <strong>48.40 ms</strong> (n=11/98) | <strong>24.97 ms</strong> (n=11/98) | <strong>0.040 ms</strong> (n=11/98) |
+| **Total WIP** | <strong>23.35 ms</strong> | <strong>1795.50 ms</strong> (n=11/98) | <strong>48.40 ms</strong> (n=11/98) | <strong>24.97 ms</strong> (n=11/98) | <strong>0.040 ms</strong> (n=11/98) |
 | ↳ /C | <strong>2.62x</strong> | <strong>50114.13x</strong> | <strong>1350.99x</strong> | <strong>696.95x</strong> | <strong>1.11x</strong> |
 | ↳ μ/C | <strong>4633.31x</strong> | <strong>134593407.67x</strong> | <strong>3928456.84x</strong> | <strong>2045354.99x</strong> | <strong>60.24x</strong> |
 | ↳ Q₂/C | <strong>21.37x</strong> | <strong>213357.14x</strong> | <strong>2342.86x</strong> | <strong>414.29x</strong> | <strong>9.09x</strong> |

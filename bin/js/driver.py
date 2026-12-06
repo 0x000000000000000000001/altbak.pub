@@ -19,6 +19,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "bin/benchmark"))
 from library_suite import (copy_library_sources, is_library_source,
                            library_cases, library_config, library_inputs)
+from status_suite import generate_app_stable, suite_plan, validate_cases_output
 
 
 def options():
@@ -29,7 +30,11 @@ def options():
     modes.add_argument("--fficc", action="store_true")
     modes.add_argument("--test", metavar="MODULE")
     modes.add_argument("--x", action="store_true")
-    parser.add_argument("--wip-included", action="store_true", help="Include WIP cases after the core benchmarks")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--stable", action="store_true",
+                           help="Run only the Stable benchmarks listed in README.md")
+    selection.add_argument("--wip-included", action="store_true",
+                           help="Include all Stable + WIP benchmarks")
     actions = parser.add_mutually_exclusive_group()
     actions.add_argument("--build-only", action="store_true")
     actions.add_argument("--run-only", action="store_true")
@@ -47,15 +52,15 @@ def options():
     if args.test and not re.fullmatch(r"[A-Z][A-Za-z0-9_]*(?:\.[A-Z][A-Za-z0-9_]*)*", args.test):
         parser.error("--test expects a PureScript module name")
     args.mode = "test" if args.test else "x" if args.x else "ffi" if args.ffi else "fficc" if args.fficc else "pure"
-    if args.wip_included and args.backend not in {"js", "es"}:
-        parser.error("--wip-included is not configured for Scheme or Erlang")
+    if (args.wip_included or args.stable) and args.backend not in {"js", "es"}:
+        parser.error("--stable / --wip-included are not configured for Scheme or Erlang")
     args.include_library = bool(args.wip_included)
-    if args.include_library and args.mode not in {"pure", "ffi", "fficc"}:
-        parser.error("--wip-included requires the core, FFI or imperative FFI suite")
+    if (args.include_library or args.stable) and args.mode not in {"pure", "ffi", "fficc"}:
+        parser.error("--stable / --wip-included require the pure, FFI or imperative FFI suite")
     if args.include_library:
         library_cases()
         if args.backend == "es":
-            print("ES includes the WIP library cases; ArrayIndexing, JsonTypedAst and JsonDecoding are not configured.", flush=True)
+            print("ES includes the full 103 in-process suite; ArrayIndexing, JsonTypedAst and JsonDecoding are not configured.", flush=True)
     args.test = args.test.removeprefix("Test.") if args.test else None
     return args
 
@@ -112,6 +117,10 @@ def snapshot_sources(work, args):
                 target = work / "src" / source.relative_to(ROOT / "srx")
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source, target)
+    elif getattr(args, "stable", False):
+        copy_library_sources(work / "src", args.mode)
+        stable_cases = suite_plan("js", include_wip=False)["app_cases"]
+        (work / "src/AppStable.purs").write_text(generate_app_stable(stable_cases, args.mode))
     elif getattr(args, "include_library", False):
         copy_library_sources(work / "src", args.mode)
 
@@ -174,15 +183,18 @@ def scheme_tool(work):
 
 
 def build(args, store, pointer):
-    key = args.mode + ("-wip-included" if args.include_library else "")
+    key = ("stable" if args.mode == "pure" else f"{args.mode}-stable") if args.stable else (
+        args.mode + ("-wip-included" if args.include_library else ""))
     work = Path(tempfile.mkdtemp(prefix=key + "-", dir=store))
     print(f"Build directory: {work}", flush=True)
-    library_fingerprint = library_inputs(args.mode) if args.include_library else None
+    needs_library = args.include_library or args.stable
+    library_fingerprint = library_inputs(args.mode) if needs_library else None
+    stable_cases = suite_plan("js", include_wip=False)["app_cases"] if args.stable else None
     snapshot_sources(work, args)
     cache_backend = "js" if args.backend == "es" else args.backend
     base = ROOT / "run/bak" / cache_backend
     shutil.copyfile(base / f"spago.{cache_backend}.yaml", work / "spago.yaml")
-    if args.include_library:
+    if needs_library:
         config = work / "spago.yaml"
         config.write_text(library_config(config.read_text()))
     if (base / "spago.lock").is_file():
@@ -198,7 +210,9 @@ def build(args, store, pointer):
         command(["spago", "fetch"], work, env, "dependencies", commands)
     entry = {"pure": "App", "ffi": "AppFFI", "fficc": "AppFFICheatcode",
              "test": "AppX", "x": "AppX"}[args.mode]
-    if args.include_library:
+    if args.stable:
+        entry = "AppStable"
+    elif args.include_library:
         entry = "AppAll"
     compatibility = []
     if args.backend == "erl":
@@ -263,7 +277,10 @@ def build(args, store, pointer):
                 "include_library": args.include_library,
                 "expected": args.expected, "entry": entry, "run": run,
                 "commands": commands, "source_sha256": hashes, "compatibility": compatibility}
-    if args.include_library:
+    if args.stable:
+        manifest["stable"] = True
+        manifest["stable_cases"] = [c["readme_label"] for c in stable_cases]
+    if needs_library:
         if library_fingerprint != library_inputs(args.mode):
             raise RuntimeError("Library sources or oracles changed during build; no artifact was accepted")
         manifest["library_inputs"] = library_fingerprint
@@ -275,13 +292,17 @@ def build(args, store, pointer):
 
 def execute(args, work):
     include_library = getattr(args, "include_library", False)
+    stable = getattr(args, "stable", False)
+    stable_cases = suite_plan("js", include_wip=False)["app_cases"] if stable else None
     manifest = json.loads((work / "manifest.json").read_text())
     for key in ["backend", "mode", "test", "expected"]:
         if manifest[key] != getattr(args, key):
             raise RuntimeError(f"Artifact {key}={manifest[key]!r} does not match requested {getattr(args, key)!r}")
-    if manifest.get("include_library") != include_library:
-        raise RuntimeError("Artifact WIP selection differs; rebuild without --run-only")
-    if include_library and manifest.get("library_inputs") != library_inputs(args.mode):
+    if manifest.get("include_library") != include_library or bool(manifest.get("stable")) != stable:
+        raise RuntimeError("Artifact Stable/WIP selection differs; rebuild without --run-only")
+    if stable and manifest.get("stable_cases") != [c["readme_label"] for c in stable_cases]:
+        raise RuntimeError("Stable benchmark list changed; rebuild without --run-only")
+    if (include_library or stable) and manifest.get("library_inputs") != library_inputs(args.mode):
         raise RuntimeError("Library sources or oracles changed; rebuild without --run-only")
     if args.mode == "x":
         (work / "var").mkdir(exist_ok=True)
@@ -294,9 +315,12 @@ def execute(args, work):
         print(result.stderr, end="", file=sys.stderr)
     if result.returncode:
         raise RuntimeError(f"Native program failed ({result.returncode})")
-    validator = runpy.run_path(str(ROOT / "bin/benchmark/validate.py"))
-    checked = validator["validate_output"](result.stdout, args.mode, args.test, args.expected,
-                                           include_library=include_library)
+    if stable:
+        checked = validate_cases_output(result.stdout, stable_cases, args.mode)
+    else:
+        validator = runpy.run_path(str(ROOT / "bin/benchmark/validate.py"))
+        checked = validator["validate_output"](result.stdout, args.mode, args.test, args.expected,
+                                               include_library=include_library)
     (work / "validated.json").write_text(json.dumps(checked, indent=2) + "\n")
     print(f"Validated output: {work / 'validated.json'}", file=sys.stderr)
 
@@ -305,9 +329,8 @@ def main():
     args = options()
     store = ROOT / "run/bak" / args.backend / "output-runs"
     store.mkdir(parents=True, exist_ok=True)
-    key = args.mode + ("-" + args.test if args.test else "")
-    if args.include_library:
-        key += "-wip-included"
+    key = ("stable" if args.mode == "pure" else f"{args.mode}-stable") if args.stable else (
+        args.mode + ("-" + args.test if args.test else "") + ("-wip-included" if args.include_library else ""))
     pointer = store / ("latest-" + key + ".json")
     work = ((args.artifact.resolve() if args.artifact else Path(json.loads(pointer.read_text())["artifact"]))
             if args.run_only else build(args, store, pointer))

@@ -9,6 +9,9 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "bin/benchmark"))
+from status_suite import suite_plan
+
 DIAGNOSTICS = {"ArrayIndexing": "array-indexing.py", "JsonTypedAst": "json-diagnostic.py",
                "JsonDecoding": "json-diagnostic.py"}
 
@@ -118,11 +121,15 @@ def ordinary_driver(runtime):
     return ROOT / ("bin/native/driver.py" if runtime in {"go", "rust"} else "bin/js/driver.py")
 
 
-def execute_with_wip(runtime, arguments):
-    parser = argparse.ArgumentParser(
-        description="Run the core suite plus all available excluded WIP benchmarks.",
-        allow_abbrev=False)
-    parser.add_argument("--wip-included", action="store_true", required=True)
+def has_flag(arguments, *flags):
+    return any(arg in flags or any(arg.startswith(flag + "=") for flag in flags) for arg in arguments)
+
+
+def execute_suite(runtime, arguments, include_wip):
+    description = ("Run all Stable + WIP benchmarks for this runtime."
+                   if include_wip else "Run all Stable benchmarks for this runtime.")
+    parser = argparse.ArgumentParser(description=description, allow_abbrev=False)
+    parser.add_argument("--wip-included", action="store_true")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--ffi", action="store_true")
     modes.add_argument("--fficc", action="store_true")
@@ -132,41 +139,70 @@ def execute_with_wip(runtime, arguments):
     parser.add_argument("-d", "--dev", action="store_true")
     parser.add_argument("-c", "--clean", action="store_true",
                         help="Rebuild the native backend compiler; diagnostic builds are already fresh")
+    parser.add_argument("--pgo", action="store_true", help="Go: train and rebuild with PGO")
+    parser.add_argument("--pgo-profile", type=Path, help="Go: use an existing PGO profile")
+    parser.add_argument("--build-dir", type=Path, help="Override workspace directory for the in-process suite")
     args = parser.parse_args(arguments)
     if args.dev and runtime != "go":
         parser.error("--dev is Go-only")
+    if (args.pgo or args.pgo_profile) and runtime != "go":
+        parser.error("PGO options are Go-only")
     if args.clean and args.run_only:
         parser.error("--clean cannot be combined with --run-only")
     if runtime == "rust" and (args.ffi or args.fficc):
-        parser.error("WIP FFI variants are configured for JS and Go only")
+        parser.error("Full/Stable FFI variants are configured for JS and Go only")
+    plan = suite_plan(runtime, include_wip=include_wip)
     profile_args = ["--dev"] if args.dev else []
     profile_args += ["--ffi"] if args.ffi else ["--fficc"] if args.fficc else []
+    extra_driver_args = []
+    if args.pgo:
+        extra_driver_args.append("--pgo")
+    if args.pgo_profile:
+        extra_driver_args += ["--pgo-profile", str(args.pgo_profile)]
+    if args.build_dir:
+        extra_driver_args += ["--build-dir", str(args.build_dir)]
+    diag_profile_args = ["--dev"] if args.dev else []
     phases = (["--build-only"] if args.build_only else ["--run-only"] if args.run_only
               else ["--build-only", "--run-only"])
+    selection_flag = "--wip-included" if include_wip else "--stable"
+    selection_label = "Stable + WIP" if include_wip else "Stable"
+    selected_diagnostics = [] if (args.ffi or args.fficc) else plan["diagnostics"]
+    pgo_training_run = bool(args.pgo and not args.pgo_profile and not args.build_only and not args.run_only)
     for phase in phases:
-        # Build the ordinary workspace first, so --clean refreshes the backend
+        # Build the in-process workspace first, so --clean refreshes the backend
         # compiler before any diagnostic artifact records its identity.
-        native_args = ["--wip-included", phase, *profile_args]
-        if args.clean and phase == "--build-only":
-            native_args.append("--clean")
-        print(f"=== {runtime}: core and library WIP cases / {phase[2:]} ===", flush=True)
-        run([sys.executable, ordinary_driver(runtime), runtime, *native_args])
-        for name in ([] if args.ffi or args.fficc else DIAGNOSTICS):
-            print(f"=== {runtime}: {name} (excluded WIP) / {phase[2:]} ===", flush=True)
-            execute(runtime, options(runtime, ["--test", name, phase, *profile_args]))
+        if plan["app_cases"]:
+            if pgo_training_run:
+                if phase == "--build-only":
+                    native_args = [selection_flag, *profile_args, *extra_driver_args]
+                    if args.clean:
+                        native_args.append("--clean")
+                    print(f"=== {runtime}: {selection_label} benchmarks ({len(plan['app_cases'])} cases) / pgo train+build+run ===", flush=True)
+                    run([sys.executable, ordinary_driver(runtime), runtime, *native_args])
+            else:
+                native_args = [selection_flag, phase, *profile_args, *extra_driver_args]
+                if args.clean and phase == "--build-only":
+                    native_args.append("--clean")
+                print(f"=== {runtime}: {selection_label} benchmarks ({len(plan['app_cases'])} cases) / {phase[2:]} ===", flush=True)
+                run([sys.executable, ordinary_driver(runtime), runtime, *native_args])
+        for name in selected_diagnostics:
+            print(f"=== {runtime}: {name} ({selection_label}) / {phase[2:]} ===", flush=True)
+            execute(runtime, options(runtime, ["--test", name, phase, *diag_profile_args]))
 
 
 def main():
     runtime, *arguments = sys.argv[1:]
     if runtime not in {"go", "js", "rust"}:
         raise ValueError("diagnostic dispatch supports Go, JS and Rust")
-    if "--wip-included" in arguments:
-        execute_with_wip(runtime, arguments)
+    if diagnostic_name(arguments) is not None:
+        execute(runtime, options(runtime, arguments))
         return
-    if diagnostic_name(arguments) is None:
+    if has_flag(arguments, "--test", "--x") or (
+        runtime == "rust" and has_flag(arguments, "--ffi", "--fficc") and "--wip-included" not in arguments
+    ):
         ordinary = ordinary_driver(runtime)
         os.execv(sys.executable, [sys.executable, str(ordinary), runtime, *arguments])
-    execute(runtime, options(runtime, arguments))
+    execute_suite(runtime, arguments, include_wip=("--wip-included" in arguments))
 
 
 if __name__ == "__main__":

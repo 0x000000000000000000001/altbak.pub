@@ -217,15 +217,15 @@ def render(original, result, diagnostics, archive_link):
                 trailing = old[1][metric][1:]
                 output.append(row([metric, '<strong>' + format_number(value) + 'x</strong>', *trailing]))
 
-    output.append('|  | <div align="center">**Stable**<br>↓</div> | <div align="center">**WIP**<br>↓</div> |  |  |  |')
+    output.append('|  | <div align="center">**Stable**<br>↓</div> |  |  |  |  |')
     for label in stable_labels:
         measured(label)
-    group_total('**Total**<br>(Stable purust<br>/ WIP sharpurs)', stable_labels)
+    group_total('**Total Stable**', stable_labels)
 
-    output.append('|  | <div align="center">**WIP**<br>↓</div> | <div align="center">**WIP**<br>↓</div> |  |  |  |')
+    output.append('|  | <div align="center">**WIP**<br>↓</div> |  |  |  |  |')
     for label in wip_labels:
         measured(label)
-    group_total('**Total**<br>(WIP purust<br>/ WIP sharpurs)', wip_labels)
+    group_total('**Total WIP**', wip_labels)
 
     grand_total('**Total**', all_labels, all_total)
     return original[:match.start(2)] + '\n'.join(output) + '\n' + original[match.end(2):]
