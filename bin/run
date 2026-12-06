@@ -43,7 +43,7 @@ for backend in "${BACKENDS[@]}"; do
   EXTRA_ARGS=()
   if [[ "$WIP_INCLUDED" == 1 ]]; then
     case "$backend" in
-      js|es|go) EXTRA_ARGS=(--wip-included) ;;
+      js|es|go|php) EXTRA_ARGS=(--wip-included) ;;
       rust|psgo)
         if [[ "$MODE" == pure ]]; then EXTRA_ARGS=(--wip-included)
         else echo "WIP $MODE cases are not configured for $backend; running the core suite only."

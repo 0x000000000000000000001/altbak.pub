@@ -55,5 +55,19 @@ workspace:
       path: "../phpurs/phpurs-unfoldable"
     math:
       path: "../phpurs/phpurs-math"
+    foreign-object:
+      path: "../phpurs/phpurs-foreign-object"
+    lazy:
+      path: "../phpurs/phpurs-lazy"
+    numbers:
+      path: "../phpurs/phpurs-numbers"
+    record:
+      path: "../phpurs/phpurs-record"
+    assert:
+      path: "../phpurs/phpurs-assert"
+    random:
+      path: "../phpurs/phpurs-random"
+    argonaut-core:
+      path: "../phpurs/phpurs-argonaut-core"
   backend:
     cmd: "../phpurs/phpurs/bin/phpurs"

@@ -416,12 +416,12 @@ function buildChartSpecs(tables) {
     ...makeTableRatios("core-erlang", `Erlang core benchmarks (${n14} tests)`, erlT, `${n14} tests`, erlCols, ["/C", "/JS"]),
     {
       id: "core-php",
-      ariaLabel: `PHP core benchmarks total across ${n14} tests (lower is better)`,
+      ariaLabel: `PHP core benchmarks total across ${n106} tests (lower is better)`,
       unit: "ms",
-      caption: `${n14} tests`,
+      caption: `${n106} tests`,
       rows: fromTotals(phpT, "ms", phpCols),
     },
-    ...makeTableRatios("core-php", `PHP core benchmarks (${n14} tests)`, phpT, `${n14} tests`, phpCols, ["/C", "/JS"]),
+    ...makeTableRatios("core-php", `PHP core benchmarks (${n106} tests)`, phpT, `${n106} tests`, phpCols, ["/C", "/JS"]),
     {
       id: "core-rust",
       ariaLabel: `Rust core benchmarks total across ${n14} tests (lower is better, log scale)`,

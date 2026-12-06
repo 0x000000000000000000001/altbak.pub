@@ -16,7 +16,8 @@ sys.path.insert(0, str(ROOT / 'bin/benchmark'))
 sys.path.insert(0, str(ROOT / 'bin/native'))
 import driver as native_common
 from validate import expected_cases, validate_output
-from library_suite import is_library_source
+from library_suite import (copy_library_sources, is_library_source,
+                           library_cases, library_config, library_inputs)
 
 PHP_FLAGS = ['-d', 'xdebug.mode=off', '-d', 'opcache.enable_cli=1',
              '-d', 'opcache.file_update_protection=0',
@@ -35,7 +36,7 @@ def write_json(path, value):
     temporary.replace(path)
 
 
-def inputs():
+def inputs(mode='pure', include_library=False):
     paths = [p for base in ['src', 'srx'] for p in (ROOT / base).rglob('*')
              if p.is_file() and p.suffix in {'.purs', '.php'}
              and (base != 'src' or not is_library_source(p.relative_to(ROOT / 'src')))]
@@ -51,7 +52,10 @@ def inputs():
               *([spago_lock] if spago_lock.is_file() else []),
               ROOT / 'run/bak/php/composer.json',
               ROOT / 'run/bak/php/composer.lock']
-    return {str(p): digest(p) for p in sorted(paths)}
+    result = {str(p): digest(p) for p in sorted(paths)}
+    if include_library:
+        result.update(library_inputs(mode))
+    return result
 
 
 def artifacts(directory):
@@ -187,12 +191,12 @@ def prepare(directory, args):
             target.unlink()
         elif target.exists():
             shutil.rmtree(target)
-    # JSON diagnostics use independent workspaces; library WIP is not configured
-    # for PHP. Neither set belongs in this backend's source snapshot.
+    # JSON diagnostics use independent workspaces; WIP library sources are
+    # copied explicitly when --wip-included is requested.
     ignore_json_sources = shutil.ignore_patterns('JsonTypedAst', 'JsonTypedAst.purs',
-                                                 'JsonTypedAst.go', 'JsonTypedAst.js',
+                                                 'JsonTypedAst.go', 'JsonTypedAst.js', 'JsonTypedAst.php',
                                                  'JsonDecoding', 'JsonDecoding.purs',
-                                                 'JsonDecoding.go', 'JsonDecoding.js')
+                                                 'JsonDecoding.go', 'JsonDecoding.js', 'JsonDecoding.php')
 
     def ignore_sources(source_directory, names):
         return ignore_json_sources(source_directory, names) | {
@@ -203,6 +207,8 @@ def prepare(directory, args):
     shutil.copytree(ROOT / 'src', directory / 'src',
                     ignore=ignore_sources)
     entry = {'pure': 'App', 'ffi': 'AppFFI', 'fficc': 'AppFFICheatcode', 'test': 'AppX', 'x': 'AppX'}[args.mode]
+    if args.include_library:
+        entry = 'AppAll'
     if args.mode == 'test':
         # Replace only the isolated copy, preserving the user's AppX.
         (directory / 'src/AppX.purs').write_text(f'''module AppX where
@@ -216,11 +222,15 @@ main = void $ runBench Case.describe Case.act
     elif args.mode == 'x':
         shutil.copytree(ROOT / 'srx', directory / 'src', dirs_exist_ok=True)
         (directory / 'var').mkdir(exist_ok=True)
+    elif args.include_library:
+        copy_library_sources(directory / 'src', args.mode)
     source = ROOT / 'run/bak/php/spago.php.yaml'
     config = re.sub(r'(?m)^(\s*(?:path|cmd):\s*)"([^"\n]+)"',
                     lambda m: m[1] + json.dumps(str((ROOT / m[2]).resolve())), source.read_text())
+    if args.include_library:
+        config = library_config(config)
     (directory / 'spago.yaml').write_text(config)
-    native_common.prepare_spago_cache(directory, 'php')
+    native_common.prepare_spago_cache(directory, 'php', include_library=args.include_library)
     for name in ['composer.json', 'composer.lock']:
         shutil.copy2(ROOT / 'run/bak/php' / name, directory / name)
     (directory / 'opcache').mkdir(exist_ok=True)
@@ -243,7 +253,9 @@ def execute(php, entry, directory, env, args):
         code = process.wait()
     if code:
         raise RuntimeError(f'PHP exited {code}; see {directory / "results.log"}')
-    write_json(directory / 'results.json', validate_output(''.join(chunks), args.mode, args.test, args.expected))
+    write_json(directory / 'results.json',
+               validate_output(''.join(chunks), args.mode, args.test, args.expected,
+                               include_library=args.include_library))
 
 
 def main():
@@ -253,6 +265,7 @@ def main():
     modes.add_argument('--fficc', action='store_true')
     modes.add_argument('--test')
     modes.add_argument('--x', action='store_true')
+    parser.add_argument('--wip-included', action='store_true', help='Include WIP library cases after the core benchmarks')
     parser.add_argument('--expected')
     actions = parser.add_mutually_exclusive_group()
     actions.add_argument('--build-only', action='store_true')
@@ -265,10 +278,17 @@ def main():
         if not re.fullmatch(r'[A-Z][A-Za-z0-9_]*(?:\.[A-Z][A-Za-z0-9_]*)*', args.test):
             parser.error('invalid --test module')
     args.mode = 'test' if args.test else 'x' if args.x else 'ffi' if args.ffi else 'fficc' if args.fficc else 'pure'
+    args.include_library = bool(args.wip_included)
+    if args.include_library and args.mode not in {'pure', 'ffi', 'fficc'}:
+        parser.error('--wip-included requires the core, FFI or imperative FFI suite')
+    if args.include_library:
+        library_cases()
     expected_cases(args.mode, args.test, args.expected)
     if args.run_only and args.clean:
         parser.error('--run-only cannot clean its artifacts')
     key = args.mode + ('-' + args.test.replace('.', '-') if args.test else '')
+    if args.include_library:
+        key += '-wip-included'
     selected = args.build_dir or ROOT / 'run/bak/php/modes' / key
     if selected.is_symlink():
         raise ValueError('Build directory must not be a symlink')
@@ -282,9 +302,10 @@ def main():
     profile = {'php': php, 'version': version, 'flags': PHP_FLAGS,
                'opcache.file_cache': str(directory / 'opcache'),
                'ini': subprocess.check_output([php, '--ini'], text=True).strip()}
-    fingerprint = inputs()
+    fingerprint = inputs(args.mode, args.include_library)
     manifest_path = directory / 'manifest.json'
     required = {'language': 'php', 'mode': args.mode, 'test': args.test, 'expected': args.expected,
+                'include_library': args.include_library,
                 'profile': profile, 'inputs': fingerprint}
     if args.run_only:
         manifest = json.loads(manifest_path.read_text())
@@ -320,10 +341,12 @@ def main():
     composer = prepare_composer(directory, php, env, logs / 'composer.log')
     commands.extend(composer['commands'])
     if args.mode in {'pure', 'ffi', 'fficc', 'x'}:
-        commands.append(logged([sys.executable, '-B', ROOT / 'test/native/php/generated.py', directory,
-                                '--mode', args.mode, '--php', php], directory,
-                               logs / 'generated-contracts.log', env))
-    if fingerprint != inputs():
+        check_cmd = [sys.executable, '-B', ROOT / 'test/native/php/generated.py', directory,
+                     '--mode', args.mode, '--php', php]
+        if args.include_library:
+            check_cmd.append('--wip-included')
+        commands.append(logged(check_cmd, directory, logs / 'generated-contracts.log', env))
+    if fingerprint != inputs(args.mode, args.include_library):
         raise RuntimeError('Sources changed during build; no manifest was accepted')
     write_json(manifest_path, dict(required, entry=entry, commands=commands,
                                    composer=composer, composer_vendor=vendor_artifacts(directory),

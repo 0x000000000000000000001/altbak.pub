@@ -17,6 +17,7 @@ cd "$(dirname "$0")/../.."
 
 CLEAN=0
 MODE=pure
+WIP_INCLUDED=0
 BUILD_ONLY=0
 RUN_ONLY=0
 CAMPAIGN=0
@@ -30,6 +31,7 @@ while [[ $# -gt 0 ]]; do
     --ffi) MODE=ffi; shift ;;
     --fficc) MODE=fficc; shift ;;
     --x) MODE=x; shift ;;
+    --wip-included) WIP_INCLUDED=1; shift ;;
     --test) MODE=test; TEST_NAME="$2"; shift 2 ;;
     --expected) EXPECTED="$2"; shift 2 ;;
     --build-only) BUILD_ONLY=1; shift ;;
@@ -53,6 +55,9 @@ case "$MODE" in
     fi
     ;;
 esac
+if [ "$WIP_INCLUDED" == "1" ]; then
+  MODE_ARGS+=(--wip-included)
+fi
 
 if [ "$RUN_ONLY" == "1" ]; then
   if [ -n "$BUILD_DIR" ]; then

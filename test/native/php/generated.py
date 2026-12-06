@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[3]
 NOMINAL = runpy.run_path(str(ROOT / 'test/native/oracle.py'))['NOMINAL']
 
 
-def check(directory, mode, php):
-    entry = {'pure': 'App', 'ffi': 'AppFFI', 'fficc': 'AppFFICheatcode', 'x': 'AppX'}[mode]
+def check(directory, mode, php, include_library=False):
+    entry = 'AppAll' if include_library else {'pure': 'App', 'ffi': 'AppFFI', 'fficc': 'AppFFICheatcode', 'x': 'AppX'}[mode]
     main = directory / 'output' / entry / 'main.mod.php'
     source = main.read_text()
     call = f"$GLOBALS['{entry}_main']();"
@@ -79,6 +79,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
     parser.add_argument('--mode', required=True, choices=['pure', 'ffi', 'fficc', 'x'])
+    parser.add_argument('--wip-included', action='store_true')
     parser.add_argument('--php', default='php')
     args = parser.parse_args()
-    check(args.directory.resolve(), args.mode, args.php)
+    check(args.directory.resolve(), args.mode, args.php, include_library=args.wip_included)

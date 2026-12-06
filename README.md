@@ -34,7 +34,9 @@ This project is a **proof of concept** demonstrating the power of abstraction an
   - [... to Rust](#-to-rust)
 
 ## Comprehensive benchmarks
-The benchmark suite runs a **wide variety** of computationally intensive tasks: AST evaluation, massive list processing, tail call optimization, deep record updates... These tests apply massive **pressure** on the call stack, garbage collector, disk I/O, event loops, and runtime execution engines to measure the raw ability of the compiler and the underlying virtual machine. 
+The benchmark suite runs a **wide variety** of computationally intensive tasks: AST evaluation, massive list processing, tail call optimization, deep record updates... These tests apply massive **pressure** on the call stack, garbage collector, disk I/O, event loops, and runtime execution engines to measure the raw ability of the compiler and the underlying virtual machine.
+
+**Methodology (generality & empiricism):** Across every target language in this suite, benchmarks serve strictly as empirical diagnostic probes—paired with generated-code inspection and CPU/allocation profiling—to uncover structural bottlenecks (boxing, closures, monadic overhead, ownership, loop lowering, data-structure dispatch). Every optimization added to a backend, `purescript-backend-optimizer`, or `mu` must remain a **general, semantics-preserving pass**, never a narrow pattern match tailored to an individual benchmark.
 
 > [!NOTE]
 > **Legend**
@@ -1138,163 +1140,335 @@ PHP Benchmark           | Hand-written PureScript<br>↓<br>[phpurs](https://git
 ----------------------- | ------------------------- | ----------------------- | ----------------------------- |
 |  | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |  |  |
 |  | <div align="center">**WIP**<br>↓</div> |  |  |
-| [AST Evaluation](src/Test/AstTree/AstTree.purs) | 2.13 μs | 3.19 μs | 2.11 μs |
-| ↳ /C | 22.11x | 33.12x | 21.90x |
-| ↳ /JS | 8.27x | 12.39x | 8.20x |
-| [Fibonacci](src/Test/Fib/Fib.purs) | 1.08 μs | 2.26 μs | 1.27 μs |
-| ↳ /C | 13.82x | 28.91x | 16.25x |
-| ↳ /JS | 3.56x | 7.45x | 4.18x |
-| [List Processing](src/Test/ListOps/ListOps.purs) | 137.53 μs | 174.47 μs | 0.63 μs |
-| ↳ /C | 117975.75x | 149663.56x | 540.43x |
-| ↳ /JS | 15.93x | 20.20x | 0.073x |
-| [Tail Call Optimization](src/Test/TCO/TCO.purs) | 72.18 μs | 49.87 μs | 50.30 μs |
-| ↳ /C | 2.23x | 1.54x | 1.55x |
-| ↳ /JS | 0.39x | 0.27x | 0.27x |
-| [Deep Record Updates](src/Test/Records/Records.purs) | 1413.71 μs | 1676.49 μs | 491.74 μs |
-| ↳ /C | 437.19x | 518.45x | 152.07x |
-| ↳ /JS | 19.02x | 22.55x | 6.61x |
-| [Ackermann](src/Test/Ackermann/Ackermann.purs) | 45.89 μs | 100.16 μs | 52.48 μs |
-| ↳ /C | 2.81x | 6.14x | 3.22x |
-| ↳ /JS | 0.69x | 1.50x | 0.79x |
-| [Church Numerals](src/Test/Church/Church.purs) | 1941.41 μs | 6824.38 μs | 32.84 μs |
-| ↳ /C | 1718719.01x | 6041584.04x | 29073.06x |
-| ↳ /JS | 1.53x | 5.37x | 0.026x |
-| [Prime Sieve](src/Test/Primes/Primes.purs) | 698.16 μs | 1022.38 μs | 1.89 μs |
-| ↳ /C | 9456.36x | 13847.82x | 25.60x |
-| ↳ /JS | 12.04x | 17.62x | 0.033x |
-| [Red-Black Tree](src/Test/RBTree/RBTree.purs) | 53877.92 μs | 509843.88 μs | 113830.46 μs |
-| ↳ /C | 14.87x | 140.74x | 31.42x |
-| ↳ /JS | 0.64x | 6.05x | 1.35x |
-| [Polymorphism](src/Test/Polymorphism/Polymorphism.purs) | 6237.63 μs | 432965.96 μs | 87761.96 μs |
-| ↳ /C | 5391554.86x | 374238248.60x | 75857885.47x |
-| ↳ /JS | 0.53x | 36.58x | 7.41x |
-| [State Monad](src/Test/StateMonad/StateMonad.purs) | 467.12 μs | 560.06 μs | 0.48 μs |
-| ↳ /C | 411627.29x | 493526.25x | 422.98x |
-| ↳ /JS | 9.87x | 11.83x | 0.010x |
-| [Lazy Evaluation](src/Test/LazyEvaluation/LazyEvaluation.purs) | 791.27 μs | 111183.96 μs | 326.09 μs |
-| ↳ /C | 697086.01x | 97949856.89x | 287275.87x |
-| ↳ /JS | 0.056x | 7.91x | 0.023x |
-| [Array Processing](src/Test/ArrayOps/ArrayOps.purs) | 89.94 μs | 26.94 μs | 0.80 μs |
-| ↳ /C | 64973.44x | 19461.69x | 577.93x |
-| ↳ /JS | 12.72x | 3.81x | 0.11x |
-| [RowToList](src/Test/RowToList/RowToList.purs) | 0.84 μs | 0.85 μs | 0.080 μs |
-| ↳ /C | 726.32x | 734.97x | 69.17x |
-| ↳ /JS | 23.69x | 23.98x | 2.26x |
-| **Total WIP** | <strong>65.78 ms</strong> | <strong>1064.43 ms</strong> | <strong>202.55 ms</strong> |
-| ↳ /C | <strong>17.90x</strong> | <strong>289.66x</strong> | <strong>55.12x</strong> |
-| ↳ μ/C | <strong>600900.86x</strong> | <strong>34207689.48x</strong> | <strong>5441149.78x</strong> |
-| ↳ Q₂/C | <strong>5091.34x</strong> | <strong>7291.40x</strong> | <strong>110.62x</strong> |
-| ↳ Q₄/C | <strong>5391554.86x</strong> | <strong>374238248.60x</strong> | <strong>75857885.47x</strong> |
-| ↳ G/C | <strong>2791.27x</strong> | <strong>7598.57x</strong> | <strong>378.94x</strong> |
-| ↳ /JS | <strong>0.59x</strong> | <strong>9.51x</strong> | <strong>1.81x</strong> |
-| ↳ μ/JS | <strong>7.78x</strong> | <strong>12.68x</strong> | <strong>2.24x</strong> |
-| ↳ Q₂/JS | <strong>5.92x</strong> | <strong>9.87x</strong> | <strong>0.53x</strong> |
-| ↳ Q₄/JS | <strong>23.69x</strong> | <strong>36.58x</strong> | <strong>8.20x</strong> |
-| ↳ G/JS | <strong>2.86x</strong> | <strong>7.79x</strong> | <strong>0.39x</strong> |
-|  | <div align="center">**Backlog**<br>↓</div> |  |  |
-| [array/map-10000](src/Test/ArrayMap10000/ArrayMap10000.purs) | — | — | — |
-| [array/filter-10000](src/Test/ArrayFilter10000/ArrayFilter10000.purs) | — | — | — |
-| [array/foldl-sum-10000](src/Test/ArrayFoldlSum10000/ArrayFoldlSum10000.purs) | — | — | — |
-| [array/sort-descending-10000](src/Test/ArraySortDescending10000/ArraySortDescending10000.purs) | — | — | — |
-| [array/eq-neq-last-10000](src/Test/ArrayEqNeqLast10000/ArrayEqNeqLast10000.purs) | — | — | — |
-| [array/append-1000](src/Test/ArrayAppend1000/ArrayAppend1000.purs) | — | — | — |
-| [foldable/traverse-maybe-1000](src/Test/TraverseMaybe1000/TraverseMaybe1000.purs) | — | — | — |
-| [foldable/traverse-maybe-fail-first-1000](src/Test/TraverseMaybeFailFirst1000/TraverseMaybeFailFirst1000.purs) | — | — | — |
-| [foldable/traverse-maybe-fail-last-1000](src/Test/TraverseMaybeFailLast1000/TraverseMaybeFailLast1000.purs) | — | — | — |
-| [string/cu-length-unicode-1000](src/Test/StringCodeUnitsLengthUnicode1000/StringCodeUnitsLengthUnicode1000.purs) | — | — | — |
-| [string/cp-length-unicode-1000](src/Test/StringCodePointsLengthUnicode1000/StringCodePointsLengthUnicode1000.purs) | — | — | — |
-| [string/indexOf-hit-10000](src/Test/StringIndexOfHit10000/StringIndexOfHit10000.purs) | — | — | — |
-| [string/indexOf-miss-10000](src/Test/StringIndexOfMiss10000/StringIndexOfMiss10000.purs) | — | — | — |
-| [string/cp-take-unicode-1500](src/Test/StringTakeCodePointsUnicode1500/StringTakeCodePointsUnicode1500.purs) | — | — | — |
-| [string/split-1000](src/Test/StringSplit1000/StringSplit1000.purs) | — | — | — |
-| [string/concat-1000](src/Test/StringConcat1000/StringConcat1000.purs) | — | — | — |
-| [record/set-small-1000](src/Test/RecordSetSmall1000/RecordSetSmall1000.purs) | — | — | — |
-| [record/set-medium-1000](src/Test/RecordSetMedium1000/RecordSetMedium1000.purs) | — | — | — |
-| [record/set-large-1000](src/Test/RecordSetLarge1000/RecordSetLarge1000.purs) | — | — | — |
-| [st/ref-write-10000](src/Test/STRefWrite10000/STRefWrite10000.purs) | — | — | — |
-| [st/ref-modify-10000](src/Test/STRefModify10000/STRefModify10000.purs) | — | — | — |
-| [effect/ref-write-10000](src/Test/EffectRefWrite10000/EffectRefWrite10000.purs) | — | — | — |
-| [effect/ref-modify-10000](src/Test/EffectRefModify10000/EffectRefModify10000.purs) | — | — | — |
-| [Array Indexing](src/Test/ArrayIndexing/ArrayIndexing.purs) | — | — | — |
-| [JSON to Typed AST](src/Test/JsonTypedAst/JsonTypedAst.purs) | — | — | — |
-| [JSON Decoding](src/Test/JsonDecoding/JsonDecoding.purs) | — | — | — |
-| [pure/pattern-match-10000](src/Test/PurePatternMatch10000/PurePatternMatch10000.purs) | — | — | — |
-| [pure/mutual-rec-1000](src/Test/PureMutualRec1000/PureMutualRec1000.purs) | — | — | — |
-| [pure/ackermann-cps-3-3](src/Test/PureAckermannCps33/PureAckermannCps33.purs) | — | — | — |
-| [pure/list-cons-100000](src/Test/PureListCons100000/PureListCons100000.purs) | — | — | — |
-| [array/mapMaybe-10000](src/Test/ArrayMapMaybe10000/ArrayMapMaybe10000.purs) | — | — | — |
-| [array/concat-100x100](src/Test/ArrayConcat100x100/ArrayConcat100x100.purs) | — | — | — |
-| [array/zip-unzip-10000](src/Test/ArrayZipUnzip10000/ArrayZipUnzip10000.purs) | — | — | — |
-| [array/st-push-10000](src/Test/ArraySTPush10000/ArraySTPush10000.purs) | — | — | — |
-| [st/array-peek-poke-10000](src/Test/STArrayPeekPoke10000/STArrayPeekPoke10000.purs) | — | — | — |
-| [foreign-object/fromFoldable-1000](src/Test/ForeignObjectFromFoldable1000/ForeignObjectFromFoldable1000.purs) | — | — | — |
-| [foreign-object/lookup-loop-1000](src/Test/ForeignObjectLookupLoop1000/ForeignObjectLookupLoop1000.purs) | — | — | — |
-| [foreign-object/union-1000](src/Test/ForeignObjectUnion1000/ForeignObjectUnion1000.purs) | — | — | — |
-| [foreign-object/map-filter-1000](src/Test/ForeignObjectMapFilter1000/ForeignObjectMapFilter1000.purs) | — | — | — |
-| [string/uncons-countPrefix-1k](src/Test/StringUnconsCountPrefix1k/StringUnconsCountPrefix1k.purs) | — | — | — |
-| [string/replace-all-1k](src/Test/StringReplaceAll1k/StringReplaceAll1k.purs) | — | — | — |
-| [string/toLower-1k](src/Test/StringToLower1k/StringToLower1k.purs) | — | — | — |
-| [string/show-escapes-1k](src/Test/StringShowEscapes1k/StringShowEscapes1k.purs) | — | — | — |
-| [string/regex-tokenize-1k](src/Test/StringRegexTokenize1k/StringRegexTokenize1k.purs) | — | — | — |
-| [foldable/traverse-effect-1000](src/Test/FoldableTraverseEffect1000/FoldableTraverseEffect1000.purs) | — | — | — |
-| [foldable/foldMap-string-100](src/Test/FoldableFoldMapString100/FoldableFoldMapString100.purs) | — | — | — |
-| [unfoldable/unfoldr-range-10000](src/Test/UnfoldableUnfoldrRange10000/UnfoldableUnfoldrRange10000.purs) | — | — | — |
-| [exceptions/try-loop-100](src/Test/ExceptionsTryLoop100/ExceptionsTryLoop100.purs) | — | — | — |
-| [exceptions/throw-catch-loop-100](src/Test/ExceptionsThrowCatchLoop100/ExceptionsThrowCatchLoop100.purs) | — | — | — |
-| [int/fromString-loop-1000](src/Test/IntFromStringLoop1000/IntFromStringLoop1000.purs) | — | — | — |
-| [number/math-chain-10000](src/Test/NumberMathChain10000/NumberMathChain10000.purs) | — | — | — |
-| [record/merge-show-1000](src/Test/RecordMergeShow1000/RecordMergeShow1000.purs) | — | — | — |
-| [map/ordered-ops-1000](src/Test/MapOrderedOps1000/MapOrderedOps1000.purs) | — | — | — |
-| [ast/rewrite-10000](src/Test/AstRewrite10000/AstRewrite10000.purs) | — | — | — |
-| [enum/enumFromTo-10000](src/Test/EnumFromTo10000/EnumFromTo10000.purs) | — | — | — |
-| [functions/curried-5-loop-10000](src/Test/FunctionsCurried5Loop10000/FunctionsCurried5Loop10000.purs) | — | — | — |
-| [functions/uncurried-fn5-loop-10000](src/Test/FunctionsUncurriedFn5Loop10000/FunctionsUncurriedFn5Loop10000.purs) | — | — | — |
-| [number/fromString-loop-1000](src/Test/NumberFromStringLoop1000/NumberFromStringLoop1000.purs) | — | — | — |
-| [number/show-loop-1000](src/Test/NumberShowLoop1000/NumberShowLoop1000.purs) | — | — | — |
-| [foldable/find-last-10000](src/Test/FoldableFindLast10000/FoldableFindLast10000.purs) | — | — | — |
-| [foldable/traverseWithIndex-10000](src/Test/FoldableTraverseWithIndex10000/FoldableTraverseWithIndex10000.purs) | — | — | — |
-| [array/nub-1000](src/Test/ArrayNub1000/ArrayNub1000.purs) | — | — | — |
-| [string/sort-100](src/Test/StringSort100/StringSort100.purs) | — | — | — |
-| [string/fromCodePointArray-1k](src/Test/StringFromCodePointArray1k/StringFromCodePointArray1k.purs) | — | — | — |
-| [lazy/chain-100](src/Test/LazyChain100/LazyChain100.purs) | — | — | — |
-| [either/traverse-either-1000](src/Test/EitherTraverse1000/EitherTraverse1000.purs) | — | — | — |
-| [tailrec/tailRecM-either-10000](src/Test/TailRecMEither10000/TailRecMEither10000.purs) | — | — | — |
-| [tailrec/tailRecM-effect-10000](src/Test/TailRecMEffect10000/TailRecMEffect10000.purs) | — | — | — |
-| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | — | — | — |
-| [array/sortWith-records-2000](src/Test/ArraySortWithRecords2000/ArraySortWithRecords2000.purs) | — | — | — |
-| [array/partition-span-5000](src/Test/ArrayPartitionSpan5000/ArrayPartitionSpan5000.purs) | — | — | — |
-| [array/st-splice-sort-5000](src/Test/ArraySTSpliceSort5000/ArraySTSpliceSort5000.purs) | — | — | — |
-| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | — | — | — |
-| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | — | — | — |
-| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | — | — | — |
-| [int/bits-hash-10000](src/Test/IntBitsHash10000/IntBitsHash10000.purs) | — | — | — |
-| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | — | — | — |
-| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | — | — | — |
-| [transformers/state-except-eval-1000](src/Test/TransformersStateExceptEval1000/TransformersStateExceptEval1000.purs) | — | — | — |
-| [transformers/reader-state-effect-1000](src/Test/TransformersReaderStateEffect1000/TransformersReaderStateEffect1000.purs) | — | — | — |
-| [transformers/writer-tell-1000](src/Test/TransformersWriterTell1000/TransformersWriterTell1000.purs) | — | — | — |
-| [map/string-keys-1000](src/Test/MapStringKeys1000/MapStringKeys1000.purs) | — | — | — |
-| [map/composite-key-1000](src/Test/MapCompositeKey1000/MapCompositeKey1000.purs) | — | — | — |
-| [set/ops-1000](src/Test/SetOps1000/SetOps1000.purs) | — | — | — |
-| [parser/combinator-expr-100](src/Test/ParserCombinatorExpr100/ParserCombinatorExpr100.purs) | — | — | — |
-| [graph/bfs-topo-500](src/Test/GraphBfsTopo500/GraphBfsTopo500.purs) | — | — | — |
-| [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | — | — | — |
-| [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | — | — | — |
-| [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | — | — | — |
-| [map/union-with-asymmetric-2000](src/Test/MapUnionWithAsymmetric2000/MapUnionWithAsymmetric2000.purs) | — | — | — |
-| [ast/traverse-state-2000](src/Test/AstTraverseState2000/AstTraverseState2000.purs) | — | — | — |
-| [list/sort-guard-struct-1000](src/Test/ListSortGuardStruct1000/ListSortGuardStruct1000.purs) | — | — | — |
-| **Total** | <strong>65.78 ms</strong> (n=14/106) | <strong>1064.43 ms</strong> (n=14/106) | <strong>202.55 ms</strong> (n=14/106) |
-| ↳ /C | <strong>17.90x</strong> | <strong>289.66x</strong> | <strong>55.12x</strong> |
-| ↳ μ/C | <strong>600900.86x</strong> | <strong>34207689.48x</strong> | <strong>5441149.78x</strong> |
-| ↳ Q₂/C | <strong>5091.34x</strong> | <strong>7291.40x</strong> | <strong>110.62x</strong> |
-| ↳ Q₄/C | <strong>5391554.86x</strong> | <strong>374238248.60x</strong> | <strong>75857885.47x</strong> |
-| ↳ G/C | <strong>2791.27x</strong> | <strong>7598.57x</strong> | <strong>378.94x</strong> |
-| ↳ /JS | <strong>0.59x</strong> | <strong>9.51x</strong> | <strong>1.81x</strong> |
-| ↳ μ/JS | <strong>7.78x</strong> | <strong>12.68x</strong> | <strong>2.24x</strong> |
-| ↳ Q₂/JS | <strong>5.92x</strong> | <strong>9.87x</strong> | <strong>0.53x</strong> |
-| ↳ Q₄/JS | <strong>23.69x</strong> | <strong>36.58x</strong> | <strong>8.20x</strong> |
-| ↳ G/JS | <strong>2.86x</strong> | <strong>7.79x</strong> | <strong>0.39x</strong> |
+| [AST Evaluation](src/Test/AstTree/AstTree.purs) | 2.28 μs | 3.28 μs | 2.15 μs |
+| ↳ /C | 23.70x | 34.19x | 22.38x |
+| ↳ /JS | 8.75x | 12.63x | 8.26x |
+| [Fibonacci](src/Test/Fib/Fib.purs) | 1.17 μs | 2.33 μs | 1.11 μs |
+| ↳ /C | 15.01x | 29.85x | 14.17x |
+| ↳ /JS | 3.90x | 7.76x | 3.69x |
+| [List Processing](src/Test/ListOps/ListOps.purs) | 149.27 μs | 179.78 μs | 0.69 μs |
+| ↳ /C | 124392.37x | 149814.99x | 578.92x |
+| ↳ /JS | 17.28x | 20.81x | 0.080x |
+| [Tail Call Optimization](src/Test/TCO/TCO.purs) | 52.70 μs | 50.26 μs | 49.95 μs |
+| ↳ /C | 1.63x | 1.55x | 1.54x |
+| ↳ /JS | 0.28x | 0.27x | 0.27x |
+| [Deep Record Updates](src/Test/Records/Records.purs) | 1034.41 μs | 1690.72 μs | 491.37 μs |
+| ↳ /C | 320.25x | 523.44x | 152.13x |
+| ↳ /JS | 13.91x | 22.74x | 6.61x |
+| [Ackermann](src/Test/Ackermann/Ackermann.purs) | 37.11 μs | 98.59 μs | 51.06 μs |
+| ↳ /C | 2.28x | 6.04x | 3.13x |
+| ↳ /JS | 0.56x | 1.48x | 0.76x |
+| [Church Numerals](src/Test/Church/Church.purs) | 2111.43 μs | 6903.71 μs | 33.15 μs |
+| ↳ /C | 1919479.09x | 6276098.18x | 30137.83x |
+| ↳ /JS | 1.66x | 5.44x | 0.026x |
+| [Prime Sieve](src/Test/Primes/Primes.purs) | 758.87 μs | 1074.14 μs | 1.96 μs |
+| ↳ /C | 10254.96x | 14515.38x | 26.44x |
+| ↳ /JS | 13.08x | 18.52x | 0.034x |
+| [Red-Black Tree](src/Test/RBTree/RBTree.purs) | 55043.08 μs | 529521.54 μs | 114030.62 μs |
+| ↳ /C | 15.19x | 146.18x | 31.48x |
+| ↳ /JS | 0.65x | 6.28x | 1.35x |
+| [Polymorphism](src/Test/Polymorphism/Polymorphism.purs) | 5029.98 μs | 439652.92 μs | 89032.08 μs |
+| ↳ /C | 4191649.17x | 366377430.00x | 74193402.50x |
+| ↳ /JS | 0.42x | 37.14x | 7.52x |
+| [State Monad](src/Test/StateMonad/StateMonad.purs) | 0.89 μs | 555.81 μs | 0.74 μs |
+| ↳ /C | 809.13x | 505278.18x | 669.44x |
+| ↳ /JS | 0.019x | 11.74x | 0.016x |
+| [Lazy Evaluation](src/Test/LazyEvaluation/LazyEvaluation.purs) | 526.39 μs | 113568.58 μs | 332.83 μs |
+| ↳ /C | 478536.93x | 103244167.27x | 302569.83x |
+| ↳ /JS | 0.037x | 8.08x | 0.024x |
+| [Array Processing](src/Test/ArrayOps/ArrayOps.purs) | 99.31 μs | 27.76 μs | 0.79 μs |
+| ↳ /C | 70932.85x | 19827.76x | 562.19x |
+| ↳ /JS | 14.05x | 3.93x | 0.11x |
+| [RowToList](src/Test/RowToList/RowToList.purs) | 0.10 μs | 0.95 μs | 0.12 μs |
+| ↳ /C | 84.06x | 795.70x | 102.50x |
+| ↳ /JS | 2.88x | 27.28x | 3.51x |
+| [array/map-10000](src/Test/ArrayMap10000/ArrayMap10000.purs) | 2468.24 μs | 187.28 μs | 39.41 μs |
+| ↳ /C | 5484.98x | 416.18x | 87.57x |
+| ↳ /JS | 20.24x | 1.54x | 0.32x |
+| [array/filter-10000](src/Test/ArrayFilter10000/ArrayFilter10000.purs) | 1219.17 μs | 194.80 μs | 27.59 μs |
+| ↳ /C | 263.32x | 42.07x | 5.96x |
+| ↳ /JS | 9.56x | 1.53x | 0.22x |
+| [array/foldl-sum-10000](src/Test/ArrayFoldlSum10000/ArrayFoldlSum10000.purs) | 1997.13 μs | 149.20 μs | 6.23 μs |
+| ↳ /C | 6886.66x | 514.49x | 21.50x |
+| ↳ /JS | 28.43x | 2.12x | 0.089x |
+| [array/sort-descending-10000](src/Test/ArraySortDescending10000/ArraySortDescending10000.purs) | 39804.71 μs | 2828.04 μs | 761.15 μs |
+| ↳ /C | 13966.56x | 992.30x | 267.07x |
+| ↳ /JS | 70.87x | 5.03x | 1.36x |
+| [array/eq-neq-last-10000](src/Test/ArrayEqNeqLast10000/ArrayEqNeqLast10000.purs) | 437.65 μs | 68.50 μs | 9.91 μs |
+| ↳ /C | 653.21x | 102.23x | 14.79x |
+| ↳ /JS | 8.48x | 1.33x | 0.19x |
+| [array/append-1000](src/Test/ArrayAppend1000/ArrayAppend1000.purs) | 458.75 μs | 4.75 μs | 3.67 μs |
+| ↳ /C | 5272.97x | 54.63x | 42.19x |
+| ↳ /JS | 15.19x | 0.16x | 0.12x |
+| [foldable/traverse-maybe-1000](src/Test/TraverseMaybe1000/TraverseMaybe1000.purs) | 627.86 μs | 278.65 μs | 4.13 μs |
+| ↳ /C | 14269.59x | 6333.02x | 93.94x |
+| ↳ /JS | 7.79x | 3.46x | 0.051x |
+| [foldable/traverse-maybe-fail-first-1000](src/Test/TraverseMaybeFailFirst1000/TraverseMaybeFailFirst1000.purs) | 393.64 μs | 285.11 μs | 3.27 μs |
+| ↳ /C | 302803.49x | 219315.91x | 2514.44x |
+| ↳ /JS | 5.76x | 4.17x | 0.048x |
+| [foldable/traverse-maybe-fail-last-1000](src/Test/TraverseMaybeFailLast1000/TraverseMaybeFailLast1000.purs) | 414.63 μs | 284.72 μs | 3.29 μs |
+| ↳ /C | 1219.51x | 837.41x | 9.67x |
+| ↳ /JS | 6.10x | 4.19x | 0.048x |
+| [string/cu-length-unicode-1000](src/Test/StringCodeUnitsLengthUnicode1000/StringCodeUnitsLengthUnicode1000.purs) | 5.82 μs | 5.76 μs | 5.87 μs |
+| ↳ /C | 5292.36x | 5238.98x | 5338.32x |
+| ↳ /JS | 582.16x | 576.29x | 587.22x |
+| [string/cp-length-unicode-1000](src/Test/StringCodePointsLengthUnicode1000/StringCodePointsLengthUnicode1000.purs) | 544.23 μs | 82.29 μs | 3.49 μs |
+| ↳ /C | 442.46x | 66.90x | 2.84x |
+| ↳ /JS | 14.54x | 2.20x | 0.093x |
+| [string/indexOf-hit-10000](src/Test/StringIndexOfHit10000/StringIndexOfHit10000.purs) | 6.62 μs | 0.30 μs | 0.24 μs |
+| ↳ /C | 5.96x | 0.27x | 0.22x |
+| ↳ /JS | 34.82x | 1.60x | 1.26x |
+| [string/indexOf-miss-10000](src/Test/StringIndexOfMiss10000/StringIndexOfMiss10000.purs) | 62.33 μs | 61.81 μs | 60.95 μs |
+| ↳ /C | 49.08x | 48.67x | 47.99x |
+| ↳ /JS | 0.98x | 0.97x | 0.96x |
+| [string/cp-take-unicode-1500](src/Test/StringTakeCodePointsUnicode1500/StringTakeCodePointsUnicode1500.purs) | 374.55 μs | 71.27 μs | 14.32 μs |
+| ↳ /C | 559.03x | 106.37x | 21.37x |
+| ↳ /JS | 8.27x | 1.57x | 0.32x |
+| [string/split-1000](src/Test/StringSplit1000/StringSplit1000.purs) | 1215.70 μs | 264.55 μs | 22.30 μs |
+| ↳ /C | 510.80x | 111.15x | 9.37x |
+| ↳ /JS | 8.37x | 1.82x | 0.15x |
+| [string/concat-1000](src/Test/StringConcat1000/StringConcat1000.purs) | 685.10 μs | 120.63 μs | 16.41 μs |
+| ↳ /C | 713.65x | 125.66x | 17.09x |
+| ↳ /JS | 14.36x | 2.53x | 0.34x |
+| [record/set-small-1000](src/Test/RecordSetSmall1000/RecordSetSmall1000.purs) | 32.61 μs | 35.44 μs | 4.33 μs |
+| ↳ /C | 27176.11x | 29533.62x | 3610.26x |
+| ↳ /JS | 13.37x | 14.52x | 1.78x |
+| [record/set-medium-1000](src/Test/RecordSetMedium1000/RecordSetMedium1000.purs) | 43.03 μs | 44.76 μs | 4.52 μs |
+| ↳ /C | 35861.55x | 37298.99x | 3766.14x |
+| ↳ /JS | 9.46x | 9.84x | 0.99x |
+| [record/set-large-1000](src/Test/RecordSetLarge1000/RecordSetLarge1000.purs) | 58.90 μs | 63.38 μs | 4.63 μs |
+| ↳ /C | 42073.57x | 45274.60x | 3305.63x |
+| ↳ /JS | 8.38x | 9.02x | 0.66x |
+| [st/ref-write-10000](src/Test/STRefWrite10000/STRefWrite10000.purs) | 2625.74 μs | 101.74 μs | 64.29 μs |
+| ↳ /C | 2387036.14x | 92492.01x | 58447.71x |
+| ↳ /JS | 5.66x | 0.22x | 0.14x |
+| [st/ref-modify-10000](src/Test/STRefModify10000/STRefModify10000.purs) | 2707.99 μs | 365.44 μs | 42.20 μs |
+| ↳ /C | 2461808.64x | 332217.10x | 38366.63x |
+| ↳ /JS | 5.28x | 0.71x | 0.082x |
+| [effect/ref-write-10000](src/Test/EffectRefWrite10000/EffectRefWrite10000.purs) | 5118.17 μs | 98.53 μs | 64.99 μs |
+| ↳ /C | 4652879.09x | 89572.09x | 59079.67x |
+| ↳ /JS | 32.88x | 0.63x | 0.42x |
+| [effect/ref-modify-10000](src/Test/EffectRefModify10000/EffectRefModify10000.purs) | 5909.10 μs | 364.65 μs | 44.01 μs |
+| ↳ /C | 5371912.73x | 331504.49x | 40005.77x |
+| ↳ /JS | 27.89x | 1.72x | 0.21x |
+| [Array Indexing](src/Test/ArrayIndexing/ArrayIndexing.purs) | 9621.08 μs | 855731.96 μs | 6221.62 μs |
+| ↳ /C | 1.46x | 129.87x | 0.94x |
+| ↳ /JS | 0.38x | 33.82x | 0.25x |
+| [JSON to Typed AST](src/Test/JsonTypedAst/JsonTypedAst.purs) | 1469895.08 μs | 112765.75 μs | 101075.38 μs |
+| ↳ /C | 139.19x | 10.68x | 9.57x |
+| ↳ /JS | 18.23x | 1.40x | 1.25x |
+| [JSON Decoding](src/Test/JsonDecoding/JsonDecoding.purs) | 188290.79 μs | 12437.71 μs | 4368.67 μs |
+| ↳ /C | 286.29x | 18.91x | 6.64x |
+| ↳ /JS | 20.28x | 1.34x | 0.47x |
+| [pure/pattern-match-10000](src/Test/PurePatternMatch10000/PurePatternMatch10000.purs) | 799.12 μs | 681.15 μs | 135.29 μs |
+| ↳ /C | 170.39x | 145.23x | 28.85x |
+| ↳ /JS | 6.43x | 5.48x | 1.09x |
+| [pure/mutual-rec-1000](src/Test/PureMutualRec1000/PureMutualRec1000.purs) | 60.66 μs | 136.55 μs | 30.99 μs |
+| ↳ /C | 1.98x | 4.47x | 1.01x |
+| ↳ /JS | 0.67x | 1.52x | 0.34x |
+| [pure/ackermann-cps-3-3](src/Test/PureAckermannCps33/PureAckermannCps33.purs) | 135.15 μs | 119.09 μs | 5.06 μs |
+| ↳ /C | 119.60x | 105.39x | 4.48x |
+| ↳ /JS | 4.60x | 4.05x | 0.17x |
+| [pure/list-cons-100000](src/Test/PureListCons100000/PureListCons100000.purs) | 4528.88 μs | 17687.83 μs | 2019.07 μs |
+| ↳ /C | 57.30x | 223.78x | 25.54x |
+| ↳ /JS | 5.94x | 23.22x | 2.65x |
+| [array/mapMaybe-10000](src/Test/ArrayMapMaybe10000/ArrayMapMaybe10000.purs) | 3286.24 μs | 347.37 μs | 33.59 μs |
+| ↳ /C | 1221.65x | 129.13x | 12.49x |
+| ↳ /JS | 13.29x | 1.40x | 0.14x |
+| [array/concat-100x100](src/Test/ArrayConcat100x100/ArrayConcat100x100.purs) | 2355.24 μs | 26.76 μs | 28.50 μs |
+| ↳ /C | 1869.24x | 21.24x | 22.62x |
+| ↳ /JS | 15.60x | 0.18x | 0.19x |
+| [array/zip-unzip-10000](src/Test/ArrayZipUnzip10000/ArrayZipUnzip10000.purs) | 10453.33 μs | 645.19 μs | 290.07 μs |
+| ↳ /C | 2018.02x | 124.55x | 56.00x |
+| ↳ /JS | 10.07x | 0.62x | 0.28x |
+| [array/st-push-10000](src/Test/ArraySTPush10000/ArraySTPush10000.purs) | 5333.12 μs | 534.48 μs | 31.52 μs |
+| ↳ /C | 1193.09x | 119.57x | 7.05x |
+| ↳ /JS | 7.57x | 0.76x | 0.045x |
+| [st/array-peek-poke-10000](src/Test/STArrayPeekPoke10000/STArrayPeekPoke10000.purs) | 6893.31 μs | 1149.23 μs | 32.00 μs |
+| ↳ /C | 4308.32x | 718.27x | 20.00x |
+| ↳ /JS | 9.30x | 1.55x | 0.043x |
+| [foreign-object/fromFoldable-1000](src/Test/ForeignObjectFromFoldable1000/ForeignObjectFromFoldable1000.purs) | 1801.01 μs | 33.23 μs | 13.72 μs |
+| ↳ /C | 426.78x | 7.88x | 3.25x |
+| ↳ /JS | 13.95x | 0.26x | 0.11x |
+| [foreign-object/lookup-loop-1000](src/Test/ForeignObjectLookupLoop1000/ForeignObjectLookupLoop1000.purs) | 178.35 μs | 29.93 μs | 6.54 μs |
+| ↳ /C | 61.29x | 10.28x | 2.25x |
+| ↳ /JS | 6.38x | 1.07x | 0.23x |
+| [foreign-object/union-1000](src/Test/ForeignObjectUnion1000/ForeignObjectUnion1000.purs) | 1347.76 μs | 36.81 μs | 11.25 μs |
+| ↳ /C | 118.85x | 3.25x | 0.99x |
+| ↳ /JS | 4.64x | 0.13x | 0.039x |
+| [foreign-object/map-filter-1000](src/Test/ForeignObjectMapFilter1000/ForeignObjectMapFilter1000.purs) | 1036.73 μs | 46.68 μs | 6.95 μs |
+| ↳ /C | 254.10x | 11.44x | 1.70x |
+| ↳ /JS | 5.49x | 0.25x | 0.037x |
+| [string/uncons-countPrefix-1k](src/Test/StringUnconsCountPrefix1k/StringUnconsCountPrefix1k.purs) | 636.10 μs | 26.89 μs | 4.87 μs |
+| ↳ /C | 1272.19x | 53.78x | 9.75x |
+| ↳ /JS | 67.53x | 2.85x | 0.52x |
+| [string/replace-all-1k](src/Test/StringReplaceAll1k/StringReplaceAll1k.purs) | 282.01 μs | 32.32 μs | 6.68 μs |
+| ↳ /C | 131.78x | 15.11x | 3.12x |
+| ↳ /JS | 11.44x | 1.31x | 0.27x |
+| [string/toLower-1k](src/Test/StringToLower1k/StringToLower1k.purs) | 224.41 μs | 23.84 μs | 3.97 μs |
+| ↳ /C | 4774.78x | 507.18x | 84.53x |
+| ↳ /JS | 16.61x | 1.76x | 0.29x |
+| [string/show-escapes-1k](src/Test/StringShowEscapes1k/StringShowEscapes1k.purs) | 258.06 μs | 29.11 μs | 5.64 μs |
+| ↳ /C | 477.90x | 53.91x | 10.44x |
+| ↳ /JS | 9.79x | 1.10x | 0.21x |
+| [string/regex-tokenize-1k](src/Test/StringRegexTokenize1k/StringRegexTokenize1k.purs) | 963.18 μs | 38.80 μs | 26.12 μs |
+| ↳ /C | 9.82x | 0.40x | 0.27x |
+| ↳ /JS | 38.90x | 1.57x | 1.05x |
+| [foldable/traverse-effect-1000](src/Test/FoldableTraverseEffect1000/FoldableTraverseEffect1000.purs) | 2867.16 μs | 24.57 μs | 3.86 μs |
+| ↳ /C | 9886.75x | 84.71x | 13.30x |
+| ↳ /JS | 16.47x | 0.14x | 0.022x |
+| [foldable/foldMap-string-100](src/Test/FoldableFoldMapString100/FoldableFoldMapString100.purs) | 103.31 μs | 10.32 μs | 3.21 μs |
+| ↳ /C | 37.29x | 3.72x | 1.16x |
+| ↳ /JS | 14.80x | 1.48x | 0.46x |
+| [unfoldable/unfoldr-range-10000](src/Test/UnfoldableUnfoldrRange10000/UnfoldableUnfoldrRange10000.purs) | 4213.27 μs | 230.50 μs | 31.46 μs |
+| ↳ /C | 3570.57x | 195.34x | 26.66x |
+| ↳ /JS | 14.43x | 0.79x | 0.11x |
+| [exceptions/try-loop-100](src/Test/ExceptionsTryLoop100/ExceptionsTryLoop100.purs) | 101.95 μs | 8.20 μs | 0.085 μs |
+| ↳ /C | 10.46x | 0.84x | 0.0087x |
+| ↳ /JS | 15.98x | 1.29x | 0.013x |
+| [exceptions/throw-catch-loop-100](src/Test/ExceptionsThrowCatchLoop100/ExceptionsThrowCatchLoop100.purs) | 450.95 μs | 262.53 μs | 235.93 μs |
+| ↳ /C | 14.26x | 8.30x | 7.46x |
+| ↳ /JS | 1.37x | 0.80x | 0.72x |
+| [int/fromString-loop-1000](src/Test/IntFromStringLoop1000/IntFromStringLoop1000.purs) | 337.48 μs | 54.09 μs | 19.34 μs |
+| ↳ /C | 44.29x | 7.10x | 2.54x |
+| ↳ /JS | 11.42x | 1.83x | 0.65x |
+| [number/math-chain-10000](src/Test/NumberMathChain10000/NumberMathChain10000.purs) | 1600.61 μs | 300.91 μs | 237.28 μs |
+| ↳ /C | 46.71x | 8.78x | 6.92x |
+| ↳ /JS | 10.94x | 2.06x | 1.62x |
+| [record/merge-show-1000](src/Test/RecordMergeShow1000/RecordMergeShow1000.purs) | 5692.85 μs | 242.73 μs | 112.18 μs |
+| ↳ /C | 48.60x | 2.07x | 0.96x |
+| ↳ /JS | 18.45x | 0.79x | 0.36x |
+| [map/ordered-ops-1000](src/Test/MapOrderedOps1000/MapOrderedOps1000.purs) | 8021.83 μs | 2462.14 μs | 11.22 μs |
+| ↳ /C | 237.54x | 72.91x | 0.33x |
+| ↳ /JS | 22.12x | 6.79x | 0.031x |
+| [ast/rewrite-10000](src/Test/AstRewrite10000/AstRewrite10000.purs) | 959.06 μs | 1122.07 μs | 667.64 μs |
+| ↳ /C | 35.03x | 40.98x | 24.38x |
+| ↳ /JS | 5.30x | 6.20x | 3.69x |
+| [enum/enumFromTo-10000](src/Test/EnumFromTo10000/EnumFromTo10000.purs) | 11433.42 μs | 39.36 μs | 31.33 μs |
+| ↳ /C | 9607.91x | 33.07x | 26.33x |
+| ↳ /JS | 18.46x | 0.064x | 0.051x |
+| [functions/curried-5-loop-10000](src/Test/FunctionsCurried5Loop10000/FunctionsCurried5Loop10000.purs) | 5786.04 μs | 1731.31 μs | 82.48 μs |
+| ↳ /C | 152.46x | 45.62x | 2.17x |
+| ↳ /JS | 37.87x | 11.33x | 0.54x |
+| [functions/uncurried-fn5-loop-10000](src/Test/FunctionsUncurriedFn5Loop10000/FunctionsUncurriedFn5Loop10000.purs) | 1043.68 μs | 137.77 μs | 82.71 μs |
+| ↳ /C | 27.43x | 3.62x | 2.17x |
+| ↳ /JS | 12.87x | 1.70x | 1.02x |
+| [number/fromString-loop-1000](src/Test/NumberFromStringLoop1000/NumberFromStringLoop1000.purs) | 296.40 μs | 39.38 μs | 17.58 μs |
+| ↳ /C | 24.43x | 3.25x | 1.45x |
+| ↳ /JS | 8.35x | 1.11x | 0.50x |
+| [number/show-loop-1000](src/Test/NumberShowLoop1000/NumberShowLoop1000.purs) | 274.14 μs | 122.37 μs | 102.45 μs |
+| ↳ /C | 3.39x | 1.51x | 1.27x |
+| ↳ /JS | 4.05x | 1.81x | 1.51x |
+| [foldable/find-last-10000](src/Test/FoldableFindLast10000/FoldableFindLast10000.purs) | 1621.61 μs | 123.19 μs | 11.67 μs |
+| ↳ /C | 361.97x | 27.50x | 2.60x |
+| ↳ /JS | 7.14x | 0.54x | 0.051x |
+| [foldable/traverseWithIndex-10000](src/Test/FoldableTraverseWithIndex10000/FoldableTraverseWithIndex10000.purs) | 7509.25 μs | 97.68 μs | 42.95 μs |
+| ↳ /C | 1285.83x | 16.73x | 7.35x |
+| ↳ /JS | 6.91x | 0.090x | 0.040x |
+| [array/nub-1000](src/Test/ArrayNub1000/ArrayNub1000.purs) | 6084.25 μs | 333.92 μs | 3.93 μs |
+| ↳ /C | 14149.42x | 776.57x | 9.13x |
+| ↳ /JS | 23.38x | 1.28x | 0.015x |
+| [string/sort-100](src/Test/StringSort100/StringSort100.purs) | 235.02 μs | 4.03 μs | 3.42 μs |
+| ↳ /C | 125.01x | 2.14x | 1.82x |
+| ↳ /JS | 15.64x | 0.27x | 0.23x |
+| [string/fromCodePointArray-1k](src/Test/StringFromCodePointArray1k/StringFromCodePointArray1k.purs) | 274.01 μs | 52.57 μs | 12.69 μs |
+| ↳ /C | 297.84x | 57.14x | 13.79x |
+| ↳ /JS | 7.56x | 1.45x | 0.35x |
+| [lazy/chain-100](src/Test/LazyChain100/LazyChain100.purs) | 1762.76 μs | 1698.20 μs | 9.58 μs |
+| ↳ /C | 188.13x | 181.24x | 1.02x |
+| ↳ /JS | 15.63x | 15.05x | 0.085x |
+| [either/traverse-either-1000](src/Test/EitherTraverse1000/EitherTraverse1000.purs) | 981.37 μs | 25.82 μs | 7.25 μs |
+| ↳ /C | 311.55x | 8.20x | 2.30x |
+| ↳ /JS | 6.23x | 0.16x | 0.046x |
+| [tailrec/tailRecM-either-10000](src/Test/TailRecMEither10000/TailRecMEither10000.purs) | 1961.23 μs | 561.89 μs | 43.90 μs |
+| ↳ /C | 61.06x | 17.49x | 1.37x |
+| ↳ /JS | 16.58x | 4.75x | 0.37x |
+| [tailrec/tailRecM-effect-10000](src/Test/TailRecMEffect10000/TailRecMEffect10000.purs) | 7901.38 μs | 469.99 μs | 43.25 μs |
+| ↳ /C | 253.49x | 15.08x | 1.39x |
+| ↳ /JS | 12.87x | 0.77x | 0.070x |
+| [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | 9887.98 μs | 466.48 μs | 164.44 μs |
+| ↳ /C | 427.50x | 20.17x | 7.11x |
+| ↳ /JS | 18.83x | 0.89x | 0.31x |
+| [array/sortWith-records-2000](src/Test/ArraySortWithRecords2000/ArraySortWithRecords2000.purs) | 9310.17 μs | 656.39 μs | 591.81 μs |
+| ↳ /C | 211.26x | 14.89x | 13.43x |
+| ↳ /JS | 18.48x | 1.30x | 1.17x |
+| [array/partition-span-5000](src/Test/ArrayPartitionSpan5000/ArrayPartitionSpan5000.purs) | 340.78 μs | 82.49 μs | 12.93 μs |
+| ↳ /C | 21.17x | 5.12x | 0.80x |
+| ↳ /JS | 4.26x | 1.03x | 0.16x |
+| [array/st-splice-sort-5000](src/Test/ArraySTSpliceSort5000/ArraySTSpliceSort5000.purs) | 18354.79 μs | 1862.93 μs | 1052.77 μs |
+| ↳ /C | 146.48x | 14.87x | 8.40x |
+| ↳ /JS | 33.99x | 3.45x | 1.95x |
+| [typeclass/generic-eq-ord-show-2000](src/Test/TypeclassGeneric2000/TypeclassGeneric2000.purs) | 27165.71 μs | 77.43 μs | 16.45 μs |
+| ↳ /C | 1401.02x | 3.99x | 0.85x |
+| ↳ /JS | 85.37x | 0.24x | 0.052x |
+| [typeclass/polymorphic-dispatch-10000](src/Test/TypeclassPolyDispatch10000/TypeclassPolyDispatch10000.purs) | 6760.77 μs | 622.38 μs | 7.83 μs |
+| ↳ /C | 985.54x | 90.73x | 1.14x |
+| ↳ /JS | 20.01x | 1.84x | 0.023x |
+| [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | 2084.63 μs | 150.78 μs | 112.50 μs |
+| ↳ /C | 786.65x | 56.90x | 42.45x |
+| ↳ /JS | 4.64x | 0.34x | 0.25x |
+| [int/bits-hash-10000](src/Test/IntBitsHash10000/IntBitsHash10000.purs) | 2788.41 μs | 430.76 μs | 167.44 μs |
+| ↳ /C | 25.68x | 3.97x | 1.54x |
+| ↳ /JS | 27.17x | 4.20x | 1.63x |
+| [foldable/foldM-effect-5000](src/Test/FoldableFoldMEffect5000/FoldableFoldMEffect5000.purs) | 4783.42 μs | 172.37 μs | 32.17 μs |
+| ↳ /C | 172.50x | 6.22x | 1.16x |
+| ↳ /JS | 9.64x | 0.35x | 0.065x |
+| [closures/compose-chain-5000](src/Test/ClosuresComposeChain5000/ClosuresComposeChain5000.purs) | 1210.39 μs | 392.16 μs | 8.02 μs |
+| ↳ /C | 182.01x | 58.97x | 1.21x |
+| ↳ /JS | 18.23x | 5.91x | 0.12x |
+| [transformers/state-except-eval-1000](src/Test/TransformersStateExceptEval1000/TransformersStateExceptEval1000.purs) | 3142.73 μs | 75.90 μs | 3.30 μs |
+| ↳ /C | 1409.30x | 34.04x | 1.48x |
+| ↳ /JS | 19.01x | 0.46x | 0.020x |
+| [transformers/reader-state-effect-1000](src/Test/TransformersReaderStateEffect1000/TransformersReaderStateEffect1000.purs) | 7251.19 μs | 16.54 μs | 1.60 μs |
+| ↳ /C | 6652.47x | 15.18x | 1.47x |
+| ↳ /JS | 22.26x | 0.051x | 0.0049x |
+| [transformers/writer-tell-1000](src/Test/TransformersWriterTell1000/TransformersWriterTell1000.purs) | 1578.36 μs | 150.44 μs | 21.77 μs |
+| ↳ /C | 388.76x | 37.06x | 5.36x |
+| ↳ /JS | 25.93x | 2.47x | 0.36x |
+| [map/string-keys-1000](src/Test/MapStringKeys1000/MapStringKeys1000.purs) | 8124.25 μs | 79.47 μs | 31.55 μs |
+| ↳ /C | 522.12x | 5.11x | 2.03x |
+| ↳ /JS | 16.26x | 0.16x | 0.063x |
+| [map/composite-key-1000](src/Test/MapCompositeKey1000/MapCompositeKey1000.purs) | 13616.21 μs | 171.98 μs | 37.67 μs |
+| ↳ /C | 980.29x | 12.38x | 2.71x |
+| ↳ /JS | 16.93x | 0.21x | 0.047x |
+| [set/ops-1000](src/Test/SetOps1000/SetOps1000.purs) | 17778.67 μs | 50.38 μs | 15.14 μs |
+| ↳ /C | 2370.49x | 6.72x | 2.02x |
+| ↳ /JS | 20.73x | 0.059x | 0.018x |
+| [parser/combinator-expr-100](src/Test/ParserCombinatorExpr100/ParserCombinatorExpr100.purs) | 7624.60 μs | 329.52 μs | 105.76 μs |
+| ↳ /C | 3099.43x | 133.95x | 42.99x |
+| ↳ /JS | 12.63x | 0.55x | 0.18x |
+| [graph/bfs-topo-500](src/Test/GraphBfsTopo500/GraphBfsTopo500.purs) | 7567.10 μs | 71.30 μs | 8.52 μs |
+| ↳ /C | 4586.12x | 43.21x | 5.16x |
+| ↳ /JS | 22.58x | 0.21x | 0.025x |
+| [list/pipeline-10000](src/Test/ListPipeline10000/ListPipeline10000.purs) | 4483.91 μs | 2889.16 μs | 31.63 μs |
+| ↳ /C | 314.66x | 202.75x | 2.22x |
+| ↳ /JS | 15.42x | 9.94x | 0.11x |
+| [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | 792.83 μs | 158.88 μs | 19.52 μs |
+| ↳ /C | 126.25x | 25.30x | 3.11x |
+| ↳ /JS | 10.48x | 2.10x | 0.26x |
+| [string/regex-replace-fn-500](src/Test/StringRegexReplaceFn500/StringRegexReplaceFn500.purs) | 1162.38 μs | 181.53 μs | 68.97 μs |
+| ↳ /C | 2.05x | 0.32x | 0.12x |
+| ↳ /JS | 3.84x | 0.60x | 0.23x |
+| [map/union-with-asymmetric-2000](src/Test/MapUnionWithAsymmetric2000/MapUnionWithAsymmetric2000.purs) | 32219.17 μs | 128.18 μs | 107.13 μs |
+| ↳ /C | 1944.43x | 7.74x | 6.47x |
+| ↳ /JS | 19.39x | 0.077x | 0.064x |
+| [ast/traverse-state-2000](src/Test/AstTraverseState2000/AstTraverseState2000.purs) | 11223.00 μs | 494.46 μs | 335.57 μs |
+| ↳ /C | 761.91x | 33.57x | 22.78x |
+| ↳ /JS | 35.36x | 1.56x | 1.06x |
+| [list/sort-guard-struct-1000](src/Test/ListSortGuardStruct1000/ListSortGuardStruct1000.purs) | 26942.33 μs | 178.84 μs | 85.46 μs |
+| ↳ /C | 5241.70x | 34.79x | 16.63x |
+| ↳ /JS | 30.74x | 0.20x | 0.098x |
+| **Total** | <strong>2138.15 ms</strong> | <strong>2121.90 ms</strong> | <strong>324.45 ms</strong> |
+| ↳ /C | <strong>91.65x</strong> | <strong>90.95x</strong> | <strong>13.91x</strong> |
+| ↳ μ/C | <strong>209680.31x</strong> | <strong>4507412.87x</strong> | <strong>705132.19x</strong> |
+| ↳ Q₂/C | <strong>434.98x</strong> | <strong>47.14x</strong> | <strong>8.77x</strong> |
+| ↳ Q₄/C | <strong>5371912.73x</strong> | <strong>366377430.00x</strong> | <strong>74193402.50x</strong> |
+| ↳ G/C | <strong>684.63x</strong> | <strong>115.91x</strong> | <strong>16.68x</strong> |
+| ↳ /JS | <strong>8.53x</strong> | <strong>8.47x</strong> | <strong>1.29x</strong> |
+| ↳ μ/JS | <strong>20.19x</strong> | <strong>9.60x</strong> | <strong>6.22x</strong> |
+| ↳ Q₂/JS | <strong>12.98x</strong> | <strong>1.53x</strong> | <strong>0.22x</strong> |
+| ↳ Q₄/JS | <strong>582.16x</strong> | <strong>576.29x</strong> | <strong>587.22x</strong> |
+| ↳ G/JS | <strong>9.31x</strong> | <strong>1.58x</strong> | <strong>0.23x</strong> |
 
 #### Rust
 
