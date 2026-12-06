@@ -389,7 +389,9 @@ if (!\class_exists(__NAMESPACE__ . '\\PhpursArgonautSupport', false)) {
 
         public function __invoke($json) {
             if ($json instanceof \stdClass) {
-                return ($this->right)(clone $json);
+                return \class_exists(\Data\Either\Data_Either_Right::class, false)
+                    ? new \Data\Either\Data_Either_Right(clone $json)
+                    : ($this->right)(clone $json);
             }
             return ($this->fallback)($json);
         }
@@ -509,12 +511,37 @@ $exports['decodeFieldFast'] = function ($decoder, $json) {
     }
     return $decoder($json);
 };
-$exports['getFieldImpl'] = function ($fallback, $decoder, $obj, $key) use ($_getFieldDirect) { return $_getFieldDirect($fallback, $decoder, $obj, $key, false, false); };
-$exports['getFieldOptionalImpl'] = function ($fallback, $decoder, $obj, $key) use ($_getFieldDirect) { return $_getFieldDirect($fallback, $decoder, $obj, $key, true, false); };
-$exports['getFieldOptionalNullableImpl'] = function ($fallback, $decoder, $obj, $key) use ($_getFieldDirect) { return $_getFieldDirect($fallback, $decoder, $obj, $key, true, true); };
+$_mkGetField = static function ($optional, $nullable) use ($_getFieldDirect) {
+    return static function ($fallback) use ($optional, $nullable, $_getFieldDirect) {
+        return static function ($decoder, $obj = null, $key = null) use ($fallback, $optional, $nullable, $_getFieldDirect) {
+            $n = \func_num_args();
+            if ($n >= 3) {
+                return $_getFieldDirect($fallback, $decoder, $obj, $key, $optional, $nullable);
+            }
+            if ($n === 2) {
+                return static function ($key) use ($fallback, $decoder, $obj, $optional, $nullable, $_getFieldDirect) {
+                    return $_getFieldDirect($fallback, $decoder, $obj, $key, $optional, $nullable);
+                };
+            }
+            return static function ($obj, $key = null) use ($fallback, $decoder, $optional, $nullable, $_getFieldDirect) {
+                if (\func_num_args() >= 2) {
+                    return $_getFieldDirect($fallback, $decoder, $obj, $key, $optional, $nullable);
+                }
+                return static function ($key) use ($fallback, $decoder, $obj, $optional, $nullable, $_getFieldDirect) {
+                    return $_getFieldDirect($fallback, $decoder, $obj, $key, $optional, $nullable);
+                };
+            };
+        };
+    };
+};
+$exports['getFieldImpl'] = function ($fallback) use ($_mkGetField) { return $_mkGetField(false, false)($fallback); };
+$exports['getFieldOptionalImpl'] = function ($fallback) use ($_mkGetField) { return $_mkGetField(true, false)($fallback); };
+$exports['getFieldOptionalNullableImpl'] = function ($fallback) use ($_mkGetField) { return $_mkGetField(true, true)($fallback); };
 $exports['borrowObject'] = function ($decoder, $json) {
     if ($decoder instanceof PhpursArgonautObjDecoder && $json instanceof \stdClass) {
-        return ($decoder->right)($json);
+        return \class_exists(\Data\Either\Data_Either_Right::class, false)
+            ? new \Data\Either\Data_Either_Right($json)
+            : ($decoder->right)($json);
     }
     return $decoder($json);
 };
