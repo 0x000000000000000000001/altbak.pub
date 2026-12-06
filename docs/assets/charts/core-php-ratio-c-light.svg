@@ -26,16 +26,16 @@
   <text x="832.0" y="178" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">120x</text>
   <text x="182" y="178" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#656d76">106 tests</text>
   <text x="186" y="22" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1f2328">Ratio /C</text>
-  <text x="186" y="60.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328">PHP FFI (imp.)</text>
+  <text x="186" y="60.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328">phpurs (WIP)</text>
   <rect x="200" y="44.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="44.0" width="73.3" height="24" rx="6" fill="url(#grad-green)"/>
-  <text x="283.3" y="60.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1f2328">13.91x</text>
-  <text x="186" y="100.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">PHP FFI (FP)</text>
+  <rect x="200" y="44.0" width="72.8" height="24" rx="6" fill="url(#grad-green)"/>
+  <text x="282.8" y="60.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1f2328">13.82x</text>
+  <text x="186" y="100.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">PHP FFI (imp.)</text>
   <rect x="200" y="84.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="84.0" width="479.0" height="24" rx="6" fill="url(#grad-red)"/>
-  <text x="689.0" y="100.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">90.95x</text>
-  <text x="186" y="140.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">phpurs (WIP)</text>
+  <rect x="200" y="84.0" width="73.3" height="24" rx="6" fill="url(#grad-green)"/>
+  <text x="283.3" y="100.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">13.91x</text>
+  <text x="186" y="140.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">PHP FFI (FP)</text>
   <rect x="200" y="124.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="124.0" width="482.7" height="24" rx="6" fill="url(#grad-red)"/>
-  <text x="692.7" y="140.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">91.65x</text>
+  <rect x="200" y="124.0" width="479.0" height="24" rx="6" fill="url(#grad-red)"/>
+  <text x="689.0" y="140.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">90.95x</text>
 </svg>
