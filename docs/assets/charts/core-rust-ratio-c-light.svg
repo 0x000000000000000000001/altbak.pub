@@ -4,13 +4,13 @@
       <stop offset="0%" stop-color="#22c55e"/>
       <stop offset="100%" stop-color="#15803d"/>
     </linearGradient>
-    <linearGradient id="grad-lime" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#84cc16"/>
-      <stop offset="100%" stop-color="#4d7c0f"/>
-    </linearGradient>
     <linearGradient id="grad-yellow" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#eab308"/>
       <stop offset="100%" stop-color="#a16207"/>
+    </linearGradient>
+    <linearGradient id="grad-orange" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#c2410c"/>
     </linearGradient>
     <linearGradient id="grad-red" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#ef4444"/>
@@ -19,44 +19,41 @@
   </defs>
   <rect x="0.5" y="0.5" width="859" height="273" rx="12" fill="#ffffff" stroke="#d0d7de"/>
   <line x1="200.0" y1="32" x2="200.0" y2="240" stroke="#e5e9ef" stroke-width="1"/>
-  <text x="200.0" y="258" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">1</text>
-  <line x1="286.7" y1="32" x2="286.7" y2="240" stroke="#e5e9ef" stroke-width="1" stroke-dasharray="3 4"/>
-  <text x="286.7" y="258" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">3</text>
-  <line x1="381.8" y1="32" x2="381.8" y2="240" stroke="#e5e9ef" stroke-width="1" stroke-dasharray="3 4"/>
-  <text x="381.8" y="258" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">10</text>
-  <line x1="468.5" y1="32" x2="468.5" y2="240" stroke="#e5e9ef" stroke-width="1" stroke-dasharray="3 4"/>
-  <text x="468.5" y="258" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">30</text>
-  <line x1="563.5" y1="32" x2="563.5" y2="240" stroke="#e5e9ef" stroke-width="1" stroke-dasharray="3 4"/>
-  <text x="563.5" y="258" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">100</text>
-  <line x1="650.2" y1="32" x2="650.2" y2="240" stroke="#e5e9ef" stroke-width="1" stroke-dasharray="3 4"/>
-  <text x="650.2" y="258" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">300</text>
-  <line x1="745.3" y1="32" x2="745.3" y2="240" stroke="#e5e9ef" stroke-width="1" stroke-dasharray="3 4"/>
-  <text x="745.3" y="258" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">1000</text>
+  <text x="200.0" y="258" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">0.1</text>
+  <line x1="326.4" y1="32" x2="326.4" y2="240" stroke="#e5e9ef" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="326.4" y="258" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">1</text>
+  <line x1="452.8" y1="32" x2="452.8" y2="240" stroke="#e5e9ef" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="452.8" y="258" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">10</text>
+  <line x1="579.2" y1="32" x2="579.2" y2="240" stroke="#e5e9ef" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="579.2" y="258" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">100</text>
+  <line x1="705.6" y1="32" x2="705.6" y2="240" stroke="#e5e9ef" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="705.6" y="258" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">1000</text>
   <line x1="832.0" y1="32" x2="832.0" y2="240" stroke="#e5e9ef" stroke-width="1" stroke-dasharray="3 4"/>
-  <text x="832.0" y="258" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">3000x</text>
+  <text x="832.0" y="258" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#656d76">10000x</text>
   <text x="182" y="258" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#656d76">14 common core tests · library excluded · log scale</text>
   <text x="186" y="22" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#1f2328">Ratio /C</text>
   <rect x="200" y="44.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="44.0" width="67.0" height="24" rx="6" fill="url(#grad-green)"/>
+  <rect x="200" y="44.0" width="88.5" height="24" rx="6" fill="url(#grad-green)"/>
   <rect x="200" y="84.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="84.0" width="161.2" height="24" rx="6" fill="url(#grad-lime)"/>
+  <rect x="200" y="84.0" width="238.5" height="24" rx="6" fill="url(#grad-yellow)"/>
   <rect x="200" y="124.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="124.0" width="211.7" height="24" rx="6" fill="url(#grad-yellow)"/>
+  <rect x="200" y="124.0" width="273.7" height="24" rx="6" fill="url(#grad-yellow)"/>
   <rect x="200" y="164.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="164.0" width="260.2" height="24" rx="6" fill="url(#grad-yellow)"/>
+  <rect x="200" y="164.0" width="307.4" height="24" rx="6" fill="url(#grad-orange)"/>
   <rect x="200" y="204.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="204.0" width="513.5" height="24" rx="6" fill="url(#grad-red)"/>
-  <line x1="200.0" y1="30" x2="200.0" y2="240" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="4 3"/>
-  <line x1="200.0" y1="30" x2="200.0" y2="240" stroke="#1f2328" stroke-opacity="0.9" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <text x="200.0" y="22" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2328">1× C</text>
+  <rect x="200" y="204.0" width="483.5" height="24" rx="6" fill="url(#grad-red)"/>
+  <line x1="326.4" y1="30" x2="326.4" y2="240" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="4 3"/>
+  <line x1="326.4" y1="30" x2="326.4" y2="240" stroke="#1f2328" stroke-opacity="0.9" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="326.4" y="22" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2328">1× C</text>
   <text x="186" y="60.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328">purust (WIP)</text>
-  <text x="277.0" y="60.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1f2328">2.34x</text>
+  <rect x="295.5" y="46.0" width="44.0" height="20" rx="3" fill="#f3f4f6"/>
+  <text x="298.5" y="60.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1f2328">0.50x</text>
   <text x="186" y="100.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">Rust FFI (imp.)</text>
-  <text x="371.2" y="100.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">7.70x</text>
+  <text x="448.5" y="100.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">7.70x</text>
   <text x="186" y="140.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">Rust FFI (FP)</text>
-  <text x="421.7" y="140.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">14.62x</text>
+  <text x="483.7" y="140.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">14.62x</text>
   <text x="186" y="180.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">F# → Fable → Rust</text>
-  <text x="470.2" y="180.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">27.02x</text>
+  <text x="517.4" y="180.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">27.02x</text>
   <text x="186" y="220.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">sharpurs → Fable → Rust</text>
-  <text x="723.5" y="220.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">668.17x</text>
+  <text x="693.5" y="220.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">668.17x</text>
 </svg>

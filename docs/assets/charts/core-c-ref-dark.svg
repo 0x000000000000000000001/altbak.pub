@@ -49,14 +49,14 @@
   <rect x="200" y="110.0" width="632" height="24" rx="6" fill="#161b22"/>
   <rect x="200" y="110.0" width="64.2" height="24" rx="6" fill="url(#grad-lime)"/>
   <text x="274.2" y="126.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">30.47 ms</text>
-  <text x="186" y="166.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">JS FFI (imp.)</text>
+  <text x="186" y="166.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">purust</text>
   <rect x="200" y="150.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="150.0" width="132.4" height="24" rx="6" fill="url(#grad-yellow)"/>
-  <text x="342.4" y="166.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">62.86 ms</text>
-  <text x="186" y="206.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">purust</text>
+  <rect x="200" y="150.0" width="77.9" height="24" rx="6" fill="url(#grad-lime)"/>
+  <text x="287.9" y="166.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">36.96 ms</text>
+  <text x="186" y="206.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">JS FFI (imp.)</text>
   <rect x="200" y="190.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="190.0" width="162.7" height="24" rx="6" fill="url(#grad-yellow)"/>
-  <text x="372.7" y="206.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">77.23 ms</text>
+  <rect x="200" y="190.0" width="132.4" height="24" rx="6" fill="url(#grad-yellow)"/>
+  <text x="342.4" y="206.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">62.86 ms</text>
   <text x="186" y="246.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">backend-es</text>
   <rect x="200" y="230.0" width="632" height="24" rx="6" fill="#161b22"/>
   <rect x="200" y="230.0" width="350.1" height="24" rx="6" fill="url(#grad-orange)"/>
