@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 
 from measure import aggregate
-from rust_readme import DIAGNOSTICS, metrics, render, section_lines
+from rust_readme import DIAGNOSTICS, STABLE_BENCHMARKS, metrics, render, section_lines
 from validate import expected_cases
 
 
@@ -56,6 +56,16 @@ class RustReadmeTests(unittest.TestCase):
             diag_row = next(line for line in lines if line.startswith(f'| [{diag}]'))
             self.assertNotIn('— | — | — | — | —', diag_row)
             self.assertEqual(diag_row.split('|')[3:], [' — ', ' — ', ' — ', ' — ', ''])
+        # Verify Stable / WIP layout matching #### Go (no 'WIP library + diagnostics')
+        self.assertFalse(any('WIP library' in line for line in lines))
+        stable_total_idx = next(i for i, line in enumerate(lines) if line.startswith('| **Total**<br>(Stable purust'))
+        wip_total_idx = next(i for i, line in enumerate(lines) if line.startswith('| **Total**<br>(WIP purust'))
+        for label in STABLE_BENCHMARKS:
+            idx = next(i for i, line in enumerate(lines) if line.startswith(f'| [{label}]'))
+            self.assertLess(idx, stable_total_idx)
+        ast_idx = next(i for i, line in enumerate(lines) if line.startswith('| [AST Evaluation]'))
+        self.assertGreater(ast_idx, stable_total_idx)
+        self.assertLess(ast_idx, wip_total_idx)
         total = next(line for line in lines if line.startswith('| **Total** |'))
         # purust col is full 106/106 (no n=14/106), remaining 4 cols keep (n=14/106)
         self.assertNotIn('(n=', total.split('|')[2])

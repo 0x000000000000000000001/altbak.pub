@@ -1490,18 +1490,50 @@ PHP Benchmark           | Hand-written PureScript<br>↓<br>[phpurs](https://git
   <img alt="Rust core benchmarks ratio vs JS (lower is better, log scale)" src="docs/assets/charts/core-rust-ratio-js-light.svg">
 </picture>
 
-<sub>Purust runtime campaign: median per case of three independent processes on a frozen release build (`rustc -O3` + thin LTO); all 106/106 benchmarks validated (14 core + 89 library + 3 diagnostics). [Measurements](docs/benchmark-results/2026-12-06-rust-106-benchmarks.json). Core subtotal compares the 14 common core cases; overall `**Total**` covers all 106/106 cases for `purust` and the 14 core cases for the Fable and Rust FFI columns. /C and /JS use the matching published README timings (rounded); Q₄ is the maximum ratio.</sub>
+<sub>Purust runtime campaign: median per case of three independent processes on a frozen release build (`rustc -O3` + thin LTO); all 106/106 benchmarks validated (8 Stable + 98 WIP). [Measurements](docs/benchmark-results/2026-12-06-rust-106-benchmarks.json). `Stable` contains only benchmarks with no remaining general optimization headroom; all other benchmarks stay in `WIP`. Partial-coverage columns (`Fable`, `Rust FFI`) compute matched subtotals (`n=k/m`) over their measured rows. /C and /JS use the matching published README timings (rounded); Q₄ is the maximum ratio.</sub>
 
 Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust) (WIP)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written PureScript<br>↓<br>[sharpurs](https://github.com/0x000000000000000000001/sharpurs) (WIP)<br>↓<br>F# (adapted)<br>↓<br>[Fable (patched)](https://github.com/fable-compiler/fable)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written F#<br>↓<br>[Fable](https://github.com/fable-compiler/fable)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written FP-style Rust FFI<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust) (WIP)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written imperative Rust FFI<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust) (WIP)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO |
 ----------------------- | ------------------------- | -------------------------- | ------------------------------ | ------------------------ | ------------------------------ |
-|  | <div align="center">**Stable**<br>↓<br>Coming soon...</div> | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |  |  |  |
+|  | <div align="center">**Stable**<br>↓</div> | <div align="center">**WIP**<br>↓</div> |  |  |  |
+| [Fibonacci](src/Test/Fib/Fib.purs) | 0.12 μs | 11.78 μs | 0.090 μs | 0.12 μs | 0.10 μs |
+| ↳ /C | 1.50x | 150.71x | 1.15x | 1.54x | 1.28x |
+| ↳ /JS | 0.39x | 38.82x | 0.30x | 0.40x | 0.33x |
+| [Ackermann](src/Test/Ackermann/Ackermann.purs) | 16.93 μs | 625.00 μs | 15.60 μs | 18.59 μs | 18.36 μs |
+| ↳ /C | 1.04x | 38.33x | 0.96x | 1.14x | 1.13x |
+| ↳ /JS | 0.25x | 9.36x | 0.23x | 0.28x | 0.27x |
+| [Red-Black Tree](src/Test/RBTree/RBTree.purs) | 1441.39 μs | 659207.04 μs | 50862.42 μs | 28737.38 μs | 28247.96 μs |
+| ↳ /C | 0.40x | 181.98x | 14.04x | 7.93x | 7.80x |
+| ↳ /JS | 0.017x | 7.82x | 0.60x | 0.34x | 0.34x |
+| [pure/mutual-rec-1000](src/Test/PureMutualRec1000/PureMutualRec1000.purs) | 35.51 μs | — | — | — | — |
+| ↳ /C | 1.16x | — | — | — | — |
+| ↳ /JS | 0.39x | — | — | — | — |
+| [number/math-chain-10000](src/Test/NumberMathChain10000/NumberMathChain10000.purs) | 36.53 μs | — | — | — | — |
+| ↳ /C | 1.07x | — | — | — | — |
+| ↳ /JS | 0.25x | — | — | — | — |
+| [array/sortWith-records-2000](src/Test/ArraySortWithRecords2000/ArraySortWithRecords2000.purs) | 38.71 μs | — | — | — | — |
+| ↳ /C | 0.88x | — | — | — | — |
+| ↳ /JS | 0.077x | — | — | — | — |
+| [int/bits-hash-10000](src/Test/IntBitsHash10000/IntBitsHash10000.purs) | 96.05 μs | — | — | — | — |
+| ↳ /C | 0.88x | — | — | — | — |
+| ↳ /JS | 0.94x | — | — | — | — |
+| [JSON to Typed AST](src/Test/JsonTypedAst/JsonTypedAst.purs) | 11947.54 μs | — | — | — | — |
+| ↳ /C | 1.13x | — | — | — | — |
+| ↳ /JS | 0.15x | — | — | — | — |
+| **Total**<br>(Stable purust<br>/ WIP sharpurs) | <strong>13.61 ms</strong> | <strong>659.84 ms</strong> (n=3/8) | <strong>50.88 ms</strong> (n=3/8) | <strong>28.76 ms</strong> (n=3/8) | <strong>28.27 ms</strong> (n=3/8) |
+| ↳ /C | <strong>0.94x</strong> | <strong>181.33x</strong> | <strong>13.98x</strong> | <strong>7.90x</strong> | <strong>7.77x</strong> |
+| ↳ μ/C | <strong>1.01x</strong> | <strong>123.77x</strong> | <strong>5.38x</strong> | <strong>3.54x</strong> | <strong>3.40x</strong> |
+| ↳ Q₂/C | <strong>1.05x</strong> | <strong>151.03x</strong> | <strong>1.15x</strong> | <strong>1.54x</strong> | <strong>1.28x</strong> |
+| ↳ Q₄/C | <strong>1.50x</strong> | <strong>181.98x</strong> | <strong>14.04x</strong> | <strong>7.93x</strong> | <strong>7.80x</strong> |
+| ↳ G/C | <strong>0.95x</strong> | <strong>101.74x</strong> | <strong>2.49x</strong> | <strong>2.41x</strong> | <strong>2.24x</strong> |
+| ↳ /JS | <strong>0.082x</strong> | <strong>7.82x</strong> | <strong>0.60x</strong> | <strong>0.34x</strong> | <strong>0.34x</strong> |
+| ↳ μ/JS | <strong>0.31x</strong> | <strong>18.82x</strong> | <strong>0.38x</strong> | <strong>0.34x</strong> | <strong>0.31x</strong> |
+| ↳ Q₂/JS | <strong>0.25x</strong> | <strong>9.36x</strong> | <strong>0.30x</strong> | <strong>0.34x</strong> | <strong>0.33x</strong> |
+| ↳ Q₄/JS | <strong>0.94x</strong> | <strong>39.27x</strong> | <strong>0.60x</strong> | <strong>0.40x</strong> | <strong>0.34x</strong> |
+| ↳ G/JS | <strong>0.19x</strong> | <strong>14.22x</strong> | <strong>0.35x</strong> | <strong>0.34x</strong> | <strong>0.31x</strong> |
 |  | <div align="center">**WIP**<br>↓</div> | <div align="center">**WIP**<br>↓</div> |  |  |  |
 | [AST Evaluation](src/Test/AstTree/AstTree.purs) | 0.24 μs | 3.68 μs | 0.23 μs | 0.22 μs | 0.23 μs |
 | ↳ /C | 2.53x | 38.20x | 2.39x | 2.28x | 2.39x |
 | ↳ /JS | 0.93x | 14.30x | 0.89x | 0.85x | 0.89x |
-| [Fibonacci](src/Test/Fib/Fib.purs) | 0.12 μs | 11.78 μs | 0.090 μs | 0.12 μs | 0.10 μs |
-| ↳ /C | 1.50x | 150.71x | 1.15x | 1.54x | 1.28x |
-| ↳ /JS | 0.39x | 38.82x | 0.30x | 0.40x | 0.33x |
 | [List Processing](src/Test/ListOps/ListOps.purs) | 0.61 μs | 459.33 μs | 17.07 μs | 11.05 μs | 0.51 μs |
 | ↳ /C | 506.03x | 394021.69x | 14642.96x | 9478.89x | 437.49x |
 | ↳ /JS | 0.070x | 53.19x | 1.98x | 1.28x | 0.059x |
@@ -1511,18 +1543,12 @@ Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://git
 | [Deep Record Updates](src/Test/Records/Records.purs) | 8.31 μs | 8728.98 μs | 114.96 μs | 107.97 μs | 3.47 μs |
 | ↳ /C | 2.57x | 2699.43x | 35.55x | 33.39x | 1.07x |
 | ↳ /JS | 0.11x | 117.42x | 1.55x | 1.45x | 0.047x |
-| [Ackermann](src/Test/Ackermann/Ackermann.purs) | 16.93 μs | 625.00 μs | 15.60 μs | 18.59 μs | 18.36 μs |
-| ↳ /C | 1.04x | 38.33x | 0.96x | 1.14x | 1.13x |
-| ↳ /JS | 0.25x | 9.36x | 0.23x | 0.28x | 0.27x |
 | [Church Numerals](src/Test/Church/Church.purs) | 156.67 μs | 11792.17 μs | 2249.51 μs | 1033.78 μs | 0.010 μs |
 | ↳ /C | 142431.35x | 10439539.72x | 1991478.16x | 915199.44x | 8.85x |
 | ↳ /JS | 0.12x | 9.29x | 1.77x | 0.81x | 0.0000079x |
 | [Prime Sieve](src/Test/Primes/Primes.purs) | 110.93 μs | 2194.96 μs | 120.43 μs | 78.88 μs | 0.78 μs |
 | ↳ /C | 1499.08x | 29730.06x | 1631.19x | 1068.41x | 10.56x |
 | ↳ /JS | 1.91x | 37.84x | 2.08x | 1.36x | 0.013x |
-| [Red-Black Tree](src/Test/RBTree/RBTree.purs) | 1441.39 μs | 659207.04 μs | 50862.42 μs | 28737.38 μs | 28247.96 μs |
-| ↳ /C | 0.40x | 181.98x | 14.04x | 7.93x | 7.80x |
-| ↳ /JS | 0.017x | 7.82x | 0.60x | 0.34x | 0.34x |
 | [Polymorphism](src/Test/Polymorphism/Polymorphism.purs) | 0.011 μs | 1588595.46 μs | 7471.33 μs | 0.010 μs | 0.010 μs |
 | ↳ /C | 8.77x | 1373117606.48x | 6457915.20x | 8.64x | 8.64x |
 | ↳ /JS | 0.00000089x | 134.21x | 0.63x | 0.00000084x | 0.00000084x |
@@ -1538,18 +1564,6 @@ Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://git
 | [RowToList](src/Test/RowToList/RowToList.purs) | 0.010 μs | 0.95 μs | 0.10 μs | 0.020 μs | 0.010 μs |
 | ↳ /C | 8.54x | 821.44x | 86.47x | 17.29x | 8.65x |
 | ↳ /JS | 0.29x | 26.80x | 2.82x | 0.56x | 0.28x |
-| **Total WIP** | <strong>1.84 ms</strong> | <strong>2455.35 ms</strong> |  | <strong>53.73 ms</strong> | <strong>28.31 ms</strong> |
-| ↳ /C | <strong>0.50x</strong> | <strong>668.17x</strong> |  | <strong>14.62x</strong> | <strong>7.70x</strong> |
-| ↳ μ/C | <strong>12352.79x</strong> | <strong>108932385.20x</strong> |  | <strong>1557719.36x</strong> | <strong>49.08x</strong> |
-| ↳ Q₂/C | <strong>8.65x</strong> | <strong>16214.74x</strong> |  | <strong>25.34x</strong> | <strong>8.65x</strong> |
-| ↳ Q₄/C | <strong>142431.35x</strong> | <strong>1373117606.48x</strong> |  | <strong>20857722.28x</strong> | <strong>437.49x</strong> |
-| ↳ G/C | <strong>39.91x</strong> | <strong>28550.30x</strong> |  | <strong>210.30x</strong> | <strong>7.34x</strong> |
-| ↳ /JS | <strong>0.016x</strong> | <strong>21.95x</strong> |  | <strong>0.48x</strong> | <strong>0.25x</strong> |
-| ↳ μ/JS | <strong>0.39x</strong> | <strong>46.13x</strong> |  | <strong>0.70x</strong> | <strong>0.18x</strong> |
-| ↳ Q₂/JS | <strong>0.26x</strong> | <strong>32.32x</strong> |  | <strong>0.57x</strong> | <strong>0.053x</strong> |
-| ↳ Q₄/JS | <strong>1.91x</strong> | <strong>134.21x</strong> |  | <strong>1.68x</strong> | <strong>0.89x</strong> |
-| ↳ G/JS | <strong>0.041x</strong> | <strong>29.26x</strong> |  | <strong>0.22x</strong> | <strong>0.0075x</strong> |
-|  | <div align="center">**WIP library + diagnostics**<br>↓</div> |  |  |  |  |
 | [array/map-10000](src/Test/ArrayMap10000/ArrayMap10000.purs) | 67.51 μs | — | — | — | — |
 | ↳ /C | 150.02x | — | — | — | — |
 | ↳ /JS | 0.55x | — | — | — | — |
@@ -1622,9 +1636,6 @@ Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://git
 | [pure/pattern-match-10000](src/Test/PurePatternMatch10000/PurePatternMatch10000.purs) | 52.34 μs | — | — | — | — |
 | ↳ /C | 11.16x | — | — | — | — |
 | ↳ /JS | 0.42x | — | — | — | — |
-| [pure/mutual-rec-1000](src/Test/PureMutualRec1000/PureMutualRec1000.purs) | 35.51 μs | — | — | — | — |
-| ↳ /C | 1.16x | — | — | — | — |
-| ↳ /JS | 0.39x | — | — | — | — |
 | [pure/ackermann-cps-3-3](src/Test/PureAckermannCps33/PureAckermannCps33.purs) | 23.75 μs | — | — | — | — |
 | ↳ /C | 21.02x | — | — | — | — |
 | ↳ /JS | 0.81x | — | — | — | — |
@@ -1691,9 +1702,6 @@ Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://git
 | [int/fromString-loop-1000](src/Test/IntFromStringLoop1000/IntFromStringLoop1000.purs) | 39.72 μs | — | — | — | — |
 | ↳ /C | 5.21x | — | — | — | — |
 | ↳ /JS | 1.34x | — | — | — | — |
-| [number/math-chain-10000](src/Test/NumberMathChain10000/NumberMathChain10000.purs) | 36.53 μs | — | — | — | — |
-| ↳ /C | 1.07x | — | — | — | — |
-| ↳ /JS | 0.25x | — | — | — | — |
 | [record/merge-show-1000](src/Test/RecordMergeShow1000/RecordMergeShow1000.purs) | 598.11 μs | — | — | — | — |
 | ↳ /C | 5.11x | — | — | — | — |
 | ↳ /JS | 1.94x | — | — | — | — |
@@ -1775,9 +1783,6 @@ Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://git
 | [list/sort-groupby-2000](src/Test/ListSortGroupBy2000/ListSortGroupBy2000.purs) | 103.05 μs | — | — | — | — |
 | ↳ /C | 4.46x | — | — | — | — |
 | ↳ /JS | 0.20x | — | — | — | — |
-| [array/sortWith-records-2000](src/Test/ArraySortWithRecords2000/ArraySortWithRecords2000.purs) | 38.71 μs | — | — | — | — |
-| ↳ /C | 0.88x | — | — | — | — |
-| ↳ /JS | 0.077x | — | — | — | — |
 | [array/partition-span-5000](src/Test/ArrayPartitionSpan5000/ArrayPartitionSpan5000.purs) | 67.25 μs | — | — | — | — |
 | ↳ /C | 4.18x | — | — | — | — |
 | ↳ /JS | 0.84x | — | — | — | — |
@@ -1793,9 +1798,6 @@ Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://git
 | [record/builder-rowops-1000](src/Test/RecordBuilderRowOps1000/RecordBuilderRowOps1000.purs) | 500.46 μs | — | — | — | — |
 | ↳ /C | 188.85x | — | — | — | — |
 | ↳ /JS | 1.11x | — | — | — | — |
-| [int/bits-hash-10000](src/Test/IntBitsHash10000/IntBitsHash10000.purs) | 96.05 μs | — | — | — | — |
-| ↳ /C | 0.88x | — | — | — | — |
-| ↳ /JS | 0.94x | — | — | — | — |
 | [string/char-enum-fold-2000](src/Test/StringCharEnumFold2000/StringCharEnumFold2000.purs) | 41.35 μs | — | — | — | — |
 | ↳ /C | 6.58x | — | — | — | — |
 | ↳ /JS | 0.55x | — | — | — | — |
@@ -1820,23 +1822,20 @@ Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://git
 | [Array Indexing](src/Test/ArrayIndexing/ArrayIndexing.purs) | 8637.62 μs | — | — | — | — |
 | ↳ /C | 1.31x | — | — | — | — |
 | ↳ /JS | 0.34x | — | — | — | — |
-| [JSON to Typed AST](src/Test/JsonTypedAst/JsonTypedAst.purs) | 11947.54 μs | — | — | — | — |
-| ↳ /C | 1.13x | — | — | — | — |
-| ↳ /JS | 0.15x | — | — | — | — |
 | [JSON Decoding](src/Test/JsonDecoding/JsonDecoding.purs) | 1087.42 μs | — | — | — | — |
 | ↳ /C | 1.65x | — | — | — | — |
 | ↳ /JS | 0.12x | — | — | — | — |
-| **Total WIP library + diagnostics** | <strong>35.12 ms</strong> | — | — | — | — |
-| ↳ /C | <strong>1.79x</strong> | — | — | — | — |
-| ↳ μ/C | <strong>3055.79x</strong> | — | — | — | — |
-| ↳ Q₂/C | <strong>20.53x</strong> | — | — | — | — |
-| ↳ Q₄/C | <strong>100473.19x</strong> | — | — | — | — |
-| ↳ G/C | <strong>26.52x</strong> | — | — | — | — |
-| ↳ /JS | <strong>0.25x</strong> | — | — | — | — |
-| ↳ μ/JS | <strong>1.71x</strong> | — | — | — | — |
-| ↳ Q₂/JS | <strong>0.70x</strong> | — | — | — | — |
-| ↳ Q₄/JS | <strong>36.49x</strong> | — | — | — | — |
-| ↳ G/JS | <strong>0.53x</strong> | — | — | — | — |
+| **Total**<br>(WIP purust<br>/ WIP sharpurs) | <strong>23.35 ms</strong> | <strong>1795.50 ms</strong> (n=11/98) | <strong>48.40 ms</strong> (n=11/98) | <strong>24.97 ms</strong> (n=11/98) | <strong>0.040 ms</strong> (n=11/98) |
+| ↳ /C | <strong>2.62x</strong> | <strong>50114.13x</strong> | <strong>1350.99x</strong> | <strong>696.95x</strong> | <strong>1.11x</strong> |
+| ↳ μ/C | <strong>4633.31x</strong> | <strong>134593407.67x</strong> | <strong>3928456.84x</strong> | <strong>2045354.99x</strong> | <strong>60.24x</strong> |
+| ↳ Q₂/C | <strong>21.37x</strong> | <strong>213357.14x</strong> | <strong>2342.86x</strong> | <strong>414.29x</strong> | <strong>9.09x</strong> |
+| ↳ Q₄/C | <strong>142431.35x</strong> | <strong>1323829550.00x</strong> | <strong>34857118.18x</strong> | <strong>21523481.82x</strong> | <strong>425.00x</strong> |
+| ↳ G/C | <strong>36.88x</strong> | <strong>132575.59x</strong> | <strong>3967.41x</strong> | <strong>710.52x</strong> | <strong>10.13x</strong> |
+| ↳ /JS | <strong>0.28x</strong> | <strong>65.18x</strong> | <strong>1.76x</strong> | <strong>0.91x</strong> | <strong>0.0014x</strong> |
+| ↳ μ/JS | <strong>1.64x</strong> | <strong>53.64x</strong> | <strong>1.50x</strong> | <strong>0.80x</strong> | <strong>0.14x</strong> |
+| ↳ Q₂/JS | <strong>0.60x</strong> | <strong>37.84x</strong> | <strong>1.55x</strong> | <strong>0.81x</strong> | <strong>0.035x</strong> |
+| ↳ Q₄/JS | <strong>36.49x</strong> | <strong>134.21x</strong> | <strong>2.86x</strong> | <strong>1.68x</strong> | <strong>0.88x</strong> |
+| ↳ G/JS | <strong>0.40x</strong> | <strong>35.66x</strong> | <strong>1.07x</strong> | <strong>0.19x</strong> | <strong>0.0027x</strong> |
 | **Total** | <strong>36.96 ms</strong> | <strong>2455.35 ms</strong> (n=14/106) | <strong>99.28 ms</strong> (n=14/106) | <strong>53.73 ms</strong> (n=14/106) | <strong>28.31 ms</strong> (n=14/106) |
 | ↳ /C | <strong>1.58x</strong> | <strong>668.17x</strong> | <strong>27.02x</strong> | <strong>14.62x</strong> | <strong>7.70x</strong> |
 | ↳ μ/C | <strong>4283.70x</strong> | <strong>108932385.20x</strong> | <strong>3022252.64x</strong> | <strong>1557719.36x</strong> | <strong>49.08x</strong> |
