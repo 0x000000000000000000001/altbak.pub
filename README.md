@@ -1138,8 +1138,6 @@ Erlang Benchmark        | Hand-written PureScript<br>↓<br>[purerl](https://git
   <img alt="PHP core benchmarks ratio vs JS (lower is better)" src="docs/assets/charts/core-php-ratio-js-light.svg">
 </picture>
 
-<sub>Phpurs runtime campaign: median per case of three independent processes on a frozen build (PHP 8.5.4 + OPcache JIT 1255); all 106/106 benchmarks validated (96 Stable + 10 WIP). [Measurements](docs/benchmark-results/2026-12-07-phpurs-wave10-full106.json). `Stable` contains only benchmarks at their general PHP Zend JIT ceiling; benchmarks with remaining general compiler/FFI optimization headroom stay in `WIP`. /C and /JS use the matching published README timings (rounded); Q₄ is the maximum ratio.</sub>
-
 PHP Benchmark           | Hand-written PureScript<br>↓<br>[phpurs](https://github.com/0x000000000000000000001/phpurs)<br>↓<br>PHP<br>↓<br>Zend JIT | Hand-written FP-style PHP FFI<br>↓<br>[phpurs](https://github.com/0x000000000000000000001/phpurs)<br>↓<br>PHP<br>↓<br>Zend JIT | Hand-written imperative PHP FFI<br>↓<br>[phpurs](https://github.com/0x000000000000000000001/phpurs)<br>↓<br>PHP<br>↓<br>Zend JIT |
 ----------------------- | ------------------------- | ----------------------- | ----------------------------- |
 |  | <div align="center">**Stable**<br>↓</div> |  |  |
