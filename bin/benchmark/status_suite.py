@@ -16,6 +16,7 @@ SECTION_TITLES = {
     "rust": "Rust",
     "go": "Go",
     "js": "JavaScript",
+    "php": "PHP",
 }
 
 APP_README_TO_SHORT = {

@@ -1,0 +1,1558 @@
+Global warm-up in progress (this may take a moment)...
+
+Global warm-up complete. Starting benchmarks...
+
+--------------------------------------------------
+
+(Test)
+
+AST Evaluation:
+
+(Output & Warm-up)
+
+7
+
+(Execution time - best of 10)
+
+1.896174 μs
+
+Batch iterations: 8192
+--------------------------------------------------
+
+(Test)
+
+Fibonacci:
+
+(Output & Warm-up)
+
+55
+
+(Execution time - best of 10)
+
+1.085368 μs
+
+Batch iterations: 16384
+--------------------------------------------------
+
+(Test)
+
+List Processing (900 elements):
+
+(Output & Warm-up)
+
+202950
+
+(Execution time - best of 10)
+
+51.622398 μs
+
+Batch iterations: 256
+--------------------------------------------------
+
+(Test)
+
+Tail Call Optimization (100k calls):
+
+(Output & Warm-up)
+
+100000
+
+(Execution time - best of 10)
+
+62.091797 μs
+
+Batch iterations: 256
+--------------------------------------------------
+
+(Test)
+
+Deep Record Updates (10k iterations):
+
+(Output & Warm-up)
+
+20000
+
+(Execution time - best of 10)
+
+19.553305 μs
+
+Batch iterations: 512
+--------------------------------------------------
+
+(Test)
+
+Ackermann (3, 4):
+
+(Output & Warm-up)
+
+125
+
+(Execution time - best of 10)
+
+37.199383 μs
+
+Batch iterations: 512
+--------------------------------------------------
+
+(Test)
+
+Church Numerals (100k Closure Applications):
+
+(Output & Warm-up)
+
+100000
+
+(Execution time - best of 10)
+
+2185.145875 μs
+
+Batch iterations: 8
+--------------------------------------------------
+
+(Test)
+
+Prime Sieve (sum primes up to 500):
+
+(Output & Warm-up)
+
+21536
+
+(Execution time - best of 10)
+
+403.479156 μs
+
+Batch iterations: 32
+--------------------------------------------------
+
+(Test)
+
+Red-Black Tree (100k Worst-Case Insertions):
+
+(Output & Warm-up)
+
+22
+
+(Execution time - best of 10)
+
+39045.208000 μs
+
+Batch iterations: 1
+--------------------------------------------------
+
+(Test)
+
+Polymorphism (10M Type Class Dict Lookups):
+
+(Output & Warm-up)
+
+10000000
+
+(Execution time - best of 10)
+
+4948.271000 μs
+
+Batch iterations: 2
+--------------------------------------------------
+
+(Test)
+
+State Monad (1.2k Binds, 60 Stack Depth):
+
+(Output & Warm-up)
+
+1200
+
+(Execution time - best of 10)
+
+0.159995 μs
+
+Batch iterations: 65536
+--------------------------------------------------
+
+(Test)
+
+Lazy Evaluation (1M Thunks Forced, 1k Depth):
+
+(Output & Warm-up)
+
+1000000
+
+(Execution time - best of 10)
+
+1.144353 μs
+
+Batch iterations: 16384
+--------------------------------------------------
+
+(Test)
+
+Array Processing (900 elements):
+
+(Output & Warm-up)
+
+202950
+
+(Execution time - best of 10)
+
+11.650838 μs
+
+Batch iterations: 1024
+--------------------------------------------------
+
+(Test)
+
+RowToList (Keys Count):
+
+(Output & Warm-up)
+
+5
+
+(Execution time - best of 10)
+
+0.090895 μs
+
+Batch iterations: 131072
+
+==================================================
+
+Total exec time: 46.768599 ms
+
+=== Excluded WIP benchmarks ===
+Preparing library fixtures outside the measured actions...
+Global warm-up in progress...
+Global warm-up complete. Starting library benchmarks...
+--------------------------------------------------
+
+(Test)
+
+array/map-10000
+
+(Output & Warm-up)
+
+75025000
+
+(Execution time - best of 10)
+
+135.313477 μs
+
+Batch iterations: 128
+--------------------------------------------------
+
+(Test)
+
+array/filter-10000
+
+(Output & Warm-up)
+
+37510000
+
+(Execution time - best of 10)
+
+77.490398 μs
+
+Batch iterations: 256
+--------------------------------------------------
+
+(Test)
+
+array/foldl-sum-10000
+
+(Output & Warm-up)
+
+50005000
+
+(Execution time - best of 10)
+
+189.634109 μs
+
+Batch iterations: 64
+--------------------------------------------------
+
+(Test)
+
+array/sort-descending-10000
+
+(Output & Warm-up)
+
+75010000
+
+(Execution time - best of 10)
+
+857.362000 μs
+
+Batch iterations: 16
+--------------------------------------------------
+
+(Test)
+
+array/eq-neq-last-10000
+
+(Output & Warm-up)
+
+0
+
+(Execution time - best of 10)
+
+32.727619 μs
+
+Batch iterations: 512
+--------------------------------------------------
+
+(Test)
+
+array/append-1000
+
+(Output & Warm-up)
+
+3002000
+
+(Execution time - best of 10)
+
+22.419922 μs
+
+Batch iterations: 512
+--------------------------------------------------
+
+(Test)
+
+foldable/traverse-maybe-1000
+
+(Output & Warm-up)
+
+752500
+
+(Execution time - best of 10)
+
+37.216391 μs
+
+Batch iterations: 512
+--------------------------------------------------
+
+(Test)
+
+foldable/traverse-maybe-fail-first-1000
+
+(Output & Warm-up)
+
+-1
+
+(Execution time - best of 10)
+
+0.775141 μs
+
+Batch iterations: 16384
+--------------------------------------------------
+
+(Test)
+
+foldable/traverse-maybe-fail-last-1000
+
+(Output & Warm-up)
+
+-1
+
+(Execution time - best of 10)
+
+31.769613 μs
+
+Batch iterations: 512
+--------------------------------------------------
+
+(Test)
+
+string/cu-length-unicode-1000
+
+(Output & Warm-up)
+
+4000
+
+(Execution time - best of 10)
+
+2.201762 μs
+
+Batch iterations: 8192
+--------------------------------------------------
+
+(Test)
+
+string/cp-length-unicode-1000
+
+(Output & Warm-up)
+
+3000
+
+(Execution time - best of 10)
+
+21.631104 μs
+
+Batch iterations: 512
+--------------------------------------------------
+
+(Test)
+
+string/indexOf-hit-10000
+
+(Output & Warm-up)
+
+10000
+
+(Execution time - best of 10)
+
+0.400827 μs
+
+Batch iterations: 32768
+--------------------------------------------------
+
+(Test)
+
+string/indexOf-miss-10000
+
+(Output & Warm-up)
+
+-1
+
+(Execution time - best of 10)
+
+60.721031 μs
+
+Batch iterations: 256
+--------------------------------------------------
+
+(Test)
+
+string/cp-take-unicode-1500
+
+(Output & Warm-up)
+
+64421000
+
+(Execution time - best of 10)
+
+25.209717 μs
+
+Batch iterations: 512
+--------------------------------------------------
+
+(Test)
+
+string/split-1000
+
+(Output & Warm-up)
+
+295000
+
+(Execution time - best of 10)
+
+208.773438 μs
+
+Batch iterations: 64
+--------------------------------------------------
+
+(Test)
+
+string/concat-1000
+
+(Output & Warm-up)
+
+195000
+
+(Execution time - best of 10)
+
+60.847168 μs
+
+Batch iterations: 256
+--------------------------------------------------
+
+(Test)
+
+record/set-small-1000
+
+(Output & Warm-up)
+
+1006
+
+(Execution time - best of 10)
+
+10.276733 μs
+
+Batch iterations: 1024
+--------------------------------------------------
+
+(Test)
+
+record/set-medium-1000
+
+(Output & Warm-up)
+
+1072
+
+(Execution time - best of 10)
+
+10.175537 μs
+
+Batch iterations: 1024
+--------------------------------------------------
+
+(Test)
+
+record/set-large-1000
+
+(Output & Warm-up)
+
+1272
+
+(Execution time - best of 10)
+
+10.072835 μs
+
+Batch iterations: 1024
+--------------------------------------------------
+
+(Test)
+
+st/ref-write-10000
+
+(Output & Warm-up)
+
+10000
+
+(Execution time - best of 10)
+
+66.311684 μs
+
+Batch iterations: 256
+--------------------------------------------------
+
+(Test)
+
+st/ref-modify-10000
+
+(Output & Warm-up)
+
+10000
+
+(Execution time - best of 10)
+
+86.848313 μs
+
+Batch iterations: 128
+--------------------------------------------------
+
+(Test)
+
+effect/ref-write-10000
+
+(Output & Warm-up)
+
+10000
+
+(Execution time - best of 10)
+
+61.763184 μs
+
+Batch iterations: 256
+--------------------------------------------------
+
+(Test)
+
+effect/ref-modify-10000
+
+(Output & Warm-up)
+
+10000
+
+(Execution time - best of 10)
+
+105.914063 μs
+
+Batch iterations: 128
+--------------------------------------------------
+
+(Test)
+
+pure/pattern-match-10000
+
+(Output & Warm-up)
+
+269967
+
+(Execution time - best of 10)
+
+176.705719 μs
+
+Batch iterations: 64
+--------------------------------------------------
+
+(Test)
+
+pure/mutual-rec-1000
+
+(Output & Warm-up)
+
+5048245
+
+(Execution time - best of 10)
+
+59.805988 μs
+
+Batch iterations: 256
+--------------------------------------------------
+
+(Test)
+
+pure/ackermann-cps-3-3
+
+(Output & Warm-up)
+
+61
+
+(Execution time - best of 10)
+
+119.496422 μs
+
+Batch iterations: 128
+--------------------------------------------------
+
+(Test)
+
+pure/list-cons-100000
+
+(Output & Warm-up)
+
+75050000
+
+(Execution time - best of 10)
+
+4255.385250 μs
+
+Batch iterations: 4
+--------------------------------------------------
+
+(Test)
+
+array/mapMaybe-10000
+
+(Output & Warm-up)
+
+100013334
+
+(Execution time - best of 10)
+
+96.261391 μs
+
+Batch iterations: 128
+--------------------------------------------------
+
+(Test)
+
+array/concat-100x100
+
+(Output & Warm-up)
+
+75010000
+
+(Execution time - best of 10)
+
+115.442711 μs
+
+Batch iterations: 128
+--------------------------------------------------
+
+(Test)
+
+array/zip-unzip-10000
+
+(Output & Warm-up)
+
+78765000
+
+(Execution time - best of 10)
+
+565.473938 μs
+
+Batch iterations: 32
+--------------------------------------------------
+
+(Test)
+
+array/st-push-10000
+
+(Output & Warm-up)
+
+75010000
+
+(Execution time - best of 10)
+
+219.302734 μs
+
+Batch iterations: 64
+--------------------------------------------------
+
+(Test)
+
+st/array-peek-poke-10000
+
+(Output & Warm-up)
+
+75025000
+
+(Execution time - best of 10)
+
+500.962250 μs
+
+Batch iterations: 32
+--------------------------------------------------
+
+(Test)
+
+foreign-object/fromFoldable-1000
+
+(Output & Warm-up)
+
+501500
+
+(Execution time - best of 10)
+
+54.287273 μs
+
+Batch iterations: 256
+--------------------------------------------------
+
+(Test)
+
+foreign-object/lookup-loop-1000
+
+(Output & Warm-up)
+
+250000
+
+(Execution time - best of 10)
+
+67.253582 μs
+
+Batch iterations: 256
+--------------------------------------------------
+
+(Test)
+
+foreign-object/union-1000
+
+(Output & Warm-up)
+
+5877250
+
+(Execution time - best of 10)
+
+389.878906 μs
+
+Batch iterations: 32
+--------------------------------------------------
+
+(Test)
+
+foreign-object/map-filter-1000
+
+(Output & Warm-up)
+
+751000
+
+(Execution time - best of 10)
+
+397.606781 μs
+
+Batch iterations: 32
+--------------------------------------------------
+
+(Test)
+
+string/uncons-countPrefix-1k
+
+(Output & Warm-up)
+
+26518
+
+(Execution time - best of 10)
+
+114.234375 μs
+
+Batch iterations: 128
+--------------------------------------------------
+
+(Test)
+
+string/replace-all-1k
+
+(Output & Warm-up)
+
+120900
+
+(Execution time - best of 10)
+
+20.220539 μs
+
+Batch iterations: 512
+--------------------------------------------------
+
+(Test)
+
+string/toLower-1k
+
+(Output & Warm-up)
+
+100720
+
+(Execution time - best of 10)
+
+17.469442 μs
+
+Batch iterations: 1024
+--------------------------------------------------
+
+(Test)
+
+string/show-escapes-1k
+
+(Output & Warm-up)
+
+95818
+
+(Execution time - best of 10)
+
+17.662598 μs
+
+Batch iterations: 1024
+--------------------------------------------------
+
+(Test)
+
+string/regex-tokenize-1k
+
+(Output & Warm-up)
+
+2211
+
+(Execution time - best of 10)
+
+233.658859 μs
+
+Batch iterations: 64
+--------------------------------------------------
+
+(Test)
+
+foldable/traverse-effect-1000
+
+(Output & Warm-up)
+
+250875750
+
+(Execution time - best of 10)
+
+76.834961 μs
+
+Batch iterations: 128
+--------------------------------------------------
+
+(Test)
+
+foldable/foldMap-string-100
+
+(Output & Warm-up)
+
+14517
+
+(Execution time - best of 10)
+
+15.176921 μs
+
+Batch iterations: 1024
+--------------------------------------------------
+
+(Test)
+
+unfoldable/unfoldr-range-10000
+
+(Output & Warm-up)
+
+75010000
+
+(Execution time - best of 10)
+
+660.737000 μs
+
+Batch iterations: 16
+--------------------------------------------------
+
+(Test)
+
+exceptions/try-loop-100
+
+(Output & Warm-up)
+
+5050
+
+(Execution time - best of 10)
+
+47.339191 μs
+
+Batch iterations: 256
+--------------------------------------------------
+
+(Test)
+
+exceptions/throw-catch-loop-100
+
+(Output & Warm-up)
+
+5450
+
+(Execution time - best of 10)
+
+331.803406 μs
+
+Batch iterations: 32
+--------------------------------------------------
+
+(Test)
+
+int/fromString-loop-1000
+
+(Output & Warm-up)
+
+1375000
+
+(Execution time - best of 10)
+
+53.450848 μs
+
+Batch iterations: 256
+--------------------------------------------------
+
+(Test)
+
+number/math-chain-10000
+
+(Output & Warm-up)
+
+1506191
+
+(Execution time - best of 10)
+
+272.580078 μs
+
+Batch iterations: 64
+--------------------------------------------------
+
+(Test)
+
+record/merge-show-1000
+
+(Output & Warm-up)
+
+57804
+
+(Execution time - best of 10)
+
+1120.208375 μs
+
+Batch iterations: 16
+--------------------------------------------------
+
+(Test)
+
+map/ordered-ops-1000
+
+(Output & Warm-up)
+
+626500
+
+(Execution time - best of 10)
+
+1772.067750 μs
+
+Batch iterations: 8
+--------------------------------------------------
+
+(Test)
+
+ast/rewrite-10000
+
+(Output & Warm-up)
+
+40066
+
+(Execution time - best of 10)
+
+561.932281 μs
+
+Batch iterations: 32
+--------------------------------------------------
+
+(Test)
+
+enum/enumFromTo-10000
+
+(Output & Warm-up)
+
+75010000
+
+(Execution time - best of 10)
+
+113.045570 μs
+
+Batch iterations: 128
+--------------------------------------------------
+
+(Test)
+
+functions/curried-5-loop-10000
+
+(Output & Warm-up)
+
+477344
+
+(Execution time - best of 10)
+
+154.660156 μs
+
+Batch iterations: 64
+--------------------------------------------------
+
+(Test)
+
+functions/uncurried-fn5-loop-10000
+
+(Output & Warm-up)
+
+477344
+
+(Execution time - best of 10)
+
+99.768227 μs
+
+Batch iterations: 128
+--------------------------------------------------
+
+(Test)
+
+number/fromString-loop-1000
+
+(Output & Warm-up)
+
+14206950
+
+(Execution time - best of 10)
+
+84.675781 μs
+
+Batch iterations: 128
+--------------------------------------------------
+
+(Test)
+
+number/show-loop-1000
+
+(Output & Warm-up)
+
+4591
+
+(Execution time - best of 10)
+
+190.708984 μs
+
+Batch iterations: 64
+--------------------------------------------------
+
+(Test)
+
+foldable/find-last-10000
+
+(Output & Warm-up)
+
+9998
+
+(Execution time - best of 10)
+
+90.690109 μs
+
+Batch iterations: 128
+--------------------------------------------------
+
+(Test)
+
+foldable/traverseWithIndex-10000
+
+(Output & Warm-up)
+
+75054992
+
+(Execution time - best of 10)
+
+951.835938 μs
+
+Batch iterations: 16
+--------------------------------------------------
+
+(Test)
+
+array/nub-1000
+
+(Output & Warm-up)
+
+47128
+
+(Execution time - best of 10)
+
+6.108663 μs
+
+Batch iterations: 2048
+--------------------------------------------------
+
+(Test)
+
+string/sort-100
+
+(Output & Warm-up)
+
+43701
+
+(Execution time - best of 10)
+
+49.125000 μs
+
+Batch iterations: 256
+--------------------------------------------------
+
+(Test)
+
+string/fromCodePointArray-1k
+
+(Output & Warm-up)
+
+42904508
+
+(Execution time - best of 10)
+
+38.680012 μs
+
+Batch iterations: 256
+--------------------------------------------------
+
+(Test)
+
+lazy/chain-100
+
+(Output & Warm-up)
+
+6183549
+
+(Execution time - best of 10)
+
+576.825531 μs
+
+Batch iterations: 32
+--------------------------------------------------
+
+(Test)
+
+transformers/state-except-eval-1000
+
+(Output & Warm-up)
+
+509609
+
+(Execution time - best of 10)
+
+364.368469 μs
+
+Batch iterations: 32
+--------------------------------------------------
+
+(Test)
+
+transformers/reader-state-effect-1000
+
+(Output & Warm-up)
+
+37854
+
+(Execution time - best of 10)
+
+755.427063 μs
+
+Batch iterations: 16
+--------------------------------------------------
+
+(Test)
+
+transformers/writer-tell-1000
+
+(Output & Warm-up)
+
+149270
+
+(Execution time - best of 10)
+
+297.240234 μs
+
+Batch iterations: 64
+--------------------------------------------------
+
+(Test)
+
+either/traverse-either-1000
+
+(Output & Warm-up)
+
+502574
+
+(Execution time - best of 10)
+
+68.750160 μs
+
+Batch iterations: 256
+--------------------------------------------------
+
+(Test)
+
+tailrec/tailRecM-either-10000
+
+(Output & Warm-up)
+
+43048
+
+(Execution time - best of 10)
+
+52.842449 μs
+
+Batch iterations: 256
+--------------------------------------------------
+
+(Test)
+
+tailrec/tailRecM-effect-10000
+
+(Output & Warm-up)
+
+534062
+
+(Execution time - best of 10)
+
+86.030922 μs
+
+Batch iterations: 128
+--------------------------------------------------
+
+(Test)
+
+map/string-keys-1000
+
+(Output & Warm-up)
+
+570623
+
+(Execution time - best of 10)
+
+2171.401000 μs
+
+Batch iterations: 8
+--------------------------------------------------
+
+(Test)
+
+map/composite-key-1000
+
+(Output & Warm-up)
+
+338245
+
+(Execution time - best of 10)
+
+5113.667000 μs
+
+Batch iterations: 2
+--------------------------------------------------
+
+(Test)
+
+set/ops-1000
+
+(Output & Warm-up)
+
+753692
+
+(Execution time - best of 10)
+
+4151.406250 μs
+
+Batch iterations: 4
+--------------------------------------------------
+
+(Test)
+
+parser/combinator-expr-100
+
+(Output & Warm-up)
+
+27962
+
+(Execution time - best of 10)
+
+3943.614750 μs
+
+Batch iterations: 4
+--------------------------------------------------
+
+(Test)
+
+graph/bfs-topo-500
+
+(Output & Warm-up)
+
+205498
+
+(Execution time - best of 10)
+
+1409.505250 μs
+
+Batch iterations: 8
+--------------------------------------------------
+
+(Test)
+
+list/pipeline-10000
+
+(Output & Warm-up)
+
+39550
+
+(Execution time - best of 10)
+
+1202.242188 μs
+
+Batch iterations: 16
+--------------------------------------------------
+
+(Test)
+
+list/sort-groupby-2000
+
+(Output & Warm-up)
+
+97733
+
+(Execution time - best of 10)
+
+2208.770875 μs
+
+Batch iterations: 8
+--------------------------------------------------
+
+(Test)
+
+array/sortWith-records-2000
+
+(Output & Warm-up)
+
+555807
+
+(Execution time - best of 10)
+
+276.507813 μs
+
+Batch iterations: 64
+--------------------------------------------------
+
+(Test)
+
+array/partition-span-5000
+
+(Output & Warm-up)
+
+109165
+
+(Execution time - best of 10)
+
+117.263352 μs
+
+Batch iterations: 128
+--------------------------------------------------
+
+(Test)
+
+array/st-splice-sort-5000
+
+(Output & Warm-up)
+
+483889
+
+(Execution time - best of 10)
+
+1167.231750 μs
+
+Batch iterations: 16
+--------------------------------------------------
+
+(Test)
+
+typeclass/generic-eq-ord-show-2000
+
+(Output & Warm-up)
+
+10684
+
+(Execution time - best of 10)
+
+2393.791500 μs
+
+Batch iterations: 4
+--------------------------------------------------
+
+(Test)
+
+typeclass/polymorphic-dispatch-10000
+
+(Output & Warm-up)
+
+358722
+
+(Execution time - best of 10)
+
+1058.812500 μs
+
+Batch iterations: 16
+--------------------------------------------------
+
+(Test)
+
+record/builder-rowops-1000
+
+(Output & Warm-up)
+
+9994
+
+(Execution time - best of 10)
+
+205.712891 μs
+
+Batch iterations: 64
+--------------------------------------------------
+
+(Test)
+
+int/bits-hash-10000
+
+(Output & Warm-up)
+
+1440583287
+
+(Execution time - best of 10)
+
+337.610688 μs
+
+Batch iterations: 32
+--------------------------------------------------
+
+(Test)
+
+string/char-enum-fold-2000
+
+(Output & Warm-up)
+
+914735
+
+(Execution time - best of 10)
+
+293.529953 μs
+
+Batch iterations: 64
+--------------------------------------------------
+
+(Test)
+
+string/regex-replace-fn-500
+
+(Output & Warm-up)
+
+19729
+
+(Execution time - best of 10)
+
+724.567688 μs
+
+Batch iterations: 16
+--------------------------------------------------
+
+(Test)
+
+foldable/foldM-effect-5000
+
+(Output & Warm-up)
+
+99981
+
+(Execution time - best of 10)
+
+110.536133 μs
+
+Batch iterations: 128
+--------------------------------------------------
+
+(Test)
+
+closures/compose-chain-5000
+
+(Output & Warm-up)
+
+540105
+
+(Execution time - best of 10)
+
+288.268875 μs
+
+Batch iterations: 64
+--------------------------------------------------
+
+(Test)
+
+map/union-with-asymmetric-2000
+
+(Output & Warm-up)
+
+32411
+
+(Execution time - best of 10)
+
+10092.042000 μs
+
+Batch iterations: 1
+--------------------------------------------------
+
+(Test)
+
+ast/traverse-state-2000
+
+(Output & Warm-up)
+
+546564
+
+(Execution time - best of 10)
+
+944.010438 μs
+
+Batch iterations: 16
+--------------------------------------------------
+
+(Test)
+
+list/sort-guard-struct-1000
+
+(Output & Warm-up)
+
+197907
+
+(Execution time - best of 10)
+
+3494.343750 μs
+
+Batch iterations: 4

@@ -368,7 +368,7 @@ function buildChartSpecs(tables) {
     [3, "Erlang FFI (imp.)"],
   ];
   const phpCols = [
-    [1, "phpurs (WIP)"],
+    [1, "phpurs"],
     [2, "PHP FFI (FP)"],
     [3, "PHP FFI (imp.)"],
   ];
