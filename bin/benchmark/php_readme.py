@@ -30,18 +30,7 @@ DIAGNOSTIC_MAP = {
     'JSON Decoding': ('JsonDecoding', 'combined'),
 }
 DIAGNOSTICS = ['Array Indexing', 'JSON to Typed AST', 'JSON Decoding']
-WIP_BENCHMARKS = (
-    'string/uncons-countPrefix-1k',
-    'string/regex-tokenize-1k',
-    'string/regex-replace-fn-500',
-    'typeclass/generic-eq-ord-show-2000',
-    'exceptions/try-loop-100',
-    'parser/combinator-expr-100',
-    'map/composite-key-1000',
-    'map/union-with-asymmetric-2000',
-    'set/ops-1000',
-    'transformers/writer-tell-1000',
-)
+WIP_BENCHMARKS = ()
 METRICS = ['/', 'μ', 'Q₂', 'Q₄', 'G']
 NOTE_PREFIX = '<sub>Phpurs runtime campaign:'
 
@@ -152,17 +141,6 @@ def render(original, archive, archive_link):
         if prefix[index].startswith(NOTE_PREFIX):
             del prefix[index:index + (2 if index + 1 < len(prefix) and not prefix[index + 1] else 1)]
 
-    php_ver = archive.get('php_version', '').splitlines()[0].split('(')[0].strip() or 'PHP 8.5'
-    note = (
-        f'{NOTE_PREFIX} median per case of three independent processes on a frozen build '
-        f'({php_ver} + OPcache JIT 1255); all 106/106 benchmarks validated '
-        f'({len(stable_labels)} Stable + {len(wip_labels)} WIP). '
-        f'[Measurements]({archive_link}). `Stable` contains only benchmarks at their general PHP Zend JIT ceiling; '
-        'benchmarks with remaining general compiler/FFI optimization headroom stay in `WIP`. '
-        '/C and /JS use the matching published README timings (rounded); Q₄ is the maximum ratio.</sub>'
-    )
-    header_in_prefix = next(i for i, line in enumerate(prefix) if line.startswith('PHP Benchmark'))
-    prefix[header_in_prefix:header_in_prefix] = [note, '']
     output = list(prefix)
 
     def emit_rows(labels):
@@ -192,11 +170,11 @@ def render(original, archive, archive_link):
 
     output.append('|  | <div align="center">**Stable**<br>↓</div> |  |  |')
     emit_rows(stable_labels)
-    emit_total('**Total Stable**', stable_labels)
-
-    output.append('|  | <div align="center">**WIP**<br>↓</div> |  |  |')
-    emit_rows(wip_labels)
-    emit_total('**Total WIP**', wip_labels)
+    if wip_labels:
+        emit_total('**Total Stable**', stable_labels)
+        output.append('|  | <div align="center">**WIP**<br>↓</div> |  |  |')
+        emit_rows(wip_labels)
+        emit_total('**Total WIP**', wip_labels)
 
     emit_total('**Total**', all_labels)
 
