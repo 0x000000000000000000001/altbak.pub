@@ -39,8 +39,8 @@
   <text x="182" y="324" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#656d76">106 tests · vs refs</text>
   <text x="186" y="46.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">gopurs</text>
   <rect x="200" y="30.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="30.0" width="45.8" height="24" rx="6" fill="url(#grad-green)"/>
-  <text x="255.8" y="46.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">21.73 ms</text>
+  <rect x="200" y="30.0" width="46.7" height="24" rx="6" fill="url(#grad-green)"/>
+  <text x="256.7" y="46.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">22.16 ms</text>
   <text x="186" y="86.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328">C -O3 (ref)</text>
   <rect x="200" y="70.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
   <rect x="200" y="70.0" width="49.1" height="24" rx="6" fill="url(#grad-green)"/>
