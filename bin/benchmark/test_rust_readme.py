@@ -67,9 +67,9 @@ class RustReadmeTests(unittest.TestCase):
         self.assertGreater(church_idx, stable_total_idx)
         self.assertLess(church_idx, wip_total_idx)
         total = next(line for line in lines if line.startswith('| **Total** |'))
-        # purust col is full 106/106 (no n=14/106), remaining 4 cols keep (n=14/106)
+        # purust col is full 146/146 (no n=14/146), remaining 4 cols keep (n=14/146)
         self.assertNotIn('(n=', total.split('|')[2])
-        self.assertEqual(total.count('(n=14/106)'), 4)
+        self.assertEqual(total.count('(n=14/146)'), 4)
         self.assertEqual(updated, render(updated, self.result, self.diagnostics, 'measurements.json'))
 
     def test_rejects_unvalidated_or_missing_diagnostics(self):

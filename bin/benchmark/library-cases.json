@@ -532,5 +532,245 @@
     "prepare": "prepare",
     "label": "list/sort-guard-struct-1000",
     "expected": 197907
+  },
+  {
+    "module": "Test.PerceusRBTreeCk2000",
+    "prepare": "prepare",
+    "label": "perceus/rbtree-ck-2000",
+    "expected": 790494
+  },
+  {
+    "module": "Test.PerceusDeriv6",
+    "prepare": "prepare",
+    "label": "perceus/deriv-6",
+    "expected": 573324
+  },
+  {
+    "module": "Test.PerceusCFold12",
+    "prepare": "prepare",
+    "label": "perceus/cfold-12",
+    "expected": 41704
+  },
+  {
+    "module": "Test.PerceusNQueens9",
+    "prepare": "prepare",
+    "label": "perceus/nqueens-9",
+    "expected": 352
+  },
+  {
+    "module": "Test.PerceusQuicksortST4000",
+    "prepare": "prepare",
+    "label": "perceus/quicksort-st-4000",
+    "expected": 512883
+  },
+  {
+    "module": "Test.VmStackMachine5000",
+    "prepare": "prepare",
+    "label": "vm/stack-machine-5000",
+    "expected": 653037
+  },
+  {
+    "module": "Test.VmBrainfuckInterp",
+    "prepare": "prepare",
+    "label": "vm/brainfuck-interp",
+    "expected": 277907
+  },
+  {
+    "module": "Test.DslExprEval500",
+    "prepare": "prepare",
+    "label": "dsl/expr-eval-500",
+    "expected": 505692
+  },
+  {
+    "module": "Test.DslRegexDeriv500",
+    "prepare": "prepare",
+    "label": "dsl/regex-deriv-500",
+    "expected": 438889
+  },
+  {
+    "module": "Test.DslFreeRun2000",
+    "prepare": "prepare",
+    "label": "dsl/free-run-2000",
+    "expected": 208499
+  },
+  {
+    "module": "Test.DpEditDistance80",
+    "prepare": "prepare",
+    "label": "dp/edit-distance-80",
+    "expected": 737373
+  },
+  {
+    "module": "Test.DpMatrixChain40",
+    "prepare": "prepare",
+    "label": "dp/matrix-chain-40",
+    "expected": 120610
+  },
+  {
+    "module": "Test.DpWildcardMatch100",
+    "prepare": "prepare",
+    "label": "dp/wildcard-match-100",
+    "expected": 438
+  },
+  {
+    "module": "Test.SimGameOfLife32",
+    "prepare": "prepare",
+    "label": "sim/game-of-life-32",
+    "expected": 82140
+  },
+  {
+    "module": "Test.GameSudokuSolver",
+    "prepare": "prepare",
+    "label": "game/sudoku-solver",
+    "expected": 962760
+  },
+  {
+    "module": "Test.GraphGridDijkstra24",
+    "prepare": "prepare",
+    "label": "graph/grid-dijkstra-24",
+    "expected": 825829
+  },
+  {
+    "module": "Test.GraphKruskalUf1000",
+    "prepare": "prepare",
+    "label": "graph/kruskal-uf-1000",
+    "expected": 527868
+  },
+  {
+    "module": "Test.GraphHuffmanTree1000",
+    "prepare": "prepare",
+    "label": "graph/huffman-tree-1000",
+    "expected": 567187
+  },
+  {
+    "module": "Test.GraphWordLadderBfs",
+    "prepare": "prepare",
+    "label": "graph/word-ladder-bfs",
+    "expected": 60785
+  },
+  {
+    "module": "Test.GeomRectSweep500",
+    "prepare": "prepare",
+    "label": "geom/rect-sweep-500",
+    "expected": 212436
+  },
+  {
+    "module": "Test.CacheLru2000",
+    "prepare": "prepare",
+    "label": "cache/lru-2000",
+    "expected": 317565
+  },
+  {
+    "module": "Test.CacheLfu2000",
+    "prepare": "prepare",
+    "label": "cache/lfu-2000",
+    "expected": 433653
+  },
+  {
+    "module": "Test.TriePrefixScores1000",
+    "prepare": "prepare",
+    "label": "trie/prefix-scores-1000",
+    "expected": 248148
+  },
+  {
+    "module": "Test.BitsBloomFilter5000",
+    "prepare": "prepare",
+    "label": "bits/bloom-filter-5000",
+    "expected": 2605
+  },
+  {
+    "module": "Test.AlgoSlidingWindow5000",
+    "prepare": "prepare",
+    "label": "algo/sliding-window-5000",
+    "expected": 898105
+  },
+  {
+    "module": "Test.NumDotProduct5000",
+    "prepare": "prepare",
+    "label": "num/dot-product-5000",
+    "expected": 107287
+  },
+  {
+    "module": "Test.NumNBody50",
+    "prepare": "prepare",
+    "label": "num/n-body-50",
+    "expected": 4395
+  },
+  {
+    "module": "Test.NumKMeans200",
+    "prepare": "prepare",
+    "label": "num/kmeans-200",
+    "expected": 64025
+  },
+  {
+    "module": "Test.NumImageBlur32",
+    "prepare": "prepare",
+    "label": "num/image-blur-32",
+    "expected": 953188
+  },
+  {
+    "module": "Test.NumMatMul24",
+    "prepare": "prepare",
+    "label": "num/matmul-24",
+    "expected": 326985
+  },
+  {
+    "module": "Test.TextJsonPrinter500",
+    "prepare": "prepare",
+    "label": "text/json-printer-500",
+    "expected": 405882
+  },
+  {
+    "module": "Test.TextJsonDiff200",
+    "prepare": "prepare",
+    "label": "text/json-diff-200",
+    "expected": 22383
+  },
+  {
+    "module": "Test.TextCsvReport500",
+    "prepare": "prepare",
+    "label": "text/csv-report-500",
+    "expected": 604966
+  },
+  {
+    "module": "Test.TextMarkdownRender200",
+    "prepare": "prepare",
+    "label": "text/markdown-render-200",
+    "expected": 326690
+  },
+  {
+    "module": "Test.TextLz77Rle1000",
+    "prepare": "prepare",
+    "label": "text/lz77-rle-1000",
+    "expected": 21244
+  },
+  {
+    "module": "Test.AppInventoryReducer2000",
+    "prepare": "prepare",
+    "label": "app/inventory-reducer-2000",
+    "expected": 319531
+  },
+  {
+    "module": "Test.AppOrderBook1000",
+    "prepare": "prepare",
+    "label": "app/order-book-1000",
+    "expected": 376795
+  },
+  {
+    "module": "Test.AppBankLedger2000",
+    "prepare": "prepare",
+    "label": "app/bank-ledger-2000",
+    "expected": 141173
+  },
+  {
+    "module": "Test.AppSalesJoin1000",
+    "prepare": "prepare",
+    "label": "app/sales-join-1000",
+    "expected": 130423
+  },
+  {
+    "module": "Test.AppSpreadsheetEval200",
+    "prepare": "prepare",
+    "label": "app/spreadsheet-eval-200",
+    "expected": 637309
   }
 ]

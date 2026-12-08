@@ -96,6 +96,46 @@ import Test.ClosuresComposeChain5000 as ClosuresComposeChain5000
 import Test.MapUnionWithAsymmetric2000 as MapUnionWithAsymmetric2000
 import Test.AstTraverseState2000 as AstTraverseState2000
 import Test.ListSortGuardStruct1000 as ListSortGuardStruct1000
+import Test.PerceusRBTreeCk2000 as PerceusRBTreeCk2000
+import Test.PerceusDeriv6 as PerceusDeriv6
+import Test.PerceusCFold12 as PerceusCFold12
+import Test.PerceusNQueens9 as PerceusNQueens9
+import Test.PerceusQuicksortST4000 as PerceusQuicksortST4000
+import Test.VmStackMachine5000 as VmStackMachine5000
+import Test.VmBrainfuckInterp as VmBrainfuckInterp
+import Test.DslExprEval500 as DslExprEval500
+import Test.DslRegexDeriv500 as DslRegexDeriv500
+import Test.DslFreeRun2000 as DslFreeRun2000
+import Test.DpEditDistance80 as DpEditDistance80
+import Test.DpMatrixChain40 as DpMatrixChain40
+import Test.DpWildcardMatch100 as DpWildcardMatch100
+import Test.SimGameOfLife32 as SimGameOfLife32
+import Test.GameSudokuSolver as GameSudokuSolver
+import Test.GraphGridDijkstra24 as GraphGridDijkstra24
+import Test.GraphKruskalUf1000 as GraphKruskalUf1000
+import Test.GraphHuffmanTree1000 as GraphHuffmanTree1000
+import Test.GraphWordLadderBfs as GraphWordLadderBfs
+import Test.GeomRectSweep500 as GeomRectSweep500
+import Test.CacheLru2000 as CacheLru2000
+import Test.CacheLfu2000 as CacheLfu2000
+import Test.TriePrefixScores1000 as TriePrefixScores1000
+import Test.BitsBloomFilter5000 as BitsBloomFilter5000
+import Test.AlgoSlidingWindow5000 as AlgoSlidingWindow5000
+import Test.NumDotProduct5000 as NumDotProduct5000
+import Test.NumNBody50 as NumNBody50
+import Test.NumKMeans200 as NumKMeans200
+import Test.NumImageBlur32 as NumImageBlur32
+import Test.NumMatMul24 as NumMatMul24
+import Test.TextJsonPrinter500 as TextJsonPrinter500
+import Test.TextJsonDiff200 as TextJsonDiff200
+import Test.TextCsvReport500 as TextCsvReport500
+import Test.TextMarkdownRender200 as TextMarkdownRender200
+import Test.TextLz77Rle1000 as TextLz77Rle1000
+import Test.AppInventoryReducer2000 as AppInventoryReducer2000
+import Test.AppOrderBook1000 as AppOrderBook1000
+import Test.AppBankLedger2000 as AppBankLedger2000
+import Test.AppSalesJoin1000 as AppSalesJoin1000
+import Test.AppSpreadsheetEval200 as AppSpreadsheetEval200
 
 type Case = { label :: String, prepare :: Effect (Effect Int) }
 
@@ -192,6 +232,46 @@ cases =
   , { label: "map/union-with-asymmetric-2000", prepare: MapUnionWithAsymmetric2000.prepare }
   , { label: "ast/traverse-state-2000", prepare: AstTraverseState2000.prepare }
   , { label: "list/sort-guard-struct-1000", prepare: ListSortGuardStruct1000.prepare }
+  , { label: "perceus/rbtree-ck-2000", prepare: PerceusRBTreeCk2000.prepare }
+  , { label: "perceus/deriv-6", prepare: PerceusDeriv6.prepare }
+  , { label: "perceus/cfold-12", prepare: PerceusCFold12.prepare }
+  , { label: "perceus/nqueens-9", prepare: PerceusNQueens9.prepare }
+  , { label: "perceus/quicksort-st-4000", prepare: PerceusQuicksortST4000.prepare }
+  , { label: "vm/stack-machine-5000", prepare: VmStackMachine5000.prepare }
+  , { label: "vm/brainfuck-interp", prepare: VmBrainfuckInterp.prepare }
+  , { label: "dsl/expr-eval-500", prepare: DslExprEval500.prepare }
+  , { label: "dsl/regex-deriv-500", prepare: DslRegexDeriv500.prepare }
+  , { label: "dsl/free-run-2000", prepare: DslFreeRun2000.prepare }
+  , { label: "dp/edit-distance-80", prepare: DpEditDistance80.prepare }
+  , { label: "dp/matrix-chain-40", prepare: DpMatrixChain40.prepare }
+  , { label: "dp/wildcard-match-100", prepare: DpWildcardMatch100.prepare }
+  , { label: "sim/game-of-life-32", prepare: SimGameOfLife32.prepare }
+  , { label: "game/sudoku-solver", prepare: GameSudokuSolver.prepare }
+  , { label: "graph/grid-dijkstra-24", prepare: GraphGridDijkstra24.prepare }
+  , { label: "graph/kruskal-uf-1000", prepare: GraphKruskalUf1000.prepare }
+  , { label: "graph/huffman-tree-1000", prepare: GraphHuffmanTree1000.prepare }
+  , { label: "graph/word-ladder-bfs", prepare: GraphWordLadderBfs.prepare }
+  , { label: "geom/rect-sweep-500", prepare: GeomRectSweep500.prepare }
+  , { label: "cache/lru-2000", prepare: CacheLru2000.prepare }
+  , { label: "cache/lfu-2000", prepare: CacheLfu2000.prepare }
+  , { label: "trie/prefix-scores-1000", prepare: TriePrefixScores1000.prepare }
+  , { label: "bits/bloom-filter-5000", prepare: BitsBloomFilter5000.prepare }
+  , { label: "algo/sliding-window-5000", prepare: AlgoSlidingWindow5000.prepare }
+  , { label: "num/dot-product-5000", prepare: NumDotProduct5000.prepare }
+  , { label: "num/n-body-50", prepare: NumNBody50.prepare }
+  , { label: "num/kmeans-200", prepare: NumKMeans200.prepare }
+  , { label: "num/image-blur-32", prepare: NumImageBlur32.prepare }
+  , { label: "num/matmul-24", prepare: NumMatMul24.prepare }
+  , { label: "text/json-printer-500", prepare: TextJsonPrinter500.prepare }
+  , { label: "text/json-diff-200", prepare: TextJsonDiff200.prepare }
+  , { label: "text/csv-report-500", prepare: TextCsvReport500.prepare }
+  , { label: "text/markdown-render-200", prepare: TextMarkdownRender200.prepare }
+  , { label: "text/lz77-rle-1000", prepare: TextLz77Rle1000.prepare }
+  , { label: "app/inventory-reducer-2000", prepare: AppInventoryReducer2000.prepare }
+  , { label: "app/order-book-1000", prepare: AppOrderBook1000.prepare }
+  , { label: "app/bank-ledger-2000", prepare: AppBankLedger2000.prepare }
+  , { label: "app/sales-join-1000", prepare: AppSalesJoin1000.prepare }
+  , { label: "app/spreadsheet-eval-200", prepare: AppSpreadsheetEval200.prepare }
   ]
 
 main :: Effect Unit

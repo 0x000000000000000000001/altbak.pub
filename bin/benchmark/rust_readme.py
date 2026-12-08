@@ -230,7 +230,7 @@ def render(original, result, diagnostics, archive_link):
             del prefix[index:index + (2 if index + 1 < len(prefix) and not prefix[index + 1] else 1)]
 
     note = (NOTE_PREFIX + ' median per case of three independent processes on a frozen release build '
-            f'(`rustc -O3` + thin LTO); all 106/106 benchmarks validated '
+            f'(`rustc -O3` + thin LTO); all {len(all_labels)}/{len(all_labels)} benchmarks validated '
             f'({len(stable_labels)} Stable + {len(wip_labels)} WIP). '
             f'[Measurements]({archive_link}). `Stable` contains only benchmarks with no remaining '
             'general optimization headroom; all other benchmarks stay in `WIP`. Partial-coverage '

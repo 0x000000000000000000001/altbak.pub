@@ -30,15 +30,17 @@ class StatusSuiteTests(unittest.TestCase):
             expected_app,
         )
         full = suite_plan("rust", include_wip=True)
-        self.assertEqual(len(full["app_cases"]), 103)
+        self.assertEqual(len(full["app_cases"]), 143)
         self.assertEqual(set(full["diagnostics"]), {"ArrayIndexing", "JsonTypedAst", "JsonDecoding"})
 
     def test_go_and_js_stable_plans(self):
         go_stable = suite_plan("go", include_wip=False)
-        self.assertEqual(len(go_stable["app_cases"]), 103)
+        self.assertEqual(len(go_stable["app_cases"]), 142)
         self.assertEqual(set(go_stable["diagnostics"]), {"ArrayIndexing", "JsonTypedAst", "JsonDecoding"})
+        go_full = suite_plan("go", include_wip=True)
+        self.assertEqual(len(go_full["app_cases"]), 143)
         js_stable = suite_plan("js", include_wip=False)
-        self.assertEqual(len(js_stable["app_cases"]), 103)
+        self.assertEqual(len(js_stable["app_cases"]), 143)
         self.assertEqual(set(js_stable["diagnostics"]), {"ArrayIndexing", "JsonTypedAst", "JsonDecoding"})
 
     def test_generate_and_validate_app_stable(self):

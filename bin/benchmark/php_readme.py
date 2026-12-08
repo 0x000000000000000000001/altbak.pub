@@ -120,7 +120,7 @@ def render(original, archive, archive_link):
     existing_order, link_cells = benchmark_rows(lines)
     libraries = [case['label'] for case in expected_cases('wip')]
     all_labels = list(ROWS) + libraries + DIAGNOSTICS
-    if len(existing_order) != 106 or set(existing_order) != set(all_labels):
+    if len(existing_order) != len(all_labels) or set(existing_order) != set(all_labels):
         raise ValueError(f'Unexpected PHP benchmark inventory ({len(existing_order)} rows)')
 
     wip_set = set(WIP_BENCHMARKS)
