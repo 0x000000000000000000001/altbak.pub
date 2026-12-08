@@ -35,7 +35,7 @@ class StatusSuiteTests(unittest.TestCase):
 
     def test_go_and_js_stable_plans(self):
         go_stable = suite_plan("go", include_wip=False)
-        self.assertEqual(len(go_stable["app_cases"]), 142)
+        self.assertEqual(len(go_stable["app_cases"]), 143)
         self.assertEqual(set(go_stable["diagnostics"]), {"ArrayIndexing", "JsonTypedAst", "JsonDecoding"})
         go_full = suite_plan("go", include_wip=True)
         self.assertEqual(len(go_full["app_cases"]), 143)
