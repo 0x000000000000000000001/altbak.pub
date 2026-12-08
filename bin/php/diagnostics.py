@@ -617,11 +617,20 @@ main = pure { nativeReads, boxedReads }
     (work / 'opcache').mkdir(exist_ok=True)
 
 
-def run_array_indexing(work, modes, accesses, batches, env):
+def run_array_indexing(work, modes, accesses, batches, env, run_only=False):
     out = {}
     seeds = [5, 13, 29]
     if 'pure' in modes:
-        build_array_indexing_pure(work / 'ArrayIndexing-pure', env)
+        pure_dir = work / 'ArrayIndexing-pure'
+        if run_only:
+            if not (pure_dir / 'driver.php').is_file():
+                raise FileNotFoundError(f'Missing frozen build: {pure_dir}')
+            oc = pure_dir / 'opcache'
+            if oc.exists():
+                shutil.rmtree(oc)
+            oc.mkdir(exist_ok=True)
+        else:
+            build_array_indexing_pure(pure_dir, env)
         proc_runs = []
         minima_boxed_16384 = []
         for seed in seeds:
@@ -735,7 +744,7 @@ def validate_json_result(suite, mode, res, oracle):
                     assert got == '', f"{suite}/{mode}: {name} accepted malformed input"
 
 
-def run_json_suite(work, suite, modes, processes, env):
+def run_json_suite(work, suite, modes, processes, env, run_only=False):
     if suite == 'JsonDecoding':
         corpus_path = ROOT / 'test/fixtures/json-decoding/corpus.json'
         oracle = json.loads((ROOT / 'test/fixtures/json-decoding/expected.json').read_text())
@@ -743,15 +752,26 @@ def run_json_suite(work, suite, modes, processes, env):
     else:
         work.mkdir(parents=True, exist_ok=True)
         corpus_path = work / 'tast-corpus.json'
-        corpus_path.write_bytes(gzip.decompress((ROOT / 'test/fixtures/json-typed-ast/tast-corpus.json.gz').read_bytes()))
+        if not (run_only and corpus_path.is_file()):
+            corpus_path.write_bytes(gzip.decompress((ROOT / 'test/fixtures/json-typed-ast/tast-corpus.json.gz').read_bytes()))
         oracle = json.loads((ROOT / 'test/fixtures/json-typed-ast/expected.json').read_text())
         ffi_script = ROOT / 'bin/benchmark/json-diagnostic/php_tast.php'
 
     run_env = dict(env, DIAG_CORPUS=str(corpus_path))
     out = {}
     if 'pure' in modes:
-        entry_php = build_json_pure(work / f'{suite}-pure', suite, env)
-        oc = work / f'{suite}-pure/opcache'
+        entry_name = 'JsonTypedAstEntry' if suite == 'JsonTypedAst' else f'Test.{suite}'
+        pure_dir = work / f'{suite}-pure'
+        oc = pure_dir / 'opcache'
+        if run_only:
+            entry_php = pure_dir / 'output' / entry_name / 'main.mod.php'
+            if not entry_php.is_file():
+                raise FileNotFoundError(f'Missing frozen build: {entry_php}')
+            if oc.exists():
+                shutil.rmtree(oc)
+            oc.mkdir(exist_ok=True)
+        else:
+            entry_php = build_json_pure(pure_dir, suite, env)
         runs = []
         for p in range(processes):
             raw = subprocess.check_output(
@@ -796,6 +816,7 @@ def main():
     parser.add_argument('--accesses', type=int, default=1 << 23)
     parser.add_argument('--batches', type=int, default=10)
     parser.add_argument('--work-dir', type=Path, default=ROOT / 'run/bak/php/modes/diagnostics')
+    parser.add_argument('--run-only', action='store_true')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
 
@@ -809,9 +830,9 @@ def main():
     for suite in suites:
         print(f'=== PHP diagnostic: {suite} ({",".join(modes)}) ===', flush=True)
         if suite == 'ArrayIndexing':
-            results[suite] = run_array_indexing(work, modes, args.accesses, args.batches, env)
+            results[suite] = run_array_indexing(work, modes, args.accesses, args.batches, env, run_only=args.run_only)
         else:
-            results[suite] = run_json_suite(work, suite, modes, args.processes, env)
+            results[suite] = run_json_suite(work, suite, modes, args.processes, env, run_only=args.run_only)
 
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

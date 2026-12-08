@@ -14,7 +14,7 @@ AST Evaluation:
 
 (Execution time - best of 10)
 
-1.972565 μs
+1.903910 μs
 
 Batch iterations: 8192
 --------------------------------------------------
@@ -29,7 +29,7 @@ Fibonacci:
 
 (Execution time - best of 10)
 
-1.099322 μs
+1.053991 μs
 
 Batch iterations: 16384
 --------------------------------------------------
@@ -44,7 +44,7 @@ List Processing (900 elements):
 
 (Execution time - best of 10)
 
-52.435871 μs
+53.086102 μs
 
 Batch iterations: 256
 --------------------------------------------------
@@ -59,7 +59,7 @@ Tail Call Optimization (100k calls):
 
 (Execution time - best of 10)
 
-50.926594 μs
+50.201332 μs
 
 Batch iterations: 256
 --------------------------------------------------
@@ -74,7 +74,7 @@ Deep Record Updates (10k iterations):
 
 (Execution time - best of 10)
 
-19.990275 μs
+19.219767 μs
 
 Batch iterations: 1024
 --------------------------------------------------
@@ -89,7 +89,7 @@ Ackermann (3, 4):
 
 (Execution time - best of 10)
 
-37.436361 μs
+35.537109 μs
 
 Batch iterations: 512
 --------------------------------------------------
@@ -104,7 +104,7 @@ Church Numerals (100k Closure Applications):
 
 (Execution time - best of 10)
 
-2216.692750 μs
+2116.385500 μs
 
 Batch iterations: 8
 --------------------------------------------------
@@ -119,7 +119,7 @@ Prime Sieve (sum primes up to 500):
 
 (Execution time - best of 10)
 
-409.592469 μs
+393.401031 μs
 
 Batch iterations: 32
 --------------------------------------------------
@@ -134,7 +134,7 @@ Red-Black Tree (100k Worst-Case Insertions):
 
 (Execution time - best of 10)
 
-38455.834000 μs
+36615.625000 μs
 
 Batch iterations: 1
 --------------------------------------------------
@@ -149,7 +149,7 @@ Polymorphism (10M Type Class Dict Lookups):
 
 (Execution time - best of 10)
 
-5107.812500 μs
+4581.125000 μs
 
 Batch iterations: 2
 --------------------------------------------------
@@ -164,7 +164,7 @@ State Monad (1.2k Binds, 60 Stack Depth):
 
 (Execution time - best of 10)
 
-0.167324 μs
+0.156313 μs
 
 Batch iterations: 65536
 --------------------------------------------------
@@ -179,9 +179,9 @@ Lazy Evaluation (1M Thunks Forced, 1k Depth):
 
 (Execution time - best of 10)
 
-1.231773 μs
+1.125626 μs
 
-Batch iterations: 16384
+Batch iterations: 8192
 --------------------------------------------------
 
 (Test)
@@ -194,7 +194,7 @@ Array Processing (900 elements):
 
 (Execution time - best of 10)
 
-11.512898 μs
+10.955160 μs
 
 Batch iterations: 1024
 --------------------------------------------------
@@ -209,13 +209,13 @@ RowToList (Keys Count):
 
 (Execution time - best of 10)
 
-0.092862 μs
+0.089527 μs
 
 Batch iterations: 131072
 
 ==================================================
 
-Total exec time: 46.366798 ms
+Total exec time: 43.879865 ms
 
 === Excluded WIP benchmarks ===
 Preparing library fixtures outside the measured actions...
@@ -233,7 +233,7 @@ array/map-10000
 
 (Execution time - best of 10)
 
-41.604656 μs
+40.201332 μs
 
 Batch iterations: 256
 --------------------------------------------------
@@ -248,7 +248,7 @@ array/filter-10000
 
 (Execution time - best of 10)
 
-27.572754 μs
+26.509766 μs
 
 Batch iterations: 512
 --------------------------------------------------
@@ -263,7 +263,7 @@ array/foldl-sum-10000
 
 (Execution time - best of 10)
 
-187.468094 μs
+176.757813 μs
 
 Batch iterations: 64
 --------------------------------------------------
@@ -278,7 +278,7 @@ array/sort-descending-10000
 
 (Execution time - best of 10)
 
-781.367188 μs
+705.138000 μs
 
 Batch iterations: 16
 --------------------------------------------------
@@ -293,7 +293,7 @@ array/eq-neq-last-10000
 
 (Execution time - best of 10)
 
-34.348389 μs
+35.516520 μs
 
 Batch iterations: 512
 --------------------------------------------------
@@ -308,7 +308,7 @@ array/append-1000
 
 (Execution time - best of 10)
 
-4.145111 μs
+4.027517 μs
 
 Batch iterations: 4096
 --------------------------------------------------
@@ -323,7 +323,7 @@ foldable/traverse-maybe-1000
 
 (Execution time - best of 10)
 
-28.674072 μs
+28.260986 μs
 
 Batch iterations: 512
 --------------------------------------------------
@@ -338,7 +338,7 @@ foldable/traverse-maybe-fail-first-1000
 
 (Execution time - best of 10)
 
-0.810387 μs
+0.778275 μs
 
 Batch iterations: 16384
 --------------------------------------------------
@@ -353,7 +353,7 @@ foldable/traverse-maybe-fail-last-1000
 
 (Execution time - best of 10)
 
-32.969727 μs
+31.354980 μs
 
 Batch iterations: 512
 --------------------------------------------------
@@ -368,9 +368,9 @@ string/cu-length-unicode-1000
 
 (Execution time - best of 10)
 
-0.067290 μs
+0.064639 μs
 
-Batch iterations: 131072
+Batch iterations: 262144
 --------------------------------------------------
 
 (Test)
@@ -383,7 +383,7 @@ string/cp-length-unicode-1000
 
 (Execution time - best of 10)
 
-21.808512 μs
+21.216715 μs
 
 Batch iterations: 512
 --------------------------------------------------
@@ -398,7 +398,7 @@ string/indexOf-hit-10000
 
 (Execution time - best of 10)
 
-0.386275 μs
+0.352150 μs
 
 Batch iterations: 32768
 --------------------------------------------------
@@ -413,7 +413,7 @@ string/indexOf-miss-10000
 
 (Execution time - best of 10)
 
-62.487629 μs
+54.715332 μs
 
 Batch iterations: 256
 --------------------------------------------------
@@ -428,7 +428,7 @@ string/cp-take-unicode-1500
 
 (Execution time - best of 10)
 
-25.911947 μs
+24.236084 μs
 
 Batch iterations: 512
 --------------------------------------------------
@@ -443,7 +443,7 @@ string/split-1000
 
 (Execution time - best of 10)
 
-213.359375 μs
+201.126953 μs
 
 Batch iterations: 64
 --------------------------------------------------
@@ -458,7 +458,7 @@ string/concat-1000
 
 (Execution time - best of 10)
 
-62.243652 μs
+58.120117 μs
 
 Batch iterations: 256
 --------------------------------------------------
@@ -473,7 +473,7 @@ record/set-small-1000
 
 (Execution time - best of 10)
 
-10.236979 μs
+9.790854 μs
 
 Batch iterations: 1024
 --------------------------------------------------
@@ -488,7 +488,7 @@ record/set-medium-1000
 
 (Execution time - best of 10)
 
-10.229817 μs
+9.706543 μs
 
 Batch iterations: 1024
 --------------------------------------------------
@@ -503,7 +503,7 @@ record/set-large-1000
 
 (Execution time - best of 10)
 
-10.253662 μs
+9.813029 μs
 
 Batch iterations: 1024
 --------------------------------------------------
@@ -518,7 +518,7 @@ st/ref-write-10000
 
 (Execution time - best of 10)
 
-64.431965 μs
+58.413410 μs
 
 Batch iterations: 256
 --------------------------------------------------
@@ -533,7 +533,7 @@ st/ref-modify-10000
 
 (Execution time - best of 10)
 
-90.460938 μs
+91.169922 μs
 
 Batch iterations: 128
 --------------------------------------------------
@@ -548,7 +548,7 @@ effect/ref-write-10000
 
 (Execution time - best of 10)
 
-64.497883 μs
+61.857422 μs
 
 Batch iterations: 256
 --------------------------------------------------
@@ -563,7 +563,7 @@ effect/ref-modify-10000
 
 (Execution time - best of 10)
 
-117.574547 μs
+124.204750 μs
 
 Batch iterations: 128
 --------------------------------------------------
@@ -578,7 +578,7 @@ pure/pattern-match-10000
 
 (Execution time - best of 10)
 
-179.576828 μs
+167.121750 μs
 
 Batch iterations: 64
 --------------------------------------------------
@@ -593,7 +593,7 @@ pure/mutual-rec-1000
 
 (Execution time - best of 10)
 
-59.752117 μs
+55.203613 μs
 
 Batch iterations: 256
 --------------------------------------------------
@@ -608,7 +608,7 @@ pure/ackermann-cps-3-3
 
 (Execution time - best of 10)
 
-115.333984 μs
+101.976883 μs
 
 Batch iterations: 128
 --------------------------------------------------
@@ -623,7 +623,7 @@ pure/list-cons-100000
 
 (Execution time - best of 10)
 
-3354.979250 μs
+3060.260500 μs
 
 Batch iterations: 4
 --------------------------------------------------
@@ -638,7 +638,7 @@ array/mapMaybe-10000
 
 (Execution time - best of 10)
 
-32.783609 μs
+32.191977 μs
 
 Batch iterations: 512
 --------------------------------------------------
@@ -653,7 +653,7 @@ array/concat-100x100
 
 (Execution time - best of 10)
 
-22.272381 μs
+20.842936 μs
 
 Batch iterations: 512
 --------------------------------------------------
@@ -668,7 +668,7 @@ array/zip-unzip-10000
 
 (Execution time - best of 10)
 
-373.084656 μs
+354.489563 μs
 
 Batch iterations: 32
 --------------------------------------------------
@@ -683,7 +683,7 @@ array/st-push-10000
 
 (Execution time - best of 10)
 
-119.089195 μs
+115.404625 μs
 
 Batch iterations: 128
 --------------------------------------------------
@@ -698,7 +698,7 @@ st/array-peek-poke-10000
 
 (Execution time - best of 10)
 
-411.868469 μs
+389.986969 μs
 
 Batch iterations: 32
 --------------------------------------------------
@@ -713,7 +713,7 @@ foreign-object/fromFoldable-1000
 
 (Execution time - best of 10)
 
-54.025066 μs
+52.323730 μs
 
 Batch iterations: 256
 --------------------------------------------------
@@ -728,7 +728,7 @@ foreign-object/lookup-loop-1000
 
 (Execution time - best of 10)
 
-68.993816 μs
+64.092125 μs
 
 Batch iterations: 256
 --------------------------------------------------
@@ -743,7 +743,7 @@ foreign-object/union-1000
 
 (Execution time - best of 10)
 
-387.786469 μs
+357.739563 μs
 
 Batch iterations: 32
 --------------------------------------------------
@@ -758,7 +758,7 @@ foreign-object/map-filter-1000
 
 (Execution time - best of 10)
 
-381.736969 μs
+363.358063 μs
 
 Batch iterations: 32
 --------------------------------------------------
@@ -773,7 +773,7 @@ string/uncons-countPrefix-1k
 
 (Execution time - best of 10)
 
-16.496135 μs
+16.609701 μs
 
 Batch iterations: 1024
 --------------------------------------------------
@@ -788,9 +788,9 @@ string/replace-all-1k
 
 (Execution time - best of 10)
 
-20.239746 μs
+19.309326 μs
 
-Batch iterations: 512
+Batch iterations: 1024
 --------------------------------------------------
 
 (Test)
@@ -803,7 +803,7 @@ string/toLower-1k
 
 (Execution time - best of 10)
 
-17.292928 μs
+15.880656 μs
 
 Batch iterations: 1024
 --------------------------------------------------
@@ -818,7 +818,7 @@ string/show-escapes-1k
 
 (Execution time - best of 10)
 
-17.602905 μs
+17.197673 μs
 
 Batch iterations: 1024
 --------------------------------------------------
@@ -833,7 +833,7 @@ string/regex-tokenize-1k
 
 (Execution time - best of 10)
 
-190.431641 μs
+184.787766 μs
 
 Batch iterations: 64
 --------------------------------------------------
@@ -848,7 +848,7 @@ foldable/traverse-effect-1000
 
 (Execution time - best of 10)
 
-66.189617 μs
+63.618492 μs
 
 Batch iterations: 256
 --------------------------------------------------
@@ -863,7 +863,7 @@ foldable/foldMap-string-100
 
 (Execution time - best of 10)
 
-14.385783 μs
+13.898560 μs
 
 Batch iterations: 1024
 --------------------------------------------------
@@ -878,7 +878,7 @@ unfoldable/unfoldr-range-10000
 
 (Execution time - best of 10)
 
-567.822906 μs
+570.394531 μs
 
 Batch iterations: 32
 --------------------------------------------------
@@ -893,7 +893,7 @@ exceptions/try-loop-100
 
 (Execution time - best of 10)
 
-19.023641 μs
+18.470174 μs
 
 Batch iterations: 1024
 --------------------------------------------------
@@ -908,9 +908,9 @@ exceptions/throw-catch-loop-100
 
 (Execution time - best of 10)
 
-301.550781 μs
+289.344406 μs
 
-Batch iterations: 32
+Batch iterations: 64
 --------------------------------------------------
 
 (Test)
@@ -923,7 +923,7 @@ int/fromString-loop-1000
 
 (Execution time - best of 10)
 
-53.031902 μs
+50.397625 μs
 
 Batch iterations: 256
 --------------------------------------------------
@@ -938,7 +938,7 @@ number/math-chain-10000
 
 (Execution time - best of 10)
 
-255.934250 μs
+250.321625 μs
 
 Batch iterations: 64
 --------------------------------------------------
@@ -953,7 +953,7 @@ record/merge-show-1000
 
 (Execution time - best of 10)
 
-1110.028688 μs
+1074.005188 μs
 
 Batch iterations: 16
 --------------------------------------------------
@@ -968,7 +968,7 @@ map/ordered-ops-1000
 
 (Execution time - best of 10)
 
-1721.234375 μs
+1689.224000 μs
 
 Batch iterations: 8
 --------------------------------------------------
@@ -983,7 +983,7 @@ ast/rewrite-10000
 
 (Execution time - best of 10)
 
-511.423188 μs
+489.640625 μs
 
 Batch iterations: 32
 --------------------------------------------------
@@ -998,7 +998,7 @@ enum/enumFromTo-10000
 
 (Execution time - best of 10)
 
-17.795695 μs
+17.290853 μs
 
 Batch iterations: 1024
 --------------------------------------------------
@@ -1013,7 +1013,7 @@ functions/curried-5-loop-10000
 
 (Execution time - best of 10)
 
-162.231125 μs
+161.458984 μs
 
 Batch iterations: 64
 --------------------------------------------------
@@ -1028,7 +1028,7 @@ functions/uncurried-fn5-loop-10000
 
 (Execution time - best of 10)
 
-97.903648 μs
+96.309570 μs
 
 Batch iterations: 128
 --------------------------------------------------
@@ -1043,7 +1043,7 @@ number/fromString-loop-1000
 
 (Execution time - best of 10)
 
-82.354492 μs
+83.835617 μs
 
 Batch iterations: 128
 --------------------------------------------------
@@ -1058,7 +1058,7 @@ number/show-loop-1000
 
 (Execution time - best of 10)
 
-200.186203 μs
+187.292969 μs
 
 Batch iterations: 64
 --------------------------------------------------
@@ -1073,7 +1073,7 @@ foldable/find-last-10000
 
 (Execution time - best of 10)
 
-91.626633 μs
+88.195313 μs
 
 Batch iterations: 128
 --------------------------------------------------
@@ -1088,7 +1088,7 @@ foldable/traverseWithIndex-10000
 
 (Execution time - best of 10)
 
-828.023438 μs
+796.619750 μs
 
 Batch iterations: 16
 --------------------------------------------------
@@ -1103,7 +1103,7 @@ array/nub-1000
 
 (Execution time - best of 10)
 
-3.710978 μs
+3.613190 μs
 
 Batch iterations: 4096
 --------------------------------------------------
@@ -1118,7 +1118,7 @@ string/sort-100
 
 (Execution time - best of 10)
 
-48.070477 μs
+45.885254 μs
 
 Batch iterations: 256
 --------------------------------------------------
@@ -1133,9 +1133,9 @@ string/fromCodePointArray-1k
 
 (Execution time - best of 10)
 
-39.764484 μs
+39.001385 μs
 
-Batch iterations: 256
+Batch iterations: 512
 --------------------------------------------------
 
 (Test)
@@ -1148,7 +1148,7 @@ lazy/chain-100
 
 (Execution time - best of 10)
 
-87.817711 μs
+84.877273 μs
 
 Batch iterations: 128
 --------------------------------------------------
@@ -1163,7 +1163,7 @@ transformers/state-except-eval-1000
 
 (Execution time - best of 10)
 
-349.173188 μs
+329.381500 μs
 
 Batch iterations: 32
 --------------------------------------------------
@@ -1178,7 +1178,7 @@ transformers/reader-state-effect-1000
 
 (Execution time - best of 10)
 
-750.278688 μs
+722.424500 μs
 
 Batch iterations: 16
 --------------------------------------------------
@@ -1193,7 +1193,7 @@ transformers/writer-tell-1000
 
 (Execution time - best of 10)
 
-198.087234 μs
+184.268875 μs
 
 Batch iterations: 64
 --------------------------------------------------
@@ -1208,7 +1208,7 @@ either/traverse-either-1000
 
 (Execution time - best of 10)
 
-69.036949 μs
+66.979656 μs
 
 Batch iterations: 256
 --------------------------------------------------
@@ -1223,7 +1223,7 @@ tailrec/tailRecM-either-10000
 
 (Execution time - best of 10)
 
-53.602375 μs
+47.105793 μs
 
 Batch iterations: 256
 --------------------------------------------------
@@ -1238,7 +1238,7 @@ tailrec/tailRecM-effect-10000
 
 (Execution time - best of 10)
 
-84.952477 μs
+83.136398 μs
 
 Batch iterations: 128
 --------------------------------------------------
@@ -1253,7 +1253,7 @@ map/string-keys-1000
 
 (Execution time - best of 10)
 
-1995.609375 μs
+1879.744750 μs
 
 Batch iterations: 8
 --------------------------------------------------
@@ -1268,7 +1268,7 @@ map/composite-key-1000
 
 (Execution time - best of 10)
 
-3274.958250 μs
+3115.395750 μs
 
 Batch iterations: 4
 --------------------------------------------------
@@ -1283,7 +1283,7 @@ set/ops-1000
 
 (Execution time - best of 10)
 
-4077.406250 μs
+3801.385500 μs
 
 Batch iterations: 4
 --------------------------------------------------
@@ -1298,7 +1298,7 @@ parser/combinator-expr-100
 
 (Execution time - best of 10)
 
-1055.572875 μs
+958.986938 μs
 
 Batch iterations: 16
 --------------------------------------------------
@@ -1313,9 +1313,9 @@ graph/bfs-topo-500
 
 (Execution time - best of 10)
 
-1417.760500 μs
+1314.770750 μs
 
-Batch iterations: 4
+Batch iterations: 8
 --------------------------------------------------
 
 (Test)
@@ -1328,7 +1328,7 @@ list/pipeline-10000
 
 (Execution time - best of 10)
 
-1106.523438 μs
+1111.617188 μs
 
 Batch iterations: 16
 --------------------------------------------------
@@ -1343,7 +1343,7 @@ list/sort-groupby-2000
 
 (Execution time - best of 10)
 
-2143.156250 μs
+2024.791750 μs
 
 Batch iterations: 8
 --------------------------------------------------
@@ -1358,7 +1358,7 @@ array/sortWith-records-2000
 
 (Execution time - best of 10)
 
-276.098313 μs
+262.262375 μs
 
 Batch iterations: 64
 --------------------------------------------------
@@ -1373,7 +1373,7 @@ array/partition-span-5000
 
 (Execution time - best of 10)
 
-113.772133 μs
+111.259438 μs
 
 Batch iterations: 128
 --------------------------------------------------
@@ -1388,7 +1388,7 @@ array/st-splice-sort-5000
 
 (Execution time - best of 10)
 
-1093.093750 μs
+1027.335938 μs
 
 Batch iterations: 16
 --------------------------------------------------
@@ -1403,7 +1403,7 @@ typeclass/generic-eq-ord-show-2000
 
 (Execution time - best of 10)
 
-490.683594 μs
+455.041656 μs
 
 Batch iterations: 32
 --------------------------------------------------
@@ -1418,7 +1418,7 @@ typeclass/polymorphic-dispatch-10000
 
 (Execution time - best of 10)
 
-1110.429688 μs
+1046.401063 μs
 
 Batch iterations: 16
 --------------------------------------------------
@@ -1433,7 +1433,7 @@ record/builder-rowops-1000
 
 (Execution time - best of 10)
 
-216.585938 μs
+209.259125 μs
 
 Batch iterations: 64
 --------------------------------------------------
@@ -1448,7 +1448,7 @@ int/bits-hash-10000
 
 (Execution time - best of 10)
 
-351.298156 μs
+334.065125 μs
 
 Batch iterations: 32
 --------------------------------------------------
@@ -1463,7 +1463,7 @@ string/char-enum-fold-2000
 
 (Execution time - best of 10)
 
-237.413406 μs
+225.108078 μs
 
 Batch iterations: 64
 --------------------------------------------------
@@ -1478,9 +1478,9 @@ string/regex-replace-fn-500
 
 (Execution time - best of 10)
 
-636.335938 μs
+594.776031 μs
 
-Batch iterations: 16
+Batch iterations: 32
 --------------------------------------------------
 
 (Test)
@@ -1493,7 +1493,7 @@ foldable/foldM-effect-5000
 
 (Execution time - best of 10)
 
-118.069336 μs
+113.430344 μs
 
 Batch iterations: 128
 --------------------------------------------------
@@ -1508,9 +1508,9 @@ closures/compose-chain-5000
 
 (Execution time - best of 10)
 
-317.056000 μs
+294.041672 μs
 
-Batch iterations: 32
+Batch iterations: 64
 --------------------------------------------------
 
 (Test)
@@ -1523,7 +1523,7 @@ map/union-with-asymmetric-2000
 
 (Execution time - best of 10)
 
-9136.062500 μs
+8532.312500 μs
 
 Batch iterations: 2
 --------------------------------------------------
@@ -1538,7 +1538,7 @@ ast/traverse-state-2000
 
 (Execution time - best of 10)
 
-973.088563 μs
+909.934938 μs
 
 Batch iterations: 16
 --------------------------------------------------
@@ -1553,6 +1553,6 @@ list/sort-guard-struct-1000
 
 (Execution time - best of 10)
 
-3527.281250 μs
+3264.656250 μs
 
 Batch iterations: 4

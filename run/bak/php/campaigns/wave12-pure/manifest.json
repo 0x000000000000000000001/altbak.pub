@@ -1,5 +1,5 @@
 {
-  "created_at_utc": "2026-12-07T23:28:33.128306+00:00",
+  "created_at_utc": "2026-12-07T23:59:34.428891+00:00",
   "sources": {
     "src/App.purs": "7825fa4d2cba832d1d0850779947b209cd9db9a5ebd1c6f788577eabf427e446",
     "src/AppAll.purs": "79c26e0ebdc260f78a5dd1a3ab7b0ceac185b5e82a1a5aa6368eab1b2597b445",
@@ -1300,7 +1300,7 @@
     "bin/benchmark/library_suite.py": "6a58fd02b64b1da910441fe5a310df7e1c0c8121b25b07396a7d4f1dfe864cf1",
     "bin/benchmark/list-processing.py": "82afa8c634208f24c90993d3e15f9a845127af8db019ce5970f3b54db3b5e14b",
     "bin/benchmark/measure.py": "f55862fc834c36f3ab742370c539a286646c5dc3805cbfc59efb55427a363dab",
-    "bin/benchmark/php_readme.py": "86ffbc53bd562b537f61566b2dedf374ff1403851a165347b336512200182950",
+    "bin/benchmark/php_readme.py": "be5ac9cf4d6cc747773b921faadb06c940396321546004b2f4cc146987b65f14",
     "bin/benchmark/precision.py": "cd0494488681df03198026fdc07047bd01cce08efb00bd461387f671511769f9",
     "bin/benchmark/publish.py": "22a362771ea310a357bc2c94ca2c9bfb8ba2bafe903b4fe1e632ae00016eac0a",
     "bin/benchmark/purust-packages/audit-publication.mjs": "2aadeda1d022595b03ca58e16e21cfc312525b40afc5a77396b57abca97d815b",
@@ -1751,9 +1751,9 @@
     {
       "key": "php-pure",
       "process": 1,
-      "stdout_sha256": "e1fe55f101bd6e5507cedecf1754771b553087fce8fe98e84f082b7ad23d6b32",
+      "stdout_sha256": "b0782b73e449ec1fb2aa0e9e91e10efffd4158ce65efbf583ac290e11fc3aba6",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "result_sha256": "163d419afd76984daeebf348121d63010bb7ad3e5307caff74f8ce702e349797",
+      "result_sha256": "06e4af263786436f41cb57655717b5ae9a9f9e480009da1d204fbb92485f35c5",
       "command": [
         "/Users/0x1/Documents/htdocs/altbak.pub-phpurs/bin/php/run",
         "--run-only",
@@ -1765,9 +1765,9 @@
     {
       "key": "php-pure",
       "process": 2,
-      "stdout_sha256": "b186364f3679a57f7be1e0948270db41e0348271161294ae0b2780b259d89e20",
+      "stdout_sha256": "9e97cf0139c182e37ab4a09351902cf1167cfbcd101ee6f253d7b30b2113db8b",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "result_sha256": "415f254b21799d3b5760d1cd5d4ed6133f118aad047cee95378dadd25ae6154e",
+      "result_sha256": "a3fe796f363ea81294217e9cefcf1fea189d450e929fec208db018fb52d9a0d5",
       "command": [
         "/Users/0x1/Documents/htdocs/altbak.pub-phpurs/bin/php/run",
         "--run-only",
@@ -1779,9 +1779,9 @@
     {
       "key": "php-pure",
       "process": 3,
-      "stdout_sha256": "3c5aa579e71a6fd10fe16b4d22292c7d3eb8d25b76e72932a7e302e635353108",
+      "stdout_sha256": "729887502ed394b7fc115daf5d63c48bcfb2195434fe2cec00272802e7714446",
       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "result_sha256": "509adb3cf50522829459e068726925ca26acb211fe3aba068a358e322fc0ea8a",
+      "result_sha256": "02ed0c829cf92ed6c99ee68095ea2aaf01035d054d85ff6f7534733bcf0802bb",
       "command": [
         "/Users/0x1/Documents/htdocs/altbak.pub-phpurs/bin/php/run",
         "--run-only",
@@ -1807,6 +1807,6 @@
     "numeric_results": true,
     "extended_batches": false
   },
-  "results_sha256": "62d1c9914d67f64ebd8b15fa2c2e039ab7c13c1164c2f6b5990904a9a3272a03",
-  "completed_at_utc": "2026-12-07T23:29:34.723064+00:00"
+  "results_sha256": "a7fb57f4b2b6d9e69120d78a57a157eb09d93905e8140113c36062b71b2e7faa",
+  "completed_at_utc": "2026-12-08T00:00:32.189289+00:00"
 }
