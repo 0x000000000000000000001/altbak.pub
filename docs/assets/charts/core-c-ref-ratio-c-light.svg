@@ -47,7 +47,7 @@
   <rect x="200" y="244.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
   <rect x="200" y="244.0" width="300.0" height="24" rx="6" fill="url(#grad-yellow)"/>
   <rect x="200" y="284.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="284.0" width="398.6" height="24" rx="6" fill="url(#grad-orange)"/>
+  <rect x="200" y="284.0" width="348.4" height="24" rx="6" fill="url(#grad-orange)"/>
   <rect x="200" y="324.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
   <rect x="200" y="324.0" width="547.3" height="24" rx="6" fill="url(#grad-red)"/>
   <line x1="242.1" y1="30" x2="242.1" y2="360" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="4 3"/>
@@ -66,7 +66,7 @@
   <text x="186" y="260.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">backend-es (106/146)</text>
   <text x="510.0" y="260.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">7.12x</text>
   <text x="186" y="300.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">phpurs (106/146)</text>
-  <text x="608.6" y="300.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">9.46x</text>
+  <text x="558.4" y="300.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">8.27x</text>
   <text x="186" y="340.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">purs JS</text>
   <text x="757.3" y="340.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">12.99x</text>
 </svg>

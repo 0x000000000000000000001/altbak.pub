@@ -86,28 +86,58 @@ def row(cells):
     return '| ' + ' | '.join(cells) + ' |'
 
 
+def verify_library_prefix(key, result, all_cases):
+    """Verify a library block covering all or a prefix of expected_cases('wip')."""
+    labels = result.get('labels', [])
+    if not labels or len(labels) > len(all_cases):
+        raise ValueError(f'Invalid library case count for {key}: {len(labels)}')
+    prefix = all_cases[:len(labels)]
+    expected_labels = [case['label'] for case in prefix]
+    expected_values = [str(case['value']) for case in prefix]
+    if labels != expected_labels:
+        raise ValueError('Incorrect library benchmark labels: ' + key)
+    if not result.get('values_validated') or result.get('values') != expected_values:
+        raise ValueError('Missing or incorrect library oracles: ' + key)
+    samples = result.get('process_runs', [])
+    if len(samples) != 3:
+        raise ValueError('Expected three processes: ' + key)
+    if any(not s.get('values_validated') or s.get('values') != expected_values for s in samples):
+        raise ValueError('Invalid per-process library outputs: ' + key)
+    if any(s.get('labels') != labels for s in samples):
+        raise ValueError('Inconsistent per-process library labels: ' + key)
+    if len(result.get('times_us', [])) != len(expected_values):
+        raise ValueError('Incomplete library column: ' + key)
+    for i, value in enumerate(result['times_us']):
+        if not math.isfinite(value) or value <= 0:
+            raise ValueError('Invalid library timing: ' + key)
+        median = statistics.median(s['times_us'][i] for s in samples)
+        if not math.isclose(value, median, rel_tol=1e-12, abs_tol=1e-12):
+            raise ValueError('Library cell is not the median of recorded processes: ' + key)
+
+
 def extract_column_times(archive):
     core_lib = archive['core_library']
     diags = archive['diagnostics']
-    libraries = [case['label'] for case in expected_cases('wip')]
-    expected_all = set(ROWS) | set(libraries) | set(DIAGNOSTIC_MAP)
+    all_cases = expected_cases('wip')
     per_col = {}
+    measured_sets = []
     for col in COLUMNS:
         entry = core_lib[col]
         verify(col, entry)
         if 'library' not in entry:
             raise ValueError('Missing library section for ' + col)
-        verify(col, entry['library'])
+        verify_library_prefix(col, entry['library'], all_cases)
         times = dict(zip(ROWS, entry['times_us']))
-        times.update(zip(libraries, entry['library']['times_us']))
+        times.update(zip(entry['library']['labels'], entry['library']['times_us']))
         for label, (suite, field) in DIAGNOSTIC_MAP.items():
             val = diags[suite][col][field]
             if not isinstance(val, (int, float)) or not math.isfinite(val) or val <= 0:
                 raise ValueError(f'Invalid diagnostic timing {suite}/{col}/{field}: {val}')
             times[label] = float(val)
-        if set(times) != expected_all:
-            raise ValueError(f'Incomplete benchmark set for {col}')
+        measured_sets.append(set(times))
         per_col[col] = times
+    if len({frozenset(s) for s in measured_sets}) != 1:
+        raise ValueError('Inconsistent benchmark coverage across PHP columns')
     return per_col
 
 
@@ -123,11 +153,12 @@ def render(original, archive, archive_link):
     if len(existing_order) != len(all_labels) or set(existing_order) != set(all_labels):
         raise ValueError(f'Unexpected PHP benchmark inventory ({len(existing_order)} rows)')
 
+    measured_set = set(per_col[COLUMNS[0]])
     wip_set = set(WIP_BENCHMARKS)
     if not wip_set.issubset(all_labels):
         raise ValueError('Unknown WIP benchmarks: ' + str(wip_set - set(all_labels)))
-    stable_labels = [label for label in all_labels if label not in wip_set]
-    wip_labels = [label for label in all_labels if label in wip_set]
+    stable_labels = [label for label in all_labels if label in measured_set and label not in wip_set]
+    wip_labels = [label for label in all_labels if label not in measured_set or label in wip_set]
 
     references = {
         key: reference_times(original, title, all_labels)
@@ -145,6 +176,9 @@ def render(original, archive, archive_link):
 
     def emit_rows(labels):
         for label in labels:
+            if label not in measured_set:
+                output.append(row([link_cells[label], *('—' for _ in COLUMNS)]))
+                continue
             output.append(row([link_cells[label], *(format_number(per_col[col][label]) + ' μs' for col in COLUMNS)]))
             for ref_key in ['C', 'JS']:
                 ref_val = references[ref_key][label]
@@ -153,11 +187,24 @@ def render(original, archive, archive_link):
                     *(format_number(per_col[col][label] / ref_val) + 'x' for col in COLUMNS),
                 ]))
 
-    def emit_total(total_label, labels):
-        sub = {col: {label: per_col[col][label] for label in labels} for col in COLUMNS}
+    def emit_total(total_label, labels, population_size=None):
+        measured = [label for label in labels if label in measured_set]
+        if not measured:
+            output.append(row([total_label, *('—' for _ in COLUMNS)]))
+            for ref_key in ['C', 'JS']:
+                for stat in METRICS:
+                    metric_label = '↳ ' + ('' if stat == '/' else stat) + '/' + ref_key
+                    output.append(row([metric_label, *('—' for _ in COLUMNS)]))
+            return
+        sub = {col: {label: per_col[col][label] for label in measured} for col in COLUMNS}
+        suffix = (
+            f' (n={len(measured)}/{population_size})'
+            if population_size is not None and len(measured) != population_size
+            else ''
+        )
         output.append(row([
             total_label,
-            *('<strong>' + format_number(sum(sub[col].values()) / 1000.0) + ' ms</strong>' for col in COLUMNS),
+            *('<strong>' + format_number(sum(sub[col].values()) / 1000.0) + ' ms</strong>' + suffix for col in COLUMNS),
         ]))
         for ref_key in ['C', 'JS']:
             col_metrics = [compute_metrics(sub[col], references[ref_key]) for col in COLUMNS]
@@ -176,7 +223,7 @@ def render(original, archive, archive_link):
         emit_rows(wip_labels)
         emit_total('**Total WIP**', wip_labels)
 
-    emit_total('**Total**', all_labels)
+    emit_total('**Total**', all_labels, population_size=len(all_labels))
 
     return original[:match.start(2)] + '\n'.join(output) + '\n' + original[match.end(2):]
 
@@ -193,7 +240,9 @@ def main():
     if args.readme.read_text() != original:
         raise RuntimeError('README changed while preparing publication')
     args.readme.write_text(updated)
-    print(f'Published complete 106/106 PHP table ({106 - len(WIP_BENCHMARKS)} Stable + {len(WIP_BENCHMARKS)} WIP) across all 3 columns; other sections preserved.')
+    measured = len(extract_column_times(archive)[COLUMNS[0]])
+    total = len(ROWS) + len(expected_cases('wip')) + len(DIAGNOSTICS)
+    print(f'Published PHP table ({measured}/{total} measured: {measured - len(WIP_BENCHMARKS)} Stable + {total - measured + len(WIP_BENCHMARKS)} WIP) across all 3 columns; other sections preserved.')
 
 
 if __name__ == '__main__':
