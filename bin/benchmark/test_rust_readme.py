@@ -63,9 +63,9 @@ class RustReadmeTests(unittest.TestCase):
         for label in STABLE_BENCHMARKS:
             idx = next(i for i, line in enumerate(lines) if line.startswith(f'| [{label}]'))
             self.assertLess(idx, stable_total_idx)
-        ast_idx = next(i for i, line in enumerate(lines) if line.startswith('| [AST Evaluation]'))
-        self.assertGreater(ast_idx, stable_total_idx)
-        self.assertLess(ast_idx, wip_total_idx)
+        church_idx = next(i for i, line in enumerate(lines) if line.startswith('| [Church Numerals]'))
+        self.assertGreater(church_idx, stable_total_idx)
+        self.assertLess(church_idx, wip_total_idx)
         total = next(line for line in lines if line.startswith('| **Total** |'))
         # purust col is full 106/106 (no n=14/106), remaining 4 cols keep (n=14/106)
         self.assertNotIn('(n=', total.split('|')[2])

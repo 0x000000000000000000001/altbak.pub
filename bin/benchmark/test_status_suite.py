@@ -1,6 +1,7 @@
 """Unit checks for README-driven Stable/WIP benchmark plans and AppStable validation."""
 import unittest
 
+from rust_readme import DIAGNOSTICS, STABLE_BENCHMARKS
 from status_suite import generate_app_stable, suite_plan, validate_cases_output
 
 
@@ -21,19 +22,12 @@ def synthetic_report(cases, replacements=None):
 class StatusSuiteTests(unittest.TestCase):
     def test_rust_stable_and_all_plans(self):
         stable = suite_plan("rust", include_wip=False)
-        self.assertEqual(len(stable["app_cases"]), 7)
-        self.assertEqual(stable["diagnostics"], ["JsonTypedAst"])
+        expected_app = [lbl for lbl in STABLE_BENCHMARKS if lbl not in DIAGNOSTICS]
+        self.assertEqual(len(stable["app_cases"]), len(expected_app))
+        self.assertEqual(set(stable["diagnostics"]), {"ArrayIndexing", "JsonTypedAst", "JsonDecoding"})
         self.assertEqual(
             [c["readme_label"] for c in stable["app_cases"]],
-            [
-                "Fibonacci",
-                "Ackermann",
-                "Red-Black Tree",
-                "pure/mutual-rec-1000",
-                "number/math-chain-10000",
-                "array/sortWith-records-2000",
-                "int/bits-hash-10000",
-            ],
+            expected_app,
         )
         full = suite_plan("rust", include_wip=True)
         self.assertEqual(len(full["app_cases"]), 103)
@@ -51,17 +45,18 @@ class StatusSuiteTests(unittest.TestCase):
         plan = suite_plan("rust", include_wip=False)
         src = generate_app_stable(plan["app_cases"], mode="pure")
         self.assertIn("module AppStable where", src)
-        self.assertIn("import Test.Fib as Case0", src)
-        self.assertIn("import Test.IntBitsHash10000 as Case6", src)
-        self.assertIn('runBench (log "int/bits-hash-10000") act6', src)
+        self.assertIn("import Test.AstTree as Case0", src)
+        last_idx = len(plan["app_cases"]) - 1
+        self.assertIn(f"import Test.ClosuresComposeChain5000 as Case{last_idx}", src)
+        self.assertIn(f'runBench (log "closures/compose-chain-5000") act{last_idx}', src)
         ffi_src = generate_app_stable(plan["app_cases"], mode="ffi")
-        self.assertIn("import Test.FibFFI as Case0", ffi_src)
-        self.assertIn("import Test.IntBitsHash10000FFI as Case6", ffi_src)
+        self.assertIn("import Test.AstTreeFFI as Case0", ffi_src)
+        self.assertIn(f"import Test.ClosuresComposeChain5000FFI as Case{last_idx}", ffi_src)
 
         checked = validate_cases_output(synthetic_report(plan["app_cases"]), plan["app_cases"])
         self.assertTrue(checked["values_validated"])
         self.assertEqual(checked["oracle"], "stable")
-        self.assertEqual(len(checked["values"]), 7)
+        self.assertEqual(len(checked["values"]), len(plan["app_cases"]))
         with self.assertRaises(ValueError):
             validate_cases_output(
                 synthetic_report(plan["app_cases"], {"Fibonacci": "wrong"}),
