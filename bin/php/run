@@ -85,7 +85,11 @@ if [ "$CLEAN" == "1" ]; then
       export PATH="$HOST_BIN:$PWD/node_modules/.bin:$PATH"
       echo "Host compiler: $HOST_PURS ($(purs --version))"
       spago build
-      node tools/bundle.mjs
+      if [ -f tools/build/bundle.mjs ]; then
+        node tools/build/bundle.mjs
+      else
+        node tools/bundle.mjs
+      fi
     )
     cleanup
     trap - EXIT
@@ -96,7 +100,11 @@ if [ "$CLEAN" == "1" ]; then
     fi
     (
       cd ../phpurs/phpurs
-      env "${PBO_ENV[@]}" bash tools/build-native.sh
+      if [ -f tools/build/build-native.sh ]; then
+        env "${PBO_ENV[@]}" bash tools/build/build-native.sh
+      else
+        env "${PBO_ENV[@]}" bash tools/build-native.sh
+      fi
     )
   fi
 fi
