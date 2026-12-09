@@ -4268,7 +4268,7 @@ C Benchmark             | [Hand-written imperative C](tmp/bench_native.c)<br>↓
 
 ### Extended benchmark results (I/O, mutability, async)
 
-**Extended tests (`srx/`)** cover features shared by a smaller subset of targets (`./bin/run --x`). For example, `Aff` is supported by the JavaScript, Rust and Go backends, but not the Scheme backend.
+**Extended tests (`srx/`)** cover features shared by a smaller subset of targets (`./bin/run --x`). For example, `Aff` is supported by the JavaScript, Go, Rust and PHP backends, but not the Scheme backend.
 
 #### Extended Results
 
@@ -4284,39 +4284,41 @@ C Benchmark             | [Hand-written imperative C](tmp/bench_native.c)<br>↓
   <img alt="Extended benchmarks (I/O, mutability, async) ratio vs JS (lower is better)" src="docs/assets/charts/extended-ratio-js-light.svg">
 </picture>
 
-Benchmark               | Hand-written PureScript<br>↓<br>[official](https://github.com/purescript/purescript)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[Arista](https://github.com/aristanetworks/purescript-backend-optimizer)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust) (WIP)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO
------------------------ | ------------- | -------------- | --------------- | ---------------
-| | | | <div align="center">**Stable**<br>↓</div> | <div align="center">**WIP**<br>↓</div> |
-[File I/O](srx/Test/FileOps/FileOps.purs) | 466899.83 μs | 477117.79 μs | 471353.92 μs | 542377.75 μs |
-↳ /C | — | — | — | — |
-↳ /JS | — | 1.02x | 1.01x | 1.16x |
-[STArray Operations](srx/Test/STArray.purs) | 0.92 μs | 0.54 μs | 0.083 μs | 0.29 μs |
-↳ /C | — | — | — | — |
-↳ /JS | — | 0.59x | 0.090x | 0.32x |
-[String Operations](srx/Test/StringOps.purs) | 256.71 μs | 232.50 μs | 85.83 μs | 414.58 μs |
-↳ /C | — | — | — | — |
-↳ /JS | — | 0.91x | 0.33x | 1.61x |
-[Aff Operations](srx/Test/AffOperations.purs) | 10125.21 μs | 11581.83 μs | 10254.04 μs | 10903.21 μs |
-↳ /C | — | — | — | — |
-↳ /JS | — | 1.14x | 1.01x | 1.08x |
-[Parallelism](srx/Test/Parallelism.purs) | 14275052.04 μs | 14278260.46 μs | 655923.33 μs | 478303.67 μs |
-↳ /C | — | — | — | — |
-↳ /JS | — | 1.00x | 0.046x | 0.030x |
-**Total Execution Time** | <strong>14752.33 ms</strong> | <strong>14767.19 ms</strong> | <strong>1137.62 ms</strong> | <strong>1032.00 ms</strong> |
-↳ /C | — | — | — | — |
-↳ μ/C | — | — | — | — |
-↳ Q₂/C | — | — | — | — |
-↳ Q₄/C | — | — | — | — |
-↳ G/C | — | — | — | — |
-↳ /JS | — | <strong>1.00x</strong> | <strong>0.077x</strong> | <strong>0.070x</strong> |
-↳ μ/JS | — | <strong>0.93x</strong> | <strong>0.50x</strong> | <strong>0.84x</strong> |
-↳ Q₂/JS | — | <strong>1.00x</strong> | <strong>0.33x</strong> | <strong>1.08x</strong> |
-↳ Q₄/JS | — | <strong>1.14x</strong> | <strong>1.01x</strong> | <strong>1.61x</strong> |
-↳ G/JS | — | <strong>0.91x</strong> | <strong>0.27x</strong> | <strong>0.46x</strong> |
+<sub>PHP (`phpurs`) column: median across 3 independent processes via `bin/benchmark/measure.py` (`--x`), PHP 8.5.4 with OPcache JIT `1255` (`128M` buffer) and Revolt event loop. [Measurements](docs/benchmark-results/2026-12-09-phpurs-extended.json).</sub>
+
+Benchmark               | Hand-written PureScript<br>↓<br>[official](https://github.com/purescript/purescript)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[Arista](https://github.com/aristanetworks/purescript-backend-optimizer)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust) (WIP)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written PureScript<br>↓<br>[phpurs](https://github.com/0x000000000000000000001/phpurs)<br>↓<br>PHP 8.5<br>↓<br>Zend JIT
+----------------------- | ------------- | -------------- | --------------- | --------------- | ---------------
+| | | | <div align="center">**Stable**<br>↓</div> | <div align="center">**WIP**<br>↓</div> | <div align="center">**Stable**<br>↓</div> |
+[File I/O](srx/Test/FileOps/FileOps.purs) | 466899.83 μs | 477117.79 μs | 471353.92 μs | 542377.75 μs | 600872.63 μs |
+↳ /C | — | — | — | — | — |
+↳ /JS | — | 1.02x | 1.01x | 1.16x | 1.29x |
+[STArray Operations](srx/Test/STArray.purs) | 0.92 μs | 0.54 μs | 0.083 μs | 0.29 μs | 0.38 μs |
+↳ /C | — | — | — | — | — |
+↳ /JS | — | 0.59x | 0.090x | 0.32x | 0.41x |
+[String Operations](srx/Test/StringOps.purs) | 256.71 μs | 232.50 μs | 85.83 μs | 414.58 μs | 132.25 μs |
+↳ /C | — | — | — | — | — |
+↳ /JS | — | 0.91x | 0.33x | 1.61x | 0.52x |
+[Aff Operations](srx/Test/AffOperations.purs) | 10125.21 μs | 11581.83 μs | 10254.04 μs | 10903.21 μs | 14504.33 μs |
+↳ /C | — | — | — | — | — |
+↳ /JS | — | 1.14x | 1.01x | 1.08x | 1.43x |
+[Parallelism](srx/Test/Parallelism.purs) | 14275052.04 μs | 14278260.46 μs | 655923.33 μs | 478303.67 μs | 51498132.79 μs |
+↳ /C | — | — | — | — | — |
+↳ /JS | — | 1.00x | 0.046x | 0.030x | 3.61x |
+**Total Execution Time** | <strong>14752.33 ms</strong> | <strong>14767.19 ms</strong> | <strong>1137.62 ms</strong> | <strong>1032.00 ms</strong> | <strong>52113.64 ms</strong> |
+↳ /C | — | — | — | — | — |
+↳ μ/C | — | — | — | — | — |
+↳ Q₂/C | — | — | — | — | — |
+↳ Q₄/C | — | — | — | — | — |
+↳ G/C | — | — | — | — | — |
+↳ /JS | — | <strong>1.00x</strong> | <strong>0.077x</strong> | <strong>0.070x</strong> | <strong>3.53x</strong> |
+↳ μ/JS | — | <strong>0.93x</strong> | <strong>0.50x</strong> | <strong>0.84x</strong> | <strong>1.45x</strong> |
+↳ Q₂/JS | — | <strong>1.00x</strong> | <strong>0.33x</strong> | <strong>1.08x</strong> | <strong>1.29x</strong> |
+↳ Q₄/JS | — | <strong>1.14x</strong> | <strong>1.01x</strong> | <strong>1.61x</strong> | <strong>3.61x</strong> |
+↳ G/JS | — | <strong>0.91x</strong> | <strong>0.27x</strong> | <strong>0.46x</strong> | <strong>1.07x</strong> |
 
 > [!NOTE]
 > **Hardware Context**
-> Measurements ran on an **Apple M4 Pro with 10 performance cores and 4 efficiency cores**, without explicit CPU affinity. The extended *Parallelism* row compares JavaScript's single-thread scheduler with the Go/Rust multicore runtimes.
+> Measurements ran on an **Apple M4 Pro with 10 performance cores and 4 efficiency cores**, without explicit CPU affinity. The extended *Parallelism* row compares JavaScript's and PHP's single-thread schedulers (Node.js V8 / PHP NTS + Revolt) with the Go/Rust multicore runtimes.
 
 ### Application benchmark results
 
@@ -4791,43 +4793,61 @@ Benchmark   | [purust](https://github.com/0x000000000000000000001/purust) (WIP) 
   <img alt="PHP backend cold end-to-end compilation across projects — ratio vs JS host (lower is better)" src="docs/assets/charts/compile-php-ratio-js-light.svg">
 </picture>
 
-<sub>Cold end-to-end wall-clock compilation (`mu` frontend + PBO + PHP codegen + emit, `--no-cache`, fresh `output/` per run, median of 3 interleaved rounds after 1 warmup). Byte-exact output identity between JS host and Native Go host verified on all 12 projects (1,075 emitted files). [Measurements](docs/benchmark-results/2026-12-09-phpurs-v1-compile.json).</sub>
+<sub>Cold end-to-end wall-clock compilation (`mu` frontend + PBO + PHP codegen + emit, `--no-cache`, fresh `output/` per run, median of 3 interleaved rounds after 1 warmup). Byte-exact output identity between JS host and Native Go host verified on all 21 projects (2,283 emitted files). [Measurements](docs/benchmark-results/2026-12-09-phpurs-compile-opt.json).</sub>
 
 Benchmark   | [phpurs](https://github.com/0x000000000000000000001/phpurs) JS binary<br>(Node.js V8) | [phpurs](https://github.com/0x000000000000000000001/phpurs) Go binary<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs)) | [phpurs](https://github.com/0x000000000000000000001/phpurs) Go binary<br>with `--dev`<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs))
 ----------- | --------- | ------------------ | ---------------------
-[altbak.pub App (core)](https://github.com/0x000000000000000000001/altbak.pub) | 2831.50 ms | 2936.40 ms | 2073.90 ms
-↳ /JS | — | 1.04x | 0.73x
-[altbak.pub AppAll (143)](https://github.com/0x000000000000000000001/altbak.pub) | 6231.20 ms | 9856.80 ms | 5735.00 ms
-↳ /JS | — | 1.58x | 0.92x
-[phpurs-console](https://github.com/0x000000000000000000001/phpurs-console) | 997.20 ms | 473.20 ms | 424.80 ms
-↳ /JS | — | 0.47x | 0.43x
-[phpurs-enums](https://github.com/0x000000000000000000001/phpurs-enums) | 2588.30 ms | 1987.50 ms | 1512.40 ms
-↳ /JS | — | 0.77x | 0.58x
-[phpurs-nullable](https://github.com/0x000000000000000000001/phpurs-nullable) | 1100.50 ms | 541.70 ms | 487.20 ms
-↳ /JS | — | 0.49x | 0.44x
-[phpurs-partial](https://github.com/0x000000000000000000001/phpurs-partial) | 971.70 ms | 449.10 ms | 407.60 ms
-↳ /JS | — | 0.46x | 0.42x
-[phpurs-record](https://github.com/0x000000000000000000001/phpurs-record) | 1052.10 ms | 525.60 ms | 479.30 ms
-↳ /JS | — | 0.50x | 0.46x
-[phpurs-refs](https://github.com/0x000000000000000000001/phpurs-refs) | 1007.70 ms | 469.20 ms | 427.60 ms
-↳ /JS | — | 0.47x | 0.42x
-[phpurs-simple-json](https://github.com/0x000000000000000000001/phpurs-simple-json) | 3293.70 ms | 4785.10 ms | 4013.00 ms
-↳ /JS | — | 1.45x | 1.22x
-[phpurs-st](https://github.com/0x000000000000000000001/phpurs-st) | 1189.40 ms | 582.30 ms | 495.90 ms
-↳ /JS | — | 0.49x | 0.42x
-[phpurs-unfoldable](https://github.com/0x000000000000000000001/phpurs-unfoldable) | 1487.30 ms | 1532.00 ms | 1324.20 ms
-↳ /JS | — | 1.03x | 0.89x
-[phpurs-unsafe-coerce](https://github.com/0x000000000000000000001/phpurs-unsafe-coerce) | 970.10 ms | 451.80 ms | 412.30 ms
-↳ /JS | — | 0.47x | 0.43x
-**Total phpurs-*** | <strong>14.66 s</strong> | <strong>11.80 s</strong> | <strong>9.98 s</strong>
-↳ /JS | — | <strong>0.80x</strong> | <strong>0.68x</strong>
-↳ μ/JS | — | <strong>0.66x</strong> | <strong>0.57x</strong>
-↳ Q₂/JS | — | <strong>0.49x</strong> | <strong>0.43x</strong>
-↳ Q₄/JS | — | <strong>1.45x</strong> | <strong>1.22x</strong>
-↳ G/JS | — | <strong>0.61x</strong> | <strong>0.53x</strong>
-**Total** | <strong>23.72 s</strong> | <strong>24.59 s</strong> | <strong>17.79 s</strong>
-↳ /JS | — | <strong>1.04x</strong> | <strong>0.75x</strong>
-↳ μ/JS | — | <strong>0.77x</strong> | <strong>0.61x</strong>
-↳ Q₂/JS | — | <strong>0.50x</strong> | <strong>0.45x</strong>
-↳ Q₄/JS | — | <strong>1.58x</strong> | <strong>1.22x</strong>
-↳ G/JS | — | <strong>0.69x</strong> | <strong>0.57x</strong>
+[altbak.pub App (core)](https://github.com/0x000000000000000000001/altbak.pub) | 1844.70 ms | 350.60 ms | 292.00 ms
+↳ /JS | — | 0.19x | 0.16x
+[altbak.pub AppAll (143)](https://github.com/0x000000000000000000001/altbak.pub) | 5426.30 ms | 1083.70 ms | 712.30 ms
+↳ /JS | — | 0.20x | 0.13x
+[phpurs-avar](https://github.com/0x000000000000000000001/phpurs-avar) | 1160.80 ms | 254.50 ms | 204.80 ms
+↳ /JS | — | 0.22x | 0.18x
+[phpurs-console](https://github.com/0x000000000000000000001/phpurs-console) | 551.10 ms | 90.20 ms | 84.80 ms
+↳ /JS | — | 0.16x | 0.15x
+[phpurs-enums](https://github.com/0x000000000000000000001/phpurs-enums) | 2389.60 ms | 510.40 ms | 285.40 ms
+↳ /JS | — | 0.21x | 0.12x
+[phpurs-foldable-traversable](https://github.com/0x000000000000000000001/phpurs-foldable-traversable) | 10855.10 ms | 1773.20 ms | 396.50 ms
+↳ /JS | — | 0.16x | 0.04x
+[phpurs-js-promise-aff](https://github.com/0x000000000000000000001/phpurs-js-promise-aff) | 2766.20 ms | 538.90 ms | 417.70 ms
+↳ /JS | — | 0.19x | 0.15x
+[phpurs-node-fs](https://github.com/0x000000000000000000001/phpurs-node-fs) | 4963.70 ms | 890.70 ms | 514.50 ms
+↳ /JS | — | 0.18x | 0.10x
+[phpurs-node-http](https://github.com/0x000000000000000000001/phpurs-node-http) | 3064.50 ms | 568.70 ms | 448.90 ms
+↳ /JS | — | 0.19x | 0.15x
+[phpurs-now](https://github.com/0x000000000000000000001/phpurs-now) | 2878.60 ms | 585.80 ms | 423.50 ms
+↳ /JS | — | 0.20x | 0.15x
+[phpurs-nullable](https://github.com/0x000000000000000000001/phpurs-nullable) | 710.80 ms | 111.50 ms | 97.60 ms
+↳ /JS | — | 0.16x | 0.14x
+[phpurs-partial](https://github.com/0x000000000000000000001/phpurs-partial) | 517.00 ms | 77.30 ms | 72.30 ms
+↳ /JS | — | 0.15x | 0.14x
+[phpurs-record](https://github.com/0x000000000000000000001/phpurs-record) | 598.80 ms | 106.20 ms | 95.80 ms
+↳ /JS | — | 0.18x | 0.16x
+[phpurs-refs](https://github.com/0x000000000000000000001/phpurs-refs) | 544.10 ms | 86.00 ms | 78.30 ms
+↳ /JS | — | 0.16x | 0.14x
+[phpurs-run](https://github.com/0x000000000000000000001/phpurs-run) | 2951.30 ms | 555.70 ms | 415.70 ms
+↳ /JS | — | 0.19x | 0.14x
+[phpurs-simple-json](https://github.com/0x000000000000000000001/phpurs-simple-json) | 2809.50 ms | 612.80 ms | 444.70 ms
+↳ /JS | — | 0.22x | 0.16x
+[phpurs-st](https://github.com/0x000000000000000000001/phpurs-st) | 845.90 ms | 136.40 ms | 126.10 ms
+↳ /JS | — | 0.16x | 0.15x
+[phpurs-strings-extra](https://github.com/0x000000000000000000001/phpurs-strings-extra) | 3004.90 ms | 773.60 ms | 689.50 ms
+↳ /JS | — | 0.26x | 0.23x
+[phpurs-unfoldable](https://github.com/0x000000000000000000001/phpurs-unfoldable) | 1195.90 ms | 243.60 ms | 204.30 ms
+↳ /JS | — | 0.20x | 0.17x
+[phpurs-unsafe-coerce](https://github.com/0x000000000000000000001/phpurs-unsafe-coerce) | 509.90 ms | 77.30 ms | 71.10 ms
+↳ /JS | — | 0.15x | 0.14x
+[phpurs-uuid](https://github.com/0x000000000000000000001/phpurs-uuid) | 1643.30 ms | 312.00 ms | 275.60 ms
+↳ /JS | — | 0.19x | 0.17x
+**Total phpurs-*** | <strong>43.96 s</strong> | <strong>8.30 s</strong> | <strong>5.35 s</strong>
+↳ /JS | — | <strong>0.19x</strong> | <strong>0.12x</strong>
+↳ μ/JS | — | <strong>0.19x</strong> | <strong>0.15x</strong>
+↳ Q₂/JS | — | <strong>0.19x</strong> | <strong>0.15x</strong>
+↳ Q₄/JS | — | <strong>0.26x</strong> | <strong>0.23x</strong>
+↳ G/JS | — | <strong>0.18x</strong> | <strong>0.14x</strong>
+**Total** | <strong>51.23 s</strong> | <strong>9.74 s</strong> | <strong>6.35 s</strong>
+↳ /JS | — | <strong>0.19x</strong> | <strong>0.12x</strong>
+↳ μ/JS | — | <strong>0.19x</strong> | <strong>0.15x</strong>
+↳ Q₂/JS | — | <strong>0.19x</strong> | <strong>0.15x</strong>
+↳ Q₄/JS | — | <strong>0.26x</strong> | <strong>0.23x</strong>
+↳ G/JS | — | <strong>0.19x</strong> | <strong>0.14x</strong>

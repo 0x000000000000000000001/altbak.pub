@@ -395,6 +395,7 @@ function buildChartSpecs(tables) {
     [2, "backend-es"],
     [3, "gopurs (Go)"],
     [4, "purust (Rust, WIP)"],
+    [5, "phpurs (PHP)"],
   ];
   const appGoCols = [
     [1, "purs (JS)"],

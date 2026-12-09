@@ -1,0 +1,121 @@
+{
+  "phpurs-x": {
+    "mode": "x",
+    "labels": [
+      "File I/O (10k writes/reads):",
+      "STArray Operations:",
+      "String Operations (1k Regex/Split):",
+      "Aff Operations (Asynchronous Delays)",
+      "Parallelism (10 x Fib 42)"
+    ],
+    "values": [
+      "10000",
+      "10",
+      "2000",
+      "10",
+      "Checksum: 679142946"
+    ],
+    "times_us": [
+      600872.625,
+      0.375,
+      132.25,
+      14504.333008,
+      51498132.790985
+    ],
+    "total_ms": 52113.642373993,
+    "sum_displayed_lines_ms": 52113.642373993,
+    "values_validated": true,
+    "oracle": "extended",
+    "timer_unit": "microseconds",
+    "process_runs": [
+      {
+        "mode": "x",
+        "labels": [
+          "File I/O (10k writes/reads):",
+          "STArray Operations:",
+          "String Operations (1k Regex/Split):",
+          "Aff Operations (Asynchronous Delays)",
+          "Parallelism (10 x Fib 42)"
+        ],
+        "values": [
+          "10000",
+          "10",
+          "2000",
+          "10",
+          "Checksum: 679142946"
+        ],
+        "times_us": [
+          600872.625,
+          0.415985,
+          124.667023,
+          14504.333008,
+          51498132.790985
+        ],
+        "total_ms": 52113.634832,
+        "sum_displayed_lines_ms": 52113.634832001,
+        "values_validated": true,
+        "oracle": "extended",
+        "timer_unit": "microseconds"
+      },
+      {
+        "mode": "x",
+        "labels": [
+          "File I/O (10k writes/reads):",
+          "STArray Operations:",
+          "String Operations (1k Regex/Split):",
+          "Aff Operations (Asynchronous Delays)",
+          "Parallelism (10 x Fib 42)"
+        ],
+        "values": [
+          "10000",
+          "10",
+          "2000",
+          "10",
+          "Checksum: 679142946"
+        ],
+        "times_us": [
+          577795.582977,
+          0.375,
+          132.25,
+          15032.375,
+          51825419.292023
+        ],
+        "total_ms": 52418.379875,
+        "sum_displayed_lines_ms": 52418.379875,
+        "values_validated": true,
+        "oracle": "extended",
+        "timer_unit": "microseconds"
+      },
+      {
+        "mode": "x",
+        "labels": [
+          "File I/O (10k writes/reads):",
+          "STArray Operations:",
+          "String Operations (1k Regex/Split):",
+          "Aff Operations (Asynchronous Delays)",
+          "Parallelism (10 x Fib 42)"
+        ],
+        "values": [
+          "10000",
+          "10",
+          "2000",
+          "10",
+          "Checksum: 679142946"
+        ],
+        "times_us": [
+          632575.791992,
+          0.375,
+          139.707977,
+          13454.290985,
+          51448412.832977
+        ],
+        "total_ms": 52094.582999,
+        "sum_displayed_lines_ms": 52094.582998931,
+        "values_validated": true,
+        "oracle": "extended",
+        "timer_unit": "microseconds"
+      }
+    ],
+    "aggregation": "median per row across three processes; total sums median rows"
+  }
+}

@@ -26,16 +26,25 @@ PHPURS_NATIVE = PHPURS_DIR / 'bin/phpurs-native'
 PHPURS_JS = PHPURS_DIR / 'bin/phpurs.js'
 
 PHPURS_LIBS = [
+    'phpurs-avar',
     'phpurs-console',
     'phpurs-enums',
+    'phpurs-foldable-traversable',
+    'phpurs-js-promise-aff',
+    'phpurs-node-fs',
+    'phpurs-node-http',
+    'phpurs-now',
     'phpurs-nullable',
     'phpurs-partial',
     'phpurs-record',
     'phpurs-refs',
+    'phpurs-run',
     'phpurs-simple-json',
     'phpurs-st',
+    'phpurs-strings-extra',
     'phpurs-unfoldable',
     'phpurs-unsafe-coerce',
+    'phpurs-uuid',
 ]
 
 TOTAL_RE = re.compile(r'^\[phpurs\] backend total: (\d+) ms$', re.M)
@@ -65,7 +74,7 @@ def run_once(cwd: Path, main_mod: str, host: str) -> tuple[int, float, dict[str,
     clean_state(cwd)
     spago_flag = '--spago-test' if main_mod == 'Test.Main' else '--spago'
     if host == 'js':
-        cmd = ['node', str(PHPURS_JS), spago_flag, '--no-cache', '--main', main_mod]
+        cmd = ['node', '--stack-size=4096', str(PHPURS_JS), spago_flag, '--no-cache', '--main', main_mod]
     elif host == 'native':
         cmd = [str(PHPURS_NATIVE), spago_flag, '--no-cache', '--main', main_mod]
     elif host == 'native-dev':
