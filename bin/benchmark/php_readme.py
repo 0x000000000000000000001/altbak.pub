@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Publish one complete validated 106-case PHP campaign (3 columns) to README.md.
+"""Publish one complete validated 146-case PHP campaign (3 columns) to README.md.
 
 Input is an archived JSON file containing:
-  - core_library: measure.py results for php-pure, php-ffi, php-fficc (each with 14 core + 89 library)
+  - core_library: measure.py results for php-pure (14 core + 129 library/macros),
+    plus php-ffi and php-fficc (14 core + 89+ library)
   - diagnostics: 3-process validated results for ArrayIndexing, JsonTypedAst, JsonDecoding
 
 Mirrors the #### Go / #### Rust Stable / WIP table layout:
-  - `Stable` holds benchmarks at their general PHP Zend JIT ceiling.
-  - `WIP` holds benchmarks with remaining general compiler/FFI optimization headroom.
+  - `Stable` holds benchmarks at their general PHP Zend JIT ceiling (106 cases).
+  - `WIP` holds newly added macro benchmarks with remaining general optimization headroom (40 cases).
+  - Partial-coverage trailing columns (`php-ffi`, `php-fficc`) compute matched subtotals (`n=k/m`)
+    over their measured rows in each group.
 """
 import argparse
 import json
@@ -30,7 +33,48 @@ DIAGNOSTIC_MAP = {
     'JSON Decoding': ('JsonDecoding', 'combined'),
 }
 DIAGNOSTICS = ['Array Indexing', 'JSON to Typed AST', 'JSON Decoding']
-WIP_BENCHMARKS = ()
+WIP_BENCHMARKS = (
+    'perceus/rbtree-ck-2000',
+    'perceus/deriv-6',
+    'perceus/cfold-12',
+    'perceus/nqueens-9',
+    'perceus/quicksort-st-4000',
+    'vm/stack-machine-5000',
+    'vm/brainfuck-interp',
+    'dsl/expr-eval-500',
+    'dsl/regex-deriv-500',
+    'dsl/free-run-2000',
+    'dp/edit-distance-80',
+    'dp/matrix-chain-40',
+    'dp/wildcard-match-100',
+    'sim/game-of-life-32',
+    'game/sudoku-solver',
+    'graph/grid-dijkstra-24',
+    'graph/kruskal-uf-1000',
+    'graph/huffman-tree-1000',
+    'graph/word-ladder-bfs',
+    'geom/rect-sweep-500',
+    'cache/lru-2000',
+    'cache/lfu-2000',
+    'trie/prefix-scores-1000',
+    'bits/bloom-filter-5000',
+    'algo/sliding-window-5000',
+    'num/dot-product-5000',
+    'num/n-body-50',
+    'num/kmeans-200',
+    'num/image-blur-32',
+    'num/matmul-24',
+    'text/json-printer-500',
+    'text/json-diff-200',
+    'text/csv-report-500',
+    'text/markdown-render-200',
+    'text/lz77-rle-1000',
+    'app/inventory-reducer-2000',
+    'app/order-book-1000',
+    'app/bank-ledger-2000',
+    'app/sales-join-1000',
+    'app/spreadsheet-eval-200',
+)
 METRICS = ['/', 'μ', 'Q₂', 'Q₄', 'G']
 NOTE_PREFIX = '<sub>Phpurs runtime campaign:'
 
@@ -120,7 +164,6 @@ def extract_column_times(archive):
     diags = archive['diagnostics']
     all_cases = expected_cases('wip')
     per_col = {}
-    measured_sets = []
     for col in COLUMNS:
         entry = core_lib[col]
         verify(col, entry)
@@ -134,10 +177,11 @@ def extract_column_times(archive):
             if not isinstance(val, (int, float)) or not math.isfinite(val) or val <= 0:
                 raise ValueError(f'Invalid diagnostic timing {suite}/{col}/{field}: {val}')
             times[label] = float(val)
-        measured_sets.append(set(times))
         per_col[col] = times
-    if len({frozenset(s) for s in measured_sets}) != 1:
-        raise ValueError('Inconsistent benchmark coverage across PHP columns')
+    pure_keys = set(per_col[COLUMNS[0]])
+    for col in COLUMNS[1:]:
+        if not set(per_col[col]).issubset(pure_keys):
+            raise ValueError(f'{col} measures benchmarks absent from {COLUMNS[0]}')
     return per_col
 
 
@@ -176,43 +220,54 @@ def render(original, archive, archive_link):
 
     def emit_rows(labels):
         for label in labels:
-            if label not in measured_set:
+            if not any(label in per_col[col] for col in COLUMNS):
                 output.append(row([link_cells[label], *('—' for _ in COLUMNS)]))
                 continue
-            output.append(row([link_cells[label], *(format_number(per_col[col][label]) + ' μs' for col in COLUMNS)]))
+            output.append(row([
+                link_cells[label],
+                *(format_number(per_col[col][label]) + ' μs' if label in per_col[col] else '—' for col in COLUMNS),
+            ]))
             for ref_key in ['C', 'JS']:
                 ref_val = references[ref_key][label]
                 output.append(row([
                     '↳ /' + ref_key,
-                    *(format_number(per_col[col][label] / ref_val) + 'x' for col in COLUMNS),
+                    *(format_number(per_col[col][label] / ref_val) + 'x' if label in per_col[col] else '—' for col in COLUMNS),
                 ]))
 
     def emit_total(total_label, labels, population_size=None):
-        measured = [label for label in labels if label in measured_set]
-        if not measured:
+        sub = {
+            col: {label: per_col[col][label] for label in labels if label in per_col[col]}
+            for col in COLUMNS
+        }
+        if not any(sub.values()):
             output.append(row([total_label, *('—' for _ in COLUMNS)]))
             for ref_key in ['C', 'JS']:
                 for stat in METRICS:
                     metric_label = '↳ ' + ('' if stat == '/' else stat) + '/' + ref_key
                     output.append(row([metric_label, *('—' for _ in COLUMNS)]))
             return
-        sub = {col: {label: per_col[col][label] for label in measured} for col in COLUMNS}
-        suffix = (
-            f' (n={len(measured)}/{population_size})'
-            if population_size is not None and len(measured) != population_size
-            else ''
-        )
-        output.append(row([
-            total_label,
-            *('<strong>' + format_number(sum(sub[col].values()) / 1000.0) + ' ms</strong>' + suffix for col in COLUMNS),
-        ]))
+        total_cells = []
+        for col in COLUMNS:
+            if not sub[col]:
+                total_cells.append('—')
+                continue
+            suffix = (
+                f' (n={len(sub[col])}/{population_size})'
+                if population_size is not None and len(sub[col]) != population_size
+                else ''
+            )
+            total_cells.append('<strong>' + format_number(sum(sub[col].values()) / 1000.0) + ' ms</strong>' + suffix)
+        output.append(row([total_label, *total_cells]))
         for ref_key in ['C', 'JS']:
-            col_metrics = [compute_metrics(sub[col], references[ref_key]) for col in COLUMNS]
+            col_metrics = [
+                compute_metrics(sub[col], references[ref_key]) if sub[col] else None
+                for col in COLUMNS
+            ]
             for stat in METRICS:
                 metric_label = '↳ ' + ('' if stat == '/' else stat) + '/' + ref_key
                 output.append(row([
                     metric_label,
-                    *('<strong>' + format_number(m[stat]) + 'x</strong>' for m in col_metrics),
+                    *('<strong>' + format_number(m[stat]) + 'x</strong>' if m is not None else '—' for m in col_metrics),
                 ]))
 
     output.append('|  | <div align="center">**Stable**<br>↓</div> |  |  |')

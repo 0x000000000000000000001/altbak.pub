@@ -196,6 +196,7 @@ function buildChartSpecs(tables) {
   const compGoT = findTable(tables, "#### ... to Go");
   const compGgT = findTable(tables, "##### Focus on [gopurs]");
   const compRsT = findTable(tables, "#### ... to Rust");
+  const compPhpT = findTable(tables, "#### ... to PHP");
 
   // Discover the exact common 14-test set measured by Koka (same 14 across all n=14 tables)
   const common14 = new Set();
@@ -431,6 +432,11 @@ function buildChartSpecs(tables) {
     [1, "purust JS host"],
     [2, "purust Rust host"],
   ];
+  const compPhpCols = [
+    [1, "phpurs JS host"],
+    [2, "phpurs Go host"],
+    [3, "phpurs Go --dev"],
+  ];
 
   return [
     ...makeStatusCharts("core-javascript", "JavaScript benchmarks", jsT, jsCols),
@@ -614,6 +620,14 @@ function buildChartSpecs(tables) {
       rows: fromTotals(compRsT, "s", compRsCols),
     },
     ...makeTableRatios("compile-rust", "Rust backend cold compilation", compRsT, `${countDataRows(compRsT)} projects`, compRsCols, ["/JS"]),
+    {
+      id: "compile-php",
+      ariaLabel: "PHP backend cold end-to-end compilation time across projects (lower is better)",
+      unit: "s",
+      caption: `${countDataRows(compPhpT)} projects`,
+      rows: fromTotals(compPhpT, "s", compPhpCols),
+    },
+    ...makeTableRatios("compile-php", "PHP backend cold end-to-end compilation", compPhpT, `${countDataRows(compPhpT)} projects`, compPhpCols, ["/JS"]),
   ];
 }
 
