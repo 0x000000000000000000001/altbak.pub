@@ -41,16 +41,16 @@
   <text x="239.0" y="46.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">22.96 ms</text>
   <text x="186" y="86.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">gopurs</text>
   <rect x="200" y="70.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="70.0" width="29.8" height="24" rx="6" fill="url(#grad-green)"/>
-  <text x="239.8" y="86.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">23.61 ms</text>
+  <rect x="200" y="70.0" width="29.7" height="24" rx="6" fill="url(#grad-green)"/>
+  <text x="239.7" y="86.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">23.51 ms</text>
   <text x="186" y="126.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328">C -O3 (ref)</text>
   <rect x="200" y="110.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
   <rect x="200" y="110.0" width="31.2" height="24" rx="6" fill="url(#grad-green)"/>
   <text x="241.2" y="126.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1f2328">24.69 ms</text>
-  <text x="186" y="166.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">googoo (103/146)</text>
+  <text x="186" y="166.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">googoo (143/146)</text>
   <rect x="200" y="150.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="150.0" width="38.5" height="24" rx="6" fill="url(#grad-lime)"/>
-  <text x="248.5" y="166.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">30.47 ms</text>
+  <rect x="200" y="150.0" width="48.0" height="24" rx="6" fill="url(#grad-lime)"/>
+  <text x="258.0" y="166.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">37.97 ms</text>
   <text x="186" y="206.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">JS FFI (imp.) (106/146)</text>
   <rect x="200" y="190.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
   <rect x="200" y="190.0" width="79.5" height="24" rx="6" fill="url(#grad-yellow)"/>
