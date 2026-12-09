@@ -248,7 +248,7 @@ def original_total(lines, label):
     return cells, ratios
 
 
-def render(original, result, diagnostics, archive_link):
+def render(original, result, diagnostics, archive_link, extra_columns=None):
     verify('rust-pure', result)
     if result['mode'] != 'pure' or 'library' not in result:
         raise ValueError('Expected a complete pure campaign with the library section')
@@ -271,6 +271,14 @@ def render(original, result, diagnostics, archive_link):
     for diag in DIAGNOSTICS:
         times[diag] = float(diagnostics[diag])
 
+    extra_columns = extra_columns or {}
+    for col_idx, col_map in extra_columns.items():
+        if col_idx not in (1, 2, 3, 4):
+            raise ValueError(f'Unsupported extra column index: {col_idx!r}')
+        for lbl, val in col_map.items():
+            if lbl not in all_labels or float(val) <= 0:
+                raise ValueError(f'Invalid measurement in column {col_idx}: {lbl}={val!r}')
+
     references = {key: reference_times(original, title, all_labels)
                   for key, title in [('C', 'C (reference)'), ('JS', 'JavaScript')]}
 
@@ -291,31 +299,57 @@ def render(original, result, diagnostics, archive_link):
         if prefix[index].startswith(NOTE_PREFIX):
             del prefix[index:index + (2 if index + 1 < len(prefix) and not prefix[index + 1] else 1)]
 
+    # Trailing columns (col_idx 1..4 -> cells indices 2..5).
+    trailing_times = []
+    for col_idx in range(1, 5):
+        if col_idx in extra_columns:
+            trailing_times.append({label: float(extra_columns[col_idx][label])
+                                   for label in all_labels if label in extra_columns[col_idx]})
+        else:
+            cell_idx = col_idx + 1
+            trailing_times.append({label: val for label in all_labels
+                                   if (val := parse_us_cell(existing[label][0][cell_idx])) is not None})
+
+    all_five_complete = all(len(m) == len(all_labels) for m in trailing_times)
+    if all_five_complete:
+        coverage_clause = 'All 5 Rust columns cover 146/146 validated benchmarks.'
+    else:
+        coverage_clause = ('Partial-coverage columns (`Fable`, `Rust FFI`) compute matched subtotals '
+                           '(`n=k/m`) over their measured rows.')
     note = (NOTE_PREFIX + ' median per case of three independent processes on a frozen release build '
             f'(`rustc -O3` + thin LTO); all {len(all_labels)}/{len(all_labels)} benchmarks validated '
             f'({len(stable_labels)} Stable + {len(wip_labels)} WIP). '
             f'[Measurements]({archive_link}). `Stable` contains only benchmarks with no remaining '
-            'general optimization headroom; all other benchmarks stay in `WIP`. Partial-coverage '
-            'columns (`Fable`, `Rust FFI`) compute matched subtotals (`n=k/m`) over their measured '
-            'rows. /C and /JS use the matching published README timings (rounded); Q₄ is the maximum ratio.</sub>')
+            f'general optimization headroom; all other benchmarks stay in `WIP`. {coverage_clause} '
+            '/C and /JS use the matching published README timings (rounded); Q₄ is the maximum ratio.</sub>')
     header_in_prefix = next(i for i, line in enumerate(prefix) if line.startswith('Rust Benchmark'))
     prefix[header_in_prefix:header_in_prefix] = [note, '']
     output = list(prefix)
 
-    # Trailing columns (indices 2..5 in existing cells) preserve their exact published values.
-    trailing_times = [
-        {label: val for label in all_labels
-         if (val := parse_us_cell(existing[label][0][col])) is not None}
-        for col in range(2, 6)
-    ]
-
     def measured(label):
         cells, old_ratios = existing[label]
-        output.append(row([cells[0], format_number(times[label]) + ' μs', *cells[2:]]))
+        row_vals = [format_number(times[label]) + ' μs']
+        for col_idx in range(1, 5):
+            if col_idx in extra_columns:
+                col_map = trailing_times[col_idx - 1]
+                row_vals.append(format_number(col_map[label]) + ' μs' if label in col_map else '—')
+            else:
+                row_vals.append(cells[col_idx + 1])
+        output.append(row([cells[0], *row_vals]))
         for reference in ['C', 'JS']:
             metric = '↳ /' + reference
-            old = old_ratios.get(metric, ['—'] * 5)[1:]
-            output.append(row([metric, format_number(times[label] / references[reference][label]) + 'x', *old]))
+            old = old_ratios.get(metric, ['—'] * 5)
+            ratio_vals = [format_number(times[label] / references[reference][label]) + 'x']
+            for col_idx in range(1, 5):
+                if col_idx in extra_columns:
+                    col_map = trailing_times[col_idx - 1]
+                    ratio_vals.append(
+                        format_number(col_map[label] / references[reference][label]) + 'x'
+                        if label in col_map else '—'
+                    )
+                else:
+                    ratio_vals.append(old[col_idx] if col_idx < len(old) else '—')
+            output.append(row([metric, *ratio_vals]))
 
     def total_cell(values, population_size):
         if not values:
@@ -348,12 +382,35 @@ def render(original, result, diagnostics, archive_link):
 
     def grand_total(label, population, old):
         values = {name: times[name] for name in population}
-        output.append(row([label, total_cell(values, len(population)), *old[0][2:]]))
+        tot_cells = [total_cell(values, len(population))]
+        col_values = []
+        for col_idx in range(1, 5):
+            if col_idx in extra_columns:
+                vals = {name: trailing_times[col_idx - 1][name]
+                        for name in population if name in trailing_times[col_idx - 1]}
+                col_values.append(vals)
+                tot_cells.append(total_cell(vals, len(population)))
+            else:
+                col_values.append(None)
+                tot_cells.append(old[0][col_idx + 1])
+        output.append(row([label, *tot_cells]))
         for reference in ['C', 'JS']:
-            for statistic, value in metrics(values, references[reference]).items():
+            purust_metrics = metrics(values, references[reference])
+            extra_metrics = [
+                metrics(vals, references[reference]) if vals else None
+                for vals in col_values
+            ]
+            for statistic in METRICS:
                 metric = '↳ ' + ('' if statistic == '/' else statistic) + '/' + reference
-                trailing = old[1][metric][1:]
-                output.append(row([metric, '<strong>' + format_number(value) + 'x</strong>', *trailing]))
+                stat_cells = ['<strong>' + format_number(purust_metrics[statistic]) + 'x</strong>']
+                old_row = old[1][metric]
+                for col_idx in range(1, 5):
+                    if col_idx in extra_columns:
+                        m = extra_metrics[col_idx - 1]
+                        stat_cells.append('<strong>' + format_number(m[statistic]) + 'x</strong>' if m is not None else '—')
+                    else:
+                        stat_cells.append(old_row[col_idx])
+                output.append(row([metric, *stat_cells]))
 
     output.append('|  | <div align="center">**Stable**<br>↓</div> |  |  |  |  |')
     for label in stable_labels:
@@ -377,12 +434,23 @@ def main():
     archive = json.loads(args.campaign.read_text())
     original = args.readme.read_text()
     archive_link = os.path.relpath(args.campaign.resolve(), args.readme.resolve().parent)
-    updated = render(original, archive['core_and_library'], archive['diagnostics'], archive_link)
+    extra = {}
+    col_keys = {
+        1: 'sharpurs_fable_rust',
+        2: 'fable_native_rust',
+        3: 'rust_ffi_fp',
+        4: 'rust_ffi_imp',
+    }
+    for idx, key in col_keys.items():
+        if key in archive:
+            extra[idx] = archive[key]
+    updated = render(original, archive['core_and_library'], archive['diagnostics'], archive_link,
+                     extra_columns=extra or None)
     if args.readme.read_text() != original:
         raise RuntimeError('README changed while preparing publication')
     args.readme.write_text(updated)
     total = len(ROWS) + len(expected_cases('wip')) + len(DIAGNOSTICS)
-    print(f'Published validated Purust {total}/{total} measurements (Stable / WIP layout); other columns and backend sections preserved.')
+    print(f'Published validated Purust {total}/{total} measurements ({1 + len(extra)}/5 columns updated); other backend sections preserved.')
 
 
 if __name__ == '__main__':

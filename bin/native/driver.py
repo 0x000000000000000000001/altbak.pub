@@ -384,8 +384,6 @@ def main():
     args.include_library = bool(args.wip_included)
     if (args.include_library or args.stable) and args.mode not in {'pure', 'ffi', 'fficc'}:
         parser.error('--stable / --wip-included require the pure, FFI or imperative FFI suite')
-    if (args.include_library or args.stable) and args.language == 'rust' and args.mode != 'pure':
-        parser.error('Full/Stable FFI variants are configured for JS and Go only')
     stable_cases = None
     if args.stable:
         stable_cases = suite_plan(args.language, include_wip=False)['app_cases']

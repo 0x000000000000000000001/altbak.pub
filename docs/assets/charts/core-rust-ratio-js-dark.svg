@@ -37,27 +37,27 @@
   <text x="182" y="258" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">146 tests · log scale</text>
   <text x="186" y="22" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#f0f6fc">Ratio /JS</text>
   <rect x="200" y="44.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="44.0" width="63.8" height="24" rx="6" fill="url(#grad-green)"/>
+  <rect x="200" y="44.0" width="41.3" height="24" rx="6" fill="url(#grad-green)"/>
   <rect x="200" y="84.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="84.0" width="165.2" height="24" rx="6" fill="url(#grad-lime)"/>
+  <rect x="200" y="84.0" width="130.4" height="24" rx="6" fill="url(#grad-lime)"/>
   <rect x="200" y="124.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="124.0" width="216.0" height="24" rx="6" fill="url(#grad-yellow)"/>
+  <rect x="200" y="124.0" width="182.0" height="24" rx="6" fill="url(#grad-lime)"/>
   <rect x="200" y="164.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="164.0" width="264.1" height="24" rx="6" fill="url(#grad-yellow)"/>
+  <rect x="200" y="164.0" width="228.0" height="24" rx="6" fill="url(#grad-yellow)"/>
   <rect x="200" y="204.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="204.0" width="513.9" height="24" rx="6" fill="url(#grad-red)"/>
+  <rect x="200" y="204.0" width="530.2" height="24" rx="6" fill="url(#grad-red)"/>
   <line x1="473.2" y1="30" x2="473.2" y2="240" stroke="#0d1117" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="4 3"/>
   <line x1="473.2" y1="30" x2="473.2" y2="240" stroke="#ffffff" stroke-opacity="0.95" stroke-width="1.5" stroke-dasharray="4 3"/>
   <text x="473.2" y="22" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">1× JS</text>
   <text x="186" y="60.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f0f6fc">purust</text>
-  <text x="273.8" y="60.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f0f6fc">0.068x</text>
-  <text x="186" y="100.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">Rust FFI (imp.) (14/146)</text>
-  <text x="375.2" y="100.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">0.25x</text>
-  <text x="186" y="140.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">Rust FFI (FP) (14/146)</text>
-  <text x="426.0" y="140.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">0.48x</text>
-  <text x="186" y="180.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">F#→Fable (14/146)</text>
-  <rect x="471.1" y="166.0" width="44.0" height="20" rx="3" fill="#161b22"/>
-  <text x="474.1" y="180.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">0.89x</text>
-  <text x="186" y="220.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">sharpurs→Fable (14/146)</text>
-  <text x="723.9" y="220.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">21.95x</text>
+  <text x="251.3" y="60.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f0f6fc">0.051x</text>
+  <text x="186" y="100.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">Rust FFI (imp.)</text>
+  <text x="340.4" y="100.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">0.16x</text>
+  <text x="186" y="140.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">Rust FFI (FP)</text>
+  <text x="392.0" y="140.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">0.31x</text>
+  <text x="186" y="180.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">F#→Fable</text>
+  <rect x="435.0" y="166.0" width="44.0" height="20" rx="3" fill="#161b22"/>
+  <text x="438.0" y="180.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">0.56x</text>
+  <text x="186" y="220.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">sharpurs→Fable</text>
+  <text x="740.2" y="220.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">27.07x</text>
 </svg>

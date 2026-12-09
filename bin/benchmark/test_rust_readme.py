@@ -51,11 +51,14 @@ class RustReadmeTests(unittest.TestCase):
         old_core = next(line for line in original_lines if line.startswith('| [AST Evaluation]'))
         self.assertEqual(core.split('|')[3:], old_core.split('|')[3:])
         library = next(line for line in lines if line.startswith('| [array/map-10000]'))
-        self.assertEqual(library.split('|')[3:], [' — ', ' — ', ' — ', ' — ', ''])
+        old_library = next(line for line in original_lines if line.startswith('| [array/map-10000]'))
+        self.assertEqual(library.split('|')[3:], old_library.split('|')[3:])
+        self.assertNotIn('—', library)
         for diag in DIAGNOSTICS:
             diag_row = next(line for line in lines if line.startswith(f'| [{diag}]'))
-            self.assertNotIn('— | — | — | — | —', diag_row)
-            self.assertEqual(diag_row.split('|')[3:], [' — ', ' — ', ' — ', ' — ', ''])
+            old_diag_row = next(line for line in original_lines if line.startswith(f'| [{diag}]'))
+            self.assertNotIn('—', diag_row)
+            self.assertEqual(diag_row.split('|')[3:], old_diag_row.split('|')[3:])
         # Verify Stable / WIP layout (no 'WIP library' and no '/ WIP sharpurs')
         self.assertFalse(any('WIP library' in line or 'WIP sharpurs' in line for line in lines))
         total_idx = next(i for i, line in enumerate(lines) if line.startswith('| **Total** |'))
@@ -74,9 +77,8 @@ class RustReadmeTests(unittest.TestCase):
                 idx = next(i for i, line in enumerate(lines) if line.startswith(f'| [{label}]'))
                 self.assertLess(idx, total_idx)
         total = lines[total_idx]
-        # purust col is full 146/146 (no n=14/146), remaining 4 cols keep (n=14/146)
-        self.assertNotIn('(n=', total.split('|')[2])
-        self.assertEqual(total.count('(n=14/146)'), 4)
+        # All 5 Rust columns cover 146/146 benchmarks (no partial n=k/146 markers)
+        self.assertNotIn('(n=', total)
         self.assertEqual(updated, render(updated, self.result, self.diagnostics, 'measurements.json'))
 
     def test_rejects_unvalidated_or_missing_diagnostics(self):
@@ -88,6 +90,21 @@ class RustReadmeTests(unittest.TestCase):
         del bad_diag['Array Indexing']
         with self.assertRaises(ValueError):
             render(self.original, self.result, bad_diag, 'measurements.json')
+
+    def test_all_five_columns_full_146(self):
+        all_labels = list(STABLE_BENCHMARKS)
+        extra = {
+            col: {lbl: float((i + 1) * (col + 1)) for i, lbl in enumerate(all_labels)}
+            for col in (1, 2, 3, 4)
+        }
+        updated = render(self.original, self.result, self.diagnostics, 'measurements.json', extra_columns=extra)
+        _, lines = section_lines(updated, 'Rust')
+        total_line = next(line for line in lines if line.startswith('| **Total** |'))
+        self.assertNotIn('(n=', total_line)
+        for lbl in all_labels:
+            row_line = next(line for line in lines if line.startswith(f'| [{lbl}]'))
+            self.assertNotIn('—', row_line)
+        self.assertEqual(updated, render(updated, self.result, self.diagnostics, 'measurements.json', extra_columns=extra))
 
 
 if __name__ == '__main__':

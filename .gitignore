@@ -36,3 +36,6 @@ run/bak/wasm/
 /run/bak/java/modes/
 
 /run/bak/php/modes/
+/run/bak/sharp/fable146-build/
+/run/bak/sharp/fable146-target/
+/run/bak/sharp/fable146-work/

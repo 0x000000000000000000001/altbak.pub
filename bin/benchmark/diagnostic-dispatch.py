@@ -149,8 +149,6 @@ def execute_suite(runtime, arguments, include_wip):
         parser.error("PGO options are Go-only")
     if args.clean and args.run_only:
         parser.error("--clean cannot be combined with --run-only")
-    if runtime == "rust" and (args.ffi or args.fficc):
-        parser.error("Full/Stable FFI variants are configured for JS and Go only")
     plan = suite_plan(runtime, include_wip=include_wip)
     profile_args = ["--dev"] if args.dev else []
     profile_args += ["--ffi"] if args.ffi else ["--fficc"] if args.fficc else []
