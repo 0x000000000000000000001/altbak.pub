@@ -39,7 +39,7 @@
   <text x="182" y="378" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">146 tests · vs refs</text>
   <text x="186" y="22" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#f0f6fc">Ratio /JS</text>
   <rect x="200" y="44.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="44.0" width="40.0" height="24" rx="6" fill="url(#grad-green)"/>
+  <rect x="200" y="44.0" width="39.0" height="24" rx="6" fill="url(#grad-green)"/>
   <rect x="200" y="84.0" width="632" height="24" rx="6" fill="#161b22"/>
   <rect x="200" y="84.0" width="40.6" height="24" rx="6" fill="url(#grad-green)"/>
   <rect x="200" y="124.0" width="632" height="24" rx="6" fill="#161b22"/>
@@ -58,7 +58,7 @@
   <line x1="726.7" y1="30" x2="726.7" y2="360" stroke="#ffffff" stroke-opacity="0.95" stroke-width="1.5" stroke-dasharray="4 3"/>
   <text x="726.7" y="22" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">1× JS</text>
   <text x="186" y="60.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">gopurs</text>
-  <text x="250.0" y="60.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">0.076x</text>
+  <text x="249.0" y="60.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">0.074x</text>
   <text x="186" y="100.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f0f6fc">C -O3 (ref)</text>
   <text x="250.6" y="100.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f0f6fc">0.077x</text>
   <text x="186" y="140.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">purust (106/146)</text>

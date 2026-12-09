@@ -39,8 +39,8 @@
   <text x="246.3" y="46.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">22.96 ms</text>
   <text x="186" y="86.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">gopurs</text>
   <rect x="200" y="70.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="70.0" width="38.5" height="24" rx="6" fill="url(#grad-green)"/>
-  <text x="248.5" y="86.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">24.34 ms</text>
+  <rect x="200" y="70.0" width="37.3" height="24" rx="6" fill="url(#grad-green)"/>
+  <text x="247.3" y="86.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">23.61 ms</text>
   <text x="186" y="126.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f0f6fc">C -O3 (ref)</text>
   <rect x="200" y="110.0" width="632" height="24" rx="6" fill="#161b22"/>
   <rect x="200" y="110.0" width="39.0" height="24" rx="6" fill="url(#grad-green)"/>
