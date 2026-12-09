@@ -4341,8 +4341,6 @@ C Benchmark             | [Hand-written imperative C](tmp/bench_native.c)<br>↓
   <img alt="Extended benchmarks (I/O, mutability, async) ratio vs JS (lower is better)" src="docs/assets/charts/extended-ratio-js-light.svg">
 </picture>
 
-<sub>PHP (`phpurs`) column: median across 3 independent processes via `bin/benchmark/measure.py` (`--x`), PHP 8.5.4 with OPcache JIT `1255` (`128M` buffer) and Revolt event loop. [Measurements](docs/benchmark-results/2026-12-09-phpurs-extended.json).</sub>
-
 Benchmark               | Hand-written PureScript<br>↓<br>[official](https://github.com/purescript/purescript)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[Arista](https://github.com/aristanetworks/purescript-backend-optimizer)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust) (WIP)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written PureScript<br>↓<br>[phpurs](https://github.com/0x000000000000000000001/phpurs)<br>↓<br>PHP 8.5<br>↓<br>Zend JIT
 ----------------------- | ------------- | -------------- | --------------- | --------------- | ---------------
 | | | | <div align="center">**Stable**<br>↓</div> | <div align="center">**WIP**<br>↓</div> | <div align="center">**Stable**<br>↓</div> |
@@ -4849,8 +4847,6 @@ Benchmark   | [purust](https://github.com/0x000000000000000000001/purust) (WIP) 
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-php-ratio-js-light.svg">
   <img alt="PHP backend cold end-to-end compilation across projects — ratio vs JS host (lower is better)" src="docs/assets/charts/compile-php-ratio-js-light.svg">
 </picture>
-
-<sub>Cold end-to-end wall-clock compilation (`mu` frontend + PBO + PHP codegen + emit, `--no-cache`, fresh `output/` per run, median of 3 interleaved rounds after 1 warmup). Byte-exact output identity between JS host and Native Go host verified on all 21 projects (2,283 emitted files). [Measurements](docs/benchmark-results/2026-12-09-phpurs-compile-opt.json).</sub>
 
 Benchmark   | [phpurs](https://github.com/0x000000000000000000001/phpurs) JS binary<br>(Node.js V8) | [phpurs](https://github.com/0x000000000000000000001/phpurs) Go binary<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs)) | [phpurs](https://github.com/0x000000000000000000001/phpurs) Go binary<br>with `--dev`<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs))
 ----------- | --------- | ------------------ | ---------------------
