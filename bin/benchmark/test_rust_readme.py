@@ -58,15 +58,22 @@ class RustReadmeTests(unittest.TestCase):
             self.assertEqual(diag_row.split('|')[3:], [' — ', ' — ', ' — ', ' — ', ''])
         # Verify Stable / WIP layout (no 'WIP library' and no '/ WIP sharpurs')
         self.assertFalse(any('WIP library' in line or 'WIP sharpurs' in line for line in lines))
-        stable_total_idx = next(i for i, line in enumerate(lines) if line.startswith('| **Total Stable** |'))
-        wip_total_idx = next(i for i, line in enumerate(lines) if line.startswith('| **Total WIP** |'))
-        for label in STABLE_BENCHMARKS:
-            idx = next(i for i, line in enumerate(lines) if line.startswith(f'| [{label}]'))
-            self.assertLess(idx, stable_total_idx)
-        church_idx = next(i for i, line in enumerate(lines) if line.startswith('| [Church Numerals]'))
-        self.assertGreater(church_idx, stable_total_idx)
-        self.assertLess(church_idx, wip_total_idx)
-        total = next(line for line in lines if line.startswith('| **Total** |'))
+        total_idx = next(i for i, line in enumerate(lines) if line.startswith('| **Total** |'))
+        has_wip = len(STABLE_BENCHMARKS) < 146
+        if has_wip:
+            stable_total_idx = next(i for i, line in enumerate(lines) if line.startswith('| **Total Stable** |'))
+            wip_total_idx = next(i for i, line in enumerate(lines) if line.startswith('| **Total WIP** |'))
+            for label in STABLE_BENCHMARKS:
+                idx = next(i for i, line in enumerate(lines) if line.startswith(f'| [{label}]'))
+                self.assertLess(idx, stable_total_idx)
+            self.assertLess(stable_total_idx, wip_total_idx)
+            self.assertLess(wip_total_idx, total_idx)
+        else:
+            self.assertFalse(any('**Total Stable**' in line or '**Total WIP**' in line or '**WIP**' in line for line in lines))
+            for label in STABLE_BENCHMARKS:
+                idx = next(i for i, line in enumerate(lines) if line.startswith(f'| [{label}]'))
+                self.assertLess(idx, total_idx)
+        total = lines[total_idx]
         # purust col is full 146/146 (no n=14/146), remaining 4 cols keep (n=14/146)
         self.assertNotIn('(n=', total.split('|')[2])
         self.assertEqual(total.count('(n=14/146)'), 4)

@@ -143,7 +143,8 @@ def generate_app_stable(cases, mode="pure"):
         "",
         "import Prelude",
         "import Bench (formatNumber, runBench)",
-        "import Data.Foldable (for_)",
+        "import Data.Foldable (foldl, for_)",
+        "import Data.Traversable (traverse)",
         "import Effect (Effect)",
         "import Effect.Console (log)",
     ]
@@ -152,31 +153,35 @@ def generate_app_stable(cases, mode="pure"):
         lines.append(f"import {module_name} as Case{index}")
     lines.extend([
         "",
+        "type Prepared = { warmup :: Effect Unit, run :: Effect Number }",
+        "",
+        "entries :: Array (Effect Prepared)",
+        "entries =",
+    ])
+    for index, case in enumerate(cases):
+        prefix = "  [ " if index == 0 else "  , "
+        if case["kind"] == "app":
+            lines.append(
+                f"{prefix}pure {{ warmup: void Case{index}.act, run: runBench Case{index}.describe Case{index}.act }}"
+            )
+        else:
+            lit = json.dumps(case["output_label"])
+            lines.append(
+                f"{prefix}map (\\act -> {{ warmup: void act, run: runBench (log {lit}) act }}) Case{index}.{case['prepare']}"
+            )
+    lines.extend([
+        "  ]",
+        "",
         "main :: Effect Unit",
         "main = do",
         '  log "Preparing benchmark fixtures outside the measured actions..."',
-    ])
-    for index, case in enumerate(cases):
-        if case["kind"] == "app":
-            lines.append(f"  act{index} <- pure Case{index}.act")
-        else:
-            lines.append(f"  act{index} <- Case{index}.{case['prepare']}")
-    lines.extend([
+        "  prepared <- traverse identity entries",
         '  log "Global warm-up in progress (this may take a moment)...\\n"',
-        "  for_ [1, 2, 3] \\_ -> do",
-    ])
-    for index in range(len(cases)):
-        lines.append(f"    void act{index}")
-    lines.append('  log "Global warm-up complete. Starting benchmarks...\\n"')
-    for index, case in enumerate(cases):
-        if case["kind"] == "app":
-            lines.append(f"  t{index} <- runBench Case{index}.describe act{index}")
-        else:
-            lit = json.dumps(case["output_label"])
-            lines.append(f"  t{index} <- runBench (log {lit}) act{index}")
-    sum_expr = " + ".join(f"(t{i} / 1000.0)" for i in range(len(cases)))
-    lines.extend([
-        f"  let totalMs = {sum_expr}",
+        "  for_ [1, 2, 3] \\_ ->",
+        "    for_ prepared _.warmup",
+        '  log "Global warm-up complete. Starting benchmarks...\\n"',
+        "  times <- traverse _.run prepared",
+        "  let totalMs = foldl (\\acc t -> acc + t / 1000.0) 0.0 times",
         '  log $ "\\n==================================================\\n\\nTotal exec time: " <> formatNumber totalMs <> " ms\\n"',
         "",
     ])

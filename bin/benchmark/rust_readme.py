@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Publish one validated Purust 106-benchmark campaign into README.md #### Rust.
+"""Publish one validated Purust 146-benchmark campaign into README.md #### Rust.
 
 Input is a JSON archive containing:
-- `core_and_library`: measure.aggregate result (14 core + 89 WIP library = 103 cases)
+- `core_and_library`: measure.aggregate result (14 core + 129 library/macro = 143 cases)
 - `diagnostics`: dict mapping `Array Indexing`, `JSON to Typed AST`, `JSON Decoding`
   to validated float microsecond medians (3 cases)
 
@@ -35,8 +35,11 @@ STABLE_BENCHMARKS = (
     'Tail Call Optimization',
     'Deep Record Updates',
     'Ackermann',
+    'Church Numerals',
+    'Prime Sieve',
     'Red-Black Tree',
     'Polymorphism',
+    'State Monad',
     'Lazy Evaluation',
     'Array Processing',
     'RowToList',
@@ -56,7 +59,12 @@ STABLE_BENCHMARKS = (
     'string/cp-take-unicode-1500',
     'string/split-1000',
     'string/concat-1000',
+    'record/set-small-1000',
+    'record/set-medium-1000',
+    'record/set-large-1000',
+    'st/ref-write-10000',
     'st/ref-modify-10000',
+    'effect/ref-write-10000',
     'effect/ref-modify-10000',
     'pure/pattern-match-10000',
     'pure/mutual-rec-1000',
@@ -65,6 +73,9 @@ STABLE_BENCHMARKS = (
     'array/mapMaybe-10000',
     'array/concat-100x100',
     'array/zip-unzip-10000',
+    'array/st-push-10000',
+    'st/array-peek-poke-10000',
+    'foreign-object/fromFoldable-1000',
     'foreign-object/lookup-loop-1000',
     'foreign-object/union-1000',
     'foreign-object/map-filter-1000',
@@ -94,10 +105,17 @@ STABLE_BENCHMARKS = (
     'string/sort-100',
     'string/fromCodePointArray-1k',
     'lazy/chain-100',
+    'transformers/state-except-eval-1000',
+    'transformers/reader-state-effect-1000',
+    'transformers/writer-tell-1000',
     'either/traverse-either-1000',
     'tailrec/tailRecM-either-10000',
     'tailrec/tailRecM-effect-10000',
     'map/string-keys-1000',
+    'map/composite-key-1000',
+    'set/ops-1000',
+    'parser/combinator-expr-100',
+    'graph/bfs-topo-500',
     'list/pipeline-10000',
     'list/sort-groupby-2000',
     'array/sortWith-records-2000',
@@ -105,11 +123,55 @@ STABLE_BENCHMARKS = (
     'array/st-splice-sort-5000',
     'typeclass/generic-eq-ord-show-2000',
     'typeclass/polymorphic-dispatch-10000',
+    'record/builder-rowops-1000',
     'int/bits-hash-10000',
     'string/char-enum-fold-2000',
     'string/regex-replace-fn-500',
     'foldable/foldM-effect-5000',
     'closures/compose-chain-5000',
+    'map/union-with-asymmetric-2000',
+    'ast/traverse-state-2000',
+    'list/sort-guard-struct-1000',
+    'perceus/rbtree-ck-2000',
+    'perceus/deriv-6',
+    'perceus/cfold-12',
+    'perceus/nqueens-9',
+    'perceus/quicksort-st-4000',
+    'vm/stack-machine-5000',
+    'vm/brainfuck-interp',
+    'dsl/expr-eval-500',
+    'dsl/regex-deriv-500',
+    'dsl/free-run-2000',
+    'dp/edit-distance-80',
+    'dp/matrix-chain-40',
+    'dp/wildcard-match-100',
+    'sim/game-of-life-32',
+    'game/sudoku-solver',
+    'graph/grid-dijkstra-24',
+    'graph/kruskal-uf-1000',
+    'graph/huffman-tree-1000',
+    'graph/word-ladder-bfs',
+    'geom/rect-sweep-500',
+    'cache/lru-2000',
+    'cache/lfu-2000',
+    'trie/prefix-scores-1000',
+    'bits/bloom-filter-5000',
+    'algo/sliding-window-5000',
+    'num/dot-product-5000',
+    'num/n-body-50',
+    'num/kmeans-200',
+    'num/image-blur-32',
+    'num/matmul-24',
+    'text/json-printer-500',
+    'text/json-diff-200',
+    'text/csv-report-500',
+    'text/markdown-render-200',
+    'text/lz77-rle-1000',
+    'app/inventory-reducer-2000',
+    'app/order-book-1000',
+    'app/bank-ledger-2000',
+    'app/sales-join-1000',
+    'app/spreadsheet-eval-200',
     'Array Indexing',
     'JSON to Typed AST',
     'JSON Decoding',
@@ -296,12 +358,12 @@ def render(original, result, diagnostics, archive_link):
     output.append('|  | <div align="center">**Stable**<br>↓</div> |  |  |  |  |')
     for label in stable_labels:
         measured(label)
-    group_total('**Total Stable**', stable_labels)
-
-    output.append('|  | <div align="center">**WIP**<br>↓</div> |  |  |  |  |')
-    for label in wip_labels:
-        measured(label)
-    group_total('**Total WIP**', wip_labels)
+    if wip_labels:
+        group_total('**Total Stable**', stable_labels)
+        output.append('|  | <div align="center">**WIP**<br>↓</div> |  |  |  |  |')
+        for label in wip_labels:
+            measured(label)
+        group_total('**Total WIP**', wip_labels)
 
     grand_total('**Total**', all_labels, all_total)
     return original[:match.start(2)] + '\n'.join(output) + '\n' + original[match.end(2):]
@@ -319,7 +381,8 @@ def main():
     if args.readme.read_text() != original:
         raise RuntimeError('README changed while preparing publication')
     args.readme.write_text(updated)
-    print('Published validated Purust 106/106 measurements (Stable / WIP layout); other columns and backend sections preserved.')
+    total = len(ROWS) + len(expected_cases('wip')) + len(DIAGNOSTICS)
+    print(f'Published validated Purust {total}/{total} measurements (Stable / WIP layout); other columns and backend sections preserved.')
 
 
 if __name__ == '__main__':

@@ -49,11 +49,12 @@ class StatusSuiteTests(unittest.TestCase):
         self.assertIn("module AppStable where", src)
         self.assertIn("import Test.AstTree as Case0", src)
         last_idx = len(plan["app_cases"]) - 1
-        self.assertIn(f"import Test.ClosuresComposeChain5000 as Case{last_idx}", src)
-        self.assertIn(f'runBench (log "closures/compose-chain-5000") act{last_idx}', src)
+        last_case = plan["app_cases"][-1]
+        self.assertIn(f"import {last_case['module']} as Case{last_idx}", src)
+        self.assertIn(f'runBench (log "{last_case["output_label"]}") act', src)
         ffi_src = generate_app_stable(plan["app_cases"], mode="ffi")
         self.assertIn("import Test.AstTreeFFI as Case0", ffi_src)
-        self.assertIn(f"import Test.ClosuresComposeChain5000FFI as Case{last_idx}", ffi_src)
+        self.assertIn(f"import {last_case['module']}FFI as Case{last_idx}", ffi_src)
 
         checked = validate_cases_output(synthetic_report(plan["app_cases"]), plan["app_cases"])
         self.assertTrue(checked["values_validated"])
