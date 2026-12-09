@@ -160,6 +160,47 @@ class CiGuardTests(unittest.TestCase):
         self.assertEqual(agg["times_us"]["a"], 11.0)
         self.assertEqual(agg["allocations"]["a"], {"bytes_per_op": 64, "allocs_per_op": 2})
 
+    def test_per_host_macro40_baseline_selection(self):
+        self.assertEqual(
+            ci_guard.host_platform_key({"system": "Linux-7.0.0-aws-x86_64", "machine": "x86_64"}),
+            "linux-x86_64",
+        )
+        self.assertEqual(
+            ci_guard.host_platform_key({"system": "macOS-15.4-arm64", "machine": "arm64"}),
+            "darwin-arm64",
+        )
+        b = make_sample_baseline()
+        b["macro40_c_ratios_by_host"] = {
+            "linux-x86_64": {
+                "count": 2,
+                "G_over_C": 3.0,
+                "mu_over_C": 3.5,
+                "Q2_over_C": 3.0,
+                "Q4_over_C": 4.0,
+                "Q4_case": "macro_a",
+                "per_case": {"macro_a": 4.0, "macro_b": 2.0},
+            }
+        }
+        r = make_sample_report()
+        r["host"] = {"system": "Linux-7.0.0-aws-x86_64", "machine": "x86_64"}
+        r["macro40_c_ratios"] = {
+            "count": 2,
+            "G_over_C": 3.1,
+            "mu_over_C": 3.6,
+            "Q2_over_C": 3.1,
+            "Q4_over_C": 4.1,
+            "Q4_case": "macro_a",
+            "per_case": {"macro_a": 4.1, "macro_b": 2.1},
+        }
+        res = ci_guard.evaluate_guards(r, b)
+        self.assertEqual(res["status"], "pass")
+        self.assertTrue(any("[linux-x86_64]" in c["detail"] for c in res["checks"]))
+
+        # Unknown host falls back to default macro40_c_ratios
+        r["host"] = {"system": "FreeBSD-14", "machine": "amd64"}
+        res_fb = ci_guard.evaluate_guards(r, b)
+        self.assertEqual(res_fb["status"], "fail")
+
 
 if __name__ == "__main__":
     unittest.main()

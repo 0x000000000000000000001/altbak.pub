@@ -400,6 +400,36 @@ def compute_ab_comparison(base_report, head_report):
     }
 
 
+def host_platform_key(host_info):
+    """Normalize report['host'] to '<os>-<arch>' (e.g. 'linux-x86_64', 'darwin-arm64')."""
+    if not isinstance(host_info, dict):
+        return ""
+    raw_sys = str(host_info.get("system", "")).lower()
+    if raw_sys.startswith("linux"):
+        os_name = "linux"
+    elif raw_sys.startswith("darwin") or raw_sys.startswith("macos"):
+        os_name = "darwin"
+    elif raw_sys.startswith("windows"):
+        os_name = "windows"
+    else:
+        os_name = raw_sys.split("-", 1)[0]
+    raw_arch = str(host_info.get("machine", "")).lower()
+    arch_map = {"amd64": "x86_64", "x86_64": "x86_64", "aarch64": "arm64", "arm64": "arm64"}
+    arch_name = arch_map.get(raw_arch, raw_arch)
+    return f"{os_name}-{arch_name}" if os_name and arch_name else ""
+
+
+def select_macro40_baseline(baseline, report):
+    """Pick per-host macro40 C-ratio baseline when available, falling back to default."""
+    if not baseline:
+        return None, ""
+    host_key = host_platform_key(report.get("host"))
+    by_host = baseline.get("macro40_c_ratios_by_host")
+    if isinstance(by_host, dict) and host_key and host_key in by_host:
+        return by_host[host_key], host_key
+    return baseline.get("macro40_c_ratios"), "default"
+
+
 def evaluate_guards(report, baseline=None, thresholds=None):
     """Pure guardrail evaluator: returns status ('pass'|'warn'|'fail'), failures, warnings, checks."""
     cfg = dict(DEFAULT_THRESHOLDS)
@@ -529,14 +559,15 @@ def evaluate_guards(report, baseline=None, thresholds=None):
 
     # 5. Same-runner C11 -O3 normalized macro40 runtime guardrails
     cur_c = report.get("macro40_c_ratios")
-    base_c = (baseline or {}).get("macro40_c_ratios")
+    base_c, base_c_host = select_macro40_baseline(baseline, report)
     if cur_c and base_c:
+        host_tag = f" [{base_c_host}]" if base_c_host and base_c_host != "default" else ""
         g_lim = base_c["G_over_C"] * cfg["c_ratio_geomean_fail_factor"]
         g_warn = base_c["G_over_C"] * cfg["c_ratio_geomean_warn_factor"]
         record(
             "runtime-macro40-G/C",
             cur_c["G_over_C"] <= g_lim,
-            f"{cur_c['G_over_C']:.2f}x vs baseline {base_c['G_over_C']:.2f}x (limit {g_lim:.2f}x)",
+            f"{cur_c['G_over_C']:.2f}x vs baseline {base_c['G_over_C']:.2f}x{host_tag} (limit {g_lim:.2f}x)",
             warn=(cur_c["G_over_C"] > g_warn),
         )
         m_lim = base_c["mu_over_C"] * cfg["c_ratio_mean_fail_factor"]
@@ -544,7 +575,7 @@ def evaluate_guards(report, baseline=None, thresholds=None):
         record(
             "runtime-macro40-mu/C",
             cur_c["mu_over_C"] <= m_lim,
-            f"{cur_c['mu_over_C']:.2f}x vs baseline {base_c['mu_over_C']:.2f}x (limit {m_lim:.2f}x)",
+            f"{cur_c['mu_over_C']:.2f}x vs baseline {base_c['mu_over_C']:.2f}x{host_tag} (limit {m_lim:.2f}x)",
             warn=(cur_c["mu_over_C"] > m_warn),
         )
         q4_lim = max(base_c["Q4_over_C"] * cfg["c_ratio_q4_fail_factor"], cfg["c_ratio_q4_min_floor"])
