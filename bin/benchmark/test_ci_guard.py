@@ -201,6 +201,34 @@ class CiGuardTests(unittest.TestCase):
         res_fb = ci_guard.evaluate_guards(r, b)
         self.assertEqual(res_fb["status"], "fail")
 
+    def test_legacy_allocation_baseline_labels_match_canonical_names(self):
+        r = make_sample_report()
+        r["runtime"]["allocations"] = {
+            "Fibonacci": {"bytes_per_op": 0, "allocs_per_op": 0},
+            "List Processing": {"bytes_per_op": 100000, "allocs_per_op": 500},
+        }
+        b = make_sample_baseline()
+        b["allocations"] = {
+            "Fibonacci:": {"bytes_per_op": 0, "allocs_per_op": 0},
+            "List Processing (900 elements):": {"bytes_per_op": 100000, "allocs_per_op": 500},
+        }
+        res = ci_guard.evaluate_guards(r, b)
+        self.assertEqual(res["status"], "pass")
+        self.assertTrue(any("(2/2 cases)" in c["detail"] for c in res["checks"]))
+
+        # Regression on a legacy-named baseline entry must still fail
+        r["runtime"]["allocations"]["Fibonacci"]["bytes_per_op"] = 128
+        res_reg = ci_guard.evaluate_guards(r, b)
+        self.assertEqual(res_reg["status"], "fail")
+        self.assertTrue(any("Fibonacci: 0 -> 128 B/op" in f for f in res_reg["failures"]))
+
+        # Unmatched baseline label fails explicitly instead of silently skipping
+        b["allocations"]["Missing Benchmark"] = {"bytes_per_op": 100, "allocs_per_op": 1}
+        r["runtime"]["allocations"]["Fibonacci"]["bytes_per_op"] = 0
+        res_miss = ci_guard.evaluate_guards(r, b)
+        self.assertEqual(res_miss["status"], "fail")
+        self.assertTrue(any("matched 2/3 cases" in f for f in res_miss["failures"]))
+
 
 if __name__ == "__main__":
     unittest.main()

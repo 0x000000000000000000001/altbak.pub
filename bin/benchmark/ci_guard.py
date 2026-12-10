@@ -419,6 +419,11 @@ def select_macro40_baseline(baseline, report):
     return baseline.get("macro40_c_ratios"), "default"
 
 
+def canonical_label(label):
+    """Normalize legacy parenthesized/colon benchmark labels to canonical README/cases.json labels."""
+    return re.sub(r"\s*\([^)]*\)\s*:?\s*$", "", str(label)).rstrip(":")
+
+
 def evaluate_guards(report, baseline=None, thresholds=None):
     """Pure guardrail evaluator: returns status ('pass'|'warn'|'fail'), failures, warnings, checks."""
     cfg = dict(DEFAULT_THRESHOLDS)
@@ -509,27 +514,35 @@ def evaluate_guards(report, baseline=None, thresholds=None):
     cur_allocs = report.get("runtime", {}).get("allocations")
     base_allocs = (baseline or {}).get("allocations")
     if cur_allocs and base_allocs:
+        norm_cur_allocs = {canonical_label(k): v for k, v in cur_allocs.items()}
         total_cur = 0
         total_base = 0
+        matched_allocs = 0
         alloc_fails = []
         alloc_warns = []
         for lbl, base_entry in base_allocs.items():
-            if lbl not in cur_allocs:
+            canon = canonical_label(lbl)
+            if canon not in norm_cur_allocs:
                 continue
+            matched_allocs += 1
             b_bytes = int(base_entry["bytes_per_op"])
-            c_bytes = int(cur_allocs[lbl]["bytes_per_op"])
+            c_bytes = int(norm_cur_allocs[canon]["bytes_per_op"])
             total_base += b_bytes
             total_cur += c_bytes
             if b_bytes == 0:
                 if c_bytes > cfg["alloc_zero_max_bytes"]:
-                    alloc_fails.append(f"{lbl}: 0 -> {c_bytes} B/op")
+                    alloc_fails.append(f"{canon}: 0 -> {c_bytes} B/op")
             else:
                 ratio = c_bytes / b_bytes
                 delta = c_bytes - b_bytes
                 if ratio > cfg["alloc_case_fail_ratio"] and delta > cfg["alloc_case_min_delta_bytes"]:
-                    alloc_fails.append(f"{lbl}: {b_bytes} -> {c_bytes} B/op ({ratio:.2f}x)")
+                    alloc_fails.append(f"{canon}: {b_bytes} -> {c_bytes} B/op ({ratio:.2f}x)")
                 elif ratio > cfg["alloc_case_warn_ratio"] and delta > cfg["alloc_case_min_delta_bytes"] // 2:
-                    alloc_warns.append(f"{lbl}: {b_bytes} -> {c_bytes} B/op ({ratio:.2f}x)")
+                    alloc_warns.append(f"{canon}: {b_bytes} -> {c_bytes} B/op ({ratio:.2f}x)")
+        if matched_allocs < len(base_allocs):
+            alloc_fails.append(
+                f"allocation baseline label mismatch: matched {matched_allocs}/{len(base_allocs)} cases"
+            )
         if total_base > 0:
             tot_ratio = total_cur / total_base
             record(
@@ -541,7 +554,7 @@ def evaluate_guards(report, baseline=None, thresholds=None):
         record(
             "allocations-per-case",
             len(alloc_fails) == 0,
-            f"{len(alloc_fails)} fail(s), {len(alloc_warns)} warning(s)"
+            f"{len(alloc_fails)} fail(s), {len(alloc_warns)} warning(s) ({matched_allocs}/{len(base_allocs)} cases)"
             + (": " + "; ".join(alloc_fails[:5]) if alloc_fails else (": " + "; ".join(alloc_warns[:5]) if alloc_warns else "")),
             warn=(len(alloc_warns) > 0),
         )
