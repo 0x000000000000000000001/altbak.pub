@@ -37,7 +37,7 @@
   <text x="182" y="298" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e">146 tests · log scale</text>
   <text x="186" y="22" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#f0f6fc">Ratio /C</text>
   <rect x="200" y="44.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="44.0" width="87.3" height="24" rx="6" fill="url(#grad-green)"/>
+  <rect x="200" y="44.0" width="88.1" height="24" rx="6" fill="url(#grad-green)"/>
   <rect x="200" y="84.0" width="632" height="24" rx="6" fill="#161b22"/>
   <rect x="200" y="84.0" width="129.4" height="24" rx="6" fill="url(#grad-lime)"/>
   <rect x="200" y="124.0" width="632" height="24" rx="6" fill="#161b22"/>
@@ -52,8 +52,7 @@
   <line x1="293.8" y1="30" x2="293.8" y2="280" stroke="#ffffff" stroke-opacity="0.95" stroke-width="1.5" stroke-dasharray="4 3"/>
   <text x="293.8" y="22" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">1× C</text>
   <text x="186" y="60.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f0f6fc">gopurs</text>
-  <rect x="294.3" y="46.0" width="44.0" height="20" rx="3" fill="#161b22"/>
-  <text x="297.3" y="60.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f0f6fc">0.92x</text>
+  <text x="298.1" y="60.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#f0f6fc">0.93x</text>
   <text x="186" y="100.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">Go FFI (imp.)</text>
   <text x="339.4" y="100.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">1.58x</text>
   <text x="186" y="140.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">googoo (143/146)</text>
