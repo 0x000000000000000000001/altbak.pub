@@ -2,7 +2,6 @@ module Test.Ackermann where
 
 import Prelude
 import Effect (Effect)
-import Effect.Console (log)
 import Bench as Bench
 
 -- The Ackermann function is deeply recursive but NOT tail-recursive.
@@ -13,10 +12,10 @@ ackermann 0 n = n + 1
 ackermann m 0 = ackermann (m - 1) 1
 ackermann m n = ackermann (m - 1) (ackermann m (n - 1))
 
-describe :: Effect Unit
-describe = log "Ackermann (3, 4):"
-
 act :: Effect Int
 act = do
   dummy <- Bench.opaque 3
   pure ( ackermann dummy 4)
+
+prepare :: Effect (Effect Int)
+prepare = pure act

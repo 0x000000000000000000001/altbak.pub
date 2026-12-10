@@ -88,6 +88,8 @@ class RunnerContracts(unittest.TestCase):
             command=list(map(str, command))
             if 'gopurs' in command[0]:
                 target=directory/'output/main/main.go'; target.parent.mkdir(parents=True); target.write_text('generated')
+                if '-o' in command:
+                    Path(command[command.index('-o')+1]).write_text('compiled')
             if command[:2] == ['go','build']:
                 Path(command[command.index('-o')+1]).write_text('compiled')
             return command
@@ -148,7 +150,8 @@ class RunnerContracts(unittest.TestCase):
 
                 argv = ['driver.py', 'go', '--build-only', '--build-dir', str(self.directory)]
                 if clean: argv.append('--clean')
-                with patch.dict(os.environ, {'GOPURS_GO_PACKAGES': '1', 'GOPURS_GO_PACKAGE_OVERLAY': '1'}), \
+                with patch.dict(os.environ, {'GOPURS_GO_PACKAGES': '1', 'GOPURS_GO_PACKAGE_OVERLAY': '1',
+                                             'GOPURS_LEGACY_SPAGO': '1'}), \
                      patch.object(sys, 'argv', argv), patch.object(driver, 'expected_cases'), \
                      patch.object(driver, 'inputs', return_value={'source': 'abc'}), \
                      patch.object(driver, 'logged', side_effect=tools), \
@@ -178,8 +181,8 @@ class RunnerContracts(unittest.TestCase):
         helper = driver.go_dependency_helper(); helper.parent.mkdir(parents=True)
         helper.write_text('helper v1')
         for relative in ['bin/native/driver.py', 'bin/go/run', 'bin/benchmark/validate.py',
-                         'bin/benchmark/go_profile.py', 'bin/benchmark/library_suite.py',
-                         'bin/benchmark/library-cases.json']:
+                         'bin/benchmark/go_profile.py', 'bin/benchmark/status_suite.py',
+                         'bin/benchmark/cases.json']:
             path = self.root / relative; path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text('fixture')
         with patch.object(driver, '__file__', str(self.root / 'bin/native/driver.py')):
@@ -208,29 +211,25 @@ class RunnerContracts(unittest.TestCase):
 
     def test_clean_rebuilds_compiler_before_snapshot_and_executable(self):
         for language, selectors, script, host, dev in [
-            ('go', {}, 'build:native', 'native', False),
+            ('go', {'GOPURS_LEGACY_BOOTSTRAP': '1', 'GOPURS_LEGACY_SPAGO': '1'}, 'build:native', 'native', False),
             ('go', {'GOPURS_JS': '1'}, 'build', 'js', False),
-            ('go', {'GOPURS_RUST': '1'}, 'build:rust', 'rust', False),
-            ('go', {}, 'build:native', 'native', True),
+            ('go', {'GOPURS_LEGACY_BOOTSTRAP': '1', 'GOPURS_LEGACY_SPAGO': '1'}, 'build:native', 'native', True),
             ('go', {'GOPURS_JS': '1'}, 'build', 'js', True),
-            ('go', {'GOPURS_RUST': '1'}, 'build:rust', 'rust', True),
-            ('rust', {}, 'build', 'js', False),
+            ('rust', {'PURUST_JS': '1'}, 'build', 'js', False),
         ]:
             for clean in [False, True]:
                 with self.subTest(language=language, host=host, clean=clean, dev=dev):
                     directory = self.root / f'{language}-{host}-{clean}-{dev}'
                     driver.prepare(directory, language, self.args())
                     (directory / 'old-artifact').write_text('cached')
-                    versions = {'js': 'old', 'native': 'old', 'rust': 'old'}
+                    versions = {'js': 'old', 'native': 'old'}
                     events = []
                     backend_name = 'gopurs' if language == 'go' else 'purust'
                     backend_directory = self.root.parent / backend_name / backend_name
                     compiler_command = ['npm', 'run', script, '--silent']
 
-                    def inputs(selected, mode, include_library):
+                    def inputs(selected):
                         self.assertEqual(selected, language)
-                        self.assertEqual(mode, 'pure')
-                        self.assertFalse(include_library)
                         events.append(('snapshot', versions[host]))
                         return {'compiler': dict(versions), 'source': 'unchanged'}
 
@@ -243,14 +242,12 @@ class RunnerContracts(unittest.TestCase):
                             self.assertEqual(working_directory, backend_directory)
                             self.assertEqual(log, (directory / 'logs/compiler-build.log').resolve())
                             self.assertFalse((directory / 'old-artifact').exists())
-                            # Rebuilding JS does not refresh either native executable.
+                            # Rebuilding JS does not refresh the native executable.
                             versions['js'] = 'rebuilt'
                             if command[2] == 'build:native':
                                 versions['native'] = 'rebuilt'
-                            elif command[2] == 'build:rust':
-                                versions['rust'] = 'rebuilt'
                         elif Path(command[0]).name == 'gopurs':
-                            self.assertEqual(command[1:], ['--main', 'App', *(['--dev'] if dev else [])])
+                            self.assertEqual(command[1:], ['--main', 'AppStable', *(['--dev'] if dev else [])])
                             self.assertEqual(versions[host], 'rebuilt' if clean else 'old',
                                              'the selected compiler still embeds the old runtime')
                             target = directory / 'output/main/main.go'
@@ -312,8 +309,8 @@ class RunnerContracts(unittest.TestCase):
             return command
 
         for flag in ['-d', '--dev']:
-            for mode, key in [([], 'pure'), (['--wip-included'], 'pure-wip-included'),
-                              (['--ffi'], 'ffi'), (['--fficc'], 'fficc'),
+            for mode, key in [([], 'stable'), (['--wip-included'], 'pure-wip-included'),
+                              (['--ffi'], 'ffi-stable'), (['--fficc'], 'fficc-stable'),
                               (['--x'], 'x'), (['--test', 'Test.Fib'], 'test-Fib')]:
                 with self.subTest(flag=flag, mode=mode):
                     argv = ['driver.py', 'go', flag, *mode, '--build-only']
@@ -326,9 +323,9 @@ class RunnerContracts(unittest.TestCase):
                         driver.main()
                         execute.assert_not_called()
                         manifest = json.loads((directory / 'manifest.json').read_text())
-                        self.assertEqual(manifest['include_library'], '--wip-included' in mode)
-                        if key.startswith('pure'):
-                            self.assertEqual(manifest['entry'], 'AppAll' if '--wip-included' in mode else 'App')
+                        if key in ('stable', 'pure-wip-included'):
+                            self.assertEqual(manifest['selection'], 'wip-included' if '--wip-included' in mode else 'stable')
+                            self.assertEqual(manifest['entry'], 'AppWip' if '--wip-included' in mode else 'AppStable')
                         self.assertEqual(manifest['profile']['backend_profile'], 'dev')
                         self.assertEqual(manifest['profile']['go_build_flags'],
                                          ['-gcflags=gopurs/output/...=-N -l'])
@@ -364,7 +361,7 @@ class RunnerContracts(unittest.TestCase):
                         Path(command[command.index('-o') + 1]).write_text('compiled')
                     return command
 
-                def execute(binary, working_directory, env, args, name='results'):
+                def execute(binary, working_directory, env, args, name='results', selected_cases=None):
                     if name == 'training-results':
                         self.assertEqual(env['PPROF'], '1')
                         (directory / 'cpu.prof').write_text('trained profile')
@@ -406,7 +403,8 @@ class RunnerContracts(unittest.TestCase):
                     raise RuntimeError('compiler failed')
 
                 argv = ['driver.py', language, '--clean', '--build-only', '--build-dir', str(directory)]
-                with patch.dict(os.environ, {'GOPURS_JS': '0', 'GOPURS_RUST': '0'}), \
+                with patch.dict(os.environ, {'GOPURS_JS': '0', 'GOPURS_LEGACY_BOOTSTRAP': '1',
+                                             'PURUST_JS': '1'}), \
                      patch.object(sys, 'argv', argv), patch.object(driver, 'expected_cases'), \
                      patch.object(driver, 'logged', side_effect=tools), \
                      patch.object(driver, 'inputs', return_value={}) as inputs, \

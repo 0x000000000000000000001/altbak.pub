@@ -108,7 +108,7 @@ DEFAULT_CARGO_TARGET = ROOT_DIR / "run/bak/sharp/fable146-target"
 DEFAULT_DOTNET = Path("/Users/0x1/.dotnet10/dotnet")
 DEFAULT_FABLE_PKG = Path("/Users/0x1/.nuget/packages/fable/5.17.2")
 DEFAULT_FABLE_SRC = Path("/Users/0x1/Documents/htdocs/Fable")
-LIBRARY_CASES_PATH = ROOT_DIR / "bin/benchmark/library-cases.json"
+CASES_PATH = ROOT_DIR / "bin/benchmark/cases.json"
 
 REFERENCES = (
     "Fable.AST", "Fable.Transforms", "Rust.AST", "FSharp.Core",
@@ -2319,7 +2319,8 @@ def build_bench143(
     env: dict[str, str],
     subset: list[str] | None = None,
 ) -> Path:
-    lib_cases = json.loads(LIBRARY_CASES_PATH.read_text())
+    core_labels = {label for _, label, _, _ in CORE_CASES}
+    lib_cases = [c for c in json.loads(CASES_PATH.read_text()) if c["label"] not in core_labels]
     row_dict = detect_row_to_list_dict(source_dir)
 
     selected_core = CORE_CASES

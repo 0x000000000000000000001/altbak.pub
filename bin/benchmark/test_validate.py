@@ -49,11 +49,11 @@ class BenchmarkValidationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_output(report(durations={"Test.StringOps": float("nan")}), "x")
 
-    def test_core_report_and_batch_suffix_remain_supported(self):
+    def test_full_suite_report_and_batch_suffix_remain_supported(self):
         result = validate_output(report("pure"))
-        self.assertEqual(len(result["values"]), 14)
+        self.assertEqual(len(result["values"]), 143)
         self.assertTrue(result["values_validated"])
-        self.assertEqual(result["oracle"], "core")
+        self.assertEqual(result["oracle"], "all")
 
 
 if __name__ == "__main__":

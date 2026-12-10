@@ -43,8 +43,7 @@ def status_fixture():
                           row('', ['**WIP**' if x else '' for x in owned])])
         for index, label in enumerate(['small', 'large', 'future']):
             if any(owned) and label == 'future':
-                lines.extend([row('**Total WIP**', ['—' if x else '' for x in owned]),
-                              row('', ['**Backlog**' if x else '' for x in owned])])
+                lines.extend([row('**Total WIP**', ['—' if x else '' for x in owned])])
             values = ([2, 8, 16] if title == 'JavaScript' else
                       [1, None, 4] if title == 'C (reference)' else [4, 800, None])
             cells = []
@@ -62,7 +61,7 @@ def status_fixture():
 class PublicationTests(unittest.TestCase):
     def test_all_columns_preserve_user_headers(self):
         results = {key: fixture(key) for keys in PUBLISH['GROUPS'].values() for key in keys}
-        self.assertEqual(len(results), 41)
+        self.assertEqual(len(results), 40)
         for key, result in results.items():
             PUBLISH['verify'](key, result)
         original = (ROOT / 'README.md').read_text()
@@ -72,9 +71,9 @@ class PublicationTests(unittest.TestCase):
         _, extended = PUBLISH['section_lines'](rendered, 'Extended Results')
         self.assertFalse(any('(/JS' in line or '(/C' in line for line in extended))
         ratios = [line for line in extended if line.startswith('↳ /JS |')]
-        self.assertEqual(ratios, ['↳ /JS | — | 1.00x | 1.00x | 1.00x |'] * 5 + [
-            '↳ /JS | — | <strong>1.00x</strong> | <strong>1.00x</strong> | <strong>1.00x</strong> |'])
-        self.assertEqual(extended.count('↳ /C | — | — | — | — |'), 6)
+        self.assertEqual(ratios, ['↳ /JS | — | 1.00x | 1.00x | 1.00x | 1.00x |'] * 5 + [
+            '↳ /JS | — | <strong>1.00x</strong> | <strong>1.00x</strong> | <strong>1.00x</strong> | <strong>1.00x</strong> |'])
+        self.assertEqual(extended.count('↳ /C | — | — | — | — | — |'), 6)
 
     def test_section_provenance_notes_survive_publication(self):
         original = (ROOT / 'README.md').read_text()
@@ -86,20 +85,13 @@ class PublicationTests(unittest.TestCase):
         _, lines = PUBLISH['section_lines'](rendered, 'Go')
         self.assertGreater(PUBLISH['find_benchmark_row'](lines, 'AST Evaluation'), 0)
 
-    def test_application_tables_survive_core_and_wip_publication(self):
+    def test_application_tables_survive_publication(self):
         original = (ROOT / 'README.md').read_text()
         start = original.index('### Application benchmark results\n')
         end = original.index('### Compilation times...', start)
         application = original[start:end]
         results = {key: fixture(key) for keys in PUBLISH['GROUPS'].values() for key in keys}
         self.assertIn(application, PUBLISH['render'](original, results))
-
-        cases = PUBLISH['expected_cases']('wip')
-        library = {'labels': [case['label'] for case in cases],
-                   'times_us': [float(i + 1) for i in range(len(cases))]}
-        wip = {key: {'library': copy.deepcopy(library)}
-               for keys in PUBLISH['WIP_GROUPS'].values() for key in keys}
-        self.assertIn(application, PUBLISH['render_wip'](original, wip))
 
     def test_wrong_labels_outputs_and_statistics_are_rejected(self):
         original = fixture('js-pure')
@@ -155,21 +147,9 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(marker[3], '')
         for title in ['JavaScript', 'C (reference)']:
             _, external = PUBLISH['section_lines'](rendered, title)
-            self.assertFalse(any(word in '\n'.join(external) for word in ['Stable', 'WIP', 'Backlog']))
+            self.assertFalse(any(word in '\n'.join(external) for word in ['Stable', 'WIP']))
         _, reference = PUBLISH['section_lines'](rendered, 'C (reference)')
         self.assertIn('<strong>~ 0.0050 ms</strong> (n=2/3)', '\n'.join(reference))
-
-    def test_new_measurement_does_not_silently_publish_backlog(self):
-        rendered = PUBLISH['render_backend_status'](status_fixture(), {
-            'go-pure': {'future': 999}, 'js-pure': {'future': 16}})
-        _, lines = PUBLISH['section_lines'](rendered, 'Go')
-        index = PUBLISH['find_benchmark_row'](lines, 'future')
-        cells = PUBLISH['table_cells'](lines[index])
-        self.assertEqual(cells[1], '—')
-        self.assertEqual(cells[3], '~ 32.00 μs')
-        for metric in ['↳ /C', '↳ /JS']:
-            self.assertEqual(PUBLISH['table_cells'](lines[PUBLISH['metric_row'](lines, index, metric)])[1], '—')
-        self.assertNotIn('999.00', rendered)
 
     def test_statuses_are_rejected_on_an_external_backend(self):
         original = status_fixture().replace('|  | **WIP** | **WIP** |  |',
@@ -196,7 +176,7 @@ class PublicationTests(unittest.TestCase):
                     redirect_stdout(io.StringIO()):
                 main()
             self.assertFalse((root / 'bin/benchmark/ratio-measurements.json').exists())
-            self.assertIn('**Backlog**', readme.read_text())
+            self.assertNotIn('**Backlog**', readme.read_text())
 
 
 if __name__ == '__main__':

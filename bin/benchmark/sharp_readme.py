@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Publish one validated Sharpurs campaign without changing other backends.
+"""Publish one validated Sharpurs campaign into README.md #### F#/C#.
 
-Input is a measure.aggregate result (14 core cases plus its 89-case library),
+Input is a flat measure.aggregate result (up to all 143 in-process benchmarks),
 or that result under --result-key in a larger archived comparison.
-Optional ffi and fficc archive entries refresh their 14 core measurements.
+Optional ffi and fficc archive entries refresh their measured FFI columns.
 """
 import argparse
 import json
@@ -15,8 +15,8 @@ import statistics
 import sys
 
 sys.dont_write_bytecode = True
-from publish import ROWS, format_number, row_label, section_lines, table_cells, verify
-from validate import expected_cases
+from publish import format_number, row_label, section_lines, table_cells, verify
+from status_suite import all_cases
 
 ROOT = Path(__file__).resolve().parents[2]
 DIAGNOSTICS = ['Array Indexing', 'JSON to Typed AST', 'JSON Decoding']
@@ -43,6 +43,14 @@ def benchmark_rows(lines):
     return result
 
 
+def parse_us_cell(cell):
+    match = re.fullmatch(r'([\d.]+) μs', cell.strip())
+    if match is None:
+        return None
+    value = float(match[1])
+    return value if value > 0 else None
+
+
 def reference_times(original, title, labels):
     found = section_lines(original, title)
     if found is None:
@@ -50,11 +58,10 @@ def reference_times(original, title, labels):
     rows = benchmark_rows(found[1])
     result = {}
     for label in labels:
-        cell = rows[label][0][1]
-        match = re.fullmatch(r'([\d.]+) μs', cell)
-        if match is None or float(match[1]) <= 0:
+        value = parse_us_cell(rows[label][0][1])
+        if value is None:
             raise ValueError('Missing positive published reference: ' + title + ': ' + label)
-        result[label] = float(match[1])
+        result[label] = value
     return result
 
 
@@ -84,104 +91,122 @@ def original_total(lines, label):
 
 
 def render(original, result, archive_link, ffi=None, fficc=None):
+    in_process_cases = all_cases()
+    in_process_labels = [case['label'] for case in in_process_cases]
+    all_labels = in_process_labels + DIAGNOSTICS
     verify('sharp-pure', result)
-    if result['mode'] != 'pure' or 'library' not in result:
-        raise ValueError('Expected a complete pure campaign with the library section')
-    verify('sharp-pure', result['library'])
-    if result['library']['mode'] != 'wip':
-        raise ValueError('Expected WIP library measurements')
-    libraries = [case['label'] for case in expected_cases('wip')]
-    labels = ROWS + libraries
-    times = dict(zip(ROWS, result['times_us']))
-    times.update(zip(libraries, result['library']['times_us']))
+    if result['mode'] != 'pure':
+        raise ValueError('Expected pure measurements')
+    times = dict(zip(result['labels'], result['times_us']))
     ffi_times = []
     for mode, candidate in [('ffi', ffi), ('fficc', fficc)]:
         if candidate is not None:
             verify('sharp-' + mode, candidate)
             if candidate['mode'] != mode:
                 raise ValueError('Expected ' + mode + ' measurements')
-        ffi_times.append(None if candidate is None else dict(zip(ROWS, candidate['times_us'])))
-    references = {key: reference_times(original, title, labels)
+            ffi_times.append(dict(zip(candidate['labels'], candidate['times_us'])))
+        else:
+            ffi_times.append(None)
+
+    references = {key: reference_times(original, title, all_labels)
                   for key, title in [('C', 'C (reference)'), ('JS', 'JavaScript')]}
     found = section_lines(original, 'F#/C#')
     if found is None:
         raise ValueError('Missing F#/C# section')
     match, lines = found
     existing = benchmark_rows(lines)
-    if set(existing) != set(labels + DIAGNOSTICS):
+    if set(existing) != set(all_labels):
         raise ValueError('Unexpected F#/C# benchmark inventory')
     if any(len(cells) != 4 for cells, _ in existing.values()):
         raise ValueError('Expected three F#/C# columns')
-    core_total = original_total(lines, '**Total WIP**')
+
     all_total = original_total(lines, '**Total**')
-    first = next(i for i, line in enumerate(lines) if line.startswith('| ['))
-    prefix = list(lines[:first])
+    header = next(i for i, line in enumerate(lines) if line.startswith('F#/C# Benchmark'))
+    prefix = list(lines[:header + 2])
     for index in range(len(prefix) - 1, -1, -1):
         if prefix[index].startswith(NOTE_PREFIX):
             del prefix[index:index + (2 if index + 1 < len(prefix) and not prefix[index + 1] else 1)]
     note = (NOTE_PREFIX + ' median per case of three processes, best of ten calibrated batches; '
-            f'14 core + {len(libraries)} library results validated. '
-            f'[Measurements]({archive_link}). The core and library subtotals are separate; '
-            'charts compare the 14 common core cases. FFI library adapters and the three '
-            'F# diagnostic drivers are not implemented. /C and /JS use the matching '
+            f'{len(times)}/{len(all_labels)} benchmarks validated in WIP. '
+            f'[Measurements]({archive_link}). /C and /JS use the matching '
             'published README timings (rounded); Q₄ is the maximum ratio.</sub>')
-    # Keep the existing headings, images and column headers intact.
-    header = next(i for i, line in enumerate(prefix) if line.startswith('F#/C# Benchmark'))
-    prefix[header:header] = [note, '']
+    header_idx = next(i for i, line in enumerate(prefix) if line.startswith('F#/C# Benchmark'))
+    prefix[header_idx:header_idx] = [note, '']
     output = list(prefix)
 
-    def measured(label, library=False):
+    output.append('|  | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |  |  |')
+    output.append('|  | <div align="center">**WIP**<br>↓</div> |  |  |')
+
+    # Preserve unrefreshed FFI columns from the existing table
+    trailing_maps = []
+    for col_idx, fresh in enumerate(ffi_times):
+        if fresh is not None:
+            trailing_maps.append(fresh)
+        else:
+            cell_idx = col_idx + 2
+            trailing_maps.append({
+                label: val for label in all_labels
+                if (val := parse_us_cell(existing[label][0][cell_idx])) is not None
+            })
+
+    for label in all_labels:
         cells, old_ratios = existing[label]
-        trailing = ['—', '—'] if library else cells[2:]
-        if not library:
-            for index, values in enumerate(ffi_times):
-                if values is not None:
-                    trailing[index] = format_number(values[label]) + ' μs'
-        output.append(row([cells[0], format_number(times[label]) + ' μs', *trailing]))
+        pure_measured = label in times
+        trailing_cells = []
+        for col_idx, fresh in enumerate(ffi_times):
+            if fresh is not None:
+                trailing_cells.append(format_number(fresh[label]) + ' μs' if label in fresh else '—')
+            else:
+                trailing_cells.append(cells[col_idx + 2])
+        if not pure_measured and all(cell == '—' for cell in trailing_cells):
+            output.append(row([cells[0], '—', '—', '—']))
+            continue
+        pure_cell = format_number(times[label]) + ' μs' if pure_measured else '—'
+        output.append(row([cells[0], pure_cell, *trailing_cells]))
         for reference in ['C', 'JS']:
             metric = '↳ /' + reference
-            old = ['—', '—'] if library else old_ratios[metric][1:]
-            if not library:
-                for index, values in enumerate(ffi_times):
-                    if values is not None:
-                        old[index] = format_number(values[label] / references[reference][label]) + 'x'
-            output.append(row([metric, format_number(times[label] / references[reference][label]) + 'x', *old]))
-
-    def total_cell(values, count):
-        text = '<strong>' + format_number(sum(values.values()) / 1000) + ' ms</strong>'
-        return text + (f' (n={len(values)}/{len(existing)})' if count else '')
-
-    def total(label, population, old=None, count=False):
-        values = {name: times[name] for name in population}
-        trailing = old[0][2:] if old else ['—', '—']
-        if old:
-            for index, fresh in enumerate(ffi_times):
+            old = old_ratios.get(metric, ['—', '—', '—'])
+            pure_ratio = (format_number(times[label] / references[reference][label]) + 'x'
+                          if pure_measured else '—')
+            trailing_ratios = []
+            for col_idx, fresh in enumerate(ffi_times):
                 if fresh is not None:
-                    trailing[index] = total_cell(fresh, count)
-        output.append(row([label, total_cell(values, count), *trailing]))
-        for reference in ['C', 'JS']:
-            ffi_metrics = [None if fresh is None else metrics(fresh, references[reference])
-                           for fresh in ffi_times]
-            for statistic, value in metrics(values, references[reference]).items():
-                metric = '↳ ' + ('' if statistic == '/' else statistic) + '/' + reference
-                trailing = old[1][metric][1:] if old else ['—', '—']
-                if old:
-                    for index, fresh in enumerate(ffi_metrics):
-                        if fresh is not None:
-                            trailing[index] = '<strong>' + format_number(fresh[statistic]) + 'x</strong>'
-                output.append(row([metric, '<strong>' + format_number(value) + 'x</strong>', *trailing]))
+                    trailing_ratios.append(
+                        format_number(fresh[label] / references[reference][label]) + 'x'
+                        if label in fresh else '—'
+                    )
+                else:
+                    trailing_ratios.append(old[col_idx + 1] if col_idx + 1 < len(old) else '—')
+            output.append(row([metric, pure_ratio, *trailing_ratios]))
 
-    for label in ROWS:
-        measured(label)
-    total('**Total WIP**', ROWS, core_total)
-    output.append('|  | <div align="center">**WIP library**<br>↓</div> |  |  |')
-    for label in libraries:
-        measured(label, library=True)
-    total('**Total WIP library**', libraries)
-    output.append('|  | <div align="center">**Backlog**<br>↓</div> |  |  |')
-    for label in DIAGNOSTICS:
-        output.append(row([existing[label][0][0], '—', '—', '—']))
-    total('**Total**', labels, all_total, count=True)
+    def total_cell(values):
+        if not values:
+            return '—'
+        text = '<strong>' + format_number(sum(values.values()) / 1000) + ' ms</strong>'
+        return text + (f' (n={len(values)}/{len(all_labels)})' if len(values) != len(all_labels) else '')
+
+    tot_cells = [total_cell(times)]
+    for col_idx, fresh in enumerate(ffi_times):
+        if fresh is not None:
+            tot_cells.append(total_cell(fresh))
+        else:
+            tot_cells.append(all_total[0][col_idx + 2])
+    output.append(row(['**Total**', *tot_cells]))
+    for reference in ['C', 'JS']:
+        pure_metrics = metrics(times, references[reference])
+        ffi_metrics = [None if fresh is None else metrics(fresh, references[reference])
+                       for fresh in ffi_times]
+        for statistic in METRICS:
+            metric = '↳ ' + ('' if statistic == '/' else statistic) + '/' + reference
+            stat_cells = ['<strong>' + format_number(pure_metrics[statistic]) + 'x</strong>']
+            old_row = all_total[1][metric]
+            for col_idx, m in enumerate(ffi_metrics):
+                if m is not None:
+                    stat_cells.append('<strong>' + format_number(m[statistic]) + 'x</strong>')
+                else:
+                    stat_cells.append(old_row[col_idx + 1])
+            output.append(row([metric, *stat_cells]))
+
     return original[:match.start(2)] + '\n'.join(output) + '\n' + original[match.end(2):]
 
 

@@ -64,11 +64,11 @@ class Routing(unittest.TestCase):
         with patch.object(sys, "argv", ["driver", "js"]):
             args = js.options()
         self.assertEqual(args.mode, "pure")
-        self.assertFalse(args.include_library)
+        self.assertFalse(args.wip_included)
         with patch.object(sys, "argv", ["driver", "js", "--wip-included"]):
             args = js.options()
         self.assertEqual(args.mode, "pure")
-        self.assertTrue(args.include_library)
+        self.assertTrue(args.wip_included)
         with patch.object(sys, "argv", ["driver", "js", "--wip"]), \
                 redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
             js.options()
@@ -194,12 +194,12 @@ class Routing(unittest.TestCase):
             with self.assertRaises(ValueError):
                 dispatch.json_workspace(base, 'go', True, 'JsonDecoding')
 
-    def test_root_runner_selects_only_go_and_js(self):
+    def test_root_runner_selects_diagnostic_backends(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             (root / "bin").mkdir()
             shutil.copyfile(ROOT / "bin/run", root / "bin/run")
-            for runtime in ["go", "js"]:
+            for runtime in ["go", "js", "rust", "php"]:
                 (root / "bin" / runtime).mkdir()
                 run = root / "bin" / runtime / "run"
                 run.write_text(f'#!/bin/sh\nprintf "{runtime}: %s\\n" "$*"\n')
@@ -207,19 +207,19 @@ class Routing(unittest.TestCase):
             for test in ["ArrayIndexing", "Test.JsonTypedAst", "JsonDecoding"]:
                 result = subprocess.run(["bash", root / "bin/run", "--test", test, "--run-only"],
                                         capture_output=True, text=True, check=True)
-                self.assertIn(f"go: --test {test} --run-only", result.stdout)
-                self.assertIn(f"js: --test {test} --run-only", result.stdout)
+                for runtime in ["go", "js", "rust", "php"]:
+                    self.assertIn(f"{runtime}: --test {test} --run-only", result.stdout)
 
 
 class OptionalSources(unittest.TestCase):
-    def test_regular_snapshots_exclude_separate_json_and_wip_sources(self):
+    def test_regular_snapshots_exclude_separate_json_and_generate_suite_entry(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary) / "repo"
-            paths = ["src/App.purs", "srx/AppX.purs", "srx/Test/STArray.purs",
+            paths = ["src/Bench.purs", "src/Test/Fib/Fib.purs", "srx/AppX.purs", "srx/Test/STArray.purs",
                      "src/Test/JsonTypedAst/JsonTypedAst.purs", "src/Test/JsonTypedAst/JsonTypedAst.go",
                      "src/Test/JsonTypedAst/JsonTypedAst.js",
                      "src/Test/JsonDecoding/JsonDecoding.purs", "src/Test/JsonDecoding/JsonDecoding.go",
-                     "src/Test/JsonDecoding/JsonDecoding.js", "src/AppAll.purs", "src/AppLibrary.purs",
+                     "src/Test/JsonDecoding/JsonDecoding.js",
                      "src/Bench/ArrayFixtures.purs", "src/Bench/StringFixtures.purs",
                      "src/Test/ArrayMap10000/ArrayMap10000.purs"]
             paths += [f"run/bak/{runtime}/spago.{runtime}.yaml" for runtime in ["go", "php"]]
@@ -230,8 +230,8 @@ class OptionalSources(unittest.TestCase):
                 path.write_text("{}")
             before = {path.relative_to(root): path.read_bytes() for path in root.rglob('*') if path.is_file()}
             for mode in ["pure", "test", "x"]:
-                # Minimal helper arguments retain the default without WIP cases.
-                args = argparse.Namespace(mode=mode, clean=False, test="Fib")
+                args = argparse.Namespace(mode=mode, clean=False, test="Fib", backend="js",
+                                          wip_included=False, expected=None)
                 for runtime, driver in [("go", native), ("php", php), ("js", js)]:
                     with self.subTest(runtime=runtime, mode=mode):
                         directory = Path(temporary) / runtime / mode
@@ -242,17 +242,16 @@ class OptionalSources(unittest.TestCase):
                                 driver.snapshot_sources(directory, args)
                             else:
                                 driver.prepare(directory, args)
-                        self.assertTrue((directory / "src/App.purs").is_file())
+                        expected_entry = "src/AppStable.purs" if mode == "pure" else "src/AppX.purs"
+                        self.assertTrue((directory / expected_entry).is_file())
                         self.assertEqual((directory / "src/Test/STArray.purs").is_file(), mode == "x")
                         self.assertFalse(list((directory / "src").rglob("JsonTypedAst*")))
                         self.assertFalse(list((directory / "src").rglob("JsonDecoding*")))
-                        for relative in ["AppAll.purs", "AppLibrary.purs", "Bench/ArrayFixtures.purs",
-                                         "Bench/StringFixtures.purs", "Test/ArrayMap10000/ArrayMap10000.purs"]:
-                            self.assertFalse((directory / "src" / relative).exists())
+                        self.assertTrue((directory / "src/Test/ArrayMap10000/ArrayMap10000.purs").is_file())
             self.assertEqual(before, {path.relative_to(root): path.read_bytes()
                                       for path in root.rglob('*') if path.is_file()})
 
-    def test_legacy_go_snapshots_exclude_json_and_wip_without_moving_sources(self):
+    def test_legacy_go_snapshots_exclude_json_without_moving_sources(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             runner = root / 'bin/go/test'
@@ -260,7 +259,7 @@ class OptionalSources(unittest.TestCase):
             shutil.copyfile(ROOT / 'bin/go/test', runner)
             helpers = root / 'bin/benchmark'
             helpers.mkdir(parents=True)
-            for filename in ['library_suite.py', 'library-cases.json']:
+            for filename in ['status_suite.py', 'cases.json']:
                 shutil.copyfile(ROOT / 'bin/benchmark' / filename, helpers / filename)
             sources = {
                 'src/Test/Fib/Fib.purs': 'module Test.Fib where\n',
@@ -271,8 +270,6 @@ class OptionalSources(unittest.TestCase):
                 'src/Test/ArrayMap10000/ArrayMap10000.purs': 'module Test.ArrayMap10000 where\n',
                 'src/Bench/ArrayFixtures.purs': 'module Bench.ArrayFixtures where\n',
                 'src/Bench/StringFixtures.purs': 'module Bench.StringFixtures where\n',
-                'src/AppAll.purs': 'module AppAll where\n',
-                'src/AppLibrary.purs': 'module AppLibrary where\n',
                 'srx/Test/STArray.purs': 'module Helper where\n',
                 'src/AppX.purs': 'user AppX',
                 'run/bak/go/spago.go.yaml': '{}',
@@ -288,16 +285,11 @@ class OptionalSources(unittest.TestCase):
             spago.chmod(0o755)
             result = subprocess.run(['bash', runner], capture_output=True, text=True)
             self.assertEqual(result.returncode, 1, result.stderr)
-            self.assertEqual([line for line in result.stdout.splitlines() if line.startswith('=== Testing')],
-                             ['=== Testing Test.Fib ==='])
+            tested = sorted(line for line in result.stdout.splitlines() if line.startswith('=== Testing'))
+            self.assertEqual(tested, ['=== Testing Test.ArrayMap10000 ===', '=== Testing Test.Fib ==='])
             arguments = (root / 'spago-arguments').read_text().splitlines()
             self.assertEqual(arguments[:3], ['build', '-q', '--purs-args'])
             self.assertEqual(arguments[3].split(), [
-                '--exclude-files', 'src/AppAll.purs',
-                '--exclude-files', 'src/AppLibrary.purs',
-                '--exclude-files', 'src/Bench/ArrayFixtures.purs',
-                '--exclude-files', 'src/Bench/StringFixtures.purs',
-                '--exclude-files', 'src/Test/ArrayMap10000/ArrayMap10000.purs',
                 '--exclude-files', 'src/Test/JsonDecoding/JsonDecoding.purs',
                 '--exclude-files', 'src/Test/JsonTypedAst/JsonTypedAst.purs'])
             for relative, contents in sources.items():

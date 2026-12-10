@@ -15,7 +15,7 @@ while [[ $# -gt 0 ]]; do
       [[ "$1" != --x || "$WIP_INCLUDED" == 0 ]] || { echo '--wip-included cannot be combined with --x.' >&2; exit 2; }
       MODE="${1#--}"; ARGS+=("$1"); shift ;;
     --wip-included)
-      [[ "$MODE" != x && "$MODE" != test && "$WIP_INCLUDED" == 0 ]] || { echo '--wip-included requires a core mode.' >&2; exit 2; }
+      [[ "$MODE" != x && "$MODE" != test && "$WIP_INCLUDED" == 0 ]] || { echo '--wip-included requires pure, ffi or fficc mode.' >&2; exit 2; }
       WIP_INCLUDED=1; shift ;;
     --test)
       [[ "$MODE" == pure && "$WIP_INCLUDED" == 0 && $# -ge 2 ]] || { echo '--test requires a module and cannot be combined with another mode.' >&2; exit 2; }
@@ -24,10 +24,8 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-# All documented core backends take part. Unsupported extended/foreign modes
+# All documented backends take part. Unsupported extended/foreign modes
 # are excluded explicitly instead of being silently treated as compiled mode.
-# --wip-included appends supported WIP cases after the core suite;
-# the historical core total still covers only its fourteen cases.
 BACKENDS=(js es php go rust sharp)
 case "$MODE" in
   pure|test) BACKENDS+=(java wasm scm erl cpp psgo googoo) ;;
@@ -35,7 +33,7 @@ case "$MODE" in
   x) ;;
 esac
 if [[ "$MODE" == test && ( "$TEST" == ArrayIndexing || "$TEST" == JsonTypedAst || "$TEST" == JsonDecoding ) ]]; then
-  BACKENDS=(go js)
+  BACKENDS=(go js rust php)
 fi
 FAILED=()
 for backend in "${BACKENDS[@]}"; do
@@ -43,12 +41,12 @@ for backend in "${BACKENDS[@]}"; do
   EXTRA_ARGS=()
   if [[ "$WIP_INCLUDED" == 1 ]]; then
     case "$backend" in
-      js|es|go|php) EXTRA_ARGS=(--wip-included) ;;
-      rust|psgo)
+      js|es|php|go|rust|sharp|java) EXTRA_ARGS=(--wip-included) ;;
+      psgo|googoo)
         if [[ "$MODE" == pure ]]; then EXTRA_ARGS=(--wip-included)
-        else echo "WIP $MODE cases are not configured for $backend; running the core suite only."
+        else echo "WIP $MODE cases are not configured for $backend; running the default suite only."
         fi ;;
-      *) echo "WIP cases are not configured for $backend; running the core suite only." ;;
+      *) echo "WIP cases are not configured for $backend; running the default suite only." ;;
     esac
   fi
   if ! "./bin/$backend/run" ${ARGS[@]+"${ARGS[@]}"} ${EXTRA_ARGS[@]+"${EXTRA_ARGS[@]}"}; then

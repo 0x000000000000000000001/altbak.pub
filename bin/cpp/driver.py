@@ -15,15 +15,26 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / 'bin/benchmark'))
-from library_suite import is_library_source
-CASES = dict(zip(
-    ['AstTree', 'Fib', 'ListOps', 'TCO', 'Records', 'Ackermann', 'Church',
-     'Primes', 'RBTree', 'Polymorphism', 'StateMonad', 'LazyEvaluation', 'ArrayOps', 'RowToList'],
-    ['7', '55', '202950', '100000', '20000', '125', '100000',
-     '21536', '22', '10000000', '1200', '1000000', '202950', '5']))
+from status_suite import (
+    all_cases,
+    case_for,
+    filter_cases_for_mode,
+    generate_suite_module,
+)
+
 PROFILE = ['-std=c++11', '-O3', '-DNDEBUG']
 ROW = re.compile(r'\(Test\)\s+([^\n]+)\s+\(Output & Warm-up\)\s+(\S+)\s+'
                  r'\(Execution time - best of 10\)\s+([0-9.]+) μs')
+
+
+def cpp_cases(mode='pure'):
+    """Return the benchmarks with C++ support (ordered as in cases.json)."""
+    supported = filter_cases_for_mode(all_cases(), 'cpp', mode='ffi')
+    return [
+        {'module': c['module'], 'short': c['short'], 'prepare': c['prepare'],
+         'label': c['label'], 'value': c['value']}
+        for c in filter_cases_for_mode(supported, 'cpp', mode=mode)
+    ]
 
 
 def fail(message):
@@ -57,16 +68,14 @@ def version(executable):
 
 
 def expectation(module, override=None):
-    name = module.removeprefix('Test.')
-    base = name.removesuffix('FFICheatcode').removesuffix('FFI')
-    source = ROOT / 'src/Test' / base.replace('.', '/') / (name.rsplit('.', 1)[-1] + '.purs')
+    info = case_for(module, override)
+    short = info['short']
+    name = info['module'].removeprefix('Test.')
+    source = ROOT / 'src/Test' / short.replace('.', '/') / (name.rsplit('.', 1)[-1] + '.purs')
     if not source.is_file():
         fail(f'No source module: {source}')
-    label = re.search(r'(?m)^describe\s*=\s*log\s+"([^"\n]+)"', source.read_text())
-    expected = override if override is not None else CASES.get(base)
-    if expected is None or label is None:
-        fail(f'{module} needs a literal describe label and --expected VALUE')
-    return {'module': module, 'label': label.group(1), 'value': expected}
+    return {'module': info['module'], 'short': short, 'prepare': info['prepare'],
+            'label': info['label'], 'value': info['value']}
 
 
 def select(args):
@@ -87,9 +96,10 @@ def select(args):
         return 'x', 'AppX', [{'module': None, 'label': None, 'value': x} for x in args.expected]
     if args.expected:
         fail('--expected is only for --test or --x')
-    mode, suffix, entry = ('ffi', 'FFI', 'AppCppFFI') if args.ffi else (
-        ('fficc', 'FFICheatcode', 'AppCppFFICheatcode') if args.fficc else ('pure', '', 'App'))
-    return mode, entry, [expectation('Test.' + name + suffix) for name in CASES]
+    mode = 'ffi' if args.ffi else 'fficc' if args.fficc else 'pure'
+    cases = [{'module': c['module'], 'short': c['short'], 'prepare': c['prepare'],
+              'label': c['label'], 'value': c['value']} for c in cpp_cases(mode)]
+    return mode, 'AppSuite', cases
 
 
 def fresh_workspace(directory):
@@ -126,9 +136,18 @@ def main_source(entry, cases):
     lines += ['foreign import smokeRequested :: Effect Boolean', 'main :: Effect Unit',
               'main = do', '  smoke <- smokeRequested', '  if smoke then do']
     for i, case in enumerate(cases):
-        lines += [f'    result{i} <- Case{i}.act',
+        prepare = case.get('prepare', 'prepare')
+        lines += [f'    act{i} <- Case{i}.{prepare}',
+                  f'    result{i} <- act{i}',
                   f'    log ("CPP_RESULT {case["module"]} " <> show result{i})']
-    lines.append('  else ' + ('Entry.main' if entry else 'void (runBench Case0.describe Case0.act)'))
+    if entry:
+        lines.append('  else Entry.main')
+    else:
+        lit = json.dumps(cases[0]['label'])
+        prepare0 = cases[0].get('prepare', 'prepare')
+        lines += ['  else do',
+                  f'    act0 <- Case0.{prepare0}',
+                  f'    void (runBench (log {lit}) act0)']
     return '\n'.join(lines) + '\n'
 
 
@@ -152,8 +171,7 @@ def install_ffi(directory, selected, ffi_root, entry):
     namespaces = {name.replace('.', '_') for name in selected}
     providers = {}
     candidates = sorted(p for p in ffi_root.rglob('*') if p.suffix in {'.cpp', '.cc', '.c', '.mm'})
-    candidates += sorted(source for source in (ROOT / 'src/Test').rglob('*.cc')
-                         if not is_library_source(source.relative_to(ROOT / 'src')))
+    candidates += sorted((ROOT / 'src/Test').rglob('*.cc'))
     candidates += [HERE / 'bench_ffi.cc']
     if entry != 'AppX':
         candidates += [HERE / 'main_ffi.cc']
@@ -208,17 +226,34 @@ def build(args, mode, entry, cases, directory):
         dependency_root = directory / '.spago/p'
     project = directory / 'sources/project'
     project.mkdir(parents=True)
-    for source in sorted((ROOT / 'src').rglob('*.purs')):
-        if is_library_source(source.relative_to(ROOT / 'src')):
-            continue
-        if source.name == 'Main.purs' or (source.name == 'AppX.purs' and entry != 'AppX'):
-            continue
-        # JSON diagnostics are compiled in their own Go/JS workspaces.
-        if source.stem in {'JsonTypedAst', 'JsonDecoding'} or 'JsonTypedAst' in source.relative_to(ROOT / 'src').parts:
-            continue
-        target = project / source.relative_to(ROOT / 'src')
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source, target)
+    # Copy Bench.purs and only the selected benchmark modules (pscpp uses a minimal 0.14.4 package set).
+    bench_purs = ROOT / 'src/Bench.purs'
+    if bench_purs.is_file():
+        shutil.copy2(bench_purs, project / 'Bench.purs')
+    if entry == 'AppX':
+        shutil.copy2(ROOT / 'src/AppX.purs', project / 'AppX.purs')
+        for case in cpp_cases('pure'):
+            short = case['short']
+            src_file = ROOT / 'src/Test' / short / f'{short}.purs'
+            if src_file.is_file():
+                target = project / 'Test' / short / f'{short}.purs'
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src_file, target)
+    else:
+        for case in cases:
+            mod_name = case['module'].removeprefix('Test.')
+            short = case.get('short') or mod_name.removesuffix('FFICheatcode').removesuffix('FFI')
+            rel = Path('Test') / short.replace('.', '/') / (mod_name.rsplit('.', 1)[-1] + '.purs')
+            src_file = ROOT / 'src' / rel
+            if src_file.is_file():
+                target = project / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src_file, target)
+        if entry == 'AppSuite':
+            suite_mode = mode if mode in {'pure', 'ffi', 'fficc'} else 'pure'
+            (project / 'AppSuite.purs').write_text(
+                generate_suite_module(cases, module_name='AppSuite', mode=suite_mode)
+            )
     main = directory / 'sources/Main.purs'
     main.write_text(main_source(entry, cases))
     dependency_sources = sorted(dependency_root.glob('*/src/**/*.purs'))
@@ -245,7 +280,7 @@ def build(args, mode, entry, cases, directory):
     makefile.write_text(makefile.read_text().replace('@$(CXX)', '$(CXX)').replace('@$(CC)', '$(CC)'))
     commands.append(logged(['make', '-j' + str(args.jobs), 'main', 'CXX=' + str(args.cxx),
                            'CXXFLAGS=' + ' '.join(PROFILE), 'CFLAGS=-O3 -DNDEBUG'],
-                          directory, directory / 'make.log'))
+                           directory, directory / 'make.log'))
     binary = directory / 'output/bin/main'
     if not binary.is_file():
         fail(f'Build did not produce {binary}')

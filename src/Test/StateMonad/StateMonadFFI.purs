@@ -2,15 +2,14 @@ module Test.StateMonadFFI where
 
 import Prelude
 import Effect (Effect)
-import Effect.Console (log)
 import Bench as Bench
 
 foreign import runStateMonadFFI :: Int -> Int
-
-describe :: Effect Unit
-describe = log "State Monad FFI (1.2k Binds, 60 Stack Depth):"
 
 act :: Effect Int
 act = do
   dummy <- Bench.opaque 60
   pure ( runStateMonadFFI dummy)
+
+prepare :: Effect (Effect Int)
+prepare = pure act

@@ -2,15 +2,14 @@ module Test.FibFFICheatcode where
 
 import Prelude
 import Effect (Effect)
-import Effect.Console (log)
 import Bench as Bench
 
 foreign import runFibFFICheatcode :: Int -> Int
-
-describe :: Effect Unit
-describe = log "Fibonacci FFICheatcode:"
 
 act :: Effect Int
 act = do
   dummy <- Bench.opaque 10
   pure ( runFibFFICheatcode dummy)
+
+prepare :: Effect (Effect Int)
+prepare = pure act

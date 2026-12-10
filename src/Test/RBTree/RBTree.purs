@@ -3,7 +3,6 @@ module Test.RBTree where
 import Prelude hiding (max)
 
 import Effect (Effect)
-import Effect.Console (log)
 import Bench as Bench
 
 -- The ultimate functional benchmark: Chris Okasaki's Red-Black Tree.
@@ -47,10 +46,10 @@ depth (T _ a _ b) = 1 + max (depth a) (depth b)
 max :: Int -> Int -> Int
 max x y = if x > y then x else y
 
-describe :: Effect Unit
-describe = log "Red-Black Tree (100k Worst-Case Insertions):"
-
 act :: Effect Int
 act = do
   dummy <- Bench.opaque 100000
   pure ( depth (buildTree dummy E))
+
+prepare :: Effect (Effect Int)
+prepare = pure act

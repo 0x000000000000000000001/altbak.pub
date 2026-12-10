@@ -1,4 +1,4 @@
-"""Regression checks for the shared benchmark validator, without running kernels."""
+"""Regression checks for the shared flat benchmark validator, without running kernels."""
 import importlib.util
 from pathlib import Path
 import subprocess
@@ -12,8 +12,8 @@ VALIDATOR = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(VALIDATOR)
 
 
-def fixture(mode="pure", test=None):
-    cases = VALIDATOR.expected_cases(mode, test)
+def fixture(mode="pure", test=None, runtime=None, include_wip=False):
+    cases = VALIDATOR.expected_cases(mode, test=test, runtime=runtime, include_wip=include_wip)
     durations = [max(1000.0, case.get("minimum_us", 0)) for case in cases]
     output = "".join("(Test)\n" + case["label"] + "\n(Output & Warm-up)\n\n" +
                      case["value"] + f"\n\n(Execution time - best of 10)\n\n{duration:.2f} μs\n"
@@ -22,22 +22,30 @@ def fixture(mode="pure", test=None):
 
 
 class ValidationTests(unittest.TestCase):
-    def test_all_core_modes(self):
+    def test_all_flat_suite_modes(self):
         for mode in ["pure", "ffi", "fficc"]:
             result = VALIDATOR.validate_output(fixture(mode), mode)
             self.assertTrue(result["values_validated"])
-            self.assertEqual(result["times_us"], [1000] * 14)
-            self.assertEqual(result["total_ms"], 14)
+            self.assertEqual(result["times_us"], [1000] * 143)
+            self.assertEqual(result["total_ms"], 143)
+
+    def test_runtime_filtered_modes(self):
+        js_ffi = VALIDATOR.validate_output(fixture("ffi", runtime="js"), "ffi", runtime="js")
+        self.assertEqual(len(js_ffi["values"]), 103)
+        php_stable = VALIDATOR.validate_output(fixture("pure", runtime="php"), "pure", runtime="php")
+        self.assertEqual(len(php_stable["values"]), 103)
+        sharp_ffi = VALIDATOR.validate_output(
+            fixture("ffi", runtime="sharp", include_wip=True), "ffi", runtime="sharp", include_wip=True
+        )
+        self.assertEqual(len(sharp_ffi["values"]), 14)
 
     def test_wrong_nominal_result(self):
         with self.assertRaisesRegex(ValueError, "expected '7'"):
             VALIDATOR.validate_output(fixture().replace("\n7\n", "\n8\n", 1))
 
-    def test_wrong_mode_or_order(self):
+    def test_wrong_order_or_label(self):
         with self.assertRaisesRegex(ValueError, "label"):
-            VALIDATOR.validate_output(fixture("ffi"), "pure")
-        with self.assertRaisesRegex(ValueError, "label"):
-            VALIDATOR.validate_output(fixture().replace("AST Evaluation:", "Fibonacci:", 1))
+            VALIDATOR.validate_output(fixture().replace("AST Evaluation", "Fibonacci", 1))
 
     def test_partial_duplicate_and_malformed_rows(self):
         output = fixture()
@@ -49,14 +57,15 @@ class ValidationTests(unittest.TestCase):
                 VALIDATOR.validate_output(invalid)
 
     def test_incorrect_total_units(self):
-        for total in ["0.014", "14000", "nan", "-14"]:
+        for total in ["0.143", "143000", "nan", "-143"]:
             with self.subTest(total=total), self.assertRaises(ValueError):
-                VALIDATOR.validate_output(fixture().replace("14.00 ms", total + " ms"))
+                VALIDATOR.validate_output(fixture().replace("143.00 ms", total + " ms"))
 
-    def test_single_core_test(self):
-        result = VALIDATOR.validate_output(fixture("test", "StateMonadFFI"), "test", "StateMonadFFI")
-        self.assertEqual(result["values"], ["1200"])
-        self.assertIsNone(result["total_ms"])
+    def test_single_test_for_any_benchmark(self):
+        for mod, expected in [("StateMonadFFI", "1200"), ("ArrayMap10000", "75025000")]:
+            result = VALIDATOR.validate_output(fixture("test", mod), "test", mod)
+            self.assertEqual(result["values"], [expected])
+            self.assertIsNone(result["total_ms"])
 
     def test_extended_results_use_their_own_oracles(self):
         result = VALIDATOR.validate_output(fixture("x"), "x")
@@ -66,7 +75,7 @@ class ValidationTests(unittest.TestCase):
 
     def test_scientific_notation(self):
         result = VALIDATOR.validate_output(fixture().replace("1000.00 μs", "1e3 μs"))
-        self.assertEqual(result["total_ms"], 14)
+        self.assertEqual(result["total_ms"], 143)
 
     def test_cli_propagates_failure_and_success(self):
         command = [sys.executable, str(ROOT / "bin/benchmark/validate.py")]

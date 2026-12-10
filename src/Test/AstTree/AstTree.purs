@@ -2,7 +2,6 @@ module Test.AstTree where
 
 import Prelude
 import Effect (Effect)
-import Effect.Console (log)
 import Bench as Bench
 
 data Expr
@@ -21,10 +20,10 @@ buildTree :: Int -> Expr
 buildTree 0 = Val 1
 buildTree n = Add (Mul (Val n) (buildTree (n - 1))) (Sub (buildTree (n - 1)) (Val 1))
 
-describe :: Effect Unit
-describe = log "AST Evaluation:"
-
 act :: Effect Int
 act = do
   dummy <- Bench.opaque 3
   pure ( eval (buildTree dummy))
+
+prepare :: Effect (Effect Int)
+prepare = pure act

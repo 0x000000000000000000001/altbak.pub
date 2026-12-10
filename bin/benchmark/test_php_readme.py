@@ -6,11 +6,11 @@ import unittest
 from measure import aggregate
 from php_readme import COLUMNS, DIAGNOSTIC_MAP, WIP_BENCHMARKS, compute_metrics, render
 from publish import section_lines
-from validate import expected_cases
+from status_suite import all_cases
 
 
 def measurements(mode, count=None):
-    cases = expected_cases(mode)
+    cases = all_cases()
     if count is not None:
         cases = cases[:count]
     samples = []
@@ -22,21 +22,19 @@ def measurements(mode, count=None):
             'values': [case['value'] for case in cases],
             'labels': [case['label'] for case in cases],
             'times_us': times,
-            'total_ms': None if mode == 'wip' else sum(times) / 1000,
+            'total_ms': sum(times) / 1000,
         })
     return aggregate(samples)
 
 
 def synthetic_archive():
-    core_library = {}
-    for col, mode, lib_count in [('php-pure', 'pure', None), ('php-ffi', 'ffi', 89), ('php-fficc', 'fficc', 89)]:
-        entry = measurements(mode)
-        entry['library'] = measurements('wip', count=lib_count)
-        core_library[col] = entry
+    suite_map = {}
+    for col, mode, count in [('php-pure', 'pure', None), ('php-ffi', 'ffi', 103), ('php-fficc', 'fficc', 103)]:
+        suite_map[col] = measurements(mode, count=count)
     diagnostics = {}
     for _label, (suite, field) in DIAGNOSTIC_MAP.items():
         diagnostics[suite] = {col: {field: 1000.0 * (i + 1)} for i, col in enumerate(COLUMNS)}
-    return {'core_library': core_library, 'diagnostics': diagnostics}
+    return {'suite': suite_map, 'diagnostics': diagnostics}
 
 
 class PhpReadmeTests(unittest.TestCase):
@@ -90,7 +88,7 @@ class PhpReadmeTests(unittest.TestCase):
 
     def test_rejects_unvalidated_or_invalid_diagnostics(self):
         bad = copy.deepcopy(self.archive)
-        bad['core_library']['php-pure']['values'][0] = 'wrong'
+        bad['suite']['php-pure']['values'][0] = 'wrong'
         with self.assertRaises(ValueError):
             render(self.original, bad, 'measurements.json')
         bad_diag = copy.deepcopy(self.archive)

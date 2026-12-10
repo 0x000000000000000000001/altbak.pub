@@ -1,15 +1,15 @@
-"""Publication checks for Purust 106/106 README rendering using synthetic measurements."""
+"""Publication checks for Purust 146/146 README rendering using synthetic measurements."""
 import copy
 from pathlib import Path
 import unittest
 
 from measure import aggregate
 from rust_readme import DIAGNOSTICS, STABLE_BENCHMARKS, metrics, render, section_lines
-from validate import expected_cases
+from status_suite import all_cases
 
 
 def measurements(mode):
-    cases = expected_cases(mode)
+    cases = all_cases()
     samples = []
     for scale in [1.0, 2.0, 3.0]:
         times = [scale * (i + 1) for i in range(len(cases))]
@@ -17,7 +17,7 @@ def measurements(mode):
                         'values': [case['value'] for case in cases],
                         'labels': [case['label'] for case in cases],
                         'times_us': times,
-                        'total_ms': None if mode == 'wip' else sum(times) / 1000})
+                        'total_ms': sum(times) / 1000})
     return aggregate(samples)
 
 
@@ -26,7 +26,6 @@ class RustReadmeTests(unittest.TestCase):
     def setUpClass(cls):
         cls.original = (Path(__file__).resolve().parents[2] / 'README.md').read_text()
         cls.result = measurements('pure')
-        cls.result['library'] = measurements('wip')
         cls.diagnostics = {
             'Array Indexing': 5000.0,
             'JSON to Typed AST': 12000.0,

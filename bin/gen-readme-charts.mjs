@@ -138,7 +138,7 @@ const countDataRows = (table, endIdx = table.rows.length) =>
   table.rows.slice(0, endIdx).filter((r) => {
     const first = stripHtml(r[0]);
     if (!first || first.startsWith("↳") || /^Total\b/i.test(first)) return false;
-    // Count only non-empty benchmark rows (ignore Backlog or pure-separator rows)
+    // Count only non-empty benchmark rows (ignore unmeasured or pure-separator rows)
     return r.slice(1).some((c) => parseTime(c) !== null);
   }).length;
 
@@ -263,7 +263,7 @@ function buildChartSpecs(tables) {
   const c14OverJs = { value: c14 / js14, display: fmtRatio(c14 / js14) };
 
   const n14 = common14.size;
-  const n106 = countDataRows(cT);
+  const nAll = countDataRows(cT);
 
   const ratioMeta = (ratioLabel) => {
     switch (ratioLabel) {
@@ -502,9 +502,9 @@ function buildChartSpecs(tables) {
     ...makeSingleLangRatios("core-cpp", "C++ pscpp", "pscpp (C++)", cppT, `${n14} tests`),
     {
       id: "core-c-ref",
-      ariaLabel: `C reference vs full-suite ${n106}-test targets (lower is better)`,
+      ariaLabel: `C reference vs full-suite ${nAll}-test targets (lower is better)`,
       unit: "ms",
-      caption: `${n106} tests · vs refs`,
+      caption: `${nAll} tests · vs refs`,
       highlight: "C -O3 (ref)",
       rows: [
         { label: withCoverageLabel("gopurs", totalRowOf(goT)[1]),       value: totalVal(goT, 1, "ms") },
@@ -519,12 +519,12 @@ function buildChartSpecs(tables) {
     },
     {
       id: "core-c-ref-ratio-c",
-      ariaLabel: `C reference vs full-suite ${n106}-test targets — ratio vs C (-O3) (lower is better)`,
+      ariaLabel: `C reference vs full-suite ${nAll}-test targets: ratio vs C (-O3) (lower is better)`,
       unit: "x",
       title: "Ratio /C",
       refValue: 1,
       refLabel: "1× C",
-      caption: `${n106} tests · vs refs`,
+      caption: `${nAll} tests · vs refs`,
       highlight: "C -O3 (ref)",
       rows: [
         { label: withCoverageLabel("gopurs", totalRowOf(goT)[1]),       ...ratioVal(goT, "/C", 1) },
@@ -539,12 +539,12 @@ function buildChartSpecs(tables) {
     },
     {
       id: "core-c-ref-ratio-js",
-      ariaLabel: `C reference vs full-suite ${n106}-test targets — ratio vs purs JS (lower is better)`,
+      ariaLabel: `C reference vs full-suite ${nAll}-test targets: ratio vs purs JS (lower is better)`,
       unit: "x",
       title: "Ratio /JS",
       refValue: 1,
       refLabel: "1× JS",
-      caption: `${n106} tests · vs refs`,
+      caption: `${nAll} tests · vs refs`,
       highlight: "C -O3 (ref)",
       rows: [
         { label: withCoverageLabel("gopurs", totalRowOf(goT)[1]),       ...ratioVal(goT, "/JS", 1) },

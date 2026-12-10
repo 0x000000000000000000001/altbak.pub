@@ -23,8 +23,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'bin/benchmark'))
 sys.path.insert(0, str(ROOT / 'bin/php'))
 from driver import artifacts  # noqa: E402
-from publish import ROWS, row_label  # noqa: E402
-from validate import expected_cases  # noqa: E402
+from publish import row_label  # noqa: E402
+from status_suite import suite_plan  # noqa: E402
 
 MODES = {'pure': [], 'ffi': ['--ffi'], 'fficc': ['--fficc']}
 COLUMNS = {'pure': 0, 'ffi': 1, 'fficc': 2}
@@ -69,8 +69,9 @@ def toolchain():
     }
 
 
-def build(mode, build_dir, clean):
-    command = [sys.executable, '-B', str(ROOT / 'bin/php/driver.py'), *MODES[mode],
+def build(mode, build_dir, clean, include_wip=False):
+    selection = ['--wip-included'] if include_wip else ['--stable']
+    command = [sys.executable, '-B', str(ROOT / 'bin/php/driver.py'), *MODES[mode], *selection,
                '--build-only', '--build-dir', str(build_dir)]
     if clean:
         command.append('--clean')
@@ -78,16 +79,19 @@ def build(mode, build_dir, clean):
     subprocess.run(command, check=True)
 
 
-def plan(mode, build_dir):
+def plan(mode, build_dir, include_wip=False):
     manifest = build_dir / 'manifest.json'
     payload = {}
     for relative in artifacts(build_dir):
         path = build_dir / relative
         payload[str(path)] = digest(path)
+    selection = ['--wip-included'] if include_wip else ['--stable']
     return {
         'key': 'php-' + mode,
         'mode': mode,
-        'command': [str(ROOT / 'bin/php/run'), '--run-only', *MODES[mode], '--build-dir', str(build_dir)],
+        'runtime': 'php',
+        'include_wip': bool(include_wip),
+        'command': [str(ROOT / 'bin/php/run'), '--run-only', *MODES[mode], *selection, '--build-dir', str(build_dir)],
         'cwd': str(ROOT),
         'artifact': str(build_dir),
         'manifest': str(manifest),
@@ -96,19 +100,19 @@ def plan(mode, build_dir):
     }
 
 
-def measure(mode, build_dir, campaign_dir):
+def measure(mode, build_dir, campaign_dir, include_wip=False):
     if campaign_dir.exists():
         raise ValueError('Campaign directory already exists: ' + str(campaign_dir))
     plan_path = campaign_dir.with_suffix('.plan.json')
-    plan_path.write_text(json.dumps([plan(mode, build_dir)], indent=2) + '\n')
+    plan_path.write_text(json.dumps([plan(mode, build_dir, include_wip=include_wip)], indent=2) + '\n')
     print('Plan: ' + str(plan_path) + '\nCampaign: ' + str(campaign_dir), flush=True)
     subprocess.run([sys.executable, '-B', str(ROOT / 'bin/benchmark/measure.py'),
                     '--plan', str(plan_path), '--output', str(campaign_dir)], check=True)
     return json.loads((campaign_dir / 'results.json').read_text())['php-' + mode]
 
 
-def verify(result, mode):
-    expected = len(expected_cases(mode))
+def verify(result, mode, include_wip=False):
+    expected = len(suite_plan('php', include_wip=include_wip, mode=mode)['cases'])
     if len(result['times_us']) != expected or not result['values_validated']:
         raise ValueError('Campaign did not validate every benchmark result')
     total = sum(result['times_us']) / 1000.0
@@ -182,6 +186,7 @@ def update_readme(mode, result):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--mode', choices=list(MODES), default='pure')
+    parser.add_argument('--wip-included', action='store_true')
     parser.add_argument('--build-dir', type=Path, help='isolated build workspace')
     parser.add_argument('--campaign-dir', type=Path, help='new campaign output directory')
     parser.add_argument('--clean', action='store_true', help='rebuild the workspace from scratch')
@@ -199,21 +204,21 @@ def main():
         if args.campaign_dir is None:
             parser.error('--publish-only requires --campaign-dir')
         result = json.loads((campaign_dir / 'results.json').read_text())['php-' + mode]
-        verify(result, mode)
+        verify(result, mode, include_wip=args.wip_included)
         update_readme(mode, result)
         return
-    build_dir = (args.build_dir or ROOT / 'run/bak/php/modes' / ('campaign-' + mode)).resolve()
+    build_dir = (args.build_dir or ROOT / 'run/bak/php/modes' / ('campaign-' + mode + ('-wip' if args.wip_included else '-stable'))).resolve()
     if str(build_dir) in {str(ROOT), *map(str, ROOT.parents)}:
         raise ValueError('Unsafe build directory: ' + str(build_dir))
     if not args.build_only and args.update_readme and args.campaign_dir is None:
         raise ValueError('--update-readme needs a campaign directory or the default (recorded) one')
-    build(mode, build_dir, args.clean)
+    build(mode, build_dir, args.clean, include_wip=args.wip_included)
     if args.build_only:
         print('Built PHP ' + mode + '; manifest ' + str(build_dir / 'manifest.json'))
         return
-    result = measure(mode, build_dir, campaign_dir)
+    result = measure(mode, build_dir, campaign_dir, include_wip=args.wip_included)
     (campaign_dir / 'toolchain.json').write_text(json.dumps(toolchain(), indent=2) + '\n')
-    total = verify(result, mode)
+    total = verify(result, mode, include_wip=args.wip_included)
     print('', flush=True)
     for label, value in zip(result['labels'], result['times_us']):
         print(f'  {label:60} ~ {value:14.3f} μs')

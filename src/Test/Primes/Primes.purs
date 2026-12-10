@@ -2,7 +2,6 @@ module Test.Primes where
 
 import Prelude
 import Effect (Effect)
-import Effect.Console (log)
 import Bench as Bench
 
 -- Implementation of the Sieve of Eratosthenes using strict Lists.
@@ -50,10 +49,10 @@ sumList lst = go lst 0
 -- Sum of all primes up to 20,000
 -- There are 2262 primes, so sieve recurses 2262 times (safe for JS stack).
 -- The total iterations across all filters will be around ~22 million.
-describe :: Effect Unit
-describe = log "Prime Sieve (sum primes up to 500):"
-
 act :: Effect Int
 act = do
   dummy <- Bench.opaque 500
   pure ( sumList (sieve (range 2 dummy)))
+
+prepare :: Effect (Effect Int)
+prepare = pure act

@@ -3,7 +3,6 @@ module Test.LazyEvaluation where
 import Prelude
 
 import Effect (Effect)
-import Effect.Console (log)
 import Bench as Bench
 
 newtype Lazy a = Lazy (Unit -> a)
@@ -27,11 +26,11 @@ runManyTimes :: Int -> Int -> Int
 runManyTimes 0 acc = acc
 runManyTimes n acc = runManyTimes (n - 1) (acc + force (buildThunks 1000 (defer \_ -> 0)))
 
-describe :: Effect Unit
-describe = log "Lazy Evaluation (1M Thunks Forced, 1k Depth):"
-
 -- The result should be 1000 * 1000 = 1000000
 act :: Effect Int
 act = do
   dummy <- Bench.opaque 1000
   pure ( runManyTimes dummy 0)
+
+prepare :: Effect (Effect Int)
+prepare = pure act

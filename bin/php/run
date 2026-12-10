@@ -1,23 +1,18 @@
 #!/usr/bin/env bash
 # PHP benchmark runner for the phpurs backend.
 #
-# A normal invocation builds the isolated workspace and runs the benchmark
-# program once, in the same format as the other backend runners: the program
-# prints every test and its own `Total exec time`. `-c` first rebuilds the
-# phpurs backend with the pinned stock host compiler, like the other runners
-# refresh their compiler.
+# Runs PHP's Stable benchmarks by default (AppStable) or Stable + WIP with
+# --wip-included (AppWip). Diagnostic tests (--test ArrayIndexing|JsonTypedAst|JsonDecoding)
+# dispatch to bin/php/diagnostics.py.
 #
-# `--run-only`, `--build-only` and the diagnostic modes are forwarded to
-# bin/php/driver.py unchanged; bin/benchmark/measure.py drives frozen builds
-# through those contracts. `--campaign` instead reports the validated
-# three-process medians from bin/php/campaign.py, the measurement the README
-# column publishes.
+# `--run-only`, `--build-only` and `--test`/`--x` forward to bin/php/driver.py;
+# `--campaign` reports three-process medians from bin/php/campaign.py.
 set -eo pipefail
 cd "$(dirname "$0")/../.."
 
 CLEAN=0
 MODE=pure
-WIP_INCLUDED=0
+SELECTION=""
 BUILD_ONLY=0
 RUN_ONLY=0
 CAMPAIGN=0
@@ -31,7 +26,8 @@ while [[ $# -gt 0 ]]; do
     --ffi) MODE=ffi; shift ;;
     --fficc) MODE=fficc; shift ;;
     --x) MODE=x; shift ;;
-    --wip-included) WIP_INCLUDED=1; shift ;;
+    --stable) SELECTION=--stable; shift ;;
+    --wip-included) SELECTION=--wip-included; shift ;;
     --test) MODE=test; TEST_NAME="$2"; shift 2 ;;
     --expected) EXPECTED="$2"; shift 2 ;;
     --build-only) BUILD_ONLY=1; shift ;;
@@ -41,6 +37,18 @@ while [[ $# -gt 0 ]]; do
     *) echo "Unknown option: $1" >&2; exit 2 ;;
   esac
 done
+
+DIAG_NAME="${TEST_NAME#Test.}"
+if [ "$MODE" == "test" ] && { [ "$DIAG_NAME" == "ArrayIndexing" ] || [ "$DIAG_NAME" == "JsonTypedAst" ] || [ "$DIAG_NAME" == "JsonDecoding" ]; }; then
+  DIAG_ARGS=(--suite "$DIAG_NAME" --mode pure)
+  if [ "$RUN_ONLY" == "1" ]; then
+    DIAG_ARGS+=(--run-only)
+  fi
+  if [ -n "$BUILD_DIR" ]; then
+    DIAG_ARGS+=(--work-dir "$BUILD_DIR")
+  fi
+  exec python3 "$PWD/bin/php/diagnostics.py" "${DIAG_ARGS[@]}"
+fi
 
 MODE_ARGS=()
 case "$MODE" in
@@ -55,8 +63,8 @@ case "$MODE" in
     fi
     ;;
 esac
-if [ "$WIP_INCLUDED" == "1" ]; then
-  MODE_ARGS+=(--wip-included)
+if [ -n "$SELECTION" ]; then
+  MODE_ARGS+=("$SELECTION")
 fi
 
 if [ "$RUN_ONLY" == "1" ]; then
@@ -137,6 +145,9 @@ fi
 
 if [ "$CAMPAIGN" == "1" ]; then
   ARGS=(--mode "$MODE")
+  if [ "$SELECTION" == "--wip-included" ]; then
+    ARGS+=(--wip-included)
+  fi
   if [ "$CLEAN" == "1" ]; then
     ARGS+=(--clean)
   fi

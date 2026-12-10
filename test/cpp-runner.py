@@ -19,7 +19,7 @@ spec.loader.exec_module(driver)
 
 class OutputValidation(unittest.TestCase):
     def setUp(self):
-        self.expected = [driver.expectation("Test." + name) for name in driver.CASES]
+        self.expected = driver.cpp_cases('pure')
         self.output = "".join(
             "(Test)\n" + case["label"] + "\n(Output & Warm-up)\n" + case["value"] +
             "\n(Execution time - best of 10)\n1000.00 μs\n"
@@ -31,13 +31,13 @@ class OutputValidation(unittest.TestCase):
         self.assertEqual(driver.validate_output(self.output, self.expected, False)["total_ms"], 14)
         self.assertEqual(len(driver.validate_output(self.smoke, self.expected, True)["values"]), 14)
 
-    def test_project_snapshot_excludes_json_diagnostics(self):
+    def test_project_snapshot_generates_app_suite_and_excludes_json_diagnostics(self):
         class StopBeforeCompilation(Exception):
             pass
 
         with tempfile.TemporaryDirectory(prefix="altbak-cpp-sources-") as temporary:
             root = Path(temporary).resolve()
-            paths = ['src/App.purs', 'src/Test/Fib/Fib.purs',
+            paths = ['src/Bench.purs', 'src/Test/Fib/Fib.purs',
                      'src/Test/JsonDecoding/JsonDecoding.purs', 'src/Test/JsonTypedAst/JsonTypedAst.purs',
                      'deps/prelude/src/Prelude.purs']
             for relative in paths:
@@ -50,13 +50,14 @@ class OutputValidation(unittest.TestCase):
             def inspect(command, *_):
                 inputs = [Path(value) for value in command if str(value).endswith('.purs')]
                 self.assertIn(work / 'sources/project/Test/Fib/Fib.purs', inputs)
+                self.assertIn(work / 'sources/project/AppSuite.purs', inputs)
                 self.assertFalse(any('JsonTypedAst' in str(path) or 'JsonDecoding' in str(path)
                                      for path in inputs))
                 raise StopBeforeCompilation
 
             with patch.object(driver, 'ROOT', root), patch.object(driver, 'version', return_value='0.14.4'), \
                     patch.object(driver, 'logged', side_effect=inspect), self.assertRaises(StopBeforeCompilation):
-                driver.build(args, 'pure', 'App', self.expected, work)
+                driver.build(args, 'pure', 'AppSuite', self.expected, work)
 
     def test_wrong_result_and_label_are_rejected(self):
         for output in (self.output.replace("\n7\n", "\n999\n", 1),

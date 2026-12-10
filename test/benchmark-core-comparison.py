@@ -19,7 +19,7 @@ from validate import expected_cases
 
 
 def output_fixture(times=None):
-    cases = expected_cases('pure')
+    cases = C['CORE14_CASES']
     times = [1.0] * 14 if times is None else times
     rows = []
     for case, elapsed in zip(cases, times):
@@ -104,8 +104,12 @@ class CoreComparison(unittest.TestCase):
         stored = {'time_us': 7.0, 'source': 'archived-functional.json'}
         catalogue = {'columns': {'c': {name: stored for name in C['ROWS']}}}
         globals_ = C['historical_comparison'].__globals__
-        with patch.dict(globals_, json_file=lambda _: catalogue, sha=lambda _: 'digest'):
-            history = C['historical_comparison']({'go': column(), 'js': column()})
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / 'bin/benchmark').mkdir(parents=True)
+            (root / 'bin/benchmark/ratio-measurements.json').write_text(json.dumps(catalogue))
+            with patch.dict(globals_, ROOT=root, sha=lambda _: 'digest'):
+                history = C['historical_comparison']({'go': column(), 'js': column()})
         self.assertEqual(history['cases'][0]['c_archived'], stored)
         self.assertNotIn('imperative_c_archived', history['cases'][0])
         self.assertIn('recorded source identity', history['note'])

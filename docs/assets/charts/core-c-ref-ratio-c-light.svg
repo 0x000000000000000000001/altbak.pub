@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="394" viewBox="0 0 860 394" role="img" aria-label="C reference vs full-suite 146-test targets — ratio vs C (-O3) (lower is better)">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="394" viewBox="0 0 860 394" role="img" aria-label="C reference vs full-suite 146-test targets: ratio vs C (-O3) (lower is better)">
   <defs>
     <linearGradient id="grad-green" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#22c55e"/>

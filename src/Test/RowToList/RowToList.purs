@@ -4,7 +4,6 @@ import Prelude
 import Prim.RowList (class RowToList, RowList, Cons, Nil)
 import Type.Proxy (Proxy(..))
 import Effect (Effect)
-import Effect.Console (log)
 import Bench as Bench
 
 class RecordKeys (rl :: RowList Type) where
@@ -20,11 +19,11 @@ instance keysCons :: RecordKeys tail => RecordKeys (Cons sym ty tail) where
 keys :: forall row rl. RowToList row rl => RecordKeys rl => Record row -> Int
 keys _ = keysImpl (Proxy :: Proxy rl)
 
-describe :: Effect Unit
-describe = log "RowToList (Keys Count):"
-
 act :: Effect Int
 act = do
   _ <- Bench.opaque 10000
   let rec = { a: 1, b: "two", c: true, d: 4.0, e: "five" }
   pure ((keys rec))
+
+prepare :: Effect (Effect Int)
+prepare = pure act

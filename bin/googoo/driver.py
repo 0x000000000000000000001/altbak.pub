@@ -2,7 +2,6 @@
 """Build iris-go-backend (googoo) in isolation; reject wrong or incomplete results."""
 import argparse
 import hashlib
-import importlib.util
 import json
 import os
 from pathlib import Path
@@ -14,7 +13,18 @@ import tempfile
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'bin/benchmark'))
-from library_suite import copy_library_sources, library_cases, library_config, library_inputs
+from status_suite import (
+    MANIFEST as CASES_MANIFEST,
+    all_cases,
+    case_for,
+    copy_suite_sources,
+    entry_module_name,
+    generate_single_test_module,
+    generate_suite_module,
+    suite_config,
+    validate_cases_output,
+)
+from validate import validate_output
 
 
 def run(command, work, log, env):
@@ -37,11 +47,15 @@ def resolve_googoo(env):
     raise RuntimeError('googoo compiler not found; set GOOGOO_BIN or build ../iris-go-backend')
 
 
+def cases_digest():
+    return hashlib.sha256(CASES_MANIFEST.read_bytes()).hexdigest()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--test')
-    modes.add_argument('--wip-included', action='store_true', help='Include the WIP library cases after the core benchmarks')
+    modes.add_argument('--wip-included', action='store_true', help='Include all 143 in-process benchmarks')
     parser.add_argument('--expected')
     parser.add_argument('--artifact', type=Path, help='Frozen build directory; requires --run-only')
     parser.add_argument('-c', '--clean', action='store_true', help='Every build already uses a fresh directory')
@@ -54,17 +68,14 @@ def main():
     if args.run_only and args.clean:
         parser.error('--run-only conflicts with --clean')
     mode = 'test' if args.test else 'pure'
-    include_library = args.wip_included
-    spec = importlib.util.spec_from_file_location('validator', ROOT / 'bin/benchmark/validate.py')
-    validator = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(validator)
-    validator.expected_cases(mode, args.test, args.expected)
-    if include_library:
-        library_cases()
+    include_wip = bool(args.wip_included)
+    selection = 'test' if mode == 'test' else ('wip-included' if include_wip else 'stable')
+    selected_cases = ([case_for(args.test, args.expected)] if mode == 'test'
+                      else (all_cases() if include_wip else all_cases()[:14]))
     base = ROOT / 'run/bak/googoo'
     store = base / 'output-runs'
     store.mkdir(parents=True, exist_ok=True)
-    key = mode + ('-' + args.test if args.test else '') + ('-wip-included' if include_library else '')
+    key = mode + ('-' + args.test if args.test else '') + ('-wip-included' if include_wip else '')
     pointer = store / ('latest-' + key + '.json')
     env = os.environ.copy()
     env.setdefault('GOGC', '800')
@@ -80,46 +91,37 @@ def main():
         googoo = resolve_googoo(env)
         work = Path(tempfile.mkdtemp(prefix=key + '-', dir=store))
         print(f'Artifact: {work}', flush=True)
-        library_fingerprint = library_inputs() if include_library else None
-        (work / 'src/Test').mkdir(parents=True)
-        for name in ['App.purs', 'Bench.purs']:
-            shutil.copyfile(ROOT / 'src' / name, work / 'src' / name)
+        oracle_sha = cases_digest()
+        copy_suite_sources(work / 'src', source_root=ROOT / 'src', suffixes={'.purs'})
         shutil.copyfile(ROOT / 'bin/googoo/Bench.go', work / 'src/Bench.go')
-        modules = list(validator.CASES) if not args.test else [args.test.removeprefix('Test.')]
-        for name in modules:
-            base_name = name.removesuffix('FFICheatcode').removesuffix('FFI')
-            relative = Path(base_name.replace('.', '/')) / (name.rsplit('.', 1)[-1] + '.purs')
-            source = ROOT / 'src/Test' / relative
-            target = work / 'src/Test' / relative
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, target)
-        if args.test:
-            (work / 'src/App.purs').write_text(
-                'module App where\nimport Prelude\nimport Effect (Effect)\nimport Bench (runBench)\n'
-                f'import Test.{modules[0]} as Selected\nmain :: Effect Unit\nmain = void (runBench Selected.describe Selected.act)\n'
+        if mode == 'test':
+            entry_mod = 'AppX'
+            (work / 'src/AppX.purs').write_text(generate_single_test_module(selected_cases[0], module_name='AppX'))
+        else:
+            entry_mod = entry_module_name(include_wip)
+            (work / 'src' / f'{entry_mod}.purs').write_text(
+                generate_suite_module(selected_cases, module_name=entry_mod, mode='pure')
             )
-        elif include_library:
-            copy_library_sources(work / 'src')
         config = (base / 'spago.googoo.yaml').read_text()
-        (work / 'spago.yaml').write_text(library_config(config) if include_library else config)
+        (work / 'spago.yaml').write_text(suite_config(config))
         cached_spago = base / 'spago'
         if not cached_spago.is_dir():
             cached_spago = ROOT / 'run/bak/psgo/spago'
         if cached_spago.is_dir():
             shutil.copytree(cached_spago, work / '.spago')
-        entry = 'AppAll.main' if include_library else 'App.main'
+        entry = f'{entry_mod}.main'
         out_dir = work / 'go-out'
         run([googoo, 'go', str(out_dir), '--entry', entry, '-v'], work, 'googoo.log', env)
         run(['go', 'build', '-buildvcs=false', '-mod=mod', '-pgo=off', '-o', str(work / 'Main'), '.'], out_dir, '../go-build.log', env)
         hashes = {str(p.relative_to(work)): hashlib.sha256(p.read_bytes()).hexdigest()
                   for folder in ['src', 'go-out'] for p in (work / folder).rglob('*')
                   if p.is_file()}
-        if include_library and library_fingerprint != library_inputs():
-            raise RuntimeError('WIP benchmark inputs changed during build')
+        if oracle_sha != cases_digest():
+            raise RuntimeError('Benchmark oracles changed during build')
         manifest = {
-            'mode': mode, 'test': args.test, 'expected': args.expected,
-            'include_library': include_library, 'entry': entry,
-            'library_inputs': library_fingerprint,
+            'mode': mode, 'selection': selection, 'test': args.test, 'expected': args.expected,
+            'entry': entry, 'cases': [c['label'] for c in selected_cases],
+            'cases_sha256': oracle_sha,
             'binary_sha256': hashlib.sha256((work / 'Main').read_bytes()).hexdigest(),
             'source_sha256': hashes,
             'gogc': env['GOGC'], 'goexperiment': env['GOEXPERIMENT'], 'pgo': 'off',
@@ -131,12 +133,10 @@ def main():
     if args.build_only:
         return
     manifest = json.loads((work / 'manifest.json').read_text())
-    if [manifest[k] for k in ['mode', 'test', 'expected']] != [mode, args.test, args.expected]:
-        raise RuntimeError('Artifact mode does not match requested benchmark')
-    if manifest.get('include_library', False) != include_library:
-        raise RuntimeError('Artifact WIP selection does not match requested benchmark')
-    if include_library and manifest.get('library_inputs') != library_inputs():
-        raise RuntimeError('WIP benchmark inputs changed since build')
+    if [manifest[k] for k in ['mode', 'selection', 'test', 'expected']] != [mode, selection, args.test, args.expected]:
+        raise RuntimeError('Artifact mode/selection does not match requested benchmark')
+    if manifest.get('cases') != [c['label'] for c in selected_cases] or manifest.get('cases_sha256') != cases_digest():
+        raise RuntimeError('Benchmark inputs or oracles changed since build')
     if hashlib.sha256((work / 'Main').read_bytes()).hexdigest() != manifest['binary_sha256']:
         raise RuntimeError('Benchmark binary changed since build')
     if env['GOGC'] != manifest['gogc']:
@@ -147,8 +147,10 @@ def main():
     (work / 'run.stdout').write_text(result.stdout)
     if result.returncode:
         raise RuntimeError(f'Benchmark exited {result.returncode}')
-    checked = validator.validate_output(result.stdout, mode, args.test, args.expected,
-                                        include_library=include_library)
+    if mode == 'test':
+        checked = validate_output(result.stdout, mode, args.test, args.expected)
+    else:
+        checked = validate_cases_output(result.stdout, selected_cases, mode='pure', selection=selection)
     (work / 'validated.json').write_text(json.dumps(checked, indent=2) + '\n')
 
 

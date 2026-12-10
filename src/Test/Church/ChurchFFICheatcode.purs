@@ -2,15 +2,14 @@ module Test.ChurchFFICheatcode where
 
 import Prelude
 import Effect (Effect)
-import Effect.Console (log)
 import Bench as Bench
 
 foreign import runChurchFFICheatcode :: Int -> Int
-
-describe :: Effect Unit
-describe = log "Church Numerals FFICheatcode (100k Closure Applications):"
 
 act :: Effect Int
 act = do
   dummy <- Bench.opaque 10
   pure ( runChurchFFICheatcode dummy)
+
+prepare :: Effect (Effect Int)
+prepare = pure act

@@ -2,13 +2,12 @@
 """Publish one complete validated 146-case PHP campaign (3 columns) to README.md.
 
 Input is an archived JSON file containing:
-  - core_library: measure.py results for php-pure (14 core + 129 library/macros),
-    plus php-ffi and php-fficc (14 core + 89+ library)
+  - suite: measure.py results for php-pure (143 flat cases), plus php-ffi and php-fficc (103..143 cases)
   - diagnostics: 3-process validated results for ArrayIndexing, JsonTypedAst, JsonDecoding
 
 Mirrors the #### Go / #### Rust Stable / WIP table layout:
   - `Stable` holds benchmarks at their general PHP Zend JIT ceiling (106 cases).
-  - `WIP` holds newly added macro benchmarks with remaining general optimization headroom (40 cases).
+  - `WIP` holds remaining benchmarks with general optimization headroom (40 cases).
   - Partial-coverage trailing columns (`php-ffi`, `php-fficc`) compute matched subtotals (`n=k/m`)
     over their measured rows in each group.
 """
@@ -22,8 +21,8 @@ import statistics
 import sys
 
 sys.dont_write_bytecode = True
-from publish import ROWS, format_number, row_label, section_lines, table_cells, verify
-from validate import expected_cases
+from publish import format_number, row_label, section_lines, table_cells, verify
+from status_suite import all_cases
 
 ROOT = Path(__file__).resolve().parents[2]
 COLUMNS = ['php-pure', 'php-ffi', 'php-fficc']
@@ -130,48 +129,16 @@ def row(cells):
     return '| ' + ' | '.join(cells) + ' |'
 
 
-def verify_library_prefix(key, result, all_cases):
-    """Verify a library block covering all or a prefix of expected_cases('wip')."""
-    labels = result.get('labels', [])
-    if not labels or len(labels) > len(all_cases):
-        raise ValueError(f'Invalid library case count for {key}: {len(labels)}')
-    prefix = all_cases[:len(labels)]
-    expected_labels = [case['label'] for case in prefix]
-    expected_values = [str(case['value']) for case in prefix]
-    if labels != expected_labels:
-        raise ValueError('Incorrect library benchmark labels: ' + key)
-    if not result.get('values_validated') or result.get('values') != expected_values:
-        raise ValueError('Missing or incorrect library oracles: ' + key)
-    samples = result.get('process_runs', [])
-    if len(samples) != 3:
-        raise ValueError('Expected three processes: ' + key)
-    if any(not s.get('values_validated') or s.get('values') != expected_values for s in samples):
-        raise ValueError('Invalid per-process library outputs: ' + key)
-    if any(s.get('labels') != labels for s in samples):
-        raise ValueError('Inconsistent per-process library labels: ' + key)
-    if len(result.get('times_us', [])) != len(expected_values):
-        raise ValueError('Incomplete library column: ' + key)
-    for i, value in enumerate(result['times_us']):
-        if not math.isfinite(value) or value <= 0:
-            raise ValueError('Invalid library timing: ' + key)
-        median = statistics.median(s['times_us'][i] for s in samples)
-        if not math.isclose(value, median, rel_tol=1e-12, abs_tol=1e-12):
-            raise ValueError('Library cell is not the median of recorded processes: ' + key)
-
-
 def extract_column_times(archive):
-    core_lib = archive['core_library']
+    suite_map = archive['suite'] if 'suite' in archive else archive['core_library']
     diags = archive['diagnostics']
-    all_cases = expected_cases('wip')
+    in_process_cases = all_cases()
     per_col = {}
     for col in COLUMNS:
-        entry = core_lib[col]
-        verify(col, entry)
-        if 'library' not in entry:
-            raise ValueError('Missing library section for ' + col)
-        verify_library_prefix(col, entry['library'], all_cases)
-        times = dict(zip(ROWS, entry['times_us']))
-        times.update(zip(entry['library']['labels'], entry['library']['times_us']))
+        entry = suite_map[col]
+        expected_subset = in_process_cases if col == COLUMNS[0] else in_process_cases[:len(entry.get('labels', []))]
+        verify(col, entry, cases=expected_subset)
+        times = dict(zip(entry['labels'], entry['times_us']))
         for label, (suite, field) in DIAGNOSTIC_MAP.items():
             val = diags[suite][col][field]
             if not isinstance(val, (int, float)) or not math.isfinite(val) or val <= 0:
@@ -192,8 +159,7 @@ def render(original, archive, archive_link):
         raise ValueError('Missing PHP section')
     match, lines = found
     existing_order, link_cells = benchmark_rows(lines)
-    libraries = [case['label'] for case in expected_cases('wip')]
-    all_labels = list(ROWS) + libraries + DIAGNOSTICS
+    all_labels = [case['label'] for case in all_cases()] + DIAGNOSTICS
     if len(existing_order) != len(all_labels) or set(existing_order) != set(all_labels):
         raise ValueError(f'Unexpected PHP benchmark inventory ({len(existing_order)} rows)')
 
@@ -296,7 +262,7 @@ def main():
         raise RuntimeError('README changed while preparing publication')
     args.readme.write_text(updated)
     measured = len(extract_column_times(archive)[COLUMNS[0]])
-    total = len(ROWS) + len(expected_cases('wip')) + len(DIAGNOSTICS)
+    total = len(all_cases()) + len(DIAGNOSTICS)
     print(f'Published PHP table ({measured}/{total} measured: {measured - len(WIP_BENCHMARKS)} Stable + {total - measured + len(WIP_BENCHMARKS)} WIP) across all 3 columns; other sections preserved.')
 
 

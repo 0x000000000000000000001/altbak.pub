@@ -10,7 +10,7 @@ ACTION=build-run
 
 usage() {
   echo "Usage: $0 [-c|--clean] [--test NAME] [--build-only|--run-only]"
-  echo "Runs the core PureScript benchmarks with purs-wasm on Node (Wasm GC)."
+  echo "Runs the PureScript benchmarks supported by purs-wasm on Node (Wasm GC)."
   echo "PURS_WASM_ROOT overrides the sibling purescript-backend-wasm checkout."
   echo "PURS_WASM_PURS overrides the standard PureScript compiler executable."
 }
@@ -23,15 +23,15 @@ while [[ $# -gt 0 ]]; do
       ACTION="${1#--}"; shift ;;
     --test)
       if [[ $# -lt 2 ]]; then usage >&2; exit 1; fi
-      TEST_NAME="$2"
+      TEST_NAME="${2#Test.}"
       case "$TEST_NAME" in
         AstTree|Fib|ListOps|TCO|Records|Ackermann|Church|Primes|RBTree|Polymorphism|StateMonad|LazyEvaluation|ArrayOps|RowToList) ;;
-        *) echo "WASM: unsupported core test '$TEST_NAME'." >&2; exit 1 ;;
+        *) echo "WASM: unsupported test '$TEST_NAME'." >&2; exit 1 ;;
       esac
       shift 2
       ;;
     --x|--ffi|--fficc)
-      echo "WASM: unsupported $1 (only compiled core tests are supported)." >&2
+      echo "WASM: unsupported $1 (only compiled pure tests are supported)." >&2
       exit 2
       ;;
     -h|--help) usage; exit 0 ;;
@@ -39,12 +39,38 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+validate_wasm_output() {
+  local out_json="$1"
+  python3 - "$ROOT" "$TEST_NAME" "$out_json" <<'PY_VAL'
+import json, pathlib, sys
+root = pathlib.Path(sys.argv[1])
+test_name = sys.argv[2]
+out_json = pathlib.Path(sys.argv[3])
+sys.path.insert(0, str(root / "bin/benchmark"))
+from status_suite import all_cases, case_for, validate_cases_output
+raw = sys.stdin.read()
+sys.stdout.write(raw)
+sys.stdout.flush()
+try:
+    if test_name:
+        cases = [case_for(test_name)]
+        res = validate_cases_output(raw, cases, mode="test", selection="test", require_total=False)
+    else:
+        cases = all_cases()[:14]
+        res = validate_cases_output(raw, cases, mode="pure", selection="wasm", require_total=True)
+    out_json.parent.mkdir(parents=True, exist_ok=True)
+    out_json.write_text(json.dumps(res, indent=2) + "\n")
+    print(f"Benchmark validation: {len(res['values'])} expected {res['oracle']} results and timings verified", file=sys.stderr)
+except ValueError as err:
+    print(f"Benchmark validation failed: {err}", file=sys.stderr)
+    sys.exit(1)
+PY_VAL
+}
+
 MODE=pure
-VALIDATE=(--mode pure)
 RESULT_NAME=wasm
 if [[ -n "$TEST_NAME" ]]; then
   MODE="test-$TEST_NAME"
-  VALIDATE=(--mode test --test "$TEST_NAME")
   RESULT_NAME="wasm_$TEST_NAME"
 fi
 WORK="$WORK/modes/$MODE"
@@ -53,7 +79,7 @@ if [[ "$ACTION" == run-only ]]; then
   [[ -f "$WORK/build.sha256" ]] || { echo 'No validated build; run --build-only first.' >&2; exit 1; }
   cd "$WORK"
   shasum -a 256 -c build.sha256 >/dev/null
-  node output-wasm/index.mjs | python3 "$ROOT/bin/benchmark/validate.py" "${VALIDATE[@]}" --output "$WORK/validated.json" | tee "$WORK/run.stdout"
+  node output-wasm/index.mjs | validate_wasm_output "$WORK/validated.json" | tee "$WORK/run.stdout"
   exit
 fi
 
@@ -96,29 +122,27 @@ export PATH="$WORK/bin:$PATH"
 rm -rf "$WORK/src"
 mkdir -p "$WORK/src/Test"
 cp "$ROOT/bin/wasm/spago.yaml" "$WORK/spago.yaml"
-cp "$ROOT/src/Bench.purs" "$ROOT/src/Bench.js" "$ROOT/src/App.purs" "$WORK/src/"
+cp "$ROOT/src/Bench.purs" "$ROOT/src/Bench.js" "$WORK/src/"
 python3 "$ROOT/bin/wasm/adapt-batch.py" "$WORK/src/Bench.purs" "$WORK/src/Bench.js"
 for name in AstTree Fib ListOps TCO Records Ackermann Church Primes RBTree Polymorphism StateMonad LazyEvaluation ArrayOps RowToList; do
   mkdir -p "$WORK/src/Test/$name"
   cp "$ROOT/src/Test/$name/$name.purs" "$WORK/src/Test/$name/"
 done
 
-ENTRY_POINT=App
-RESULT_NAME=wasm
-if [[ -n "$TEST_NAME" ]]; then
-  ENTRY_POINT=AppWasm
-  RESULT_NAME="wasm_$TEST_NAME"
-  cat > "$WORK/src/AppWasm.purs" <<EOF
-module AppWasm where
-import Prelude
-import Effect (Effect)
-import Bench (runBench)
-import Test.$TEST_NAME as Selected
-
-main :: Effect Unit
-main = void (runBench Selected.describe Selected.act)
-EOF
-fi
+ENTRY_POINT=AppWasm
+python3 - "$ROOT" "$WORK/src/AppWasm.purs" "$TEST_NAME" <<'PY_GEN'
+import pathlib, sys
+root = pathlib.Path(sys.argv[1])
+target = pathlib.Path(sys.argv[2])
+test_name = sys.argv[3]
+sys.path.insert(0, str(root / "bin/benchmark"))
+from status_suite import all_cases, case_for, generate_single_test_module, generate_suite_module
+if test_name:
+    source = generate_single_test_module(case_for(test_name), module_name="AppWasm")
+else:
+    source = generate_suite_module(all_cases()[:14], module_name="AppWasm", mode="pure")
+target.write_text(source)
+PY_GEN
 
 cd "$WORK"
 echo "Building CoreFn for WASM ($PURS_VERSION)..."
@@ -152,5 +176,5 @@ if [[ "$ACTION" == build-only ]]; then
   exit
 fi
 echo "=== WASM GC / Node $(node --version) (purs-wasm) ==="
-node output-wasm/index.mjs | python3 "$ROOT/bin/benchmark/validate.py" "${VALIDATE[@]}" --output "$WORK/validated.json" | tee "$WORK/result.tmp"
+node output-wasm/index.mjs | validate_wasm_output "$WORK/validated.json" | tee "$WORK/result.tmp"
 mv "$WORK/result.tmp" "$ROOT/var/benchmark/${RESULT_NAME}_time.txt"

@@ -13,8 +13,9 @@ import statistics
 import sys
 
 sys.dont_write_bytecode = True
-from validate import CASES, EXTENDED_CASES, expected_cases
 from measure import fingerprints
+from status_suite import all_cases
+from validate import EXTENDED_CASES, expected_cases
 
 ROOT = Path(__file__).resolve().parents[2]
 GROUPS = {
@@ -24,23 +25,15 @@ GROUPS = {
     'Erlang': ['erl-pure', 'erl-ffi', 'erl-fficc'],
     'PHP': ['php-pure', 'php-ffi', 'php-fficc'],
     'Rust': ['purust-numeric', 'fable-sharpurs', 'fable-native', 'rust-ffi', 'rust-fficc'],
-    'C++': ['cpp-pure', 'cpp-ffi', 'cpp-fficc'],
+    'C++': ['cpp-pure'],
     'F#/C#': ['sharp-pure', 'sharp-ffi', 'sharp-fficc'],
     'Java': ['java-pure', 'java-ffi', 'java-fficc'],
     'Koka': ['koka'], 'Haskell': ['haskell'], 'OCaml': ['ocaml'], 'C (reference)': ['c'],
-    'Extended Results': ['js-x', 'es-x', 'go-x', 'rust-x'],
+    'Extended Results': ['js-x', 'es-x', 'go-x', 'rust-x', 'php-x'],
 }
-ROWS = ['AST Evaluation', 'Fibonacci', 'List Processing', 'Tail Call Optimization',
-        'Deep Record Updates', 'Ackermann', 'Church Numerals', 'Prime Sieve',
-        'Red-Black Tree', 'Polymorphism', 'State Monad', 'Lazy Evaluation',
-        'Array Processing', 'RowToList']
+ALL_ROWS = [case['label'] for case in all_cases()]
+ROWS = ALL_ROWS
 EXTENDED_ROWS = ['File I/O', 'STArray Operations', 'String Operations', 'Aff Operations', 'Parallelism']
-WIP_GROUPS = {
-    'JavaScript': ['js-pure', 'es-pure', 'js-ffi', 'js-fficc'],
-    'Go': ['go-pure', 'go-dev', 'psgo-pure', 'googoo-pure', 'go-ffi', 'go-fficc'],
-}
-WIP_TOTAL_LABEL = '**Excluded WIP Total**'
-GRAND_TOTAL_LABEL = '**Total incl. Excluded WIP**'
 WIP_CELL = re.compile(r'(?:< )?([\d.]+) μs')
 TOTAL_CELL = re.compile(r'(?:< )?([\d.]+) ms')
 
@@ -100,12 +93,20 @@ def reference_times(text, title):
     return result
 
 
-def verify(key, result):
+def verify(key, result, cases=None):
     extended = key.endswith('-x')
-    wip = result['mode'] == 'wip'
-    expected = ([case['value'] for case in expected_cases('wip')] if wip else
-                [case['value'] for case in EXTENDED_CASES] if extended else list(CASES.values()))
-    expected = [str(v) for v in expected]
+    if cases is not None:
+        expected_list = cases
+    elif extended:
+        expected_list = EXTENDED_CASES
+    else:
+        known = {case['label']: case for case in all_cases()}
+        labels = result.get('labels', [])
+        if not labels or len(set(labels)) != len(labels) or any(lbl not in known for lbl in labels):
+            raise ValueError('Incorrect benchmark labels: ' + key)
+        expected_list = [known[lbl] for lbl in labels]
+    expected_labels = [case['label'] for case in expected_list]
+    expected = [str(case['value']) for case in expected_list]
     if not result.get('values_validated') or result['values'] != expected:
         raise ValueError('Missing or incorrect oracles: ' + key)
     samples = result.get('process_runs', [])
@@ -115,7 +116,7 @@ def verify(key, result):
         raise ValueError('Invalid per-process outputs: ' + key)
     if any(s.get('labels') != result.get('labels') for s in samples):
         raise ValueError('Inconsistent per-process labels: ' + key)
-    if result.get('labels') != [case['label'] for case in expected_cases(result['mode'])]:
+    if result.get('labels') != expected_labels:
         raise ValueError('Incorrect benchmark labels: ' + key)
     if len(result['times_us']) != len(expected):
         raise ValueError('Incomplete column: ' + key)
@@ -125,10 +126,7 @@ def verify(key, result):
         median = statistics.median(s['times_us'][i] for s in samples)
         if not math.isclose(value, median, rel_tol=1e-12, abs_tol=1e-12):
             raise ValueError('Cell is not the median of recorded processes: ' + key)
-    if wip:
-        if result['total_ms'] is not None:
-            raise ValueError('WIP cases do not have an aggregate score: ' + key)
-    elif not math.isclose(result['total_ms'], sum(result['times_us']) / 1000, rel_tol=1e-12, abs_tol=1e-12):
+    if not math.isclose(result['total_ms'], sum(result['times_us']) / 1000, rel_tol=1e-12, abs_tol=1e-12):
         raise ValueError('Inconsistent total: ' + key)
 
 
@@ -288,10 +286,9 @@ def statistics_cell(summary, statistic):
     return cell
 
 
-def campaign_times(results, wip=False):
-    return {key: dict(zip(result['library']['labels'], result['library']['times_us']))
-            if wip else dict(zip(EXTENDED_ROWS if key.endswith('-x') else ROWS, result['times_us']))
-            for key, result in results.items() if not wip or not key.endswith('-x')}
+def campaign_times(results):
+    return {key: dict(zip(EXTENDED_ROWS if key.endswith('-x') else result['labels'], result['times_us']))
+            for key, result in results.items()}
 
 
 def updated_ratio_catalogue(catalogue, measurements, origins):
@@ -315,10 +312,10 @@ def updated_ratio_catalogue(catalogue, measurements, origins):
 
 
 def backend_status_layout(text):
-    """Recognize per-column statuses without assigning them to reference tables."""
+    """Recognize per-column Stable/WIP statuses without assigning them to reference tables."""
     return any(line.startswith('|') and table_cells(line)
                and table_cells(line)[0] == ''
-               and any(re.match(r'\*\*(Stable|WIP|Backlog)\*\*', cell)
+               and any(re.search(r'\*\*(Stable|WIP)\*\*', cell)
                        for cell in table_cells(line)[1:])
                for line in text.splitlines())
 
@@ -328,7 +325,7 @@ def backend_status_rows(lines, columns):
     headers = [cell.strip() for cell in header.strip().strip('|').split('|')][1:]
     if len(headers) != columns:
         raise ValueError('Unexpected backend status column count')
-    controlled = [bool(re.search(r'\[(?:gopurs|purust|phpurs|sharpurs|javapurs)\]\(', cell))
+    controlled = [bool(re.search(r'\[(?:gopurs|purust|phpurs|sharpurs|javapurs|googoo)\]\(', cell))
                   for cell in headers]
     states = [None] * columns
     rows = []
@@ -340,8 +337,10 @@ def backend_status_rows(lines, columns):
             continue
         if not cells[0]:
             for column, cell in enumerate(cells[1:]):
-                status = re.match(r'\*\*(Stable|WIP|Backlog)\*\*', cell)
+                status = re.search(r'\*\*(Stable|WIP)\*\*', cell)
                 if status:
+                    if 'Coming soon' in cell:
+                        continue
                     if not controlled[column]:
                         raise ValueError('A reference or external backend cannot have a status')
                     states[column] = status[1]
@@ -371,10 +370,9 @@ def backend_status_times(text, measurements, catalogue):
         sections[title] = (controlled, rows)
         for column, key in enumerate(keys):
             times[key] = {}
-            for label, _, cells, states in rows:
-                times[key][label] = (('missing', None, False) if states[column] == 'Backlog'
-                                    else timing_measurement(cells[column + 1], key, label,
-                                                            measurements, catalogue))
+            for label, _, cells, _states in rows:
+                times[key][label] = timing_measurement(cells[column + 1], key, label,
+                                                       measurements, catalogue)
     return sections, times
 
 
@@ -445,7 +443,7 @@ def refresh_backend_status_totals(text, measurements=None, catalogue=None):
 
 
 def render_backend_status(original, measurements):
-    """Update measured cells without publishing or reclassifying Backlog cases."""
+    """Update measured cells in Stable/WIP tables."""
     text = original
     references = {}
     for title, reference in [('JavaScript', 'JS'), ('C (reference)', 'C')]:
@@ -467,7 +465,7 @@ def render_backend_status(original, measurements):
         match, lines = found
         keys = GROUPS[title]
         _, rows = backend_status_rows(lines, len(keys))
-        for label, index, cells, states in reversed(rows):
+        for label, index, cells, _states in reversed(rows):
             end = index + 1
             while end < len(lines) and lines[end].startswith('| ↳ '):
                 end += 1
@@ -475,9 +473,7 @@ def render_backend_status(original, measurements):
                            for line in lines[index + 1:end]}
             changed = any(label in values for values in measurements.values())
             for column, key in enumerate(keys):
-                if states[column] == 'Backlog':
-                    cells[column + 1] = '—'
-                elif label in measurements.get(key, {}):
+                if label in measurements.get(key, {}):
                     cells[column + 1] = format_time(measurements[key][label])
             replacement = ['| ' + ' | '.join(cells) + ' |']
             if any(cell_us(cell) is not None for cell in cells[1:]):
@@ -485,7 +481,7 @@ def render_backend_status(original, measurements):
                     metric = '↳ /' + reference
                     values = list(old_metrics.get(metric, ['—'] * len(keys)))
                     for column, key in enumerate(keys):
-                        if states[column] == 'Backlog' or (reference == 'JS' and key == 'js-pure'):
+                        if reference == 'JS' and key == 'js-pure':
                             values[column] = '—'
                         elif changed:
                             value = timing_measurement(cells[column + 1], key, label, measurements, {})
@@ -790,53 +786,10 @@ def render(original, results):
     return refresh_new_totals(text, campaign_times(results))
 
 
-def render_wip(original, results):
-    """Update the 23 WIP rows in the nine JS/Go columns and their totals."""
-    if backend_status_layout(original):
-        validate_backend_status_rows(original, WIP_GROUPS,
-                                     [case['label'] for case in expected_cases('wip')])
-        return render_backend_status(original, campaign_times(results, wip=True))
-    text = original
-    labels = [case['label'] for case in expected_cases('wip')]
-    js_reference = dict(zip(results['js-pure']['library']['labels'],
-                            results['js-pure']['library']['times_us']))
-    for title, keys in WIP_GROUPS.items():
-        pattern = r'(#### ' + re.escape(title) + r'\n)(.*?)(?=\n#### |\n### |\n## |\Z)'
-        matches = list(re.finditer(pattern, text, re.S))
-        if len(matches) != 1:
-            raise ValueError('Missing/ambiguous section: ' + title)
-        match = matches[0]
-        lines = match[2].splitlines()
-        seen = []
-        for label in labels:
-            index = find_benchmark_row(lines, label)
-            if len(table_cells(lines[index])) != len(keys) + 1:
-                raise ValueError('Unexpected column count for ' + title + ': ' + label)
-            values = [results[key]['library']['times_us'][labels.index(label)] for key in keys]
-            lines[index] = ('| ' + table_cells(lines[index])[0] + ' | '
-                            + ' | '.join(format_time(value, 'μs') for value in values) + ' |')
-            lines[metric_row(lines, index, '↳ /C')] = (
-                '| ↳ /C | ' + ' | '.join('—' for _ in keys) + ' |')
-            js_values = []
-            for column, value in enumerate(values):
-                if title == 'JavaScript' and column == 0:
-                    js_values.append('—')
-                else:
-                    js_values.append(format_number(value / js_reference[label]) + 'x')
-            lines[metric_row(lines, index, '↳ /JS')] = (
-                '| ↳ /JS | ' + ' | '.join(js_values) + ' |')
-            seen.append(label)
-        if seen != labels:
-            raise ValueError('Unexpected WIP row order: ' + title)
-        text = text[:match.start(2)] + '\n'.join(lines) + '\n' + text[match.end(2):]
-    return refresh_new_totals(text, campaign_times(results, wip=True))
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--campaign', type=Path, action='append', required=True)
     parser.add_argument('--readme', type=Path, default=ROOT / 'README.md')
-    parser.add_argument('--wip-only', action='store_true', help='Publish the 23 new rows in the nine JS/Go columns')
     args = parser.parse_args()
     results = {}
     origins = {}
@@ -861,14 +814,11 @@ def main():
                               'sha256': manifest['results_sha256']} for key in incoming})
     if fingerprints() != source_snapshot:
         raise ValueError('Current sources differ from the completed campaigns')
-    groups = WIP_GROUPS if args.wip_only else GROUPS
-    for keys in groups.values():
+    for keys in GROUPS.values():
         for key in keys:
             verify(key, results[key])
-            if args.wip_only:
-                verify(key, results[key]['library'])
     original = args.readme.read_text()
-    updated = render_wip(original, results) if args.wip_only else render(original, results)
+    updated = render(original, results)
     updated = format_table_numbers(updated)
     catalogue_path = ROOT / 'bin/benchmark/ratio-measurements.json'
     catalogue_text = None
@@ -876,7 +826,7 @@ def main():
         catalogue_original = catalogue_path.read_text() if catalogue_path.exists() else None
         catalogue = json.loads(catalogue_original) if catalogue_original is not None else {}
         catalogue_text = json.dumps(updated_ratio_catalogue(
-            catalogue, campaign_times(results, wip=args.wip_only), origins),
+            catalogue, campaign_times(results), origins),
             ensure_ascii=False, indent=2) + '\n'
     if args.readme.read_text() != original:
         raise RuntimeError('README changed while preparing publication')
@@ -887,8 +837,7 @@ def main():
     args.readme.write_text(updated)
     if catalogue_text is not None:
         catalogue_path.write_text(catalogue_text)
-    print('Published 23 WIP rows and their totals across nine JS/Go columns; core cells preserved.' if args.wip_only
-          else 'Published 40 complete validated columns; existing headers preserved.')
+    print('Published complete validated columns; existing headers preserved.')
 
 
 if __name__ == '__main__':

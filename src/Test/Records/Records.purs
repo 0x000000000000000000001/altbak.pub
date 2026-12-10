@@ -2,7 +2,6 @@ module Test.Records where
 
 import Prelude
 import Effect (Effect)
-import Effect.Console (log)
 import Bench as Bench
 
 type DeepRecord = 
@@ -26,10 +25,10 @@ updateRec n r = updateRec (n - 1)
               }
     }
 
-describe :: Effect Unit
-describe = log "Deep Record Updates (10k iterations):"
-
 act :: Effect Int
 act = do
   dummy <- Bench.opaque 10000
   pure ((updateRec dummy initial).b.d.f)
+
+prepare :: Effect (Effect Int)
+prepare = pure act

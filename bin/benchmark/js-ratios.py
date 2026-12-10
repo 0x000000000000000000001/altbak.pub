@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure frozen AppAll builds against the exact published JavaScript references.
+"""Measure frozen Go suite builds against the exact published JavaScript references.
 
 Without --after, record a three-process baseline. With --after, compare the
 two complete suites in AB/BA/AB order. Benchmark sources and harnesses are not
@@ -17,10 +17,8 @@ import subprocess
 import sys
 
 sys.dont_write_bytecode = True
-from library_suite import library_cases
 from measure import check
-from publish import ROWS
-from validate import CASES, validate_output
+from status_suite import all_cases, validate_cases_output
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -39,18 +37,15 @@ def sha(path):
 def inspect(directory):
     path = directory / 'manifest.json'
     manifest = json.loads(path.read_text())
-    expected = {'language': 'go', 'mode': 'pure', 'test': None,
-                'entry': 'AppAll', 'include_library': True}
-    if any(manifest.get(key) != value for key, value in expected.items()):
-        raise ValueError(f'Expected a frozen Go AppAll build: {directory}')
+    if (manifest.get('language') != 'go' or manifest.get('mode') != 'pure'
+            or manifest.get('test') is not None
+            or manifest.get('entry') not in {'AppStable', 'AppWip'}):
+        raise ValueError(f'Expected a frozen Go AppStable/AppWip build: {directory}')
     profile = manifest['profile']
     if profile['backend_profile'] != 'release' or profile['pgo']:
         raise ValueError('Only Release builds without PGO can be compared')
     if sha(directory / 'benchmark') != manifest['binary_sha256']:
         raise ValueError(f'Executable differs from its manifest: {directory}')
-    # The native driver records extra diagnostic sources not copied into an
-    # AppAll workspace. Verify every recorded live source, every copy present,
-    # and explicitly require the complete 37-case suite and its harness.
     for name, digest in manifest['inputs'].items():
         if not name.startswith(('src/', 'srx/')):
             continue
@@ -59,31 +54,23 @@ def inspect(directory):
         copied = directory / name
         if copied.is_file() and sha(copied) != digest:
             raise ValueError(f'Workspace source differs from manifest: {copied}')
-    required = ['src/App.purs', 'src/AppAll.purs', 'src/AppLibrary.purs',
-                'src/Bench.purs', 'src/Bench.go']
-    names = list(CASES) + [case['module'].removeprefix('Test.') for case in library_cases()]
-    required += [f'src/Test/{name}/{name}.purs' for name in names]
+    required = ['src/Bench.purs', 'src/Bench.go']
+    required += [f'src/Test/{case["short"]}/{case["short"]}.purs' for case in all_cases()]
     for name in required:
         if not (directory / name).is_file():
             raise ValueError(f'Missing suite input: {directory / name}')
         if sha(directory / name) != manifest['inputs'][name]:
             raise ValueError(f'Suite input differs from manifest: {name}')
-    oracle = 'bin/benchmark/library-cases.json'
+    oracle = 'bin/benchmark/cases.json'
     if sha(ROOT / oracle) != manifest['inputs'][oracle]:
-        raise ValueError('Library oracles changed since build')
+        raise ValueError('Benchmark oracles changed since build')
     return manifest
 
 
 def definitions():
-    if len(CASES) != len(ROWS):
-        raise ValueError('Core row names and oracle contract disagree')
-    core = [{'name': label, 'module': 'Test.' + module, 'category': 'Stable',
-             'expected': int(value)}
-            for label, (module, value) in zip(ROWS, CASES.items())]
-    library = [{'name': case['label'], 'module': case['module'],
-                'category': 'Incl WIP', 'expected': int(case['value'])}
-               for case in library_cases()]
-    return core + library
+    return [{'name': case['label'], 'module': case['module'],
+             'expected': int(case['value'])}
+            for case in all_cases()]
 
 
 def main():
@@ -112,8 +99,8 @@ def main():
     catalogue_hash = sha(CATALOGUE)
     references = json.loads(CATALOGUE.read_text())['columns']['js-pure']
     cases = definitions()
-    if len(cases) != 37 or not set(LISTED).issubset(case['name'] for case in cases):
-        raise ValueError('The expected 14 core + 23 library suite changed')
+    if not set(LISTED).issubset(case['name'] for case in cases):
+        raise ValueError('Expected benchmark targets missing from cases.json')
     for case in cases:
         if references[case['name']]['time_us'] <= 0:
             raise ValueError('A positive exact JavaScript reference is required')
@@ -135,17 +122,14 @@ def main():
         (args.output / f'{stem}.log').write_text(process.stdout)
         (args.output / f'{stem}.stderr').write_text(process.stderr)
         process.check_returncode()
-        # Require the appended library section, then also validate calibrated
-        # power-of-two batch counts through the established campaign checker.
-        validate_output(process.stdout, 'pure', include_library=True)
         checked = check(process.stdout, 'pure')
-        times = checked['times_us'] + checked['library']['times_us']
+        times = checked['times_us']
         samples[variant].append(times)
         checked_runs.append({'variant': variant, 'result': checked})
         raw_output[stem] = process.stdout
         raw_errors[stem] = process.stderr
         row = dict(zip((case['name'] for case in cases), times))
-        print(f'{stem}: 37 oracles verified; RowToList={row["RowToList"]:.6f} us; '
+        print(f'{stem}: {len(cases)} oracles verified; RowToList={row["RowToList"]:.6f} us; '
               f'indexOf-hit={row["string/indexOf-hit-10000"]:.6f} us', flush=True)
     all_tests = {}
     for index, case in enumerate(cases):
@@ -170,7 +154,7 @@ def main():
         'measured_at_utc': datetime.now(timezone.utc).isoformat(),
         'host': platform.platform(), 'machine': platform.machine(),
         'mode': 'comparison' if args.after else 'baseline',
-        'scope': {'core': 14, 'library': 23, 'listed_js_targets': 9},
+        'scope': {'cases': len(cases), 'listed_js_targets': len(LISTED)},
         'protocol': 'Three independent processes per variant; AB/BA/AB when comparing; '
                     'three global warmups per suite, three local warmups, calibration, '
                     'minimum of ten batches; median per row of process minima.',

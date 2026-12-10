@@ -30,10 +30,8 @@ DIAG_LABELS = ["Array Indexing", "JSON to Typed AST", "JSON Decoding"]
 
 
 def expected_all_146_labels() -> list[str]:
-    lib_cases = json.loads(builder.LIBRARY_CASES_PATH.read_text())
-    core_labels = [label for _key, label, _inp, _exp in builder.CORE_CASES]
-    lib_labels = [c["label"] for c in lib_cases]
-    labels = core_labels + lib_labels + DIAG_LABELS
+    all_cases = json.loads(builder.CASES_PATH.read_text())
+    labels = [c["label"] for c in all_cases] + DIAG_LABELS
     assert len(labels) == 146 and len(set(labels)) == 146, f"Expected 146 unique labels, got {len(labels)}"
     return labels
 

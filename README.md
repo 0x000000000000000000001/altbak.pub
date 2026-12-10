@@ -42,12 +42,12 @@ The benchmark suite runs a **wide variety** of computationally intensive tasks: 
 > [!NOTE]
 > **Legend**
 >
-> - **Status:** **Stable** = optimized · **WIP** = in progress · **Backlog** = unmeasured.
+> - **Status:** **Stable** = optimized · **WIP** = in progress.
 > - **Charts (SVGs):** each target section's charts cover its **Stable** benchmarks (or **WIP** when a section has 0 Stable benchmarks); the `C (reference)` summary compares full-suite totals.
 > - **Runners (`bin/*/run`):** run **Stable** benchmarks by default; pass `--wip-included` to include **WIP**.
 > - **Ratios:** `/C` (idiomatic C11, `clang -O3`) · `/JS` (1st JS column) · `/PHP` (PHP reference) — **`< 1x` faster, `> 1x` slower**.
 > - **Stats:** `μ` = mean · `Q₂` = median · `G` = geometric mean · `Q₄` = max (worst case) — matched cases only, from raw timings.
-> - **Totals:** sum of per-test medians (Backlog excluded).
+> - **Totals:** sum of per-test medians (unmeasured `—` rows excluded).
 > - **Symbols:** `—` = N/A or unavailable (never 0) · `n=a/b` = measured / listed cases.
 > - **Inputs:** opaque at runtime (no constant-folding of driver inputs).
 
@@ -2451,18 +2451,6 @@ F#/C# Benchmark         | Hand-written PureScript<br>↓<br>[sharpurs](https://g
 | [RowToList](src/Test/RowToList/RowToList.purs) | 0.25 μs | 0.055 μs | 0.019 μs |
 | ↳ /C | 206.17x | 45.72x | 15.53x |
 | ↳ /JS | 7.07x | 1.57x | 0.53x |
-| **Total WIP** | <strong>33.90 ms</strong> | <strong>73.04 ms</strong> | <strong>13.41 ms</strong> |
-| ↳ /C | <strong>9.23x</strong> | <strong>19.88x</strong> | <strong>3.65x</strong> |
-| ↳ μ/C | <strong>761824.36x</strong> | <strong>2124451.98x</strong> | <strong>159667.52x</strong> |
-| ↳ Q₂/C | <strong>3739.08x</strong> | <strong>1019.51x</strong> | <strong>28.12x</strong> |
-| ↳ Q₄/C | <strong>6094697.27x</strong> | <strong>19754410.00x</strong> | <strong>1978966.88x</strong> |
-| ↳ G/C | <strong>1972.80x</strong> | <strong>973.63x</strong> | <strong>191.79x</strong> |
-| ↳ /JS | <strong>0.30x</strong> | <strong>0.65x</strong> | <strong>0.12x</strong> |
-| ↳ μ/JS | <strong>5.62x</strong> | <strong>1.42x</strong> | <strong>0.48x</strong> |
-| ↳ Q₂/JS | <strong>2.79x</strong> | <strong>1.39x</strong> | <strong>0.22x</strong> |
-| ↳ Q₄/JS | <strong>32.99x</strong> | <strong>4.49x</strong> | <strong>2.24x</strong> |
-| ↳ G/JS | <strong>2.03x</strong> | <strong>1.00x</strong> | <strong>0.20x</strong> |
-|  | <div align="center">**WIP library**<br>↓</div> |  |  |
 | [array/map-10000](src/Test/ArrayMap10000/ArrayMap10000.purs) | 1148.79 μs | — | — |
 | ↳ /C | 2552.87x | — | — |
 | ↳ /JS | 9.42x | — | — |
@@ -2730,18 +2718,6 @@ F#/C# Benchmark         | Hand-written PureScript<br>↓<br>[sharpurs](https://g
 | [list/sort-guard-struct-1000](src/Test/ListSortGuardStruct1000/ListSortGuardStruct1000.purs) | 3910.17 μs | — | — |
 | ↳ /C | 760.73x | — | — |
 | ↳ /JS | 4.46x | — | — |
-| **Total WIP library** | <strong>201.01 ms</strong> | — | — |
-| ↳ /C | <strong>108.71x</strong> | — | — |
-| ↳ μ/C | <strong>252588.32x</strong> | — | — |
-| ↳ Q₂/C | <strong>151.07x</strong> | — | — |
-| ↳ Q₄/C | <strong>9484583.64x</strong> | — | — |
-| ↳ G/C | <strong>280.59x</strong> | — | — |
-| ↳ /JS | <strong>8.55x</strong> | — | — |
-| ↳ μ/JS | <strong>10.66x</strong> | — | — |
-| ↳ Q₂/JS | <strong>5.06x</strong> | — | — |
-| ↳ Q₄/JS | <strong>98.95x</strong> | — | — |
-| ↳ G/JS | <strong>5.31x</strong> | — | — |
-|  | <div align="center">**Backlog**<br>↓</div> |  |  |
 | [Array Indexing](src/Test/ArrayIndexing/ArrayIndexing.purs) | — | — | — |
 | [JSON to Typed AST](src/Test/JsonTypedAst/JsonTypedAst.purs) | — | — | — |
 | [JSON Decoding](src/Test/JsonDecoding/JsonDecoding.purs) | — | — | — |
@@ -2863,18 +2839,6 @@ Java Benchmark          | Hand-written PureScript<br>↓<br>[javapurs](https://g
 | [RowToList](src/Test/RowToList/RowToList.purs) | 0.013 μs | 0.0062 μs | 0.0023 μs |
 | ↳ /C | 11.00x | 5.33x | 2.01x |
 | ↳ /JS | 0.36x | 0.17x | 0.066x |
-| **Total WIP** | <strong>17.28 ms</strong> | <strong>35.21 ms</strong> | <strong>11.88 ms</strong> |
-| ↳ /C | <strong>4.70x</strong> | <strong>9.58x</strong> | <strong>3.23x</strong> |
-| ↳ μ/C | <strong>20843.86x</strong> | <strong>1432950.72x</strong> | <strong>64.60x</strong> |
-| ↳ Q₂/C | <strong>16.83x</strong> | <strong>130.61x</strong> | <strong>2.82x</strong> |
-| ↳ Q₄/C | <strong>274891.93x</strong> | <strong>12605026.60x</strong> | <strong>486.48x</strong> |
-| ↳ G/C | <strong>83.33x</strong> | <strong>325.06x</strong> | <strong>4.82x</strong> |
-| ↳ /JS | <strong>0.15x</strong> | <strong>0.31x</strong> | <strong>0.11x</strong> |
-| ↳ μ/JS | <strong>0.37x</strong> | <strong>0.40x</strong> | <strong>0.097x</strong> |
-| ↳ Q₂/JS | <strong>0.32x</strong> | <strong>0.34x</strong> | <strong>0.066x</strong> |
-| ↳ Q₄/JS | <strong>0.99x</strong> | <strong>1.23x</strong> | <strong>0.39x</strong> |
-| ↳ G/JS | <strong>0.085x</strong> | <strong>0.33x</strong> | <strong>0.0049x</strong> |
-|  | <div align="center">**Backlog**<br>↓</div> |  |  |
 | [array/map-10000](src/Test/ArrayMap10000/ArrayMap10000.purs) | — | — | — |
 | [array/filter-10000](src/Test/ArrayFilter10000/ArrayFilter10000.purs) | — | — | — |
 | [array/foldl-sum-10000](src/Test/ArrayFoldlSum10000/ArrayFoldlSum10000.purs) | — | — | — |

@@ -2,7 +2,6 @@ module Test.Polymorphism where
 
 import Prelude
 import Effect (Effect)
-import Effect.Console (log)
 import Bench as Bench
 
 -- A custom type class to test runtime Dictionary dispatch
@@ -20,10 +19,10 @@ polyLoop n_init acc_init = go n_init acc_init
   go 0 acc = acc
   go n acc = go (n - 1) (mappend_ acc mempty_)
 
-describe :: Effect Unit
-describe = log "Polymorphism (10M Type Class Dict Lookups):"
-
 act :: Effect Int
 act = do
   dummy <- Bench.opaque 10000000
   pure ( polyLoop dummy 0)
+
+prepare :: Effect (Effect Int)
+prepare = pure act

@@ -183,17 +183,17 @@ def main() -> None:
     parser.add_argument('--output', type=Path, default=ROOT / 'docs/benchmark-results/2026-12-09-phpurs-v1-compile.json')
     args = parser.parse_args()
 
-    # Ensure App (core) and AppAll (143-bench) isolated workspaces exist
-    app_all_dir = ROOT / 'run/bak/php/modes/pure-wip-included'
-    if not (app_all_dir / 'spago.yaml').is_file():
+    # Ensure AppStable (Stable) and AppWip (143-bench) isolated workspaces exist
+    app_wip_dir = ROOT / 'run/bak/php/modes/pure-wip-included'
+    if not (app_wip_dir / 'spago.yaml').is_file():
         subprocess.run([sys.executable, '-B', str(ROOT / 'bin/php/driver.py'), '--wip-included', '--build-only'], check=True)
-    app_core_dir = ROOT / 'run/bak/php/modes/pure'
-    if not (app_core_dir / 'spago.yaml').is_file():
-        subprocess.run([sys.executable, '-B', str(ROOT / 'bin/php/driver.py'), '--build-only'], check=True)
+    app_stable_dir = ROOT / 'run/bak/php/modes/stable'
+    if not (app_stable_dir / 'spago.yaml').is_file():
+        subprocess.run([sys.executable, '-B', str(ROOT / 'bin/php/driver.py'), '--stable', '--build-only'], check=True)
 
     projects = [
-        ('altbak.pub App (core)', 'https://github.com/0x000000000000000000001/altbak.pub', app_core_dir, 'App'),
-        ('altbak.pub AppAll (143)', 'https://github.com/0x000000000000000000001/altbak.pub', app_all_dir, 'AppAll'),
+        ('altbak.pub AppStable (103)', 'https://github.com/0x000000000000000000001/altbak.pub', app_stable_dir, 'AppStable'),
+        ('altbak.pub AppWip (143)', 'https://github.com/0x000000000000000000001/altbak.pub', app_wip_dir, 'AppWip'),
     ]
     for lib in PHPURS_LIBS:
         d = HTDOCS / 'phpurs' / lib

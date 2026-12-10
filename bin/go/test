@@ -50,13 +50,11 @@ import sys
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path("bin/benchmark").resolve()))
-from library_suite import is_library_source
+from status_suite import is_separate_diagnostic_source
 
 for source in sorted(Path("src").rglob("*.purs")):
     relative = source.relative_to("src")
-    if is_library_source(relative) or relative.parts[:2] in {
-        ("Test", "JsonTypedAst"), ("Test", "JsonDecoding"),
-    }:
+    if is_separate_diagnostic_source(relative):
         print(source.as_posix())
 PY
 )
@@ -79,8 +77,6 @@ TEST_MODULES=()
 for f in $(find src/Test -name "*.purs"); do
   is_excluded_source "$f" && continue
   mod=$(grep -E '^module ' "$f" | awk '{print $2}')
-  # Separate diagnostics have their own runners and dependency sets. Library
-  # WIP cases expose prepare functions, not the snapshot act/describe contract.
   case "$mod" in
     Test.JsonTypedAst|Test.JsonTypedAst.*|Test.JsonDecoding|Test.JsonDecoding.*) continue ;;
   esac
@@ -96,14 +92,19 @@ passed=0
 
 for mod in "${TEST_MODULES[@]}"; do
   echo "=== Testing $mod ==="
-  
+
   f=$(grep -l "^module $mod " $(find src/Test -name "*.purs"))
-  
+
+  prepare_line=""
+  if grep -q '^prepare ::' "$f"; then
+    prepare_line="    prepare: $mod.prepare,"
+  fi
+
   desc_line=""
   if grep -q '^describe ::' "$f"; then
     desc_line="    desc: $mod.describe,"
   fi
-  
+
   act_line=""
   if grep -q '^act ::' "$f"; then
     act_line="    act: $mod.act,"
@@ -120,6 +121,7 @@ main :: Effect Unit
 main = void \$ opaque keepAlive
   where
   keepAlive = {
+$prepare_line
 $desc_line
 $act_line
     _dummy: unit
@@ -131,22 +133,20 @@ EOF
   # Force recompilation of AppTest to avoid timestamp collision issues in purs cache
   rm -rf output/AppTest
 
-  # The shared WIP manifest also excludes its entry points and fixture helpers,
-  # so the frontend compiles the same source set selected by the scanner.
   spago build -q --purs-args "$PURS_EXCLUSION_ARGS" || { echo -e "   \033[0;31m[FAILED]\033[0m spago build failed for $mod"; failed=$((failed+1)); continue; }
-  
+
   ../gopurs/gopurs/bin/gopurs --main AppTest > /dev/null || { echo -e "   \033[0;31m[FAILED]\033[0m gopurs failed for $mod"; failed=$((failed+1)); continue; }
-  
+
   mod_file_name="${mod//./_}"
   generated_file="output/purescript/${mod_file_name}.go"
   snapshot_file="test/snapshots/go/${mod_file_name}.go"
-  
+
   if [ ! -f "$generated_file" ]; then
     echo -e "   \033[0;31m[FAILED]\033[0m gopurs did not generate $generated_file"
     failed=$((failed+1))
     continue
   fi
-  
+
   gofmt -w "$generated_file"
 
   if [ "$UPDATE_SNAPSHOTS" -eq 1 ] || [ ! -f "$snapshot_file" ]; then
@@ -167,7 +167,7 @@ EOF
       passed=$((passed+1))
     fi
   fi
-  
+
   # Check if generated Go code compiles
   cd output
   go mod tidy > /dev/null 2>&1

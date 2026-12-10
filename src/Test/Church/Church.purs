@@ -2,7 +2,6 @@ module Test.Church where
 
 import Prelude
 import Effect (Effect)
-import Effect.Console (log)
 import Bench as Bench
 
 -- Church Numerals represents integers entirely as functions.
@@ -41,10 +40,10 @@ c10k n = mulC (c100 n) (c100 n)
 c100k :: Int -> Church Int
 c100k n = mulC (c10k n) (c10 n)
 
-describe :: Effect Unit
-describe = log "Church Numerals (100k Closure Applications):"
-
 act :: Effect Int
 act = do
   dummy <- Bench.opaque 10
   pure ( toInt (c100k dummy))
+
+prepare :: Effect (Effect Int)
+prepare = pure act

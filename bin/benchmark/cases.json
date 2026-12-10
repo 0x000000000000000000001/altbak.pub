@@ -1,5 +1,89 @@
 [
   {
+    "module": "Test.AstTree",
+    "prepare": "prepare",
+    "label": "AST Evaluation",
+    "expected": 7
+  },
+  {
+    "module": "Test.Fib",
+    "prepare": "prepare",
+    "label": "Fibonacci",
+    "expected": 55
+  },
+  {
+    "module": "Test.ListOps",
+    "prepare": "prepare",
+    "label": "List Processing",
+    "expected": 202950
+  },
+  {
+    "module": "Test.TCO",
+    "prepare": "prepare",
+    "label": "Tail Call Optimization",
+    "expected": 100000
+  },
+  {
+    "module": "Test.Records",
+    "prepare": "prepare",
+    "label": "Deep Record Updates",
+    "expected": 20000
+  },
+  {
+    "module": "Test.Ackermann",
+    "prepare": "prepare",
+    "label": "Ackermann",
+    "expected": 125
+  },
+  {
+    "module": "Test.Church",
+    "prepare": "prepare",
+    "label": "Church Numerals",
+    "expected": 100000
+  },
+  {
+    "module": "Test.Primes",
+    "prepare": "prepare",
+    "label": "Prime Sieve",
+    "expected": 21536
+  },
+  {
+    "module": "Test.RBTree",
+    "prepare": "prepare",
+    "label": "Red-Black Tree",
+    "expected": 22
+  },
+  {
+    "module": "Test.Polymorphism",
+    "prepare": "prepare",
+    "label": "Polymorphism",
+    "expected": 10000000
+  },
+  {
+    "module": "Test.StateMonad",
+    "prepare": "prepare",
+    "label": "State Monad",
+    "expected": 1200
+  },
+  {
+    "module": "Test.LazyEvaluation",
+    "prepare": "prepare",
+    "label": "Lazy Evaluation",
+    "expected": 1000000
+  },
+  {
+    "module": "Test.ArrayOps",
+    "prepare": "prepare",
+    "label": "Array Processing",
+    "expected": 202950
+  },
+  {
+    "module": "Test.RowToList",
+    "prepare": "prepare",
+    "label": "RowToList",
+    "expected": 5
+  },
+  {
     "module": "Test.ArrayMap10000",
     "prepare": "prepare",
     "label": "array/map-10000",

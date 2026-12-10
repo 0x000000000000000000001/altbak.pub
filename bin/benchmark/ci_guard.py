@@ -3,7 +3,7 @@
 
 Designed to be noise-resistant on shared CI runners (GitHub Actions) while catching
 real compiler and runtime regressions immediately:
-  1. Hard correctness & cache gates (143/143 AppAll oracles in release + --dev,
+  1. Hard correctness & cache gates (143/143 AppWip oracles in release + --dev,
      and 100% warm-cache reuse on an unchanged incremental rebuild).
   2. Deterministic allocation gates (bytes/op & allocs/op via ALTBAK_MEMSTATS=1:
      0% CPU variance) and emitted Go source code-size gates.
@@ -34,10 +34,14 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "bin/benchmark"))
 
-from library_suite import copy_library_sources, is_library_source, library_cases, library_config
-from validate import CASES, split_library_output, validate_output
+from status_suite import (
+    all_cases,
+    copy_suite_sources,
+    generate_suite_module,
+    suite_config,
+    validate_cases_output,
+)
 
-CORE_NAMES = list(CASES.keys())
 DEFAULT_THRESHOLDS = {
     # Deterministic allocation guardrails (0% CPU noise)
     "alloc_zero_max_bytes": 64,
@@ -172,27 +176,16 @@ def _run_cmd(cmd, cwd, env, timeout=300):
 
 
 def prepare_go_workspace(work_dir, lib_root, spago_cache_dir=None):
-    """Prepare an isolated AppAll (143 cases) PureScript + Go benchmark workspace."""
+    """Prepare an isolated AppWip (143 cases) PureScript + Go benchmark workspace."""
     work_dir = Path(work_dir)
     if work_dir.exists():
         shutil.rmtree(work_dir)
     work_dir.mkdir(parents=True)
 
-    ignore_json = shutil.ignore_patterns(
-        "JsonTypedAst", "JsonTypedAst.purs", "JsonTypedAst.go", "JsonTypedAst.js",
-        "JsonDecoding", "JsonDecoding.purs", "JsonDecoding.go", "JsonDecoding.js",
+    copy_suite_sources(work_dir / "src")
+    (work_dir / "src/AppWip.purs").write_text(
+        generate_suite_module(all_cases(), module_name="AppWip", mode="pure")
     )
-    shutil.copytree(
-        ROOT / "src",
-        work_dir / "src",
-        ignore=lambda source, names: ignore_json(source, names)
-        | {
-            name
-            for name in names
-            if is_library_source((Path(source) / name).relative_to(ROOT / "src"))
-        },
-    )
-    copy_library_sources(work_dir / "src", mode="pure")
 
     lib_root = Path(lib_root).resolve()
     raw_yaml = (ROOT / "run/bak/go/spago.go.yaml").read_text()
@@ -210,7 +203,7 @@ def prepare_go_workspace(work_dir, lib_root, spago_cache_dir=None):
         return match.group(1) + json.dumps(str(candidate))
 
     config = re.sub(r'(?m)^(\s*path:\s*)"([^"\n]+)"', rewrite_path, raw_yaml)
-    config = library_config(config)
+    config = suite_config(config)
     (work_dir / "spago.yaml").write_text(config)
 
     # Reuse local .spago cache if compatible, otherwise fetch cleanly via spago.
@@ -232,15 +225,15 @@ def prepare_go_workspace(work_dir, lib_root, spago_cache_dir=None):
     return work_dir
 
 
-def build_gopurs_appall(work_dir, compiler, out_dir, binary_path, dev=False, clean_output=True, env=None):
-    """Build AppAll with gopurs + go build, measuring backend phases and Go link time separately."""
+def build_gopurs_suite(work_dir, compiler, out_dir, binary_path, dev=False, clean_output=True, env=None):
+    """Build AppWip with gopurs + go build, measuring backend phases and Go link time separately."""
     out_dir = Path(out_dir)
     binary_path = Path(binary_path)
     if clean_output and out_dir.exists():
         shutil.rmtree(out_dir)
     build_env = dict(os.environ if env is None else env, GOWORK="off")
 
-    cmd = [str(compiler), "--spago", "--main", "AppAll", "--output", str(out_dir)]
+    cmd = [str(compiler), "--spago", "--main", "AppWip", "--output", str(out_dir)]
     if dev:
         cmd.append("--dev")
     backend_s, out, err = _run_cmd(cmd, work_dir, build_env, timeout=300)
@@ -259,21 +252,17 @@ def build_gopurs_appall(work_dir, compiler, out_dir, binary_path, dev=False, cle
     }
 
 
-def run_appall_once(binary_path, cwd, memstats=True, env=None):
-    """Run AppAll once, validating all 143 oracles and optionally parsing ALTBAK_MEMSTATS."""
+def run_suite_once(binary_path, cwd, memstats=True, env=None):
+    """Run AppWip once, validating all 143 oracles and optionally parsing ALTBAK_MEMSTATS."""
     run_env = dict(os.environ if env is None else env, GOGC="800", GOMAXPROCS="1", GOWORK="off")
     if memstats:
         run_env["ALTBAK_MEMSTATS"] = "1"
     else:
         run_env.pop("ALTBAK_MEMSTATS", None)
     wall_s, stdout, stderr = _run_cmd([str(binary_path)], cwd, run_env, timeout=300)
-    checked = validate_output(stdout, "pure", include_library=True)
-    core_labels = checked["labels"]
-    core_times = checked["times_us"]
-    lib_labels = checked["library"]["labels"]
-    lib_times = checked["library"]["times_us"]
-    all_labels = core_labels + lib_labels
-    all_times = core_times + lib_times
+    checked = validate_cases_output(stdout, all_cases(), mode="pure", selection="wip-included")
+    all_labels = checked["labels"]
+    all_times = checked["times_us"]
     allocs = None
     if memstats:
         parsed = parse_memstats_stderr(stderr, len(all_labels))
@@ -287,8 +276,8 @@ def run_appall_once(binary_path, cwd, memstats=True, env=None):
     }
 
 
-def aggregate_appall_runs(runs):
-    """Aggregate N AppAll runs by per-benchmark median time and median allocation."""
+def aggregate_suite_runs(runs):
+    """Aggregate N suite runs by per-benchmark median time and median allocation."""
     labels = runs[0]["labels"]
     times = {
         lbl: statistics.median(r["times_us"][lbl] for r in runs)
@@ -326,7 +315,7 @@ def compile_and_run_c_macro40(work_dir, runs=1):
     env = dict(os.environ)
     _run_cmd([cc, "-O3", "-std=gnu11", "-o", str(binary), str(src), "-lm"], work_dir, env, timeout=120)
 
-    expected_map = {c["label"]: int(c["value"]) for c in library_cases()}
+    expected_map = {c["label"]: int(c["value"]) for c in all_cases()}
     samples = []
     for _ in range(runs):
         _, stdout, _ = _run_cmd([str(binary)], work_dir, env, timeout=120)
@@ -666,7 +655,7 @@ def render_markdown_summary(report, evaluation, baseline=None):
     rel = comp.get("release", {})
     warm = comp.get("warm", {})
     dev = comp.get("dev", {})
-    lines.append("### Compile Time (`AppAll`, 143 benchmarks / 295 modules)")
+    lines.append("### Compile Time (`AppWip`, 143 benchmarks)")
     lines.append("| Profile | Backend | `go build` | Total | Cache / Emitted Go |")
     lines.append("| --- | ---: | ---: | ---: | --- |")
     if rel:
@@ -690,8 +679,8 @@ def render_markdown_summary(report, evaluation, baseline=None):
 
     rt = report.get("runtime", {})
     c40 = report.get("macro40_c_ratios")
-    lines.append("### Runtime & Deterministic Allocations (`AppAll`, 143/143 oracles PASS)")
-    summary_parts = [f"- **AppAll Total ({rt.get('runs', 1)} runs median):** `{rt.get('total_ms', 0.0):.2f} ms`"]
+    lines.append("### Runtime & Deterministic Allocations (`AppWip`, 143/143 oracles PASS)")
+    summary_parts = [f"- **Suite Total ({rt.get('runs', 1)} runs median):** `{rt.get('total_ms', 0.0):.2f} ms`"]
     if c40:
         summary_parts.append(
             f"- **40 Macros vs same-runner C11 `-O3`:** `G/C = {c40['G_over_C']:.2f}x`, "
@@ -758,9 +747,9 @@ def main():
     parser.add_argument("--lib-root", type=Path, help="Directory containing gopurs-* library checkouts")
     parser.add_argument("--spago-cache", type=Path, help="Optional directory containing a pre-populated .spago/p cache")
     parser.add_argument("--baseline", type=Path, help="Baseline JSON for deterministic alloc, code-size, and C-ratio checks")
-    parser.add_argument("--runs", type=int, default=2, help="Number of AppAll timing runs (median per row; default 2)")
+    parser.add_argument("--runs", type=int, default=2, help="Number of AppWip timing runs (median per row; default 2)")
     parser.add_argument("--skip-c-ref", action="store_true", help="Skip compiling/running same-runner C11 macro40 reference")
-    parser.add_argument("--skip-dev-run", action="store_true", help="Build --dev AppAll (compile check) without executing it")
+    parser.add_argument("--skip-dev-run", action="store_true", help="Build --dev AppWip (compile check) without executing it")
     parser.add_argument("--warn-only", action="store_true", help="Do not fail exit code on threshold regressions (still fails on build/oracle errors)")
     parser.add_argument("--report", type=Path, help="Write complete JSON report to this path")
     parser.add_argument("--markdown", type=Path, help="Write Markdown summary to this path (e.g. $GITHUB_STEP_SUMMARY)")
@@ -790,23 +779,23 @@ def main():
         print(f"[ci-guard] workspace: {work}", flush=True)
         head_ws = prepare_go_workspace(work / "head", lib_root, spago_cache_dir=args.spago_cache)
 
-        print("[ci-guard] building AppAll (release cold)...", flush=True)
+        print("[ci-guard] building AppWip (release cold)...", flush=True)
         rel_out = head_ws / "output-release"
-        rel_bin = head_ws / "appall-release"
-        rel_build = build_gopurs_appall(head_ws, compiler, rel_out, rel_bin, dev=False, clean_output=True)
+        rel_bin = head_ws / "appwip-release"
+        rel_build = build_gopurs_suite(head_ws, compiler, rel_out, rel_bin, dev=False, clean_output=True)
 
-        print("[ci-guard] building AppAll (release warm cache)...", flush=True)
-        warm_build = build_gopurs_appall(head_ws, compiler, rel_out, rel_bin, dev=False, clean_output=False)
+        print("[ci-guard] building AppWip (release warm cache)...", flush=True)
+        warm_build = build_gopurs_suite(head_ws, compiler, rel_out, rel_bin, dev=False, clean_output=False)
 
-        print("[ci-guard] building AppAll (--dev cold)...", flush=True)
+        print("[ci-guard] building AppWip (--dev cold)...", flush=True)
         dev_out = head_ws / "output-dev"
-        dev_bin = head_ws / "appall-dev"
-        dev_build = build_gopurs_appall(head_ws, compiler, dev_out, dev_bin, dev=True, clean_output=True)
+        dev_bin = head_ws / "appwip-dev"
+        dev_build = build_gopurs_suite(head_ws, compiler, dev_out, dev_bin, dev=True, clean_output=True)
 
         dev_run = None
         if not args.skip_dev_run:
-            print("[ci-guard] validating AppAll (--dev oracles)...", flush=True)
-            dev_run = run_appall_once(dev_bin, head_ws, memstats=False)
+            print("[ci-guard] validating AppWip (--dev oracles)...", flush=True)
+            dev_run = run_suite_once(dev_bin, head_ws, memstats=False)
 
         c_macro40 = None
         if not args.skip_c_ref:
@@ -818,19 +807,19 @@ def main():
         if base_compiler:
             print(f"[ci-guard] preparing A/B base compiler: {base_compiler}", flush=True)
             base_ws = prepare_go_workspace(work / "base", lib_root, spago_cache_dir=args.spago_cache)
-            base_rel_build = build_gopurs_appall(
-                base_ws, base_compiler, base_ws / "output-release", base_ws / "appall-release", dev=False, clean_output=True
+            base_rel_build = build_gopurs_suite(
+                base_ws, base_compiler, base_ws / "output-release", base_ws / "appwip-release", dev=False, clean_output=True
             )
-            base_dev_build = build_gopurs_appall(
-                base_ws, base_compiler, base_ws / "output-dev", base_ws / "appall-dev", dev=True, clean_output=True
+            base_dev_build = build_gopurs_suite(
+                base_ws, base_compiler, base_ws / "output-dev", base_ws / "appwip-dev", dev=True, clean_output=True
             )
             base_runs = []
             for rep in range(1, args.runs + 1):
                 print(f"[ci-guard] interleaved A/B run {rep}/{args.runs} (base -> head)...", flush=True)
-                base_runs.append(run_appall_once(base_ws / "appall-release", base_ws, memstats=(rep == 1)))
-                head_runs.append(run_appall_once(rel_bin, head_ws, memstats=(rep == 1)))
-            base_agg = aggregate_appall_runs(base_runs)
-            head_agg = aggregate_appall_runs(head_runs)
+                base_runs.append(run_suite_once(base_ws / "appwip-release", base_ws, memstats=(rep == 1)))
+                head_runs.append(run_suite_once(rel_bin, head_ws, memstats=(rep == 1)))
+            base_agg = aggregate_suite_runs(base_runs)
+            head_agg = aggregate_suite_runs(head_runs)
             ab_result = compute_ab_comparison(
                 {
                     "compile": {
@@ -853,9 +842,9 @@ def main():
             )
         else:
             for rep in range(1, args.runs + 1):
-                print(f"[ci-guard] running AppAll release {rep}/{args.runs}...", flush=True)
-                head_runs.append(run_appall_once(rel_bin, head_ws, memstats=True))
-            head_agg = aggregate_appall_runs(head_runs)
+                print(f"[ci-guard] running AppWip release {rep}/{args.runs}...", flush=True)
+                head_runs.append(run_suite_once(rel_bin, head_ws, memstats=True))
+            head_agg = aggregate_suite_runs(head_runs)
 
         macro40_stats = compute_macro40_c_stats(head_agg["times_us"], c_macro40) if c_macro40 else None
 

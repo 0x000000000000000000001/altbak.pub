@@ -96,6 +96,7 @@ def plan(mode, build_dir):
     return {
         'key': 'rust-' + mode,
         'mode': mode,
+        'runtime': None if mode == 'x' else 'rust',
         'command': ['env', 'CARGO_PROFILE_RELEASE_DEBUG=false', 'CARGO_PROFILE_RELEASE_OPT_LEVEL=3',
                     str(ROOT / 'bin/rust/run'), '--run-only', *MODES[mode],
                     '--build-dir', str(build_dir)],
@@ -119,7 +120,7 @@ def measure(mode, build_dir, campaign_dir):
 
 
 def verify(result, mode):
-    expected = len(expected_cases(mode))
+    expected = len(expected_cases(mode, runtime=None if mode == 'x' else 'rust'))
     if len(result['times_us']) != expected or not result['values_validated']:
         raise ValueError('Campaign did not validate every benchmark result')
     total = sum(result['times_us']) / 1000.0

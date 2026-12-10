@@ -2,7 +2,7 @@
 """Publish one validated Purust 146-benchmark campaign into README.md #### Rust.
 
 Input is a JSON archive containing:
-- `core_and_library`: measure.aggregate result (14 core + 129 library/macro = 143 cases)
+- `suite`: measure.aggregate result (flat 143 in-process benchmarks)
 - `diagnostics`: dict mapping `Array Indexing`, `JSON to Typed AST`, `JSON Decoding`
   to validated float microsecond medians (3 cases)
 
@@ -23,8 +23,8 @@ import statistics
 import sys
 
 sys.dont_write_bytecode = True
-from publish import ROWS, format_number, row_label, section_lines, table_cells, verify
-from validate import expected_cases
+from publish import format_number, row_label, section_lines, table_cells, verify
+from status_suite import all_cases
 
 ROOT = Path(__file__).resolve().parents[2]
 DIAGNOSTICS = ['Array Indexing', 'JSON to Typed AST', 'JSON Decoding']
@@ -249,25 +249,22 @@ def original_total(lines, label):
 
 
 def render(original, result, diagnostics, archive_link, extra_columns=None):
-    verify('rust-pure', result)
-    if result['mode'] != 'pure' or 'library' not in result:
-        raise ValueError('Expected a complete pure campaign with the library section')
-    verify('rust-pure', result['library'])
-    if result['library']['mode'] != 'wip':
-        raise ValueError('Expected WIP library measurements')
-    libraries = [case['label'] for case in expected_cases('wip')]
+    in_process_cases = all_cases()
+    verify('rust-pure', result, cases=in_process_cases)
+    if result['mode'] != 'pure':
+        raise ValueError('Expected a complete pure campaign')
+    in_process_labels = [case['label'] for case in in_process_cases]
     for diag in DIAGNOSTICS:
         if diag not in diagnostics or float(diagnostics[diag]) <= 0:
             raise ValueError('Missing positive diagnostic timing: ' + diag)
-    all_labels = ROWS + libraries + DIAGNOSTICS
+    all_labels = in_process_labels + DIAGNOSTICS
     stable_set = set(STABLE_BENCHMARKS)
     if not stable_set.issubset(all_labels):
         raise ValueError('Unknown Stable benchmarks: ' + str(stable_set - set(all_labels)))
     stable_labels = [label for label in all_labels if label in stable_set]
     wip_labels = [label for label in all_labels if label not in stable_set]
 
-    times = dict(zip(ROWS, result['times_us']))
-    times.update(zip(libraries, result['library']['times_us']))
+    times = dict(zip(in_process_labels, result['times_us']))
     for diag in DIAGNOSTICS:
         times[diag] = float(diagnostics[diag])
 
@@ -444,12 +441,13 @@ def main():
     for idx, key in col_keys.items():
         if key in archive:
             extra[idx] = archive[key]
-    updated = render(original, archive['core_and_library'], archive['diagnostics'], archive_link,
+    suite_result = archive['suite'] if 'suite' in archive else archive['core_and_library']
+    updated = render(original, suite_result, archive['diagnostics'], archive_link,
                      extra_columns=extra or None)
     if args.readme.read_text() != original:
         raise RuntimeError('README changed while preparing publication')
     args.readme.write_text(updated)
-    total = len(ROWS) + len(expected_cases('wip')) + len(DIAGNOSTICS)
+    total = len(all_cases()) + len(DIAGNOSTICS)
     print(f'Published validated Purust {total}/{total} measurements ({1 + len(extra)}/5 columns updated); other backend sections preserved.')
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the actual Phpurs FFI adapter and generated core actions, without benchmarking."""
+"""Check the actual Phpurs FFI adapter and generated benchmark actions, without benchmarking."""
 import argparse
 import base64
 import json
@@ -12,8 +12,9 @@ ROOT = Path(__file__).resolve().parents[3]
 NOMINAL = runpy.run_path(str(ROOT / 'test/native/oracle.py'))['NOMINAL']
 
 
-def check(directory, mode, php, include_library=False):
-    entry = 'AppAll' if include_library else {'pure': 'App', 'ffi': 'AppFFI', 'fficc': 'AppFFICheatcode', 'x': 'AppX'}[mode]
+def check(directory, mode, php, entry=None):
+    if entry is None:
+        entry = 'AppX' if mode == 'x' else 'AppStable'
     main = directory / 'output' / entry / 'main.mod.php'
     source = main.read_text()
     call = f"$GLOBALS['{entry}_main']();"
@@ -64,11 +65,14 @@ if (!$rejected) throw new RuntimeException('extended sink accepted an unstable r
     else:
         suffix = {'pure': '', 'ffi': 'FFI', 'fficc': 'FFICheatcode'}[mode]
         for name, (_argument, expected) in NOMINAL.items():
-            key = f'Test_{name}{suffix}_act'
-            probes += [f'$actual = \\phpurs_execute_effect($GLOBALS[{json.dumps(key)}]);',
-                       f'if ($actual !== {expected}) throw new RuntimeException({json.dumps(key)} . ": wrong result " . var_export($actual, true));']
-        detail = '14 core results'
-    probes.append(f'echo "PASS generated PHP {mode}: numeric Effect ABI, grouped/curried calls, sink, {detail}; no benchmark timing\\n";')
+            key = f'Test_{name}{suffix}_prepare'
+            probes += [
+                f'$prepared = \\phpurs_execute_effect($GLOBALS[{json.dumps(key)}]);',
+                '$actual = \\phpurs_execute_effect($prepared);',
+                f'if ($actual !== {expected}) throw new RuntimeException({json.dumps(key)} . ": wrong result " . var_export($actual, true));',
+            ]
+        detail = f'{len(NOMINAL)} nominal prepare/act results'
+    probes.append(f'echo "PASS generated PHP {mode} ({entry}): numeric Effect ABI, grouped/curried calls, sink, {detail}; no benchmark timing\\n";')
     with tempfile.TemporaryDirectory(prefix='altbak-generated-php-') as temporary:
         script = Path(temporary) / 'check.php'
         script.write_text(bootstrap + '\n' + '\n'.join(probes) + '\n')
@@ -79,7 +83,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
     parser.add_argument('--mode', required=True, choices=['pure', 'ffi', 'fficc', 'x'])
-    parser.add_argument('--wip-included', action='store_true')
+    parser.add_argument('--entry')
     parser.add_argument('--php', default='php')
     args = parser.parse_args()
-    check(args.directory.resolve(), args.mode, args.php, include_library=args.wip_included)
+    check(args.directory.resolve(), args.mode, args.php, entry=args.entry)

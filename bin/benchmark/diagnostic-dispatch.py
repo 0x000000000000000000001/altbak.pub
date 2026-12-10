@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Expose diagnostic protocols through the usual Go, JS and Rust runners."""
+"""Expose diagnostic protocols and unified Stable/WIP suite plans through Go, JS and Rust runners."""
 import argparse
 from datetime import datetime, timezone
 import json
@@ -9,6 +9,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / "bin/benchmark"))
 from status_suite import suite_plan
 
@@ -125,11 +126,13 @@ def has_flag(arguments, *flags):
     return any(arg in flags or any(arg.startswith(flag + "=") for flag in flags) for arg in arguments)
 
 
-def execute_suite(runtime, arguments, include_wip):
-    description = ("Run all Stable + WIP benchmarks for this runtime."
-                   if include_wip else "Run all Stable benchmarks for this runtime.")
-    parser = argparse.ArgumentParser(description=description, allow_abbrev=False)
-    parser.add_argument("--wip-included", action="store_true")
+def execute_suite(runtime, arguments):
+    parser = argparse.ArgumentParser(
+        description="Run Stable benchmarks (default) or Stable + WIP benchmarks (--wip-included).",
+        allow_abbrev=False)
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--stable", action="store_true")
+    selection.add_argument("--wip-included", action="store_true")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--ffi", action="store_true")
     modes.add_argument("--fficc", action="store_true")
@@ -149,7 +152,19 @@ def execute_suite(runtime, arguments, include_wip):
         parser.error("PGO options are Go-only")
     if args.clean and args.run_only:
         parser.error("--clean cannot be combined with --run-only")
-    plan = suite_plan(runtime, include_wip=include_wip)
+    include_wip = bool(args.wip_included)
+    mode = "ffi" if args.ffi else "fficc" if args.fficc else "pure"
+    plan = suite_plan(runtime, include_wip=include_wip, mode=mode)
+    selected_diagnostics = [] if (args.ffi or args.fficc) else plan["diagnostics"]
+    selection_flag = "--wip-included" if include_wip else "--stable"
+    selection_label = "Stable + WIP" if include_wip else "Stable"
+    if not plan["cases"] and not selected_diagnostics:
+        print(
+            f"=== {runtime}: 0 {selection_label} benchmarks configured in README.md; "
+            "pass --wip-included to run WIP benchmarks ===",
+            flush=True,
+        )
+        return
     profile_args = ["--dev"] if args.dev else []
     profile_args += ["--ffi"] if args.ffi else ["--fficc"] if args.fficc else []
     extra_driver_args = []
@@ -162,26 +177,28 @@ def execute_suite(runtime, arguments, include_wip):
     diag_profile_args = ["--dev"] if args.dev else []
     phases = (["--build-only"] if args.build_only else ["--run-only"] if args.run_only
               else ["--build-only", "--run-only"])
-    selection_flag = "--wip-included" if include_wip else "--stable"
-    selection_label = "Stable + WIP" if include_wip else "Stable"
-    selected_diagnostics = [] if (args.ffi or args.fficc) else plan["diagnostics"]
     pgo_training_run = bool(args.pgo and not args.pgo_profile and not args.build_only and not args.run_only)
+    coverage = (
+        f"{len(plan['cases'])}/{plan['total_in_process']} cases"
+        if len(plan["cases"]) != plan["total_in_process"]
+        else f"{len(plan['cases'])} cases"
+    )
     for phase in phases:
         # Build the in-process workspace first, so --clean refreshes the backend
         # compiler before any diagnostic artifact records its identity.
-        if plan["app_cases"]:
+        if plan["cases"]:
             if pgo_training_run:
                 if phase == "--build-only":
                     native_args = [selection_flag, *profile_args, *extra_driver_args]
                     if args.clean:
                         native_args.append("--clean")
-                    print(f"=== {runtime}: {selection_label} benchmarks ({len(plan['app_cases'])} cases) / pgo train+build+run ===", flush=True)
+                    print(f"=== {runtime}: {selection_label} benchmarks ({coverage}) / pgo train+build+run ===", flush=True)
                     run([sys.executable, ordinary_driver(runtime), runtime, *native_args])
             else:
                 native_args = [selection_flag, phase, *profile_args, *extra_driver_args]
                 if args.clean and phase == "--build-only":
                     native_args.append("--clean")
-                print(f"=== {runtime}: {selection_label} benchmarks ({len(plan['app_cases'])} cases) / {phase[2:]} ===", flush=True)
+                print(f"=== {runtime}: {selection_label} benchmarks ({coverage}) / {phase[2:]} ===", flush=True)
                 run([sys.executable, ordinary_driver(runtime), runtime, *native_args])
         for name in selected_diagnostics:
             print(f"=== {runtime}: {name} ({selection_label}) / {phase[2:]} ===", flush=True)
@@ -195,12 +212,10 @@ def main():
     if diagnostic_name(arguments) is not None:
         execute(runtime, options(runtime, arguments))
         return
-    if has_flag(arguments, "--test", "--x") or (
-        runtime == "rust" and has_flag(arguments, "--ffi", "--fficc") and "--wip-included" not in arguments
-    ):
+    if has_flag(arguments, "--test", "--x"):
         ordinary = ordinary_driver(runtime)
         os.execv(sys.executable, [sys.executable, str(ordinary), runtime, *arguments])
-    execute_suite(runtime, arguments, include_wip=("--wip-included" in arguments))
+    execute_suite(runtime, arguments)
 
 
 if __name__ == "__main__":

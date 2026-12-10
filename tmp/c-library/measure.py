@@ -36,7 +36,7 @@ def main():
     baseline = (ROOT / 'README.md').read_bytes()
     (WORK / 'README.before.md').write_bytes(baseline)
     # Guard original workloads, harnesses, historical C source and archived baselines.
-    protected = [ROOT / 'tmp/bench_native.c', ROOT / 'bin/benchmark/library-cases.json',
+    protected = [ROOT / 'tmp/bench_native.c', ROOT / 'bin/benchmark/cases.json',
                  ROOT / 'docs/benchmark-results/2026-11-26-go-native-callbacks.json']
     protected += [path for path in (ROOT / 'src').rglob('*') if path.is_file()]
     guards = {str(p.relative_to(ROOT)): sha(p) for p in protected}
@@ -61,7 +61,7 @@ def main():
             WORK / 'build' / (name + '-assembly.log'))
     before = {str(p.relative_to(ROOT)): sha(p) for p in SOURCE.iterdir() if p.is_file()}
     binary_sha = sha(binary)
-    definitions = json.loads((ROOT / 'bin/benchmark/library-cases.json').read_text())
+    definitions = json.loads((ROOT / 'bin/benchmark/cases.json').read_text())[14:]
     expected = {case['label']: case['expected'] for case in definitions}
     started = datetime.datetime.now(datetime.timezone.utc).isoformat()
     load_start = os.getloadavg()

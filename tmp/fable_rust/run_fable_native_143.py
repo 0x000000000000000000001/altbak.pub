@@ -279,7 +279,7 @@ def generate_main_rs(lib_cases: list[dict]) -> str:
 
 
 def build(dotnet: Path, fable_pkg: Path) -> Path:
-    lib_cases = json.loads((ROOT / "bin/benchmark/library-cases.json").read_text())
+    lib_cases = json.loads((ROOT / "bin/benchmark/cases.json").read_text())[14:]
     BUILD_ROOT.mkdir(parents=True, exist_ok=True)
     fsharp = BUILD_ROOT / "fsharp"
     rust = BUILD_ROOT / "rust"

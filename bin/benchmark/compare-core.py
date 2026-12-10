@@ -19,10 +19,29 @@ import sys
 
 sys.dont_write_bytecode = True
 from measure import aggregate, check
-from publish import ROWS, format_number, verify
-from validate import CASES
+from publish import format_number, verify
+from status_suite import all_cases
 
 ROOT = Path(__file__).resolve().parents[2]
+CORE14_CASES = all_cases()[:14]
+ROWS = [case['label'] for case in CORE14_CASES]
+CORE14_MODULES = [case['short'] for case in CORE14_CASES]
+LEGACY_C_LABELS = {
+    'AST Evaluation:': 'AST Evaluation',
+    'Fibonacci:': 'Fibonacci',
+    'List Processing (900 elements):': 'List Processing',
+    'Tail Call Optimization (100k calls):': 'Tail Call Optimization',
+    'Deep Record Updates (10k iterations):': 'Deep Record Updates',
+    'Ackermann (3, 4):': 'Ackermann',
+    'Church Numerals (100k Closure Applications):': 'Church Numerals',
+    'Prime Sieve (sum primes up to 500):': 'Prime Sieve',
+    'Red-Black Tree (100k Worst-Case Insertions):': 'Red-Black Tree',
+    'Polymorphism (10M Type Class Dict Lookups):': 'Polymorphism',
+    'State Monad (1.2k Binds, 60 Stack Depth):': 'State Monad',
+    'Lazy Evaluation (1M Thunks Forced, 1k Depth):': 'Lazy Evaluation',
+    'Array Processing (900 elements):': 'Array Processing',
+    'RowToList (Keys Count):': 'RowToList',
+}
 C_REFERENCES = {
     'functional': {'backend': 'c-functional', 'label': 'C fonctionnel',
                    'source': 'tmp/bench_functional.c',
@@ -32,8 +51,8 @@ C_REFERENCES = {
                    'contract': 'tmp/imperative_reference_contract.md'},
 }
 BACKENDS = ('go', 'js', 'c-functional')
-CORE_SOURCES = ['src/App.purs', 'src/Bench.purs'] + [
-    f'src/Test/{module}/{module}.purs' for module in CASES]
+CORE_SOURCES = ['src/Bench.purs'] + [
+    f'src/Test/{module}/{module}.purs' for module in CORE14_MODULES]
 PROTOCOL = {
     'processes_per_backend': 3, 'timed_batches_per_case': 10,
     'global_warmups': 3, 'local_warmups': 3,
@@ -101,10 +120,10 @@ def inspect_go(directory):
     directory = Path(directory).resolve()
     path = directory / 'manifest.json'
     manifest = json_file(path)
-    expected = {'language': 'go', 'mode': 'pure', 'test': None,
-                'entry': 'App', 'include_library': False}
-    if any(manifest.get(key) != value for key, value in expected.items()):
-        raise ValueError('Expected a frozen Go App build containing exactly 14 core cases')
+    if (manifest.get('language') != 'go' or manifest.get('mode') != 'pure'
+            or manifest.get('test') is not None
+            or manifest.get('entry') not in {'AppStable', 'AppWip'}):
+        raise ValueError('Expected a frozen Go AppStable/AppWip build')
     profile = manifest['profile']
     if (profile.get('backend_profile') != 'release' or profile.get('pgo') is not False
             or str(profile.get('GOGC')) != '800'):
@@ -131,23 +150,24 @@ def inspect_js(directory):
     directory = Path(directory).resolve()
     path = directory / 'manifest.json'
     manifest = json_file(path)
-    expected = {'backend': 'js', 'mode': 'pure', 'test': None,
-                'entry': 'App', 'include_library': False}
-    if any(manifest.get(key) != value for key, value in expected.items()):
-        raise ValueError('Expected an official JavaScript App build with exactly 14 core cases')
+    entry = manifest.get('entry')
+    if (manifest.get('backend') != 'js' or manifest.get('mode') != 'pure'
+            or manifest.get('test') is not None
+            or entry not in {'AppStable', 'AppWip'}):
+        raise ValueError('Expected an official JavaScript AppStable/AppWip build')
     names = CORE_SOURCES + ['src/Bench.js']
     verify_sources(directory, manifest['source_sha256'], names)
     run = manifest['run']
     expected_run = ['node', '--input-type=module', '-e',
-                    "import { main } from './output/App/index.js'; main();"]
+                    f"import {{ main }} from './output/{entry}/index.js'; main();"]
     if run != expected_run:
-        raise ValueError('Unexpected JavaScript runtime command; build the official App entry')
+        raise ValueError('Unexpected JavaScript runtime command; build the official entry')
     node = shutil.which('node')
     if not node:
         raise ValueError('Node.js runtime is unavailable')
     node = str(Path(node).resolve())
     payload = js_payload(directory)
-    if str(directory / 'output/App/index.js') not in payload:
+    if str(directory / f'output/{entry}/index.js') not in payload:
         raise ValueError('JavaScript entry payload is missing')
     payload[node] = sha(node)
     compilers = [command[0] for command in manifest['commands']
@@ -210,10 +230,16 @@ def verify_frozen(builds, sources):
                 raise ValueError('JavaScript payload inventory changed during the campaign')
 
 
+def normalize_c_labels(output):
+    for old, new in LEGACY_C_LABELS.items():
+        output = output.replace(f'(Test)\n{old}\n', f'(Test)\n{new}\n')
+    return output
+
+
 def check_core(output):
-    checked = check(output, 'pure')
-    if 'library' in checked or len(checked['times_us']) != 14:
-        raise ValueError('This comparison requires exactly 14 core cases')
+    checked = check(normalize_c_labels(output), 'pure', cases=CORE14_CASES)
+    if len(checked['times_us']) != 14:
+        raise ValueError('This comparison requires exactly 14 cases')
     return checked
 
 
@@ -222,9 +248,9 @@ def rankings(results, c_kind='functional'):
     if set(results) != set(backends_for(c_kind)):
         raise ValueError('All three complete backend columns are required')
     for key, result in results.items():
-        verify(key, result)
+        verify(key, result, cases=CORE14_CASES)
     rows = []
-    for index, (name, module) in enumerate(zip(ROWS, CASES)):
+    for index, (name, module) in enumerate(zip(ROWS, CORE14_MODULES)):
         times = {key: result['times_us'][index] for key, result in results.items()}
         samples = {key: [sample['times_us'][index] for sample in result['process_runs']]
                    for key, result in results.items()}

@@ -153,10 +153,10 @@ class CiGuardTests(unittest.TestCase):
         self.assertTrue(any("ab-runtime-geomean" in f for f in res["failures"]))
         self.assertTrue(any("ab-runtime-per-case" in f for f in res["failures"]))
 
-    def test_aggregate_appall_runs_with_partial_memstats(self):
+    def test_aggregate_suite_runs_with_partial_memstats(self):
         r1 = {"labels": ["a"], "times_us": {"a": 10.0}, "total_ms": 0.01, "allocations": {"a": {"bytes_per_op": 64, "allocs_per_op": 2}}}
         r2 = {"labels": ["a"], "times_us": {"a": 12.0}, "total_ms": 0.012, "allocations": None}
-        agg = ci_guard.aggregate_appall_runs([r1, r2])
+        agg = ci_guard.aggregate_suite_runs([r1, r2])
         self.assertEqual(agg["times_us"]["a"], 11.0)
         self.assertEqual(agg["allocations"]["a"], {"bytes_per_op": 64, "allocs_per_op": 2})
 
