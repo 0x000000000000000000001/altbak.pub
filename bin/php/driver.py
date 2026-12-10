@@ -90,27 +90,6 @@ def composer_inputs(directory, php, env):
     if not lock_path.is_file():
         raise ValueError('Missing composer.lock; prepare and review the benchmark lock before building')
     lock = json.loads(lock_path.read_text())
-    generated = json.loads((directory / 'output/composer.json').read_text())
-    packages = [p for p in lock.get('packages', []) if p.get('name') == 'phpurs/lib-deps']
-    if (generated.get('name') != 'phpurs/lib-deps' or len(packages) != 1
-            or packages[0].get('dist', {}).get('type') != 'path'
-            or packages[0]['dist'].get('url') != 'output'):
-        raise ValueError('composer.lock must pin the generated phpurs/lib-deps path package at output')
-    # Composer install checks the root lock, but does not refresh a path
-    # package's requirements. Allow a generated subset of locked requirements,
-    # while rejecting any unreviewed requirement absent from or differing from lock.
-    defaults = {key: {} for key in ['require', 'require-dev', 'conflict', 'replace',
-                                   'provide', 'autoload', 'autoload-dev', 'extra']}
-    defaults.update({'type': 'library', 'bin': [], 'include-path': [], 'target-dir': None})
-    for key, default in defaults.items():
-        gen_val = generated.get(key, default)
-        lock_val = packages[0].get(key, default)
-        if key == 'require' and isinstance(gen_val, dict) and isinstance(lock_val, dict):
-            if all(lock_val.get(k) == v for k, v in gen_val.items()):
-                continue
-        if gen_val != lock_val:
-            raise ValueError(f'Generated Composer {key} differs from composer.lock; '
-                             'refresh and review the benchmark lock explicitly')
     phar = ROOT / 'bin/php/composer.phar'
     probe = ROOT / 'bin/php/composer-state.php'
     context = json.loads(subprocess.check_output(
@@ -122,33 +101,26 @@ def composer_inputs(directory, php, env):
     # PHP platform includes extensions and library versions as seen by Composer.
     settings = {key: value for key, value in env.items()
                 if key.startswith('COMPOSER_') or key in {'COMPOSER', 'PHPRC', 'PHP_INI_SCAN_DIR'}}
-    return {'version': 1, 'context': context, 'flags': COMPOSER_FLAGS,
+    return {'version': 2, 'context': context, 'flags': COMPOSER_FLAGS,
             'environment': hashlib.sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest(),
             'files': {str(p): digest(p) for p in [directory / 'composer.json', lock_path,
-                      directory / 'output/composer.json', Path(php), phar, probe, Path(__file__)]}}
+                      Path(php), phar, probe, Path(__file__)]}}
 
 
 def vendor_artifacts(directory):
     vendor = directory / 'vendor'
-    package = vendor / 'phpurs/lib-deps'
     if (vendor.is_symlink() or not (vendor / 'autoload.php').is_file()
-            or not (vendor / 'composer/installed.json').is_file()
-            or not package.is_symlink() or package.resolve() != directory / 'output'):
+            or not (vendor / 'composer/installed.json').is_file()):
         return None
     files = {}
-    # The generated path package is a link to the current output, not a cached
-    # copy of PHP. Do not follow directory links while inventorying dependencies.
     for root, dirs, names in os.walk(vendor, followlinks=False):
         for name in sorted(dirs + names):
             path = Path(root) / name
             relative = str(path.relative_to(vendor))
             if path.is_symlink():
-                value = {'link': os.readlink(path)}
-                if path != package:
-                    if not path.is_file():
-                        return None
-                    value['sha256'] = digest(path)
-                files[relative] = value
+                if not path.is_file():
+                    return None
+                files[relative] = {'link': os.readlink(path), 'sha256': digest(path)}
             elif path.is_file():
                 files[relative] = {'sha256': digest(path)}
     return files
@@ -181,7 +153,7 @@ def prepare_composer(directory, php, env, log):
         raise RuntimeError('Composer inputs changed during preparation; no reusable state was accepted')
     current = vendor_artifacts(directory)
     if current is None:
-        raise RuntimeError('Composer must install vendor with phpurs/lib-deps linked to output')
+        raise RuntimeError('Composer must install vendor/autoload.php and vendor/composer/installed.json')
     write_json(stamp, {'inputs': required, 'vendor': current})
     return {'status': 'installed', 'commands': [command]}
 
