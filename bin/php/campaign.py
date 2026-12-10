@@ -59,9 +59,12 @@ def toolchain():
         result = subprocess.run([str(binary), '--version'], capture_output=True, text=True)
         return result.stdout.strip() if result.returncode == 0 else 'unavailable'
     host = ROOT / 'run/bak/js/node_modules/purescript/purs.bin'
+    enum_regions = backend / 'src/Phpurs/TastPass/EnumRegions.purs'
+    if not enum_regions.is_file():
+        enum_regions = backend / 'src/Phpurs/EnumRegions.purs'
     return {
         'phpurs_bundle_sha256': digest(backend / 'bin/phpurs.js'),
-        'phpurs_sources_sha256': digest(backend / 'src/Phpurs/EnumRegions.purs'),
+        'phpurs_sources_sha256': digest(enum_regions),
         'phpurs_head': git('rev-parse', 'HEAD'),
         'phpurs_dirty': bool(git('status', '--porcelain')),
         'host_purs': version(host) if host.is_file() else 'missing',

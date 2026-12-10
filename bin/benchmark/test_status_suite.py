@@ -40,8 +40,8 @@ class StatusSuiteTests(unittest.TestCase):
 
     def test_all_six_backends_stable_and_wip_plans(self):
         self.assertEqual(len(all_cases()), 143)
-        # Go, Rust, JS: 143 in-process + 3 diagnostics in Stable and WIP (pure)
-        for runtime in ("go", "rust", "js"):
+        # Go, Rust, JS, PHP: 143 in-process + 3 diagnostics in Stable and WIP (pure)
+        for runtime in ("go", "rust", "js", "php"):
             stable = suite_plan(runtime, include_wip=False, mode="pure")
             wip = suite_plan(runtime, include_wip=True, mode="pure")
             self.assertEqual(stable["entry"], "AppStable")
@@ -50,14 +50,6 @@ class StatusSuiteTests(unittest.TestCase):
             self.assertEqual(len(wip["cases"]), 143)
             self.assertEqual(set(stable["diagnostics"]), {"ArrayIndexing", "JsonTypedAst", "JsonDecoding"})
             self.assertEqual(set(wip["diagnostics"]), {"ArrayIndexing", "JsonTypedAst", "JsonDecoding"})
-
-        # PHP: 103 in-process + 3 diagnostics Stable (= 106), 143 + 3 WIP (= 146)
-        php_stable = suite_plan("php", include_wip=False, mode="pure")
-        php_wip = suite_plan("php", include_wip=True, mode="pure")
-        self.assertEqual(len(php_stable["cases"]), 103)
-        self.assertEqual(len(php_stable["diagnostics"]), 3)
-        self.assertEqual(len(php_wip["cases"]), 143)
-        self.assertEqual(len(php_wip["diagnostics"]), 3)
 
         # Sharp and Java: 0 Stable (Coming soon...), 143 pure WIP + 3 diagnostics
         for runtime in ("sharp", "java"):
@@ -79,14 +71,16 @@ class StatusSuiteTests(unittest.TestCase):
 
     def test_rejects_legacy_wip_library_and_backlog_banners(self):
         readme = (Path(__file__).resolve().parents[2] / "README.md").read_text()
+        php_start = readme.index("#### PHP\n")
         for legacy in ("**WIP library**", "**Backlog**"):
             with self.subTest(legacy=legacy), tempfile.TemporaryDirectory() as tmp:
                 bad = Path(tmp) / "README.md"
-                bad.write_text(readme.replace(
-                    "\n|  | <div align=\"center\">**WIP**<br>↓</div> |  |  |\n",
-                    f"\n|  | <div align=\"center\">{legacy}<br>↓</div> |  |  |\n",
+                mutated = readme[:php_start] + readme[php_start:].replace(
+                    "**Stable**",
+                    legacy,
                     1,
-                ))
+                )
+                bad.write_text(mutated)
                 with self.assertRaisesRegex(ValueError, "Legacy status banner"):
                     parse_readme_statuses("php", readme_path=bad)
 

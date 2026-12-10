@@ -27,9 +27,13 @@ def measurements(mode, count=None):
     return aggregate(samples)
 
 
-def synthetic_archive():
+def synthetic_archive(ffi_count=None):
     suite_map = {}
-    for col, mode, count in [('php-pure', 'pure', None), ('php-ffi', 'ffi', 103), ('php-fficc', 'fficc', 103)]:
+    for col, mode, count in [
+        ('php-pure', 'pure', None),
+        ('php-ffi', 'ffi', ffi_count),
+        ('php-fficc', 'fficc', ffi_count),
+    ]:
         suite_map[col] = measurements(mode, count=count)
     diagnostics = {}
     for _label, (suite, field) in DIAGNOSTIC_MAP.items():
@@ -51,40 +55,43 @@ class PhpReadmeTests(unittest.TestCase):
         self.assertEqual(result['Q₄'], 4.0)
         self.assertAlmostEqual(result['G'], 8 ** .5)
 
-    def test_renders_146_pure_and_106_ffi_idempotently(self):
+    def test_renders_full_146_stable_across_all_three_columns_idempotently(self):
         updated = render(self.original, self.archive, 'measurements.json')
         before, _ = section_lines(self.original, 'PHP')
         after, lines = section_lines(updated, 'PHP')
         self.assertEqual(self.original[:before.start(2)], updated[:after.start(2)])
         self.assertEqual(self.original[before.end(2):], updated[after.end(2):])
 
-        stable_total_idx = next(i for i, line in enumerate(lines) if line.startswith('| **Total Stable** |'))
-        wip_total_idx = next(i for i, line in enumerate(lines) if line.startswith('| **Total WIP** |'))
+        self.assertEqual(WIP_BENCHMARKS, ())
+        self.assertFalse(any(line.startswith('| **Total WIP** |') for line in lines))
+        self.assertFalse(any(line.startswith('| **Total Stable** |') for line in lines))
         total_line = next(line for line in lines if line.startswith('| **Total** |'))
-        wip_total_line = lines[wip_total_idx]
 
-        # All 40 WIP benchmarks sit between Total Stable and Total WIP, measured in php-pure and '—' in FFI cols
-        for label in WIP_BENCHMARKS:
-            idx = next(i for i, line in enumerate(lines) if line.startswith(f'| [{label}]'))
-            self.assertGreater(idx, stable_total_idx)
-            self.assertLess(idx, wip_total_idx)
-            cells = [c.strip() for c in lines[idx].split('|')[1:-1]]
-            self.assertTrue(cells[1].endswith('μs'))
-            self.assertEqual(cells[2:], ['—', '—'])
+        bench_rows = [line for line in lines if line.startswith('| [')]
+        self.assertEqual(len(bench_rows), 146)
+        for line in bench_rows:
+            cells = [c.strip() for c in line.split('|')[1:-1]]
+            for cell in cells[1:]:
+                self.assertTrue(cell.endswith('μs'), f'Missing measurement in row: {line}')
 
-        # Total WIP has numeric php-pure and '—' for partial FFI columns
-        wip_cells = [c.strip() for c in wip_total_line.split('|')[1:-1]]
-        self.assertIn('ms', wip_cells[1])
-        self.assertEqual(wip_cells[2:], ['—', '—'])
+        # Full 146/146 coverage across all 3 columns (no partial n=... suffix)
+        total_cells = [c.strip() for c in total_line.split('|')[1:-1]]
+        for cell in total_cells[1:]:
+            self.assertIn('ms', cell)
+            self.assertNotIn('(n=', cell)
 
-        # Total has full 146/146 (no n=...) for php-pure and (n=106/146) for php-ffi/php-fficc
+        # Idempotent
+        self.assertEqual(updated, render(updated, self.archive, 'measurements.json'))
+
+    def test_renders_partial_ffi_coverage_with_matched_subtotals(self):
+        partial = synthetic_archive(ffi_count=103)
+        updated = render(self.original, partial, 'measurements.json')
+        _, lines = section_lines(updated, 'PHP')
+        total_line = next(line for line in lines if line.startswith('| **Total** |'))
         total_cells = [c.strip() for c in total_line.split('|')[1:-1]]
         self.assertNotIn('(n=', total_cells[1])
         self.assertIn('(n=106/146)', total_cells[2])
         self.assertIn('(n=106/146)', total_cells[3])
-
-        # Idempotent
-        self.assertEqual(updated, render(updated, self.archive, 'measurements.json'))
 
     def test_rejects_unvalidated_or_invalid_diagnostics(self):
         bad = copy.deepcopy(self.archive)
