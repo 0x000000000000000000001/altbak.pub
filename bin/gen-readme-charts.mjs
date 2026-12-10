@@ -417,6 +417,8 @@ function buildChartSpecs(tables) {
     [3, "PS → IR, mu", { color: "green" }],
     [4, "PS → Go, gopurs", { color: "lime" }],
     [5, "PS → Go, gopurs --dev", { color: "green" }],
+    [6, "PS → PHP, phpurs", { color: "red" }],
+    [7, "PS → PHP, phpurs --dev", { color: "lime" }],
   ];
   const compGoCols = [
     [1, "gopurs JS host"],
@@ -591,7 +593,7 @@ function buildChartSpecs(tables) {
     ...makeTableRatios("compile-frontend", "Frontend compilation", feT, `${countDataRows(feT)} scenarios`, feCols, ["/purs"]),
     {
       id: "compile-b8x",
-      ariaLabel: "b8x end-to-end compilation time: JS vs Go across 2,711 modules (lower is better)",
+      ariaLabel: "b8x end-to-end compilation time: JS vs Go vs PHP across 2,711 modules (lower is better)",
       unit: "s",
       caption: "2,711 modules",
       rows: fromTotals(b8xT, "s", b8xCols),
