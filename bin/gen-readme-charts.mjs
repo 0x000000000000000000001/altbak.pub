@@ -417,8 +417,8 @@ function buildChartSpecs(tables) {
     [3, "PS → IR, mu", { color: "green" }],
     [4, "PS → Go, gopurs", { color: "lime" }],
     [5, "PS → Go, gopurs --dev", { color: "green" }],
-    [6, "PS → PHP, phpurs", { color: "red" }],
-    [7, "PS → PHP, phpurs --dev", { color: "lime" }],
+    [6, "PS → PHP, phpurs", { color: "lime" }],
+    [7, "PS → PHP, phpurs --dev", { color: "green" }],
   ];
   const compGoCols = [
     [1, "gopurs JS host"],
