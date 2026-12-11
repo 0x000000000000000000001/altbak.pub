@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 // Generate dark and light SVG bar charts for altbak.pub/README.md.
 // Parses every value directly from README.md (zero hardcoded benchmark numbers).
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const README_PATH = join(ROOT, "README.md");
 const OUT_DIR = join(ROOT, "docs/assets/charts");
-mkdirSync(OUT_DIR, { recursive: true });
+const checkOnly = process.argv.includes("--check");
+if (!checkOnly) mkdirSync(OUT_DIR, { recursive: true });
 
 // Color stops (fast green -> lime -> yellow -> orange -> slow red)
 const PALETTE = {
@@ -906,26 +908,140 @@ function renderSvg(spec, mode) {
 }
 
 // ---------------------------------------------------------------------------
-// 4. Run generator
+// 4. Stamp ?v=<sha8> cache-busting query params on local SVG refs in README.md
+// ---------------------------------------------------------------------------
+const EXTERNAL_URL = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i;
+
+function stampSvgReferences(markdown, readmePath, renderedSvgs) {
+  const baseDir = dirname(readmePath);
+  const hashCache = new Map();
+
+  const sha8For = (absPath) => {
+    if (hashCache.has(absPath)) return hashCache.get(absPath);
+    let data = renderedSvgs.get(absPath);
+    if (data === undefined) {
+      if (!existsSync(absPath)) return null;
+      data = readFileSync(absPath);
+    }
+    const sha8 = createHash("sha256").update(data).digest("hex").slice(0, 8);
+    hashCache.set(absPath, sha8);
+    return sha8;
+  };
+
+  const stampUrl = (rawUrl) => {
+    if (!rawUrl || EXTERNAL_URL.test(rawUrl)) return rawUrl;
+    const hashIdx = rawUrl.indexOf("#");
+    const beforeHash = hashIdx >= 0 ? rawUrl.slice(0, hashIdx) : rawUrl;
+    const hashPart = hashIdx >= 0 ? rawUrl.slice(hashIdx) : "";
+    const queryIdx = beforeHash.indexOf("?");
+    const cleanPath = queryIdx >= 0 ? beforeHash.slice(0, queryIdx) : beforeHash;
+    const queryPart = queryIdx >= 0 ? beforeHash.slice(queryIdx + 1) : "";
+    if (!/\.svg$/i.test(cleanPath)) return rawUrl;
+    let decodedPath;
+    try {
+      decodedPath = decodeURIComponent(cleanPath);
+    } catch {
+      return rawUrl;
+    }
+    const absPath = decodedPath.startsWith("/")
+      ? join(ROOT, decodedPath.slice(1))
+      : resolve(baseDir, decodedPath);
+    const sha8 = sha8For(absPath);
+    if (!sha8) return rawUrl;
+    const params = queryPart ? queryPart.split("&").filter((p) => p && !p.startsWith("v=")) : [];
+    params.push(`v=${sha8}`);
+    return `${cleanPath}?${params.join("&")}${hashPart}`;
+  };
+
+  const stampHtmlAttr = (tag, attrRe, isSrcset) =>
+    tag.replace(attrRe, (full, prefix, quote, value) => {
+      if (isSrcset) {
+        const updated = value
+          .split(",")
+          .map((entry) =>
+            entry.replace(/^(\s*)(\S+)([\s\S]*)$/, (_, lead, url, rest) => `${lead}${stampUrl(url)}${rest}`)
+          )
+          .join(",");
+        return `${prefix}${quote}${updated}${quote}`;
+      }
+      return `${prefix}${quote}${stampUrl(value)}${quote}`;
+    });
+
+  const stampProse = (text) =>
+    text
+      .replace(/<source\b[^>]*>/gi, (tag) => stampHtmlAttr(tag, /(\bsrcset\s*=\s*)(["'])([^"']+)\2/gi, true))
+      .replace(/<img\b[^>]*>/gi, (tag) => stampHtmlAttr(tag, /(\bsrc\s*=\s*)(["'])([^"']+)\2/gi, false))
+      .replace(
+        /(!\[[^\]]*\]\(\s*)(<)?([^)\s>]+)(>?)((?:\s+(?:"[^"]*"|'[^']*'))?\s*\))/g,
+        (full, pre, open, url, close, post) => {
+          const next = stampUrl(url);
+          return next === url ? full : `${pre}${open || ""}${next}${close || ""}${post}`;
+        }
+      );
+
+  const codePattern = /(^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\2[ \t]*(?:\n|$)|(`+)[^\n`]*?\3)/gm;
+  let result = "";
+  let lastIndex = 0;
+  for (const match of markdown.matchAll(codePattern)) {
+    result += stampProse(markdown.slice(lastIndex, match.index)) + match[0];
+    lastIndex = match.index + match[0].length;
+  }
+  result += stampProse(markdown.slice(lastIndex));
+  return result;
+}
+
+// ---------------------------------------------------------------------------
+// 5. Run generator
 // ---------------------------------------------------------------------------
 const md = readFileSync(README_PATH, "utf8");
 const tables = parseTables(md);
 const specs = buildChartSpecs(tables);
+const renderedSvgs = new Map();
+const staleSvgs = [];
 
 for (const spec of specs) {
   for (const mode of ["dark", "light"]) {
-    writeFileSync(join(OUT_DIR, `${spec.id}-${mode}.svg`), renderSvg(spec, mode));
+    const fileName = `${spec.id}-${mode}.svg`;
+    const outPath = join(OUT_DIR, fileName);
+    const rendered = renderSvg(spec, mode);
+    renderedSvgs.set(resolve(outPath), rendered);
+    if (checkOnly) {
+      const current = existsSync(outPath) ? readFileSync(outPath, "utf8") : "";
+      if (current !== rendered) staleSvgs.push(fileName);
+    } else {
+      const current = existsSync(outPath) ? readFileSync(outPath, "utf8") : null;
+      if (current !== rendered) writeFileSync(outPath, rendered);
+    }
   }
-  const sorted = [...spec.rows].sort((a, b) => a.value - b.value);
-  const spread = sorted[sorted.length - 1].value / sorted[0].value;
-  const isLog = spread > 40;
-  const cap = [spec.caption, isLog ? "log scale" : ""].filter(Boolean).join(" · ");
-  const minDisp = formatRowValue(sorted[0], spec.unit);
-  const maxDisp = formatRowValue(sorted[sorted.length - 1], spec.unit);
-  console.log(
-    `${spec.id.padEnd(36)} ${String(sorted.length).padStart(2)} bars  ` +
-    `${minDisp.padStart(10)} .. ${maxDisp.padEnd(10)}  ` +
-    `(${spread.toFixed(1).padStart(5)}x${isLog ? " LOG" : " lin"})  [${cap}]`
-  );
+  if (!checkOnly) {
+    const sorted = [...spec.rows].sort((a, b) => a.value - b.value);
+    const spread = sorted[sorted.length - 1].value / sorted[0].value;
+    const isLog = spread > 40;
+    const cap = [spec.caption, isLog ? "log scale" : ""].filter(Boolean).join(" · ");
+    const minDisp = formatRowValue(sorted[0], spec.unit);
+    const maxDisp = formatRowValue(sorted[sorted.length - 1], spec.unit);
+    console.log(
+      `${spec.id.padEnd(36)} ${String(sorted.length).padStart(2)} bars  ` +
+      `${minDisp.padStart(10)} .. ${maxDisp.padEnd(10)}  ` +
+      `(${spread.toFixed(1).padStart(5)}x${isLog ? " LOG" : " lin"})  [${cap}]`
+    );
+  }
 }
-console.log(`\nGenerated ${specs.length * 2} SVGs in ${OUT_DIR}`);
+
+const stampedMd = stampSvgReferences(md, README_PATH, renderedSvgs);
+if (checkOnly) {
+  const readmeDrifted = stampedMd !== md;
+  if (staleSvgs.length > 0 || readmeDrifted) {
+    if (staleSvgs.length > 0) {
+      console.error(`README chart SVG drift detected (${staleSvgs.join(", ")}); run node bin/gen-readme-charts.mjs`);
+    }
+    if (readmeDrifted) {
+      console.error("README.md SVG cache-busting query params (?v=<sha8>) are out of sync; run node bin/gen-readme-charts.mjs");
+    }
+    process.exit(1);
+  }
+  console.log(`README charts: ${specs.length * 2} SVGs and README.md cache-busting refs up to date.`);
+} else {
+  if (stampedMd !== md) writeFileSync(README_PATH, stampedMd);
+  console.log(`\nGenerated ${specs.length * 2} SVGs in ${OUT_DIR} and synced README.md cache-busting refs`);
+}
