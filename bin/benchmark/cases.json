@@ -856,5 +856,11 @@
     "prepare": "prepare",
     "label": "app/spreadsheet-eval-200",
     "expected": 637309
+  },
+  {
+    "module": "Test.OpticsProfunctor2000",
+    "prepare": "prepare",
+    "label": "optics/profunctor-lens-2000",
+    "expected": 200823
   }
 ]

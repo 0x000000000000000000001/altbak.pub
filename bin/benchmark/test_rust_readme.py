@@ -61,7 +61,8 @@ class RustReadmeTests(unittest.TestCase):
         # Verify Stable / WIP layout (no 'WIP library' and no '/ WIP sharpurs')
         self.assertFalse(any('WIP library' in line or 'WIP sharpurs' in line for line in lines))
         total_idx = next(i for i, line in enumerate(lines) if line.startswith('| **Total** |'))
-        has_wip = len(STABLE_BENCHMARKS) < 146
+        total_cases = len(all_cases()) + len(DIAGNOSTICS)
+        has_wip = len(STABLE_BENCHMARKS) < total_cases
         if has_wip:
             stable_total_idx = next(i for i, line in enumerate(lines) if line.startswith('| **Total Stable** |'))
             wip_total_idx = next(i for i, line in enumerate(lines) if line.startswith('| **Total WIP** |'))
@@ -76,8 +77,8 @@ class RustReadmeTests(unittest.TestCase):
                 idx = next(i for i, line in enumerate(lines) if line.startswith(f'| [{label}]'))
                 self.assertLess(idx, total_idx)
         total = lines[total_idx]
-        # All 5 Rust columns cover 146/146 benchmarks (no partial n=k/146 markers)
-        self.assertNotIn('(n=', total)
+        # Primary Purust column covers all 147/147 benchmarks
+        self.assertNotIn('(n=', total.split('|')[2])
         self.assertEqual(updated, render(updated, self.result, self.diagnostics, 'measurements.json'))
 
     def test_rejects_unvalidated_or_missing_diagnostics(self):
@@ -90,8 +91,8 @@ class RustReadmeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             render(self.original, self.result, bad_diag, 'measurements.json')
 
-    def test_all_five_columns_full_146(self):
-        all_labels = list(STABLE_BENCHMARKS)
+    def test_all_five_columns_full_147(self):
+        all_labels = [case['label'] for case in all_cases()] + DIAGNOSTICS
         extra = {
             col: {lbl: float((i + 1) * (col + 1)) for i, lbl in enumerate(all_labels)}
             for col in (1, 2, 3, 4)

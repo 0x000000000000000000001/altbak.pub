@@ -51,7 +51,7 @@ class BenchmarkValidationTests(unittest.TestCase):
 
     def test_full_suite_report_and_batch_suffix_remain_supported(self):
         result = validate_output(report("pure"))
-        self.assertEqual(len(result["values"]), 143)
+        self.assertEqual(len(result["values"]), 144)
         self.assertTrue(result["values_validated"])
         self.assertEqual(result["oracle"], "all")
 

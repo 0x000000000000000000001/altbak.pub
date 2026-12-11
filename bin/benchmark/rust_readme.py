@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Publish one validated Purust 146-benchmark campaign into README.md #### Rust.
+"""Publish one validated Purust 147-benchmark campaign into README.md #### Rust.
 
 Input is a JSON archive containing:
-- `suite`: measure.aggregate result (flat 143 in-process benchmarks)
+- `suite`: measure.aggregate result (flat 144 in-process benchmarks)
 - `diagnostics`: dict mapping `Array Indexing`, `JSON to Typed AST`, `JSON Decoding`
   to validated float microsecond medians (3 cases)
 
@@ -309,7 +309,7 @@ def render(original, result, diagnostics, archive_link, extra_columns=None):
 
     all_five_complete = all(len(m) == len(all_labels) for m in trailing_times)
     if all_five_complete:
-        coverage_clause = 'All 5 Rust columns cover 146/146 validated benchmarks.'
+        coverage_clause = f'All 5 Rust columns cover {len(all_labels)}/{len(all_labels)} validated benchmarks.'
     else:
         coverage_clause = ('Partial-coverage columns (`Fable`, `Rust FFI`) compute matched subtotals '
                            '(`n=k/m`) over their measured rows.')

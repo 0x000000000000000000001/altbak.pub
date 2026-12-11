@@ -29,45 +29,51 @@ def synthetic_report(cases, replacements=None):
 
 
 class StatusSuiteTests(unittest.TestCase):
-    def test_all_six_backends_registered_and_parse_flat_146_inventory(self):
+    def test_all_six_backends_registered_and_parse_flat_147_inventory(self):
         self.assertEqual(set(SECTION_TITLES), {"go", "rust", "js", "php", "sharp", "java"})
         for runtime in SECTION_TITLES:
             with self.subTest(runtime=runtime):
                 ordered = parse_readme_statuses(runtime)
-                self.assertEqual(len(ordered), 146)
+                self.assertEqual(len(ordered), 147)
                 states = {state for _, state in ordered}
                 self.assertTrue(states.issubset({"Stable", "WIP"}))
 
     def test_all_six_backends_stable_and_wip_plans(self):
-        self.assertEqual(len(all_cases()), 143)
-        # Go, Rust, JS, PHP: 143 in-process + 3 diagnostics in Stable and WIP (pure)
-        for runtime in ("go", "rust", "js", "php"):
+        self.assertEqual(len(all_cases()), 144)
+        # Go, Rust, PHP: 143 Stable + 1 WIP (optics/profunctor-lens-2000) in-process + 3 diagnostics
+        for runtime in ("go", "rust", "php"):
             stable = suite_plan(runtime, include_wip=False, mode="pure")
             wip = suite_plan(runtime, include_wip=True, mode="pure")
             self.assertEqual(stable["entry"], "AppStable")
             self.assertEqual(wip["entry"], "AppWip")
             self.assertEqual(len(stable["cases"]), 143)
-            self.assertEqual(len(wip["cases"]), 143)
+            self.assertEqual(len(wip["cases"]), 144)
             self.assertEqual(set(stable["diagnostics"]), {"ArrayIndexing", "JsonTypedAst", "JsonDecoding"})
             self.assertEqual(set(wip["diagnostics"]), {"ArrayIndexing", "JsonTypedAst", "JsonDecoding"})
 
-        # Sharp and Java: 0 Stable (Coming soon...), 143 pure WIP + 3 diagnostics
+        # JS has no Stable/WIP split: all 144 in-process + 3 diagnostics
+        js_stable = suite_plan("js", include_wip=False, mode="pure")
+        js_wip = suite_plan("js", include_wip=True, mode="pure")
+        self.assertEqual(len(js_stable["cases"]), 144)
+        self.assertEqual(len(js_wip["cases"]), 144)
+
+        # Sharp and Java: 0 Stable (Coming soon...), 144 pure WIP + 3 diagnostics
         for runtime in ("sharp", "java"):
             stable = suite_plan(runtime, include_wip=False, mode="pure")
             wip = suite_plan(runtime, include_wip=True, mode="pure")
             self.assertEqual(stable["cases"], [])
             self.assertEqual(stable["diagnostics"], [])
-            self.assertEqual(len(wip["cases"]), 143)
+            self.assertEqual(len(wip["cases"]), 144)
             self.assertEqual(len(wip["diagnostics"]), 3)
 
     def test_ffi_mode_filters_by_available_foreign_sources(self):
-        for runtime, expected_count in [("go", 143), ("rust", 143), ("php", 143),
+        for runtime, expected_count in [("go", 144), ("rust", 143), ("php", 143),
                                         ("js", 103), ("sharp", 14), ("java", 14)]:
             for mode in ("ffi", "fficc"):
                 with self.subTest(runtime=runtime, mode=mode):
                     plan = suite_plan(runtime, include_wip=True, mode=mode)
                     self.assertEqual(len(plan["cases"]), expected_count)
-                    self.assertEqual(plan["total_in_process"], 143)
+                    self.assertEqual(plan["total_in_process"], 144)
 
     def test_rejects_legacy_wip_library_and_backlog_banners(self):
         readme = (Path(__file__).resolve().parents[2] / "README.md").read_text()
