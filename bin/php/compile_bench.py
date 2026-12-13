@@ -119,12 +119,26 @@ def measure_project(name: str, url: str, cwd: Path, main_mod: str, rounds: int) 
         spago_yaml.unlink()
         shutil.copy2(target, spago_yaml)
     yaml_text = spago_yaml.read_text()
+    lib_root = HTDOCS / 'phpurs'
+    yaml_text = re.sub(
+        r'(?m)^([ \t]*)git:\s*"https://github\.com/0x000000000000000000001/(phpurs-[a-z0-9-]+)\.git"\r?\n[ \t]*ref:\s*"[^"]*"',
+        lambda m: (
+            f'{m.group(1)}path: {json.dumps(str((lib_root / m.group(2)).resolve()))}'
+            if (lib_root / m.group(2)).is_dir()
+            else m.group(0)
+        ),
+        yaml_text,
+    )
     yaml_text = re.sub(
         r'(?m)^(\s*path:\s*)(?:"([^"\n]+)"|\'([^\'\n]+)\'|([^\s#\n]+))',
         lambda m: m.group(1) + json.dumps(str((cwd / (m.group(2) or m.group(3) or m.group(4))).resolve())),
         yaml_text,
     )
     spago_yaml.write_text(yaml_text)
+    if not (work / '.spago').is_dir() or not (work / 'spago.lock').is_file():
+        spago_bin = PHPURS_DIR / 'node_modules/.bin/spago'
+        cmd = [str(spago_bin) if spago_bin.is_file() else 'spago', 'fetch']
+        subprocess.run(cmd, cwd=work, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
 
     # Warmup + byte-exact JS == Native Release identity verification
     _, _, _, modules, js_files = run_once(work, main_mod, 'js')
@@ -186,20 +200,20 @@ def main() -> None:
     parser.add_argument('--output', type=Path, default=default_out)
     args = parser.parse_args()
 
-    # Ensure AppStable and AppWip isolated workspaces exist
-    app_wip_dir = ROOT / 'run/bak/php/modes/pure-wip-included'
-    if not (app_wip_dir / 'spago.yaml').is_file():
-        subprocess.run([sys.executable, '-B', str(ROOT / 'bin/php/driver.py'), '--wip-included', '--build-only'], check=True)
-    app_stable_dir = ROOT / 'run/bak/php/modes/stable'
-    if not (app_stable_dir / 'spago.yaml').is_file():
-        subprocess.run([sys.executable, '-B', str(ROOT / 'bin/php/driver.py'), '--stable', '--build-only'], check=True)
-
+    # Refresh AppStable (and AppWip if WIP differs) isolated workspaces so suite counts stay current
     stable_count = len(suite_plan('php', include_wip=False, mode='pure')['cases'])
     wip_count = len(suite_plan('php', include_wip=True, mode='pure')['cases'])
+    app_stable_dir = ROOT / 'run/bak/php/modes/stable'
+    subprocess.run([sys.executable, '-B', str(ROOT / 'bin/php/driver.py'), '--stable', '--build-only'], check=True)
     projects = [
         (f'altbak.pub AppStable ({stable_count})', 'https://github.com/0x000000000000000000001/altbak.pub', app_stable_dir, 'AppStable'),
-        (f'altbak.pub AppWip ({wip_count})', 'https://github.com/0x000000000000000000001/altbak.pub', app_wip_dir, 'AppWip'),
     ]
+    if wip_count != stable_count:
+        app_wip_dir = ROOT / 'run/bak/php/modes/pure-wip-included'
+        subprocess.run([sys.executable, '-B', str(ROOT / 'bin/php/driver.py'), '--wip-included', '--build-only'], check=True)
+        projects.append(
+            (f'altbak.pub AppWip ({wip_count})', 'https://github.com/0x000000000000000000001/altbak.pub', app_wip_dir, 'AppWip'),
+        )
     for lib in PHPURS_LIBS:
         d = HTDOCS / 'phpurs' / lib
         projects.append((lib, f'https://github.com/0x000000000000000000001/{lib}', d, 'Test.Main'))
