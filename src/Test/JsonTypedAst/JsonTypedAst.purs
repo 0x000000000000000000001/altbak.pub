@@ -132,6 +132,7 @@ exprType = case _ of
     [ array (pair Json.fromString exprType) fields, optional exprType tail ]
   C.Record value -> tag "Record" [ exprType value ]
   C.ForAll vars value -> tag "ForAll" [ strings vars, exprType value ]
+  C.TypeLam vars value -> tag "TypeLam" [ strings vars, exprType value ]
   C.ConstrainedType constraints value -> tag "ConstrainedType"
     [ array constraint constraints, exprType value ]
 

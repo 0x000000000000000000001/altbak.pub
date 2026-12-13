@@ -29,10 +29,10 @@ DEFAULT_OUTPUT = ROOT_DIR / "var/benchmark/fable-rust/sharpurs-fable-146.json"
 DIAG_LABELS = ["Array Indexing", "JSON to Typed AST", "JSON Decoding"]
 
 
-def expected_all_146_labels() -> list[str]:
+def expected_all_labels() -> list[str]:
     all_cases = json.loads(builder.CASES_PATH.read_text())
     labels = [c["label"] for c in all_cases] + DIAG_LABELS
-    assert len(labels) == 146 and len(set(labels)) == 146, f"Expected 146 unique labels, got {len(labels)}"
+    assert len(labels) == len(set(labels)), f"Duplicate labels found in {len(labels)} labels"
     return labels
 
 
@@ -82,12 +82,13 @@ def build_and_verify_all(
     bins["json_decoding"] = builder.build_json_decoding(build_root, tools, env)
     bins["json_typed_ast"] = builder.build_json_typed_ast(build_root, tools, env)
 
-    run_check_and_verify("bench143", bins["bench143"], "VERIFIED 143/143", build_root, env, timeout=300)
+    in_proc_count = len(json.loads(builder.CASES_PATH.read_text()))
+    run_check_and_verify("bench143", bins["bench143"], f"VERIFIED {in_proc_count}/{in_proc_count}", build_root, env, timeout=300)
     run_check_and_verify("array_indexing", bins["array_indexing"], "VERIFIED Array Indexing 3/3 sizes", build_root, env, timeout=300)
     run_check_and_verify("json_decoding", bins["json_decoding"], "VERIFIED JSON Decoding 17/17 BIT-FOR-BIT SHA-256", build_root, env, timeout=300)
     run_check_and_verify("json_typed_ast", bins["json_typed_ast"], "VERIFIED JSON to Typed AST 12/12 BIT-FOR-BIT SHA-256", build_root, env, timeout=300)
 
-    print("ALL 146/146 BENCHMARKS BUILT AND ORACLE-VERIFIED (143 in-process + 3 diagnostics).", flush=True)
+    print(f"ALL {in_proc_count + len(DIAG_LABELS)}/{in_proc_count + len(DIAG_LABELS)} BENCHMARKS BUILT AND ORACLE-VERIFIED ({in_proc_count} in-process + 3 diagnostics).", flush=True)
     return bins
 
 
@@ -118,7 +119,8 @@ def run_benchmarks(
         if not path.is_file():
             raise FileNotFoundError(f"Missing binary for {name}: {path} (run with --build-only first)")
 
-    all_labels = expected_all_146_labels()
+    all_labels = expected_all_labels()
+    in_proc_count = len(all_labels) - len(DIAG_LABELS)
     raw_by_label: dict[str, list[float]] = {label: [] for label in all_labels}
     iterations_runs: list[dict[str, int]] = []
     diag_runs: dict[str, list[dict]] = {
@@ -131,8 +133,8 @@ def run_benchmarks(
         print(f"=== Process {proc_idx}/{processes} ===", flush=True)
         b143 = run_json_cmd(f"p{proc_idx}/bench143", [bins["bench143"], "--json"], cwd, timeout=3600)
         b_map = b143["benchmarks"]
-        if len(b_map) != 143:
-            raise RuntimeError(f"Expected 143 benchmark entries, got {len(b_map)}")
+        if len(b_map) != in_proc_count:
+            raise RuntimeError(f"Expected {in_proc_count} benchmark entries, got {len(b_map)}")
         for lbl, val in b_map.items():
             fval = float(val)
             if not math.isfinite(fval) or fval <= 0.0:

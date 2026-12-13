@@ -95,9 +95,12 @@ INPUT_N = {
     "TextLz77Rle1000": 1000, "AppInventoryReducer2000": 2000,
     "AppOrderBook1000": 1000, "AppBankLedger2000": 2000,
     "AppSalesJoin1000": 1000, "AppSpreadsheetEval200": 200,
+    "OpticsProfunctor2000": 2000, "MtlTaglessAppM2000": 2000,
+    "RowToListCodec2000": 2000, "VariantDispatch2000": 2000,
+    "FoldStream2000": 2000,
 }
 
-FS_MODULES = ["NativeBench", "NativeLibA", "NativeLibB", "NativeMacroA", "NativeMacroB"]
+FS_MODULES = ["NativeBench", "NativeLibA", "NativeLibB", "NativeMacroA", "NativeMacroB", "NativeAdv"]
 
 
 def module_for_index(idx: int) -> str:
@@ -107,7 +110,9 @@ def module_for_index(idx: int) -> str:
         return "NativeLibB"
     if idx < 109:
         return "NativeMacroA"
-    return "NativeMacroB"
+    if idx < 129:
+        return "NativeMacroB"
+    return "NativeAdv"
 
 
 def generate_main_rs(lib_cases: list[dict]) -> str:
@@ -121,6 +126,7 @@ def generate_main_rs(lib_cases: list[dict]) -> str:
         "mod NativeLibB;",
         "mod NativeMacroA;",
         "mod NativeMacroB;",
+        "mod NativeAdv;",
         "",
         "use fable_library_rust::Native_::Func1;",
         "use std::hint::black_box;",
@@ -198,7 +204,7 @@ def generate_main_rs(lib_cases: list[dict]) -> str:
         "            let g2 = black_box(act(black_box(*input)));",
         "            assert_eq!(g2, *expected, \"Prep mismatch (call 2) {}: got {} expected {}\", label, g2, expected);",
         "        }",
-        "        println!(\"OK: all 143 stock Fable 5.17.2 native benchmarks validated\");",
+        '        println!("OK: all {} stock Fable 5.17.2 native benchmarks validated", CORE_CASES.len() + prepared.len());',
         "        return;",
         "    }",
         "    // 3 global warm-ups",
@@ -320,7 +326,7 @@ def build(dotnet: Path, fable_pkg: Path) -> Path:
         "CARGO_TARGET_DIR": str(BUILD_ROOT / "target"),
         "PATH": str(dotnet.parent) + os.pathsep + env.get("PATH", ""),
     })
-    print("[01-fable-rust] compiling 5 F# modules (143 benchmarks) with unmodified stock Fable 5.17.2...", flush=True)
+    print(f"[01-fable-rust] compiling {len(FS_MODULES)} F# modules ({len(CORE_CASES) + len(lib_cases)} benchmarks) with unmodified stock Fable 5.17.2...", flush=True)
     subprocess.run(
         [str(dotnet), str(tools / "fable.dll"), str(fsproj), "--noCache", "--lang", "Rust", "--outDir", str(rust)],
         cwd=BUILD_ROOT, env=env, check=True,
@@ -358,7 +364,7 @@ lto = "thin"
         cwd=BUILD_ROOT, env=env, check=True,
     )
     binary = BUILD_ROOT / "target/release/altbak-fable-native-143"
-    print("[03-check-only] validating all 143 exact oracles...", flush=True)
+    print(f"[03-check-only] validating all {len(CORE_CASES) + len(lib_cases)} exact oracles...", flush=True)
     subprocess.run([str(binary), "--check-only"], cwd=BUILD_ROOT, check=True)
     return binary
 
