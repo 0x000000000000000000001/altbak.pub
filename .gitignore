@@ -17,6 +17,8 @@ vendor/
 var/
 composer.lock
 composer.json
+!/run/bak/php/composer.json
+!/run/bak/php/composer.lock
 .composer-spago.json
 cachegrind.out*
 .psc-ide-port

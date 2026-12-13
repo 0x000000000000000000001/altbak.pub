@@ -12,6 +12,7 @@ cd "$(dirname "$0")/../.."
 
 CLEAN=0
 MODE=pure
+DIAG_MODE=pure
 SELECTION=""
 BUILD_ONLY=0
 RUN_ONLY=0
@@ -23,8 +24,8 @@ EXPECTED=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     -c|--clean) CLEAN=1; shift ;;
-    --ffi) MODE=ffi; shift ;;
-    --fficc) MODE=fficc; shift ;;
+    --ffi) MODE=ffi; DIAG_MODE=ffi; shift ;;
+    --fficc) MODE=fficc; DIAG_MODE=fficc; shift ;;
     --x) MODE=x; shift ;;
     --stable) SELECTION=--stable; shift ;;
     --wip-included) SELECTION=--wip-included; shift ;;
@@ -40,7 +41,7 @@ done
 
 DIAG_NAME="${TEST_NAME#Test.}"
 if [ "$MODE" == "test" ] && { [ "$DIAG_NAME" == "ArrayIndexing" ] || [ "$DIAG_NAME" == "JsonTypedAst" ] || [ "$DIAG_NAME" == "JsonDecoding" ]; }; then
-  DIAG_ARGS=(--suite "$DIAG_NAME" --mode pure)
+  DIAG_ARGS=(--suite "$DIAG_NAME" --mode "$DIAG_MODE")
   if [ "$RUN_ONLY" == "1" ]; then
     DIAG_ARGS+=(--run-only)
   fi
@@ -93,26 +94,23 @@ if [ "$CLEAN" == "1" ]; then
       export PATH="$HOST_BIN:$PWD/node_modules/.bin:$PATH"
       echo "Host compiler: $HOST_PURS ($(purs --version))"
       spago build
-      if [ -f tools/build/bundle.mjs ]; then
-        node tools/build/bundle.mjs
-      else
-        node tools/bundle.mjs
-      fi
+      node tools/build/bundle.mjs
     )
     cleanup
     trap - EXIT
   else
-    PBO_ENV=()
-    if [ -z "${PHPURS_PBO_DIR:-}" ] && [ "$(basename "$PWD")" = "altbak.pub-phpurs" ] && [ -d "$PWD/../purescript-backend-optimizer-phpurs" ]; then
-      PBO_ENV=(PHPURS_PBO_DIR="$PWD/../purescript-backend-optimizer-phpurs")
+    BUILD_ENV=()
+    if [ "$(basename "$PWD")" = "altbak.pub-phpurs" ]; then
+      if [ -z "${PHPURS_PBO_DIR:-}" ] && [ -d "$PWD/../purescript-backend-optimizer-phpurs" ]; then
+        BUILD_ENV+=(PHPURS_PBO_DIR="$PWD/../purescript-backend-optimizer-phpurs")
+      fi
+      if [ -z "${PHPURS_MU_DIR:-}" ] && [ -d "$PWD/../mu-phpurs" ]; then
+        BUILD_ENV+=(PHPURS_MU_DIR="$PWD/../mu-phpurs")
+      fi
     fi
     (
       cd ../phpurs/phpurs
-      if [ -f tools/build/build-native.sh ]; then
-        env "${PBO_ENV[@]}" bash tools/build/build-native.sh
-      else
-        env "${PBO_ENV[@]}" bash tools/build-native.sh
-      fi
+      env "${BUILD_ENV[@]}" bash tools/build/build-native.sh
     )
   fi
 fi

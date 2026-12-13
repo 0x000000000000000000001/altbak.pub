@@ -14,7 +14,6 @@ Mirrors the #### Go / #### Rust Stable / WIP table layout:
 import argparse
 import json
 import math
-import os
 from pathlib import Path
 import re
 import statistics
@@ -92,10 +91,18 @@ def extract_column_times(archive):
     suite_map = archive['suite'] if 'suite' in archive else archive['core_library']
     diags = archive['diagnostics']
     in_process_cases = all_cases()
+    cases_by_label = {case['label']: case for case in in_process_cases}
     per_col = {}
     for col in COLUMNS:
         entry = suite_map[col]
-        expected_subset = in_process_cases if col == COLUMNS[0] else in_process_cases[:len(entry.get('labels', []))]
+        if col == COLUMNS[0]:
+            expected_subset = in_process_cases
+        else:
+            labels = entry.get('labels', [])
+            unknown = [label for label in labels if label not in cases_by_label]
+            if unknown:
+                raise ValueError(f'{col} measures unknown benchmarks: {unknown[:5]}')
+            expected_subset = [cases_by_label[label] for label in labels]
         verify(col, entry, cases=expected_subset)
         times = dict(zip(entry['labels'], entry['times_us']))
         for label, (suite, field) in DIAGNOSTIC_MAP.items():
@@ -111,7 +118,7 @@ def extract_column_times(archive):
     return per_col
 
 
-def render(original, archive, archive_link):
+def render(original, archive, archive_link=None):
     per_col = extract_column_times(archive)
     found = section_lines(original, 'PHP')
     if found is None:
@@ -215,14 +222,19 @@ def main():
     args = parser.parse_args()
     archive = json.loads(args.campaign.read_text())
     original = args.readme.read_text()
-    archive_link = os.path.relpath(args.campaign.resolve(), args.readme.resolve().parent)
-    updated = render(original, archive, archive_link)
+    updated = render(original, archive)
     if args.readme.read_text() != original:
         raise RuntimeError('README changed while preparing publication')
     args.readme.write_text(updated)
-    measured = len(extract_column_times(archive)[COLUMNS[0]])
-    total = len(all_cases()) + len(DIAGNOSTICS)
-    print(f'Published PHP table ({measured}/{total} measured: {measured - len(WIP_BENCHMARKS)} Stable + {total - measured + len(WIP_BENCHMARKS)} WIP) across all 3 columns; other sections preserved.')
+    measured_set = set(extract_column_times(archive)[COLUMNS[0]])
+    all_labels = [case['label'] for case in all_cases()] + DIAGNOSTICS
+    wip_set = set(WIP_BENCHMARKS)
+    stable_count = sum(1 for label in all_labels if label in measured_set and label not in wip_set)
+    wip_count = len(all_labels) - stable_count
+    print(
+        f'Published PHP table ({len(measured_set)}/{len(all_labels)} measured: '
+        f'{stable_count} Stable + {wip_count} WIP) across all 3 columns; other sections preserved.'
+    )
 
 
 if __name__ == '__main__':

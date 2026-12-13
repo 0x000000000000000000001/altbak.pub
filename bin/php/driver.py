@@ -28,9 +28,9 @@ from status_suite import (
 )
 from validate import expected_cases, validate_output
 
-# Raise root-trace and exit-counter caps so running all 148 benchmarks in one
-# PHP CLI process does not exhaust PHP's default 1024 root-trace table on late
-# rows, and use tracing level 4 (`1254`) to avoid PHP 8.5 AArch64 level-5
+# Raise root-trace and exit-counter caps so running the full in-process suite in
+# one PHP CLI process does not exhaust PHP's default 1024 root-trace table on
+# late rows, and use tracing level 4 (`1254`) to avoid PHP 8.5 AArch64 level-5
 # recursive-trace miscompilation while preserving full tracing JIT speed.
 PHP_FLAGS = ['-d', 'xdebug.mode=off', '-d', 'memory_limit=512M', '-d', 'opcache.enable_cli=1',
              '-d', 'opcache.file_update_protection=0',
@@ -323,8 +323,7 @@ def main():
     entry = prepare(directory, args, selected_cases=selected_cases)
     logs = directory / 'logs'
     logs.mkdir(exist_ok=True)
-    use_legacy_spago = (env.get('PURS_IRIS') == '1'
-                        or env.get('PHPURS_LEGACY_SPAGO') == '1'
+    use_legacy_spago = (env.get('PHPURS_LEGACY_SPAGO') == '1'
                         or env.get('PHPURS_JS') == '1')
     commands = []
     if use_legacy_spago:

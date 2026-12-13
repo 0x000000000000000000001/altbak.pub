@@ -20,6 +20,8 @@ import time
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'bin/benchmark'))
+from status_suite import suite_plan  # noqa: E402
 HTDOCS = ROOT.parent
 PHPURS_DIR = HTDOCS / 'phpurs/phpurs'
 PHPURS_NATIVE = PHPURS_DIR / 'bin/phpurs-native'
@@ -74,11 +76,11 @@ def run_once(cwd: Path, main_mod: str, host: str) -> tuple[int, float, dict[str,
     clean_state(cwd)
     spago_flag = '--spago-test' if main_mod == 'Test.Main' else '--spago'
     if host == 'js':
-        cmd = ['node', '--stack-size=4096', str(PHPURS_JS), spago_flag, '--no-cache', '--main', main_mod]
+        cmd = ['node', '--stack-size=4096', str(PHPURS_JS), spago_flag, '--no-cache', '--verbose', '--main', main_mod]
     elif host == 'native':
-        cmd = [str(PHPURS_NATIVE), spago_flag, '--no-cache', '--main', main_mod]
+        cmd = [str(PHPURS_NATIVE), spago_flag, '--no-cache', '--verbose', '--main', main_mod]
     elif host == 'native-dev':
-        cmd = [str(PHPURS_NATIVE), spago_flag, '--no-cache', '--dev', '--main', main_mod]
+        cmd = [str(PHPURS_NATIVE), spago_flag, '--no-cache', '--verbose', '--dev', '--main', main_mod]
     else:
         raise ValueError(host)
     t0 = time.perf_counter()
@@ -180,10 +182,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--rounds', type=int, default=3)
     parser.add_argument('--only', help='Optional substring filter for quick testing')
-    parser.add_argument('--output', type=Path, default=ROOT / 'docs/benchmark-results/2026-12-09-phpurs-v1-compile.json')
+    default_out = ROOT / 'var/benchmark' / f'{datetime.now(timezone.utc).strftime("%Y-%m-%d")}-phpurs-compile.json'
+    parser.add_argument('--output', type=Path, default=default_out)
     args = parser.parse_args()
 
-    # Ensure AppStable (Stable) and AppWip (143-bench) isolated workspaces exist
+    # Ensure AppStable and AppWip isolated workspaces exist
     app_wip_dir = ROOT / 'run/bak/php/modes/pure-wip-included'
     if not (app_wip_dir / 'spago.yaml').is_file():
         subprocess.run([sys.executable, '-B', str(ROOT / 'bin/php/driver.py'), '--wip-included', '--build-only'], check=True)
@@ -191,9 +194,11 @@ def main() -> None:
     if not (app_stable_dir / 'spago.yaml').is_file():
         subprocess.run([sys.executable, '-B', str(ROOT / 'bin/php/driver.py'), '--stable', '--build-only'], check=True)
 
+    stable_count = len(suite_plan('php', include_wip=False, mode='pure')['cases'])
+    wip_count = len(suite_plan('php', include_wip=True, mode='pure')['cases'])
     projects = [
-        ('altbak.pub AppStable (103)', 'https://github.com/0x000000000000000000001/altbak.pub', app_stable_dir, 'AppStable'),
-        ('altbak.pub AppWip (143)', 'https://github.com/0x000000000000000000001/altbak.pub', app_wip_dir, 'AppWip'),
+        (f'altbak.pub AppStable ({stable_count})', 'https://github.com/0x000000000000000000001/altbak.pub', app_stable_dir, 'AppStable'),
+        (f'altbak.pub AppWip ({wip_count})', 'https://github.com/0x000000000000000000001/altbak.pub', app_wip_dir, 'AppWip'),
     ]
     for lib in PHPURS_LIBS:
         d = HTDOCS / 'phpurs' / lib

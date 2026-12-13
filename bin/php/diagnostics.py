@@ -21,7 +21,11 @@ sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 HTDOCS = ROOT.parent
 PHPURS = HTDOCS / 'phpurs/phpurs/bin/phpurs'
-PBO_PHPURS = HTDOCS / 'purescript-backend-optimizer-phpurs'
+PBO_PHPURS = (
+    HTDOCS / 'purescript-backend-optimizer-phpurs'
+    if (HTDOCS / 'purescript-backend-optimizer-phpurs').is_dir()
+    else HTDOCS / 'purescript-backend-optimizer'
+)
 GOPURS_CODECS = HTDOCS / 'gopurs/gopurs-argonaut-codecs'
 
 PHP_FLAGS = [
@@ -610,7 +614,21 @@ main :: Effect
   }
 main = pure { nativeReads, boxedReads }
 ''')
-    base = ROOT / 'run/bak/php/modes/pure-wip-included'
+    base = next(
+        (
+            ROOT / 'run/bak/php/modes' / name
+            for name in ('pure-wip-included', 'stable', 'pure-stable')
+            if (ROOT / 'run/bak/php/modes' / name / 'spago.lock').is_file()
+            and (ROOT / 'run/bak/php/modes' / name / '.spago').exists()
+        ),
+        None,
+    )
+    if base is None:
+        subprocess.run(
+            [sys.executable, '-B', str(ROOT / 'bin/php/driver.py'), '--wip-included', '--build-only'],
+            cwd=ROOT, env=env, check=True,
+        )
+        base = ROOT / 'run/bak/php/modes/pure-wip-included'
     shutil.copy2(base / 'spago.yaml', work / 'spago.yaml')
     shutil.copy2(base / 'spago.lock', work / 'spago.lock')
     (work / '.spago').symlink_to(base / '.spago')
@@ -619,9 +637,10 @@ main = pure { nativeReads, boxedReads }
     (work / 'opcache').mkdir(exist_ok=True)
 
 
-def run_array_indexing(work, modes, accesses, batches, env, run_only=False):
+def run_array_indexing(work, modes, accesses, batches, env, processes=3, run_only=False):
     out = {}
-    seeds = [5, 13, 29]
+    default_seeds = [5, 13, 29]
+    seeds = (default_seeds + [47 + 2 * i for i in range(max(0, processes - len(default_seeds)))])[:processes]
     if 'pure' in modes:
         pure_dir = work / 'ArrayIndexing-pure'
         if run_only:
@@ -832,7 +851,9 @@ def main():
     for suite in suites:
         print(f'=== PHP diagnostic: {suite} ({",".join(modes)}) ===', flush=True)
         if suite == 'ArrayIndexing':
-            results[suite] = run_array_indexing(work, modes, args.accesses, args.batches, env, run_only=args.run_only)
+            results[suite] = run_array_indexing(
+                work, modes, args.accesses, args.batches, env, processes=args.processes, run_only=args.run_only,
+            )
         else:
             results[suite] = run_json_suite(work, suite, modes, args.processes, env, run_only=args.run_only)
 

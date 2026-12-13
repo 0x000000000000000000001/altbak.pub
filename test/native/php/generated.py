@@ -32,7 +32,7 @@ set_error_handler(function($level, $message, $file, $line) {
     probes = [r'''
 $calls = 0;
 $action = function() use (&$calls) { $calls++; return 7; };
-$batch = \Bench\majBench_measuremajBatch(3, 7, $action);
+$batch = ($GLOBALS['Bench_measureBatch'])(3, 7, $action);
 if ($calls !== 0) throw new RuntimeException('constructing a batch executed its Effect');
 $elapsed = \phpurs_execute_effect($batch);
 if (!is_float($elapsed) || !is_finite($elapsed) || $elapsed < 0 || $calls !== 3) {
