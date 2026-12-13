@@ -862,5 +862,29 @@
     "prepare": "prepare",
     "label": "optics/profunctor-lens-2000",
     "expected": 200823
+  },
+  {
+    "module": "Test.MtlTaglessAppM2000",
+    "prepare": "prepare",
+    "label": "mtl/tagless-appm-2000",
+    "expected": 100016
+  },
+  {
+    "module": "Test.RowToListCodec2000",
+    "prepare": "prepare",
+    "label": "rowtolist/record-codec-2000",
+    "expected": 177716
+  },
+  {
+    "module": "Test.VariantDispatch2000",
+    "prepare": "prepare",
+    "label": "variant/open-dispatch-2000",
+    "expected": 917036
+  },
+  {
+    "module": "Test.FoldStream2000",
+    "prepare": "prepare",
+    "label": "fold/existential-stream-2000",
+    "expected": 491675
   }
 ]

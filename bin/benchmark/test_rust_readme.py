@@ -77,7 +77,7 @@ class RustReadmeTests(unittest.TestCase):
                 idx = next(i for i, line in enumerate(lines) if line.startswith(f'| [{label}]'))
                 self.assertLess(idx, total_idx)
         total = lines[total_idx]
-        # Primary Purust column covers all 147/147 benchmarks
+        # Primary Purust column covers all 151/151 benchmarks
         self.assertNotIn('(n=', total.split('|')[2])
         self.assertEqual(updated, render(updated, self.result, self.diagnostics, 'measurements.json'))
 
@@ -91,7 +91,7 @@ class RustReadmeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             render(self.original, self.result, bad_diag, 'measurements.json')
 
-    def test_all_five_columns_full_147(self):
+    def test_all_five_columns_full_151(self):
         all_labels = [case['label'] for case in all_cases()] + DIAGNOSTICS
         extra = {
             col: {lbl: float((i + 1) * (col + 1)) for i, lbl in enumerate(all_labels)}

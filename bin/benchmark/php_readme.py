@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Publish one complete validated 147-case PHP campaign (3 columns) to README.md.
+"""Publish one complete validated 151-case PHP campaign (3 columns) to README.md.
 
 Input is an archived JSON file containing:
-  - suite: measure.py results for php-pure, php-ffi, and php-fficc (144 flat cases, or partial FFI subsets)
+  - suite: measure.py results for php-pure, php-ffi, and php-fficc (148 flat cases, or partial FFI subsets)
   - diagnostics: 3-process validated results for ArrayIndexing, JsonTypedAst, JsonDecoding
 
 Mirrors the #### Go / #### Rust Stable / WIP table layout:
   - `Stable` holds the 146 stabilized benchmarks (143 in-process + 3 diagnostics).
-  - `WIP` holds benchmarks with remaining general optimization headroom (`optics/profunctor-lens-2000`).
+  - `WIP` holds benchmarks with remaining general optimization headroom
+    (`optics/profunctor-lens-2000`, `mtl/tagless-appm-2000`, `rowtolist/record-codec-2000`,
+    `variant/open-dispatch-2000`, `fold/existential-stream-2000`).
   - Partial-coverage trailing columns (`php-ffi`, `php-fficc`) compute matched subtotals (`n=k/m`)
     over their measured rows in each group when any column is partial.
 """
@@ -32,7 +34,13 @@ DIAGNOSTIC_MAP = {
     'JSON Decoding': ('JsonDecoding', 'combined'),
 }
 DIAGNOSTICS = ['Array Indexing', 'JSON to Typed AST', 'JSON Decoding']
-WIP_BENCHMARKS = ('optics/profunctor-lens-2000',)
+WIP_BENCHMARKS = (
+    'optics/profunctor-lens-2000',
+    'mtl/tagless-appm-2000',
+    'rowtolist/record-codec-2000',
+    'variant/open-dispatch-2000',
+    'fold/existential-stream-2000',
+)
 METRICS = ['/', 'μ', 'Q₂', 'Q₄', 'G']
 NOTE_PREFIX = '<sub>Phpurs runtime campaign:'
 

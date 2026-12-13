@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Publish one validated Purust 147-benchmark campaign into README.md #### Rust.
+"""Publish one validated Purust 151-benchmark campaign into README.md #### Rust.
 
 Input is a JSON archive containing:
-- `suite`: measure.aggregate result (flat 144 in-process benchmarks)
+- `suite`: measure.aggregate result (flat 148 in-process benchmarks)
 - `diagnostics`: dict mapping `Array Indexing`, `JSON to Typed AST`, `JSON Decoding`
   to validated float microsecond medians (3 cases)
 

@@ -43,9 +43,9 @@
   <rect x="200" y="124.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
   <rect x="200" y="124.0" width="220.9" height="24" rx="6" fill="url(#grad-yellow)"/>
   <rect x="200" y="164.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="164.0" width="260.7" height="24" rx="6" fill="url(#grad-yellow)"/>
+  <rect x="200" y="164.0" width="260.8" height="24" rx="6" fill="url(#grad-yellow)"/>
   <rect x="200" y="204.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="204.0" width="456.2" height="24" rx="6" fill="url(#grad-red)"/>
+  <rect x="200" y="204.0" width="457.3" height="24" rx="6" fill="url(#grad-red)"/>
   <rect x="200" y="244.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
   <rect x="200" y="244.0" width="522.9" height="24" rx="6" fill="url(#grad-red)"/>
   <line x1="293.8" y1="30" x2="293.8" y2="280" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="4 3"/>
@@ -55,12 +55,12 @@
   <text x="298.1" y="60.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1f2328">0.93x</text>
   <text x="186" y="100.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">Go FFI (imp.)</text>
   <text x="339.4" y="100.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">1.58x</text>
-  <text x="186" y="140.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">googoo (143/146)</text>
+  <text x="186" y="140.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">googoo (143/147)</text>
   <text x="430.9" y="140.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">5.11x</text>
   <text x="186" y="180.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">Go FFI (FP)</text>
-  <text x="470.7" y="180.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">8.52x</text>
+  <text x="470.8" y="180.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">8.53x</text>
   <text x="186" y="220.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">gopurs --dev</text>
-  <text x="666.2" y="220.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">104.70x</text>
-  <text x="186" y="260.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">psgo</text>
+  <text x="667.3" y="220.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">106.25x</text>
+  <text x="186" y="260.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">psgo (146/147)</text>
   <text x="732.9" y="260.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">246.47x</text>
 </svg>
