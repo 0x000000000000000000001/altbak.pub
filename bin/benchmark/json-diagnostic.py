@@ -454,36 +454,50 @@ def main():
     if args.action=='build':
         if work.exists() and (not args.resume_build or (work/'manifest.json').exists()): raise ValueError('Use a new workspace, or --resume-build for a failed build')
         (work/'src').mkdir(parents=True,exist_ok=True);(work/'logs').mkdir(exist_ok=True)
-        copy_sources(work / 'src', suite=suite)
-        packages={'backend-optimizer':PBO} if suite == 'JsonTypedAst' else {}
-        packages.update({p.name.removeprefix('gopurs-'):p for p in COMPILER.parent.glob('gopurs-*') if (p/'spago.yaml').is_file()})
-        config='package:\n  name: json-diagnostic\n  dependencies:\n'
-        for dep in dependencies(suite):
-            config+='    - '+dep+'\n'
-        config+='workspace:\n  packageSet:\n    registry: 77.10.1\n  extraPackages:\n'
-        for name,path in sorted(packages.items()): config+=f'    {name}:\n      path: {json.dumps(str(path))}\n'
-        (work/'spago.yaml').write_text(config)
         before=fingerprint(suite)
-        call(['spago','build'],work,work/'logs/purs.log',env)
-        for f in (work/'output').glob('*/corefn.json'):
-            if 'typeTable' not in json.loads(f.read_text()): raise ValueError('Use the TAST fork of purs')
-        call([COMPILER/'bin/gopurs-native','--main','Test.' + suite, *(['--dev'] if args.dev else [])],
-             work,work/'logs/backend.log',env)
-        build_env=dict(env,GOMAXPROCS='14')
-        call(['go','mod','tidy'],work/'output',work/'logs/modules.log',build_env)
-        call(['go','build',*go_build_flags(args.dev),'-pgo=off','-o',work/'benchmark','./main'],
-             work/'output',work/'logs/go.log',build_env)
-        build_js(work,env,suite)
-        c_build=build_c(work,env,suite)
-        rust_build=build_rust(work,env,suite) if args.runtime in [None, 'rust'] else {}
-        if before!=fingerprint(suite): raise ValueError('Source changed during build')
-        manifest={'suite':suite,'sources':before,'binary_sha256':sha(work/'benchmark'),'js_sha256':sha(work/'benchmark.mjs'),
-                  'go_backend_profile':'dev' if args.dev else 'release',
-                  'go_build_flags':go_build_flags(args.dev),
-                  'c':c_build, 'rust':rust_build,
-                  'go':subprocess.check_output(['go','version'],env=env,text=True).strip(),
-                  'purs':subprocess.check_output(['purs','--version'],env=env,text=True).strip(),
-                  'generated_tast':{str(f.relative_to(work)):sha(f) for f in sorted((work/'output').glob('*/corefn.json'))}}
+        if args.runtime == 'rust':
+            c_build = {}
+            rust_build = build_rust(work, env, suite)
+            if before != fingerprint(suite): raise ValueError('Source changed during build')
+            manifest = {
+                'suite': suite, 'sources': before,
+                'binary_sha256': None, 'js_sha256': None,
+                'go_backend_profile': 'dev' if args.dev else 'release',
+                'go_build_flags': go_build_flags(args.dev),
+                'c': c_build, 'rust': rust_build,
+                'purs': subprocess.check_output(['purs', '--version'], env=env, text=True).strip(),
+                'generated_tast': {str(f.relative_to(work)): sha(f) for f in sorted((work/'rust/output').glob('*/corefn.json'))},
+            }
+        else:
+            copy_sources(work / 'src', suite=suite)
+            packages={'backend-optimizer':PBO} if suite == 'JsonTypedAst' else {}
+            packages.update({p.name.removeprefix('gopurs-'):p for p in COMPILER.parent.glob('gopurs-*') if (p/'spago.yaml').is_file()})
+            config='package:\n  name: json-diagnostic\n  dependencies:\n'
+            for dep in dependencies(suite):
+                config+='    - '+dep+'\n'
+            config+='workspace:\n  packageSet:\n    registry: 77.10.1\n  extraPackages:\n'
+            for name,path in sorted(packages.items()): config+=f'    {name}:\n      path: {json.dumps(str(path))}\n'
+            (work/'spago.yaml').write_text(config)
+            call(['spago','build'],work,work/'logs/purs.log',env)
+            for f in (work/'output').glob('*/corefn.json'):
+                if 'typeTable' not in json.loads(f.read_text()): raise ValueError('Use the TAST fork of purs')
+            call([COMPILER/'bin/gopurs-native','--main','Test.' + suite, *(['--dev'] if args.dev else [])],
+                 work,work/'logs/backend.log',env)
+            build_env=dict(env,GOMAXPROCS='14')
+            call(['go','mod','tidy'],work/'output',work/'logs/modules.log',build_env)
+            call(['go','build',*go_build_flags(args.dev),'-pgo=off','-o',work/'benchmark','./main'],
+                 work/'output',work/'logs/go.log',build_env)
+            build_js(work,env,suite)
+            c_build=build_c(work,env,suite)
+            rust_build=build_rust(work,env,suite) if args.runtime in [None, 'rust'] else {}
+            if before!=fingerprint(suite): raise ValueError('Source changed during build')
+            manifest={'suite':suite,'sources':before,'binary_sha256':sha(work/'benchmark'),'js_sha256':sha(work/'benchmark.mjs'),
+                      'go_backend_profile':'dev' if args.dev else 'release',
+                      'go_build_flags':go_build_flags(args.dev),
+                      'c':c_build, 'rust':rust_build,
+                      'go':subprocess.check_output(['go','version'],env=env,text=True).strip(),
+                      'purs':subprocess.check_output(['purs','--version'],env=env,text=True).strip(),
+                      'generated_tast':{str(f.relative_to(work)):sha(f) for f in sorted((work/'output').glob('*/corefn.json'))}}
         if suite == 'JsonTypedAst':
             manifest['driver_capabilities'] = ['phase-order']
         (work/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
@@ -495,7 +509,9 @@ def main():
         raise ValueError('Gopurs development/release profile changed since build')
     if manifest.get('go_build_flags', []) != go_build_flags(args.dev):
         raise ValueError('Go build flags changed since build')
-    if manifest['sources']!=fingerprint(suite) or manifest['binary_sha256']!=sha(work/'benchmark') or manifest['js_sha256']!=sha(work/'benchmark.mjs'): raise ValueError('Stale or modified build')
+    if manifest['sources']!=fingerprint(suite): raise ValueError('Stale or modified build')
+    if manifest.get('binary_sha256') is not None and manifest['binary_sha256']!=sha(work/'benchmark'): raise ValueError('Stale or modified build')
+    if manifest.get('js_sha256') is not None and manifest['js_sha256']!=sha(work/'benchmark.mjs'): raise ValueError('Stale or modified build')
     if not args.output: p.error('measure requires --output NEW_DIRECTORY')
     if suite == 'JsonDecoding' and args.corpus != 'fixture12': p.error('alternate corpora are only available for JsonTypedAst')
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
@@ -505,7 +521,10 @@ def main():
     env['DIAG_RUSTC'] = manifest.get('rust',{}).get('rustc','')
     if suite == 'JsonTypedAst' and manifest.get('rust',{}).get('profile'):
         env['DIAG_PROFILE'] = json.dumps({**manifest['rust']['profile'], 'rustc': manifest['rust']['rustc']})
-    default_runtimes = ['go', 'js'] + (['c'] if suite in C_DRIVERS else []) + (['rust'] if manifest.get('rust') else [])
+    default_runtimes = ((['go'] if manifest.get('binary_sha256') else [])
+                        + (['js'] if manifest.get('js_sha256') else [])
+                        + (['c'] if suite in C_DRIVERS and manifest.get('c') else [])
+                        + (['rust'] if manifest.get('rust') else []))
     if args.runtime: runtimes=[args.runtime]
     elif args.runtimes: runtimes=[name.strip() for name in args.runtimes.split(',') if name.strip()]
     else: runtimes=default_runtimes
