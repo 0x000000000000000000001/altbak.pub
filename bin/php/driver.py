@@ -28,9 +28,14 @@ from status_suite import (
 )
 from validate import expected_cases, validate_output
 
+# Raise root-trace and exit-counter caps so running all 148 benchmarks in one
+# PHP CLI process does not exhaust PHP's default 1024 root-trace table on late
+# rows, and use tracing level 4 (`1254`) to avoid PHP 8.5 AArch64 level-5
+# recursive-trace miscompilation while preserving full tracing JIT speed.
 PHP_FLAGS = ['-d', 'xdebug.mode=off', '-d', 'memory_limit=512M', '-d', 'opcache.enable_cli=1',
              '-d', 'opcache.file_update_protection=0',
-             '-d', 'opcache.jit_buffer_size=128M', '-d', 'opcache.jit=1255']
+             '-d', 'opcache.jit_buffer_size=128M', '-d', 'opcache.jit=1254',
+             '-d', 'opcache.jit_max_root_traces=8192', '-d', 'opcache.jit_max_exit_counters=32767']
 COMPOSER_FLAGS = ['--no-plugins', '--no-scripts', '--no-interaction',
                   '--no-progress', '--prefer-dist', '--no-dev']
 

@@ -59,10 +59,10 @@
   <rect x="200" y="230.0" width="632" height="24" rx="6" fill="#161b22"/>
   <rect x="200" y="230.0" width="210.1" height="24" rx="6" fill="url(#grad-yellow)"/>
   <text x="420.1" y="246.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">166.18 ms</text>
-  <text x="186" y="286.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">phpurs (146/151)</text>
+  <text x="186" y="286.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">phpurs</text>
   <rect x="200" y="270.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="270.0" width="272.5" height="24" rx="6" fill="url(#grad-orange)"/>
-  <text x="482.5" y="286.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">215.60 ms</text>
+  <rect x="200" y="270.0" width="296.2" height="24" rx="6" fill="url(#grad-orange)"/>
+  <text x="506.2" y="286.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">234.32 ms</text>
   <text x="186" y="326.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">purs JS</text>
   <rect x="200" y="310.0" width="632" height="24" rx="6" fill="#161b22"/>
   <rect x="200" y="310.0" width="430.7" height="24" rx="6" fill="url(#grad-red)"/>

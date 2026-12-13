@@ -30,7 +30,9 @@ PHP_FLAGS = [
     '-d', 'opcache.enable_cli=1',
     '-d', 'opcache.file_update_protection=0',
     '-d', 'opcache.jit_buffer_size=128M',
-    '-d', 'opcache.jit=1255',
+    '-d', 'opcache.jit=1254',
+    '-d', 'opcache.jit_max_root_traces=8192',
+    '-d', 'opcache.jit_max_exit_counters=32767',
 ]
 
 # General PHP Argonaut schema-plan FFI mirroring gopurs-argonaut-codecs Record.go / Parser.go.

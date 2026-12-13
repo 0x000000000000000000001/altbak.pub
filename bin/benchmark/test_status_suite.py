@@ -40,8 +40,8 @@ class StatusSuiteTests(unittest.TestCase):
 
     def test_all_six_backends_stable_and_wip_plans(self):
         self.assertEqual(len(all_cases()), 148)
-        # Go: 144 Stable + 4 WIP in-process + 3 diagnostics; Rust: 146 Stable + 2 WIP; PHP: 143 Stable + 5 WIP
-        for runtime, expected_stable in [("go", 144), ("rust", 146), ("php", 143)]:
+        # Go: 144 Stable + 4 WIP in-process + 3 diagnostics; Rust: 146 Stable + 2 WIP; PHP: 148 Stable + 0 WIP
+        for runtime, expected_stable in [("go", 144), ("rust", 146), ("php", 148)]:
             stable = suite_plan(runtime, include_wip=False, mode="pure")
             wip = suite_plan(runtime, include_wip=True, mode="pure")
             self.assertEqual(stable["entry"], "AppStable")
@@ -67,7 +67,7 @@ class StatusSuiteTests(unittest.TestCase):
             self.assertEqual(len(wip["diagnostics"]), 3)
 
     def test_ffi_mode_filters_by_available_foreign_sources(self):
-        for runtime, expected_count in [("go", 148), ("rust", 148), ("php", 143),
+        for runtime, expected_count in [("go", 148), ("rust", 148), ("php", 148),
                                         ("js", 103), ("sharp", 14), ("java", 14)]:
             for mode in ("ffi", "fficc"):
                 with self.subTest(runtime=runtime, mode=mode):

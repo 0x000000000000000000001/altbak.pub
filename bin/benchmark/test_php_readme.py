@@ -1,4 +1,4 @@
-"""Publication checks for Phpurs 146/146 README rendering using synthetic measurements."""
+"""Publication checks for Phpurs 151/151 README rendering using synthetic measurements."""
 import copy
 from pathlib import Path
 import unittest
@@ -62,18 +62,11 @@ class PhpReadmeTests(unittest.TestCase):
         self.assertEqual(self.original[:before.start(2)], updated[:after.start(2)])
         self.assertEqual(self.original[before.end(2):], updated[after.end(2):])
 
-        self.assertEqual(
-            WIP_BENCHMARKS,
-            (
-                'optics/profunctor-lens-2000',
-                'mtl/tagless-appm-2000',
-                'rowtolist/record-codec-2000',
-                'variant/open-dispatch-2000',
-                'fold/existential-stream-2000',
-            ),
-        )
-        self.assertTrue(any(line.startswith('| **Total Stable** |') for line in lines))
-        self.assertTrue(any(line.startswith('| **Total WIP** |') for line in lines))
+        self.assertEqual(WIP_BENCHMARKS, ())
+        self.assertTrue(any('**Stable**' in line for line in lines))
+        self.assertFalse(any('**WIP**' in line for line in lines))
+        self.assertFalse(any(line.startswith('| **Total Stable** |') for line in lines))
+        self.assertFalse(any(line.startswith('| **Total WIP** |') for line in lines))
         total_line = next(line for line in lines if line.startswith('| **Total** |'))
 
         bench_rows = [line for line in lines if line.startswith('| [')]

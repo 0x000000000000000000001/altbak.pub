@@ -6,10 +6,8 @@ Input is an archived JSON file containing:
   - diagnostics: 3-process validated results for ArrayIndexing, JsonTypedAst, JsonDecoding
 
 Mirrors the #### Go / #### Rust Stable / WIP table layout:
-  - `Stable` holds the 146 stabilized benchmarks (143 in-process + 3 diagnostics).
-  - `WIP` holds benchmarks with remaining general optimization headroom
-    (`optics/profunctor-lens-2000`, `mtl/tagless-appm-2000`, `rowtolist/record-codec-2000`,
-    `variant/open-dispatch-2000`, `fold/existential-stream-2000`).
+  - `Stable` holds all 151 stabilized benchmarks (148 in-process + 3 diagnostics).
+  - `WIP` is empty once all benchmarks have been optimized and promoted.
   - Partial-coverage trailing columns (`php-ffi`, `php-fficc`) compute matched subtotals (`n=k/m`)
     over their measured rows in each group when any column is partial.
 """
@@ -34,13 +32,7 @@ DIAGNOSTIC_MAP = {
     'JSON Decoding': ('JsonDecoding', 'combined'),
 }
 DIAGNOSTICS = ['Array Indexing', 'JSON to Typed AST', 'JSON Decoding']
-WIP_BENCHMARKS = (
-    'optics/profunctor-lens-2000',
-    'mtl/tagless-appm-2000',
-    'rowtolist/record-codec-2000',
-    'variant/open-dispatch-2000',
-    'fold/existential-stream-2000',
-)
+WIP_BENCHMARKS = ()
 METRICS = ['/', 'μ', 'Q₂', 'Q₄', 'G']
 NOTE_PREFIX = '<sub>Phpurs runtime campaign:'
 

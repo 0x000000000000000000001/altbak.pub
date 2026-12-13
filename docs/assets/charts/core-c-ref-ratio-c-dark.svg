@@ -53,7 +53,7 @@
   <rect x="200" y="244.0" width="632" height="24" rx="6" fill="#161b22"/>
   <rect x="200" y="244.0" width="257.1" height="24" rx="6" fill="url(#grad-yellow)"/>
   <rect x="200" y="284.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="284.0" width="315.3" height="24" rx="6" fill="url(#grad-orange)"/>
+  <rect x="200" y="284.0" width="338.0" height="24" rx="6" fill="url(#grad-orange)"/>
   <rect x="200" y="324.0" width="632" height="24" rx="6" fill="#161b22"/>
   <rect x="200" y="324.0" width="491.5" height="24" rx="6" fill="url(#grad-red)"/>
   <line x1="236.1" y1="30" x2="236.1" y2="360" stroke="#0d1117" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="4 3"/>
@@ -72,8 +72,8 @@
   <text x="394.5" y="220.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">5.11x</text>
   <text x="186" y="260.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">backend-es (106/151)</text>
   <text x="467.1" y="260.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">7.12x</text>
-  <text x="186" y="300.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">phpurs (146/151)</text>
-  <text x="525.3" y="300.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">8.73x</text>
+  <text x="186" y="300.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">phpurs</text>
+  <text x="548.0" y="300.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">9.36x</text>
   <text x="186" y="340.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">purs JS</text>
   <text x="701.5" y="340.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">13.61x</text>
 </svg>
