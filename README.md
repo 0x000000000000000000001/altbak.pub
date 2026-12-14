@@ -4548,33 +4548,33 @@ Scenario | PS → IR,<br>`purs` official | PS → IR,<br>`purs` TAST fork | PS �
 ##### Focus on [b8x](https://github.com/0x000000000000000000001/b8x.pub): JS vs Go vs PHP vs Rust end-to-end compilation (2,711 modules, `Test.Main`)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-b8x-dark.svg?v=d8294856">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-b8x-light.svg?v=b13f5791">
-  <img alt="b8x end-to-end compilation time: JS vs Go vs PHP vs Rust across 2,711 modules (lower is better)" src="docs/assets/charts/compile-b8x-light.svg?v=b13f5791">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-b8x-dark.svg?v=b82c4da5">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-b8x-light.svg?v=694c6f60">
+  <img alt="b8x end-to-end compilation time: JS vs Go vs PHP vs Rust across 2,711 modules (lower is better)" src="docs/assets/charts/compile-b8x-light.svg?v=694c6f60">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-b8x-ratio-js-dark.svg?v=616effd5">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-b8x-ratio-js-light.svg?v=d5098167">
-  <img alt="b8x end-to-end compilation: JS vs Go vs PHP vs Rust across 2,711 modules, ratio vs JS (lower is better)" src="docs/assets/charts/compile-b8x-ratio-js-light.svg?v=d5098167">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-b8x-ratio-js-dark.svg?v=a9413347">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-b8x-ratio-js-light.svg?v=caeecf79">
+  <img alt="b8x end-to-end compilation: JS vs Go vs PHP vs Rust across 2,711 modules, ratio vs JS (lower is better)" src="docs/assets/charts/compile-b8x-ratio-js-light.svg?v=caeecf79">
 </picture>
 
 Scenario (`fe + be [+ go / cargo build]`) | PS → JS,<br>`purs`<br>(unoptimized) | PS → JS,<br>[iris](https://github.com/purefunctor/purescript-iris)<br>(unoptimized) | PS → IR,<br>[mu](https://github.com/0x000000000000000000001/mu)<br>(TAST) | PS → Go,<br>[gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | PS → Go,<br>[gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | PS → PHP,<br>[phpurs](https://github.com/0x000000000000000000001/phpurs) (Release) | PS → PHP,<br>[phpurs](https://github.com/0x000000000000000000001/phpurs) `--dev` | PS → Rust,<br>[purust](https://github.com/0x000000000000000000001/purust) (Release)<br>+ `cargo build --release` | PS → Rust,<br>[purust](https://github.com/0x000000000000000000001/purust) `--dev`<br>+ `cargo build`
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-Cold (fresh `output/`, `GOCACHE` & `target/`) | **25.92 s** | **2.72 s** | **3.55 s** | **23.56 s**<br><sub>2.17 s + 13.77 s + 7.63 s</sub> | **7.22 s**<br><sub>2.18 s + 2.40 s + 2.64 s</sub> | **9.62 s**<br><sub>1.81 s + 7.81 s</sub> | **4.59 s**<br><sub>1.80 s + 2.72 s</sub> | **130.63 s**<br><sub>1.46 s + 10.35 s + 118.47 s</sub> | **24.28 s**<br><sub>1.43 s + 4.12 s + 18.73 s</sub>
-↳ /JS | — | 0.10x | 0.14x | 0.91x | 0.28x | 0.37x | 0.18x | 5.04x | 0.94x
-Inc 1-file — entry literal (`Test.Main`) | **1.13 s** | **2.39 s** | **0.21 s** | **1.36 s**<br><sub>0.11 s + 0.37 s + 0.86 s</sub> | **0.84 s**<br><sub>0.12 s + 0.32 s + 0.42 s</sub> | **0.30 s**<br><sub>0.09 s + 0.21 s</sub> | **0.27 s**<br><sub>0.09 s + 0.18 s</sub> | **1.44 s**<br><sub>0.06 s + 0.40 s + 0.99 s</sub> | **1.25 s**<br><sub>0.06 s + 0.33 s + 0.87 s</sub>
-↳ /JS | — | 2.12x | 0.19x | 1.20x | 0.75x | 0.26x | 0.24x | 1.28x | 1.11x
-Inc 1-file — entry structural export (`Test.Main`) | **1.14 s** | **2.33 s** | **0.21 s** | **0.53 s**<br><sub>0.10 s + 0.43 s + 0.00 s</sub> | **0.39 s**<br><sub>0.11 s + 0.29 s + 0.00 s</sub> | **0.29 s**<br><sub>0.09 s + 0.21 s</sub> | **0.26 s**<br><sub>0.09 s + 0.18 s</sub> | **1.41 s**<br><sub>0.06 s + 0.39 s + 0.94 s</sub> | **1.20 s**<br><sub>0.06 s + 0.32 s + 0.81 s</sub>
-↳ /JS | — | 2.05x | 0.19x | 0.47x | 0.35x | 0.26x | 0.23x | 1.23x | 1.05x
-Inc 1-file — shared utility (`Util.Json.String`) | **20.02 s** | **2.35 s** | **0.19 s** | **2.72 s**<br><sub>0.09 s + 0.71 s + 1.95 s</sub> | **0.93 s**<br><sub>0.09 s + 0.34 s + 0.51 s</sub> | **2.00 s**<br><sub>0.07 s + 1.93 s</sub> | **0.30 s**<br><sub>0.07 s + 0.23 s</sub> | **18.05 s**<br><sub>0.04 s + 3.43 s + 14.58 s</sub> | **3.76 s**<br><sub>0.04 s + 0.34 s + 3.38 s</sub>
-↳ /JS | — | 0.12x | 0.01x | 0.14x | 0.05x | 0.10x | 0.02x | 0.90x | 0.19x
-**Total** | <strong>48.21 s</strong> | <strong>9.80 s</strong> | <strong>4.16 s</strong> | <strong>28.17 s</strong> | <strong>9.39 s</strong> | <strong>12.22 s</strong> | <strong>5.42 s</strong> | <strong>151.53 s</strong> | <strong>30.49 s</strong>
-↳ /JS | — | <strong>0.20x</strong> | <strong>0.09x</strong> | <strong>0.58x</strong> | <strong>0.19x</strong> | <strong>0.25x</strong> | <strong>0.11x</strong> | <strong>3.14x</strong> | <strong>0.63x</strong>
-↳ μ/JS | — | <strong>1.10x</strong> | <strong>0.13x</strong> | <strong>0.68x</strong> | <strong>0.35x</strong> | <strong>0.25x</strong> | <strong>0.17x</strong> | <strong>2.11x</strong> | <strong>0.82x</strong>
-↳ Q₂/JS | — | <strong>1.08x</strong> | <strong>0.16x</strong> | <strong>0.69x</strong> | <strong>0.31x</strong> | <strong>0.26x</strong> | <strong>0.20x</strong> | <strong>1.26x</strong> | <strong>0.99x</strong>
-↳ Q₄/JS | — | <strong>2.12x</strong> | <strong>0.19x</strong> | <strong>1.20x</strong> | <strong>0.75x</strong> | <strong>0.37x</strong> | <strong>0.24x</strong> | <strong>5.04x</strong> | <strong>1.11x</strong>
-↳ G/JS | — | <strong>0.48x</strong> | <strong>0.08x</strong> | <strong>0.51x</strong> | <strong>0.24x</strong> | <strong>0.22x</strong> | <strong>0.11x</strong> | <strong>1.64x</strong> | <strong>0.67x</strong>
+Cold (fresh `output/`, `GOCACHE` & `target/`) | **25.92 s** | **2.72 s** | **3.55 s** | **18.21 s**<br><sub>1.82 s + 7.96 s + 8.19 s</sub> | **7.13 s**<br><sub>1.86 s + 2.58 s + 2.68 s</sub> | **9.62 s**<br><sub>1.81 s + 7.81 s</sub> | **4.59 s**<br><sub>1.80 s + 2.72 s</sub> | **130.63 s**<br><sub>1.46 s + 10.35 s + 118.47 s</sub> | **24.28 s**<br><sub>1.43 s + 4.12 s + 18.73 s</sub>
+↳ /JS | — | 0.10x | 0.14x | 0.70x | 0.28x | 0.37x | 0.18x | 5.04x | 0.94x
+Inc 1-file — entry literal (`Test.Main`) | **1.13 s** | **2.39 s** | **0.21 s** | **1.18 s**<br><sub>0.07 s + 0.35 s + 0.75 s</sub> | **0.86 s**<br><sub>0.12 s + 0.28 s + 0.45 s</sub> | **0.30 s**<br><sub>0.09 s + 0.21 s</sub> | **0.27 s**<br><sub>0.09 s + 0.18 s</sub> | **1.44 s**<br><sub>0.06 s + 0.40 s + 0.99 s</sub> | **1.25 s**<br><sub>0.06 s + 0.33 s + 0.87 s</sub>
+↳ /JS | — | 2.12x | 0.19x | 1.04x | 0.76x | 0.26x | 0.24x | 1.28x | 1.11x
+Inc 1-file — entry structural export (`Test.Main`) | **1.14 s** | **2.33 s** | **0.21 s** | **0.42 s**<br><sub>0.07 s + 0.35 s + 0.00 s</sub> | **0.36 s**<br><sub>0.09 s + 0.26 s + 0.00 s</sub> | **0.29 s**<br><sub>0.09 s + 0.21 s</sub> | **0.26 s**<br><sub>0.09 s + 0.18 s</sub> | **1.41 s**<br><sub>0.06 s + 0.39 s + 0.94 s</sub> | **1.20 s**<br><sub>0.06 s + 0.32 s + 0.81 s</sub>
+↳ /JS | — | 2.05x | 0.19x | 0.37x | 0.32x | 0.26x | 0.23x | 1.23x | 1.05x
+Inc 1-file — shared utility (`Util.Json.String`) | **20.02 s** | **2.35 s** | **0.19 s** | **2.49 s**<br><sub>0.06 s + 1.37 s + 1.04 s</sub> | **0.97 s**<br><sub>0.06 s + 0.31 s + 0.57 s</sub> | **2.00 s**<br><sub>0.07 s + 1.93 s</sub> | **0.30 s**<br><sub>0.07 s + 0.23 s</sub> | **18.05 s**<br><sub>0.04 s + 3.43 s + 14.58 s</sub> | **3.76 s**<br><sub>0.04 s + 0.34 s + 3.38 s</sub>
+↳ /JS | — | 0.12x | 0.01x | 0.12x | 0.05x | 0.10x | 0.02x | 0.90x | 0.19x
+**Total** | <strong>48.21 s</strong> | <strong>9.80 s</strong> | <strong>4.16 s</strong> | <strong>22.29 s</strong> | <strong>9.31 s</strong> | <strong>12.22 s</strong> | <strong>5.42 s</strong> | <strong>151.53 s</strong> | <strong>30.49 s</strong>
+↳ /JS | — | <strong>0.20x</strong> | <strong>0.09x</strong> | <strong>0.46x</strong> | <strong>0.19x</strong> | <strong>0.25x</strong> | <strong>0.11x</strong> | <strong>3.14x</strong> | <strong>0.63x</strong>
+↳ μ/JS | — | <strong>1.10x</strong> | <strong>0.13x</strong> | <strong>0.56x</strong> | <strong>0.35x</strong> | <strong>0.25x</strong> | <strong>0.17x</strong> | <strong>2.11x</strong> | <strong>0.82x</strong>
+↳ Q₂/JS | — | <strong>1.08x</strong> | <strong>0.16x</strong> | <strong>0.54x</strong> | <strong>0.30x</strong> | <strong>0.26x</strong> | <strong>0.20x</strong> | <strong>1.26x</strong> | <strong>0.99x</strong>
+↳ Q₄/JS | — | <strong>2.12x</strong> | <strong>0.19x</strong> | <strong>1.04x</strong> | <strong>0.76x</strong> | <strong>0.37x</strong> | <strong>0.24x</strong> | <strong>5.04x</strong> | <strong>1.11x</strong>
+↳ G/JS | — | <strong>0.48x</strong> | <strong>0.08x</strong> | <strong>0.43x</strong> | <strong>0.24x</strong> | <strong>0.22x</strong> | <strong>0.11x</strong> | <strong>1.64x</strong> | <strong>0.67x</strong>
 
 #### ... to Go
 
