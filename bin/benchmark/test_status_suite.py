@@ -40,8 +40,8 @@ class StatusSuiteTests(unittest.TestCase):
 
     def test_all_six_backends_stable_and_wip_plans(self):
         self.assertEqual(len(all_cases()), 148)
-        # Go: 144 Stable + 4 WIP in-process + 3 diagnostics; Rust: 148 Stable + 0 WIP; PHP: 148 Stable + 0 WIP
-        for runtime, expected_stable in [("go", 144), ("rust", 148), ("php", 148)]:
+        # Go, Rust & PHP: 148 Stable in-process + 3 diagnostics (0 WIP)
+        for runtime, expected_stable in [("go", 148), ("rust", 148), ("php", 148)]:
             stable = suite_plan(runtime, include_wip=False, mode="pure")
             wip = suite_plan(runtime, include_wip=True, mode="pure")
             self.assertEqual(stable["entry"], "AppStable")

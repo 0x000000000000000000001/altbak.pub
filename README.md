@@ -545,21 +545,21 @@ JS Benchmark            | Hand-written PureScript<br>↓<br>[official](https://g
 #### Go
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-go-dark.svg?v=16f8b192">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-go-light.svg?v=323d2564">
-  <img alt="Go core benchmarks total (lower is better, log scale)" src="docs/assets/charts/core-go-light.svg?v=323d2564">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-go-dark.svg?v=88b38843">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-go-light.svg?v=e2b97869">
+  <img alt="Go core benchmarks total (lower is better, log scale)" src="docs/assets/charts/core-go-light.svg?v=e2b97869">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-go-ratio-c-dark.svg?v=e24bca89">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-go-ratio-c-light.svg?v=4896a3b4">
-  <img alt="Go core benchmarks ratio vs C (lower is better, log scale)" src="docs/assets/charts/core-go-ratio-c-light.svg?v=4896a3b4">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-go-ratio-c-dark.svg?v=39387102">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-go-ratio-c-light.svg?v=1a508fa3">
+  <img alt="Go core benchmarks ratio vs C (lower is better, log scale)" src="docs/assets/charts/core-go-ratio-c-light.svg?v=1a508fa3">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-go-ratio-js-dark.svg?v=1711a20c">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-go-ratio-js-light.svg?v=9ee0f382">
-  <img alt="Go core benchmarks ratio vs JS (lower is better, log scale)" src="docs/assets/charts/core-go-ratio-js-light.svg?v=9ee0f382">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-go-ratio-js-dark.svg?v=77b72e48">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-go-ratio-js-light.svg?v=4471f87c">
+  <img alt="Go core benchmarks ratio vs JS (lower is better, log scale)" src="docs/assets/charts/core-go-ratio-js-light.svg?v=4471f87c">
 </picture>
 
 Go Benchmark            | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs) <br>`--dev`<br>↓<br>Go<br>↓<br>go-build<br>`-N -l` | Hand-written PureScript<br>↓<br>[psgo](https://github.com/i-am-the-slime/purescript-native)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[googoo](https://github.com/i-am-the-slime/iris-go-backend)<br>↓<br>Go<br>↓<br>go-build | Hand-written FP-style Go FFI<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written imperative Go FFI<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build |
@@ -1006,52 +1006,29 @@ Go Benchmark            | Hand-written PureScript<br>↓<br>[gopurs](https://git
 | [optics/profunctor-lens-2000](src/Test/OpticsProfunctor2000/OpticsProfunctor2000.purs) | 27.16 μs | 40726.71 μs | — | — | 359.06 μs | 35.60 μs |
 | ↳ /C | 1.12x | 1685.71x | — | — | 14.86x | 1.47x |
 | ↳ /JS | 0.0027x | 3.98x | — | — | 0.035x | 0.0035x |
-| **Total Stable** | <strong>22.87 ms</strong> | <strong>2625.55 ms</strong> | <strong>6084.57 ms</strong> (n=146/147) | <strong>37.97 ms</strong> (n=143/147) | <strong>210.67 ms</strong> | <strong>39.08 ms</strong> |
-| ↳ /C | <strong>0.93x</strong> | <strong>106.25x</strong> | <strong>246.47x</strong> | <strong>5.11x</strong> | <strong>8.53x</strong> | <strong>1.58x</strong> |
-| ↳ μ/C | <strong>1.47x</strong> | <strong>162089.41x</strong> | <strong>3644368.09x</strong> | <strong>80757.88x</strong> | <strong>379700.84x</strong> | <strong>15253.20x</strong> |
-| ↳ Q₂/C | <strong>1.34x</strong> | <strong>29.70x</strong> | <strong>657.49x</strong> | <strong>3.88x</strong> | <strong>5.39x</strong> | <strong>1.67x</strong> |
+| [mtl/tagless-appm-2000](src/Test/MtlTaglessAppM2000/MtlTaglessAppM2000.purs) | 11.16 μs | 6410.08 μs | — | — | 226.14 μs | 6.53 μs |
+| ↳ /C | 1.28x | 735.10x | — | — | 25.93x | 0.75x |
+| ↳ /JS | 0.013x | 7.74x | — | — | 0.27x | 0.0079x |
+| [rowtolist/record-codec-2000](src/Test/RowToListCodec2000/RowToListCodec2000.purs) | 72.32 μs | 8467.02 μs | — | — | 61.80 μs | 50.82 μs |
+| ↳ /C | 1.15x | 134.93x | — | — | 0.98x | 0.81x |
+| ↳ /JS | 0.030x | 3.53x | — | — | 0.026x | 0.021x |
+| [variant/open-dispatch-2000](src/Test/VariantDispatch2000/VariantDispatch2000.purs) | 29.31 μs | 8051.58 μs | — | — | 19.98 μs | 17.91 μs |
+| ↳ /C | 0.89x | 245.03x | — | — | 0.61x | 0.54x |
+| ↳ /JS | 0.015x | 4.18x | — | — | 0.010x | 0.0093x |
+| [fold/existential-stream-2000](src/Test/FoldStream2000/FoldStream2000.purs) | 258.31 μs | 14341.08 μs | — | — | 573.33 μs | 211.38 μs |
+| ↳ /C | 1.18x | 65.63x | — | — | 2.62x | 0.97x |
+| ↳ /JS | 0.057x | 3.18x | — | — | 0.13x | 0.047x |
+| **Total** | <strong>23.24 ms</strong> | <strong>2662.82 ms</strong> | <strong>6084.57 ms</strong> (n=146/151) | <strong>37.97 ms</strong> (n=143/151) | <strong>211.55 ms</strong> | <strong>39.36 ms</strong> |
+| ↳ /C | <strong>0.93x</strong> | <strong>106.37x</strong> | <strong>246.47x</strong> | <strong>5.11x</strong> | <strong>8.45x</strong> | <strong>1.57x</strong> |
+| ↳ μ/C | <strong>1.46x</strong> | <strong>157803.47x</strong> | <strong>3644368.09x</strong> | <strong>80757.88x</strong> | <strong>369642.73x</strong> | <strong>14849.16x</strong> |
+| ↳ Q₂/C | <strong>1.34x</strong> | <strong>34.71x</strong> | <strong>657.49x</strong> | <strong>3.88x</strong> | <strong>5.30x</strong> | <strong>1.66x</strong> |
 | ↳ Q₄/C | <strong>5.13x</strong> | <strong>22755122.94x</strong> | <strong>447691294.08x</strong> | <strong>9208022.81x</strong> | <strong>42085431.07x</strong> | <strong>2203962.63x</strong> |
-| ↳ G/C | <strong>1.17x</strong> | <strong>56.19x</strong> | <strong>808.01x</strong> | <strong>7.92x</strong> | <strong>13.53x</strong> | <strong>3.49x</strong> |
-| ↳ /JS | <strong>0.069x</strong> | <strong>7.93x</strong> | <strong>18.97x</strong> | <strong>0.18x</strong> | <strong>0.64x</strong> | <strong>0.12x</strong> |
-| ↳ μ/JS | <strong>0.082x</strong> | <strong>13.53x</strong> | <strong>23.87x</strong> | <strong>0.87x</strong> | <strong>2.90x</strong> | <strong>2.61x</strong> |
-| ↳ Q₂/JS | <strong>0.026x</strong> | <strong>0.99x</strong> | <strong>10.86x</strong> | <strong>0.14x</strong> | <strong>0.23x</strong> | <strong>0.050x</strong> |
+| ↳ G/C | <strong>1.17x</strong> | <strong>58.11x</strong> | <strong>808.01x</strong> | <strong>7.92x</strong> | <strong>12.94x</strong> | <strong>3.35x</strong> |
+| ↳ /JS | <strong>0.068x</strong> | <strong>7.82x</strong> | <strong>18.97x</strong> | <strong>0.18x</strong> | <strong>0.62x</strong> | <strong>0.12x</strong> |
+| ↳ μ/JS | <strong>0.081x</strong> | <strong>13.30x</strong> | <strong>23.87x</strong> | <strong>0.87x</strong> | <strong>2.82x</strong> | <strong>2.54x</strong> |
+| ↳ Q₂/JS | <strong>0.026x</strong> | <strong>1.03x</strong> | <strong>10.86x</strong> | <strong>0.14x</strong> | <strong>0.22x</strong> | <strong>0.045x</strong> |
 | ↳ Q₄/JS | <strong>0.86x</strong> | <strong>1073.74x</strong> | <strong>363.34x</strong> | <strong>83.78x</strong> | <strong>359.60x</strong> | <strong>364.22x</strong> |
-| ↳ G/JS | <strong>0.016x</strong> | <strong>0.78x</strong> | <strong>11.30x</strong> | <strong>0.10x</strong> | <strong>0.19x</strong> | <strong>0.048x</strong> |
-|  | <div align="center">**WIP**<br>↓</div> |  |  |  |  |  |
-| [mtl/tagless-appm-2000](src/Test/MtlTaglessAppM2000/MtlTaglessAppM2000.purs) | 1522.95 μs | 6108.27 μs | — | — | 226.14 μs | 6.53 μs |
-| ↳ /C | 174.65x | 700.49x | — | — | 25.93x | 0.75x |
-| ↳ /JS | 1.84x | 7.38x | — | — | 0.27x | 0.0079x |
-| [rowtolist/record-codec-2000](src/Test/RowToListCodec2000/RowToListCodec2000.purs) | 324.55 μs | 8672.04 μs | — | — | 61.80 μs | 50.82 μs |
-| ↳ /C | 5.17x | 138.20x | — | — | 0.98x | 0.81x |
-| ↳ /JS | 0.14x | 3.62x | — | — | 0.026x | 0.021x |
-| [variant/open-dispatch-2000](src/Test/VariantDispatch2000/VariantDispatch2000.purs) | 7333.88 μs | 7788.54 μs | — | — | 19.98 μs | 17.91 μs |
-| ↳ /C | 223.19x | 237.02x | — | — | 0.61x | 0.54x |
-| ↳ /JS | 3.80x | 4.04x | — | — | 0.010x | 0.0093x |
-| [fold/existential-stream-2000](src/Test/FoldStream2000/FoldStream2000.purs) | 3901.85 μs | 14020.29 μs | — | — | 573.33 μs | 211.38 μs |
-| ↳ /C | 17.86x | 64.17x | — | — | 2.62x | 0.97x |
-| ↳ /JS | 0.86x | 3.11x | — | — | 0.13x | 0.047x |
-| **Total WIP** | <strong>13.08 ms</strong> | <strong>36.59 ms</strong> | — | — | <strong>0.88 ms</strong> | <strong>0.29 ms</strong> |
-| ↳ /C | <strong>40.53x</strong> | <strong>113.34x</strong> | — | — | <strong>2.73x</strong> | <strong>0.89x</strong> |
-| ↳ μ/C | <strong>105.22x</strong> | <strong>284.97x</strong> | — | — | <strong>7.54x</strong> | <strong>0.77x</strong> |
-| ↳ Q₂/C | <strong>96.25x</strong> | <strong>187.61x</strong> | — | — | <strong>1.80x</strong> | <strong>0.78x</strong> |
-| ↳ Q₄/C | <strong>223.19x</strong> | <strong>700.49x</strong> | — | — | <strong>25.93x</strong> | <strong>0.97x</strong> |
-| ↳ G/C | <strong>43.56x</strong> | <strong>195.89x</strong> | — | — | <strong>2.52x</strong> | <strong>0.75x</strong> |
-| ↳ /JS | <strong>1.35x</strong> | <strong>3.78x</strong> | — | — | <strong>0.091x</strong> | <strong>0.030x</strong> |
-| ↳ μ/JS | <strong>1.66x</strong> | <strong>4.54x</strong> | — | — | <strong>0.11x</strong> | <strong>0.021x</strong> |
-| ↳ Q₂/JS | <strong>1.35x</strong> | <strong>3.83x</strong> | — | — | <strong>0.078x</strong> | <strong>0.015x</strong> |
-| ↳ Q₄/JS | <strong>3.80x</strong> | <strong>7.38x</strong> | — | — | <strong>0.27x</strong> | <strong>0.047x</strong> |
-| ↳ G/JS | <strong>0.96x</strong> | <strong>4.28x</strong> | — | — | <strong>0.055x</strong> | <strong>0.016x</strong> |
-| **Total** | <strong>35.95 ms</strong> | <strong>2662.14 ms</strong> | <strong>6084.57 ms</strong> (n=146/151) | <strong>37.97 ms</strong> (n=143/151) | <strong>211.55 ms</strong> | <strong>39.36 ms</strong> |
-| ↳ /C | <strong>1.44x</strong> | <strong>106.34x</strong> | <strong>246.47x</strong> | <strong>5.11x</strong> | <strong>8.45x</strong> | <strong>1.57x</strong> |
-| ↳ μ/C | <strong>4.22x</strong> | <strong>157803.20x</strong> | <strong>3644368.09x</strong> | <strong>80757.88x</strong> | <strong>369642.73x</strong> | <strong>14849.16x</strong> |
-| ↳ Q₂/C | <strong>1.35x</strong> | <strong>34.71x</strong> | <strong>657.49x</strong> | <strong>3.88x</strong> | <strong>5.30x</strong> | <strong>1.66x</strong> |
-| ↳ Q₄/C | <strong>223.19x</strong> | <strong>22755122.94x</strong> | <strong>447691294.08x</strong> | <strong>9208022.81x</strong> | <strong>42085431.07x</strong> | <strong>2203962.63x</strong> |
-| ↳ G/C | <strong>1.29x</strong> | <strong>58.08x</strong> | <strong>808.01x</strong> | <strong>7.92x</strong> | <strong>12.94x</strong> | <strong>3.35x</strong> |
-| ↳ /JS | <strong>0.11x</strong> | <strong>7.81x</strong> | <strong>18.97x</strong> | <strong>0.18x</strong> | <strong>0.62x</strong> | <strong>0.12x</strong> |
-| ↳ μ/JS | <strong>0.12x</strong> | <strong>13.30x</strong> | <strong>23.87x</strong> | <strong>0.87x</strong> | <strong>2.82x</strong> | <strong>2.54x</strong> |
-| ↳ Q₂/JS | <strong>0.027x</strong> | <strong>1.03x</strong> | <strong>10.86x</strong> | <strong>0.14x</strong> | <strong>0.22x</strong> | <strong>0.045x</strong> |
-| ↳ Q₄/JS | <strong>3.80x</strong> | <strong>1073.74x</strong> | <strong>363.34x</strong> | <strong>83.78x</strong> | <strong>359.60x</strong> | <strong>364.22x</strong> |
-| ↳ G/JS | <strong>0.018x</strong> | <strong>0.81x</strong> | <strong>11.30x</strong> | <strong>0.10x</strong> | <strong>0.18x</strong> | <strong>0.047x</strong> |
+| ↳ G/JS | <strong>0.016x</strong> | <strong>0.81x</strong> | <strong>11.30x</strong> | <strong>0.10x</strong> | <strong>0.18x</strong> | <strong>0.047x</strong> |
 
 #### Scheme
 
@@ -3918,21 +3895,21 @@ C++ Benchmark           | Hand-written PureScript<br>↓<br>[pscpp](https://gith
 #### C (reference)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-c-ref-dark.svg?v=f6c1bc95">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-c-ref-light.svg?v=c55d52fe">
-  <img alt="C reference vs full-suite 146-test targets (lower is better)" src="docs/assets/charts/core-c-ref-light.svg?v=c55d52fe">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-c-ref-dark.svg?v=8bccb0aa">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-c-ref-light.svg?v=5e3054e5">
+  <img alt="C reference vs full-suite 146-test targets (lower is better)" src="docs/assets/charts/core-c-ref-light.svg?v=5e3054e5">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-c-ref-ratio-c-dark.svg?v=3a44a259">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-c-ref-ratio-c-light.svg?v=66bc270c">
-  <img alt="C reference vs full-suite 146-test targets — ratio vs C (lower is better)" src="docs/assets/charts/core-c-ref-ratio-c-light.svg?v=66bc270c">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-c-ref-ratio-c-dark.svg?v=b987d0c1">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-c-ref-ratio-c-light.svg?v=1da1a8c8">
+  <img alt="C reference vs full-suite 146-test targets — ratio vs C (lower is better)" src="docs/assets/charts/core-c-ref-ratio-c-light.svg?v=1da1a8c8">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-c-ref-ratio-js-dark.svg?v=3b51b99d">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-c-ref-ratio-js-light.svg?v=b1ede03f">
-  <img alt="C reference vs full-suite 146-test targets — ratio vs JS (lower is better)" src="docs/assets/charts/core-c-ref-ratio-js-light.svg?v=b1ede03f">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-c-ref-ratio-js-dark.svg?v=f67aea92">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-c-ref-ratio-js-light.svg?v=a360de25">
+  <img alt="C reference vs full-suite 146-test targets — ratio vs JS (lower is better)" src="docs/assets/charts/core-c-ref-ratio-js-light.svg?v=a360de25">
 </picture>
 
 C Benchmark             | [Hand-written imperative C](tmp/bench_native.c)<br>↓<br>clang -O3 |
