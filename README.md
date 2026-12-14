@@ -51,6 +51,10 @@ The benchmark suite runs a **wide variety** of computationally intensive tasks: 
 > - **Symbols:** `—` = N/A or unavailable (never 0) · `n=a/b` = measured / listed cases.
 > - **Inputs:** opaque at runtime (no constant-folding of driver inputs).
 
+> [!NOTE]
+> **Hardware Context**
+> Measurements run on an **Apple M4 Pro with 10 performance cores and 4 efficiency cores**, without explicit CPU affinity. 
+
 ### Core stresstest benchmark results (pure computational)
 
 **Pure computational tests (`src/`)** run each target's **Stable** benchmarks by default (`./bin/<target>/run`), or **Stable + WIP** with `--wip-included`.
@@ -4428,8 +4432,7 @@ Benchmark               | Hand-written PureScript<br>↓<br>[official](https://g
 ↳ G/JS | — | <strong>0.91x</strong> | <strong>0.27x</strong> | <strong>0.46x</strong> | <strong>1.07x</strong> |
 
 > [!NOTE]
-> **Hardware Context**
-> Measurements ran on an **Apple M4 Pro with 10 performance cores and 4 efficiency cores**, without explicit CPU affinity. The extended *Parallelism* row compares JavaScript's and PHP's single-thread schedulers (Node.js V8 / PHP NTS + Revolt) with the Go/Rust multicore runtimes.
+> The extended *Parallelism* row compares JavaScript's and PHP's single-thread schedulers (Node.js V8 / PHP NTS + Revolt) with the Go/Rust multicore runtimes.
 
 <a id="application-benchmark-results"></a>
 ### Application runtime benchmark results
