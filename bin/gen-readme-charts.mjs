@@ -191,7 +191,7 @@ function buildChartSpecs(tables) {
   const cppT = findTable(tables, "#### C++");
   const cT = findTable(tables, "#### C (reference)");
   const extT = findTable(tables, "#### Extended Results");
-  const appGoT = findTable(tables, "#### ... to Go (instead of JS)");
+  const appGoT = findTable(tables, "#### Running on Go (instead of JS)");
   const rwPhpT = findTable(tables, "#### From PHP");
   const feT = findTable(tables, "##### Frontend (");
   const b8xT = findTable(tables, "##### Focus on [b8x]");
@@ -573,12 +573,12 @@ function buildChartSpecs(tables) {
     ...makeTableRatios("extended", "Extended benchmarks", extT, `${countDataRows(extT)} tests`, extCols, ["/JS"]),
     {
       id: "apps-go",
-      ariaLabel: "Application benchmarks: PureScript to Go vs JS (lower is better)",
+      ariaLabel: "Application runtime benchmarks: PureScript on Go vs JS (lower is better)",
       unit: "s",
       caption: `${countDataRows(appGoT)} apps`,
       rows: fromTotals(appGoT, "s", appGoCols),
     },
-    ...makeTableRatios("apps-go", "Application benchmarks (Go vs JS)", appGoT, `${countDataRows(appGoT)} apps`, appGoCols, ["/JS"]),
+    ...makeTableRatios("apps-go", "Application runtime benchmarks (Go vs JS)", appGoT, `${countDataRows(appGoT)} apps`, appGoCols, ["/JS"]),
     {
       id: "rewrites-php",
       ariaLabel: "Rewrite benchmarks: PureScript Go extension vs PHP (lower is better)",

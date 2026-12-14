@@ -21,8 +21,8 @@ This project is a **proof of concept** demonstrating the power of abstraction an
   - [C (reference)](#c-reference)
 - [Extended (I/O, mutability, async)](#extended-benchmark-results-io-mutability-async)
   - [Extended results](#extended-results)
-- [Applications](#application-benchmark-results)
-  - [... to Go (instead of JS)](#-to-go-instead-of-js)
+- [Applications (runtime)](#application-runtime-benchmark-results)
+  - [Running on Go (instead of JS)](#running-on-go-instead-of-js)
 - [Rewrites](#rewrite-benchmark-results)
   - [From PHP](#from-php)
 - [Compilation times](#compilation-times)
@@ -4454,20 +4454,24 @@ Benchmark               | Hand-written PureScript<br>↓<br>[official](https://g
 > **Hardware Context**
 > Measurements ran on an **Apple M4 Pro with 10 performance cores and 4 efficiency cores**, without explicit CPU affinity. The extended *Parallelism* row compares JavaScript's and PHP's single-thread schedulers (Node.js V8 / PHP NTS + Revolt) with the Go/Rust multicore runtimes.
 
-### Application benchmark results
+<a id="application-benchmark-results"></a>
+### Application runtime benchmark results
 
-#### ... to Go (instead of JS)
+**Application benchmarks (runtime)** measure execution time of real-world PureScript applications compiled to native targets vs JavaScript (V8), including each runtime's native concurrency (such as multicore goroutines behind `Aff` in Go).
+
+<a id="-to-go-instead-of-js"></a>
+#### Running on Go (instead of JS)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/apps-go-dark.svg?v=eabea888">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/apps-go-light.svg?v=75148cac">
-  <img alt="Application benchmarks: PureScript to Go vs JS (lower is better)" src="docs/assets/charts/apps-go-light.svg?v=75148cac">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/apps-go-dark.svg?v=0b53d49a">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/apps-go-light.svg?v=08e33b61">
+  <img alt="Application runtime benchmarks: PureScript on Go vs JS (lower is better)" src="docs/assets/charts/apps-go-light.svg?v=08e33b61">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/apps-go-ratio-js-dark.svg?v=278a784e">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/apps-go-ratio-js-light.svg?v=b776cac9">
-  <img alt="Application benchmarks: PureScript to Go vs JS — ratio vs JS (lower is better)" src="docs/assets/charts/apps-go-ratio-js-light.svg?v=b776cac9">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/apps-go-ratio-js-dark.svg?v=1f976080">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/apps-go-ratio-js-light.svg?v=fcacd383">
+  <img alt="Application runtime benchmarks: PureScript on Go vs JS, ratio vs JS (lower is better)" src="docs/assets/charts/apps-go-ratio-js-light.svg?v=fcacd383">
 </picture>
 
 App scenario | Hand-written PureScript<br>↓<br>[official](https://github.com/purescript/purescript)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build
@@ -4483,14 +4487,16 @@ App scenario | Hand-written PureScript<br>↓<br>[official](https://github.com/p
 ↳ /JS | — | 0.53x |
 [b8x](https://github.com/0x000000000000000000001/b8x.pub) (287 tests) | 10.43 s | 12.39 s |
 ↳ /JS | — | 1.19x |
-[gopurs](https://github.com/0x000000000000000000001/gopurs) (gopurs-aff) | 45.75 s | 8.28 s |
-↳ /JS | — | 0.18x |
-**Total** | <strong>56.60 s</strong> | <strong>20.95 s</strong> |
-↳ /JS | — | <strong>0.37x</strong> |
-↳ μ/JS | — | <strong>0.88x</strong> |
-↳ Q₂/JS | — | <strong>1.11x</strong> |
+[gopurs](https://github.com/0x000000000000000000001/gopurs) ([50 gopurs-* packages](#-to-go), backend-only) | 158.97 s | 26.15 s |
+↳ /JS | — | 0.16x |
+[phpurs](https://github.com/0x000000000000000000001/phpurs) ([21 projects](#-to-php)) | 51.23 s | 9.74 s |
+↳ /JS | — | 0.19x |
+**Total** | <strong>221.06 s</strong> | <strong>48.56 s</strong> |
+↳ /JS | — | <strong>0.22x</strong> |
+↳ μ/JS | — | <strong>0.78x</strong> |
+↳ Q₂/JS | — | <strong>1.09x</strong> |
 ↳ Q₄/JS | — | <strong>1.19x</strong> |
-↳ G/JS | — | <strong>0.74x</strong> |
+↳ G/JS | — | <strong>0.60x</strong> |
 
 ### Rewrite benchmark results
 

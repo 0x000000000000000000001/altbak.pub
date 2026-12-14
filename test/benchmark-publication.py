@@ -87,7 +87,7 @@ class PublicationTests(unittest.TestCase):
 
     def test_application_tables_survive_publication(self):
         original = (ROOT / 'README.md').read_text()
-        start = original.index('### Application benchmark results\n')
+        start = original.index('### Application runtime benchmark results\n')
         end = original.index('### Compilation times...', start)
         application = original[start:end]
         results = {key: fixture(key) for keys in PUBLISH['GROUPS'].values() for key in keys}
