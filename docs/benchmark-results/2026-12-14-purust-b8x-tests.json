@@ -1,0 +1,266 @@
+{
+  "date": "2026-12-15",
+  "scenario": "b8x (287 tests)",
+  "environment": "Docker core-api-cli-1 (linux/arm64), Node v25.7.0, Go go-build, Rust rustc 1.96.0 -O3 + thin LTO",
+  "rounds": [
+    {
+      "round": 1,
+      "order": [
+        "js",
+        "go",
+        "rust"
+      ],
+      "runs": [
+        {
+          "kind": "js",
+          "reported_s": 11.94,
+          "wall_s": 12.4341,
+          "user_s": 1.7182,
+          "sys_s": 0.2142,
+          "passed": 287,
+          "total": 287
+        },
+        {
+          "kind": "go",
+          "reported_s": 12.49,
+          "wall_s": 12.4913,
+          "user_s": 1.3004,
+          "sys_s": 0.2284,
+          "passed": 287,
+          "total": 287
+        },
+        {
+          "kind": "rust",
+          "reported_s": 11.66,
+          "wall_s": 11.6667,
+          "user_s": 0.7912,
+          "sys_s": 0.2207,
+          "passed": 287,
+          "total": 287
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "order": [
+        "go",
+        "rust",
+        "js"
+      ],
+      "runs": [
+        {
+          "kind": "go",
+          "reported_s": 11.44,
+          "wall_s": 11.444,
+          "user_s": 1.3088,
+          "sys_s": 0.2054,
+          "passed": 287,
+          "total": 287
+        },
+        {
+          "kind": "rust",
+          "reported_s": 11.67,
+          "wall_s": 11.674,
+          "user_s": 0.7278,
+          "sys_s": 0.1726,
+          "passed": 287,
+          "total": 287
+        },
+        {
+          "kind": "js",
+          "reported_s": 11.52,
+          "wall_s": 11.9687,
+          "user_s": 1.5723,
+          "sys_s": 0.2099,
+          "passed": 287,
+          "total": 287
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "order": [
+        "rust",
+        "js",
+        "go"
+      ],
+      "runs": [
+        {
+          "kind": "rust",
+          "reported_s": 11.38,
+          "wall_s": 11.3812,
+          "user_s": 0.7718,
+          "sys_s": 0.1827,
+          "passed": 287,
+          "total": 287
+        },
+        {
+          "kind": "js",
+          "reported_s": 11.62,
+          "wall_s": 12.095,
+          "user_s": 1.5783,
+          "sys_s": 0.2168,
+          "passed": 287,
+          "total": 287
+        },
+        {
+          "kind": "go",
+          "reported_s": 10.91,
+          "wall_s": 10.9228,
+          "user_s": 1.2382,
+          "sys_s": 0.1918,
+          "passed": 287,
+          "total": 287
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "order": [
+        "js",
+        "rust",
+        "go"
+      ],
+      "runs": [
+        {
+          "kind": "js",
+          "reported_s": 11.73,
+          "wall_s": 12.1344,
+          "user_s": 1.5621,
+          "sys_s": 0.1871,
+          "passed": 287,
+          "total": 287
+        },
+        {
+          "kind": "rust",
+          "reported_s": 11.58,
+          "wall_s": 11.5859,
+          "user_s": 0.7698,
+          "sys_s": 0.2044,
+          "passed": 287,
+          "total": 287
+        },
+        {
+          "kind": "go",
+          "reported_s": 12.02,
+          "wall_s": 12.0267,
+          "user_s": 1.3315,
+          "sys_s": 0.2252,
+          "passed": 287,
+          "total": 287
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "order": [
+        "rust",
+        "go",
+        "js"
+      ],
+      "runs": [
+        {
+          "kind": "rust",
+          "reported_s": 11.8,
+          "wall_s": 11.8017,
+          "user_s": 0.7188,
+          "sys_s": 0.207,
+          "passed": 287,
+          "total": 287
+        },
+        {
+          "kind": "go",
+          "reported_s": 11.68,
+          "wall_s": 11.6811,
+          "user_s": 1.3444,
+          "sys_s": 0.1944,
+          "passed": 287,
+          "total": 287
+        },
+        {
+          "kind": "js",
+          "reported_s": 11.67,
+          "wall_s": 12.1805,
+          "user_s": 1.6942,
+          "sys_s": 0.2216,
+          "passed": 287,
+          "total": 287
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "js": {
+      "median_reported_s": 11.67,
+      "median_wall_s": 12.134,
+      "median_user_s": 1.578,
+      "median_sys_s": 0.214,
+      "reported_runs_s": [
+        11.94,
+        11.52,
+        11.62,
+        11.73,
+        11.67
+      ],
+      "wall_runs_s": [
+        12.4341,
+        11.9687,
+        12.095,
+        12.1344,
+        12.1805
+      ]
+    },
+    "go": {
+      "median_reported_s": 11.68,
+      "median_wall_s": 11.681,
+      "median_user_s": 1.309,
+      "median_sys_s": 0.205,
+      "reported_runs_s": [
+        12.49,
+        11.44,
+        10.91,
+        12.02,
+        11.68
+      ],
+      "wall_runs_s": [
+        12.4913,
+        11.444,
+        10.9228,
+        12.0267,
+        11.6811
+      ]
+    },
+    "rust": {
+      "median_reported_s": 11.66,
+      "median_wall_s": 11.667,
+      "median_user_s": 0.77,
+      "median_sys_s": 0.204,
+      "reported_runs_s": [
+        11.66,
+        11.67,
+        11.38,
+        11.58,
+        11.8
+      ],
+      "wall_runs_s": [
+        11.6667,
+        11.674,
+        11.3812,
+        11.5859,
+        11.8017
+      ]
+    }
+  },
+  "ratios": {
+    "reported_vs_js": {
+      "go": 1.0009,
+      "rust": 0.9991,
+      "rust_vs_go": 0.9983
+    },
+    "wall_vs_js": {
+      "go": 0.9627,
+      "rust": 0.9615,
+      "rust_vs_go": 0.9988
+    }
+  }
+}

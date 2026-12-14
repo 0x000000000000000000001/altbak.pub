@@ -402,7 +402,7 @@ function buildChartSpecs(tables) {
   const appGoCols = [
     [1, "purs (JS)"],
     [2, "gopurs (Go)"],
-    [3, "purust (Rust, WIP)"],
+    [3, "purust (Rust)"],
   ];
   const rwPhpCols = [
     [1, "PHP (FrankenPHP)"],

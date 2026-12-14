@@ -1,0 +1,1322 @@
+{
+  "schema": "cst-parse-rust-v2",
+  "created_at_utc": "2026-12-14T21:37:21.282611+00:00",
+  "host": {
+    "platform": "macOS-26.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "logical_cpus": 14
+  },
+  "versions": {
+    "node": "v24.8.0",
+    "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "purust": "/Users/0x1/Documents/htdocs/purust/purust/bin/purust-native"
+  },
+  "protocol": {
+    "runs_per_backend": 12,
+    "package_set": "77.10.1",
+    "backends": [
+      "JS",
+      "Rust"
+    ],
+    "order": "alternating JS/Rust, Rust/JS",
+    "profile": "rustc -O3 + lto=thin, debug=false, mimalloc",
+    "outlier_removal": false
+  },
+  "corpus": {
+    "files": 9,
+    "bytes": 103257,
+    "paths": [
+      "/Users/0x1/Documents/htdocs/gopurs-tidy/src/Tidy/Doc.purs",
+      "/Users/0x1/Documents/htdocs/gopurs-tidy/src/Tidy/Hang.purs",
+      "/Users/0x1/Documents/htdocs/gopurs-tidy/src/Tidy/Operators/Defaults.purs",
+      "/Users/0x1/Documents/htdocs/gopurs-tidy/src/Tidy/Operators.purs",
+      "/Users/0x1/Documents/htdocs/gopurs-tidy/src/Tidy/Precedence.purs",
+      "/Users/0x1/Documents/htdocs/gopurs-tidy/src/Tidy/Printer.purs",
+      "/Users/0x1/Documents/htdocs/gopurs-tidy/src/Tidy/Token.purs",
+      "/Users/0x1/Documents/htdocs/gopurs-tidy/src/Tidy/Util.purs",
+      "/Users/0x1/Documents/htdocs/gopurs-tidy/src/Tidy.purs"
+    ]
+  },
+  "verification": [
+    {
+      "path": "/Users/0x1/Documents/htdocs/gopurs-tidy/src/Tidy/Doc.purs",
+      "input_sha256": "8faa34f297eefb2ebb7aaedde6d71e23d7766963237a43a9af0d77c36ee9ac0b",
+      "checksum": 11801,
+      "counts": {
+        "modules": 1,
+        "imports": 13,
+        "declarations": 87,
+        "binders": 171,
+        "visited_declarations": 87,
+        "expressions": 1008,
+        "types": 434
+      },
+      "roundtrip_sha256": "8faa34f297eefb2ebb7aaedde6d71e23d7766963237a43a9af0d77c36ee9ac0b"
+    },
+    {
+      "path": "/Users/0x1/Documents/htdocs/gopurs-tidy/src/Tidy/Hang.purs",
+      "input_sha256": "787b556b3736da854cfba8f446996dd9557c79d90521311116d6816c295829b5",
+      "checksum": 3424,
+      "counts": {
+        "modules": 1,
+        "imports": 9,
+        "declarations": 24,
+        "binders": 181,
+        "visited_declarations": 24,
+        "expressions": 1088,
+        "types": 187
+      },
+      "roundtrip_sha256": "787b556b3736da854cfba8f446996dd9557c79d90521311116d6816c295829b5"
+    },
+    {
+      "path": "/Users/0x1/Documents/htdocs/gopurs-tidy/src/Tidy/Operators/Defaults.purs",
+      "input_sha256": "d25e808521fdf2a56ba81bfd58d61c6023cdab223aa80a70249902619521efe3",
+      "checksum": 263,
+      "counts": {
+        "modules": 1,
+        "imports": 0,
+        "declarations": 2,
+        "binders": 0,
+        "visited_declarations": 2,
+        "expressions": 351,
+        "types": 3
+      },
+      "roundtrip_sha256": "d25e808521fdf2a56ba81bfd58d61c6023cdab223aa80a70249902619521efe3"
+    },
+    {
+      "path": "/Users/0x1/Documents/htdocs/gopurs-tidy/src/Tidy/Operators.purs",
+      "input_sha256": "81ed51e4be2a970ffbb07167e9e5d59e9f4770159f5cfdf4c1a056cc7970b0f1",
+      "checksum": 1190,
+      "counts": {
+        "modules": 1,
+        "imports": 13,
+        "declarations": 6,
+        "binders": 101,
+        "visited_declarations": 6,
+        "expressions": 197,
+        "types": 31
+      },
+      "roundtrip_sha256": "81ed51e4be2a970ffbb07167e9e5d59e9f4770159f5cfdf4c1a056cc7970b0f1"
+    },
+    {
+      "path": "/Users/0x1/Documents/htdocs/gopurs-tidy/src/Tidy/Precedence.purs",
+      "input_sha256": "e42ec3ff87e8c0b6d8cd7d372a070ec97f8dc61f3ad8015b94380105c06917f9",
+      "checksum": 4634,
+      "counts": {
+        "modules": 1,
+        "imports": 10,
+        "declarations": 33,
+        "binders": 173,
+        "visited_declarations": 33,
+        "expressions": 456,
+        "types": 209
+      },
+      "roundtrip_sha256": "e42ec3ff87e8c0b6d8cd7d372a070ec97f8dc61f3ad8015b94380105c06917f9"
+    },
+    {
+      "path": "/Users/0x1/Documents/htdocs/gopurs-tidy/src/Tidy/Printer.purs",
+      "input_sha256": "dbf560ef2cec3f94306a5d8dfd11ff5cb1a6d7a05ec508cc48887d38ef431539",
+      "checksum": 818,
+      "counts": {
+        "modules": 1,
+        "imports": 1,
+        "declarations": 6,
+        "binders": 12,
+        "visited_declarations": 6,
+        "expressions": 20,
+        "types": 16
+      },
+      "roundtrip_sha256": "dbf560ef2cec3f94306a5d8dfd11ff5cb1a6d7a05ec508cc48887d38ef431539"
+    },
+    {
+      "path": "/Users/0x1/Documents/htdocs/gopurs-tidy/src/Tidy/Token.purs",
+      "input_sha256": "6fa46546c0cf5f1f8d2355aab6d36161bf806acfd77e5c331bab9e5a04095213",
+      "checksum": 1142,
+      "counts": {
+        "modules": 1,
+        "imports": 3,
+        "declarations": 8,
+        "binders": 76,
+        "visited_declarations": 8,
+        "expressions": 107,
+        "types": 22
+      },
+      "roundtrip_sha256": "6fa46546c0cf5f1f8d2355aab6d36161bf806acfd77e5c331bab9e5a04095213"
+    },
+    {
+      "path": "/Users/0x1/Documents/htdocs/gopurs-tidy/src/Tidy/Util.purs",
+      "input_sha256": "773d807a31e0db785a0ff25ded3b7bb347b1723dbe82f432909789356195c4ee",
+      "checksum": 1173,
+      "counts": {
+        "modules": 1,
+        "imports": 4,
+        "declarations": 8,
+        "binders": 7,
+        "visited_declarations": 8,
+        "expressions": 23,
+        "types": 31
+      },
+      "roundtrip_sha256": "773d807a31e0db785a0ff25ded3b7bb347b1723dbe82f432909789356195c4ee"
+    },
+    {
+      "path": "/Users/0x1/Documents/htdocs/gopurs-tidy/src/Tidy.purs",
+      "input_sha256": "03dd6eb38c00111ed32878d2f450ffe456730915a6a5cf29fbcdbcd9574d1cd3",
+      "checksum": 23632,
+      "counts": {
+        "modules": 1,
+        "imports": 27,
+        "declarations": 174,
+        "binders": 1066,
+        "visited_declarations": 174,
+        "expressions": 4039,
+        "types": 1192
+      },
+      "roundtrip_sha256": "03dd6eb38c00111ed32878d2f450ffe456730915a6a5cf29fbcdbcd9574d1cd3"
+    },
+    {
+      "path": "/Users/0x1/Documents/htdocs/gopurs-tidy/bench/fixture.purs",
+      "input_sha256": "8faa34f297eefb2ebb7aaedde6d71e23d7766963237a43a9af0d77c36ee9ac0b",
+      "checksum": 11801,
+      "counts": {
+        "modules": 1,
+        "imports": 13,
+        "declarations": 87,
+        "binders": 171,
+        "visited_declarations": 87,
+        "expressions": 1008,
+        "types": 434
+      },
+      "roundtrip_sha256": "8faa34f297eefb2ebb7aaedde6d71e23d7766963237a43a9af0d77c36ee9ac0b"
+    },
+    {
+      "path": "/tmp/purust-cst-bench/extra/unicode.purs",
+      "input_sha256": "a63f32066158bf32a37573485a2f162b782b0f1b0869ec56fb25ae969d09a9e8",
+      "checksum": 132,
+      "counts": {
+        "modules": 1,
+        "imports": 0,
+        "declarations": 1,
+        "binders": 0,
+        "visited_declarations": 1,
+        "expressions": 1,
+        "types": 0
+      },
+      "roundtrip_sha256": "a63f32066158bf32a37573485a2f162b782b0f1b0869ec56fb25ae969d09a9e8"
+    },
+    {
+      "path": "/tmp/purust-cst-bench/extra/empty.purs",
+      "input_sha256": "255894943c0d8f676e2207afc4b575dfa13cffb2783ff5b932cb3b4bddccbf73",
+      "checksum": 1,
+      "counts": {
+        "modules": 1,
+        "imports": 0,
+        "declarations": 0,
+        "binders": 0,
+        "visited_declarations": 0,
+        "expressions": 0,
+        "types": 0
+      },
+      "roundtrip_sha256": "255894943c0d8f676e2207afc4b575dfa13cffb2783ff5b932cb3b4bddccbf73"
+    },
+    {
+      "path": "/tmp/purust-cst-bench/extra/malformed.purs",
+      "input_sha256": "f427245a47e1708eb3daf469eef109247f5b0cba250f304f732cc592932a48eb",
+      "checksum": -2,
+      "detail": "1"
+    },
+    {
+      "path": "/tmp/purust-cst-bench/extra/invalid.purs",
+      "input_sha256": "93cd816056f28ae55b76347862480044f74c9324a813d8c6825d53ace5cc18f2",
+      "checksum": -1,
+      "detail": "failed"
+    }
+  ],
+  "workloads": {
+    "corpus_parse": {
+      "iterations": 12,
+      "files": 9,
+      "warmups": [
+        {
+          "checksum": 576924,
+          "seconds": 0.7625259580090642,
+          "iterations": 12,
+          "files": 9,
+          "backend": "JS",
+          "wall_seconds": 0.893132707999996
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.735704375,
+          "iterations": 12,
+          "files": 9,
+          "backend": "Rust",
+          "wall_seconds": 0.7393884580000076
+        }
+      ],
+      "runs": [
+        {
+          "checksum": 576924,
+          "seconds": 0.768407249939628,
+          "iterations": 12,
+          "files": 9,
+          "backend": "JS",
+          "wall_seconds": 0.899869625000008,
+          "round": 1,
+          "position": 1
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.7285935,
+          "iterations": 12,
+          "files": 9,
+          "backend": "Rust",
+          "wall_seconds": 0.7325507500000015,
+          "round": 1,
+          "position": 2
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.729666459,
+          "iterations": 12,
+          "files": 9,
+          "backend": "Rust",
+          "wall_seconds": 0.7334196660000032,
+          "round": 2,
+          "position": 1
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.7390355840325356,
+          "iterations": 12,
+          "files": 9,
+          "backend": "JS",
+          "wall_seconds": 0.8629809159999979,
+          "round": 2,
+          "position": 2
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.7838420419720933,
+          "iterations": 12,
+          "files": 9,
+          "backend": "JS",
+          "wall_seconds": 0.8670924580000019,
+          "round": 3,
+          "position": 1
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.717175458,
+          "iterations": 12,
+          "files": 9,
+          "backend": "Rust",
+          "wall_seconds": 0.7676102089999972,
+          "round": 3,
+          "position": 2
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.722866792,
+          "iterations": 12,
+          "files": 9,
+          "backend": "Rust",
+          "wall_seconds": 0.7264094169999851,
+          "round": 4,
+          "position": 1
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.7663238339591771,
+          "iterations": 12,
+          "files": 9,
+          "backend": "JS",
+          "wall_seconds": 0.89290433299999,
+          "round": 4,
+          "position": 2
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.7631773750763386,
+          "iterations": 12,
+          "files": 9,
+          "backend": "JS",
+          "wall_seconds": 0.8438910840000062,
+          "round": 5,
+          "position": 1
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.723269416,
+          "iterations": 12,
+          "files": 9,
+          "backend": "Rust",
+          "wall_seconds": 0.7748868749999929,
+          "round": 5,
+          "position": 2
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.711771167,
+          "iterations": 12,
+          "files": 9,
+          "backend": "Rust",
+          "wall_seconds": 0.715451250000001,
+          "round": 6,
+          "position": 1
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.7679651250364259,
+          "iterations": 12,
+          "files": 9,
+          "backend": "JS",
+          "wall_seconds": 0.8905976659999908,
+          "round": 6,
+          "position": 2
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.7484302910743281,
+          "iterations": 12,
+          "files": 9,
+          "backend": "JS",
+          "wall_seconds": 0.8297541249999938,
+          "round": 7,
+          "position": 1
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.718682959,
+          "iterations": 12,
+          "files": 9,
+          "backend": "Rust",
+          "wall_seconds": 0.7256130000000098,
+          "round": 7,
+          "position": 2
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.7186085,
+          "iterations": 12,
+          "files": 9,
+          "backend": "Rust",
+          "wall_seconds": 0.7692694160000144,
+          "round": 8,
+          "position": 1
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.7523507089354098,
+          "iterations": 12,
+          "files": 9,
+          "backend": "JS",
+          "wall_seconds": 0.8317074579999826,
+          "round": 8,
+          "position": 2
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.7559061250649393,
+          "iterations": 12,
+          "files": 9,
+          "backend": "JS",
+          "wall_seconds": 0.8863774579999983,
+          "round": 9,
+          "position": 1
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.7136811670000001,
+          "iterations": 12,
+          "files": 9,
+          "backend": "Rust",
+          "wall_seconds": 0.7174447499999985,
+          "round": 9,
+          "position": 2
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.718266958,
+          "iterations": 12,
+          "files": 9,
+          "backend": "Rust",
+          "wall_seconds": 0.7671865830000115,
+          "round": 10,
+          "position": 1
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.7635108330287039,
+          "iterations": 12,
+          "files": 9,
+          "backend": "JS",
+          "wall_seconds": 0.8451445409999963,
+          "round": 10,
+          "position": 2
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.7578319159802049,
+          "iterations": 12,
+          "files": 9,
+          "backend": "JS",
+          "wall_seconds": 0.8835085830000082,
+          "round": 11,
+          "position": 1
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.714918416,
+          "iterations": 12,
+          "files": 9,
+          "backend": "Rust",
+          "wall_seconds": 0.7185146669999938,
+          "round": 11,
+          "position": 2
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.715468,
+          "iterations": 12,
+          "files": 9,
+          "backend": "Rust",
+          "wall_seconds": 0.7189562080000087,
+          "round": 12,
+          "position": 1
+        },
+        {
+          "checksum": 576924,
+          "seconds": 0.7434186249738559,
+          "iterations": 12,
+          "files": 9,
+          "backend": "JS",
+          "wall_seconds": 0.8743279159999986,
+          "round": 12,
+          "position": 2
+        }
+      ],
+      "summary": {
+        "JS": {
+          "median_seconds": 0.7605046455282718,
+          "median_wall_seconds": 0.8707101870000002,
+          "min_seconds": 0.7390355840325356,
+          "max_seconds": 0.7838420419720933,
+          "seconds_per_iteration": 0.06337538712735598
+        },
+        "Rust": {
+          "median_seconds": 0.7184377289999999,
+          "median_wall_seconds": 0.7294800834999933,
+          "min_seconds": 0.711771167,
+          "max_seconds": 0.729666459,
+          "seconds_per_iteration": 0.059869810749999995
+        }
+      },
+      "Rust_over_JS": 0.9446855232566649
+    },
+    "fixture_parse": {
+      "iterations": 74,
+      "files": 1,
+      "warmups": [
+        {
+          "checksum": 873274,
+          "seconds": 0.6779331670841202,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 0.7581408750000094
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.688152375,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.7389177919999952
+        }
+      ],
+      "runs": [
+        {
+          "checksum": 873274,
+          "seconds": 0.7014438750920817,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 0.7818874160000178,
+          "round": 1,
+          "position": 1
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.6892900000000001,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.7384857079999847,
+          "round": 1,
+          "position": 2
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.684783458,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.6881433329999993,
+          "round": 2,
+          "position": 1
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.6836803749902174,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 0.8133431249999887,
+          "round": 2,
+          "position": 2
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.6906267500016838,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 0.7704407500000059,
+          "round": 3,
+          "position": 1
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.689127958,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.6927027920000057,
+          "round": 3,
+          "position": 2
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.6875351249999999,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.7454661250000072,
+          "round": 4,
+          "position": 1
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.7060941249364987,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 0.7895893339999986,
+          "round": 4,
+          "position": 2
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.6846467499854043,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 0.8142815840000139,
+          "round": 5,
+          "position": 1
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.696870125,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.7003582910000148,
+          "round": 5,
+          "position": 2
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.700157833,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.7561378750000074,
+          "round": 6,
+          "position": 1
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.7040803339332342,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 0.7862486669999953,
+          "round": 6,
+          "position": 2
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.6989002079935744,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 0.7847081669999909,
+          "round": 7,
+          "position": 1
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.683564584,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.7374452079999969,
+          "round": 7,
+          "position": 2
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.699719333,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.7032897079999998,
+          "round": 8,
+          "position": 1
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.7053898340091109,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 0.8384413750000022,
+          "round": 8,
+          "position": 2
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.693410582956858,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 0.772971708,
+          "round": 9,
+          "position": 1
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.692471584,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.695969415999997,
+          "round": 9,
+          "position": 2
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.685218792,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.7416165839999849,
+          "round": 10,
+          "position": 1
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.718224540934898,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 0.7997544590000132,
+          "round": 10,
+          "position": 2
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.7058715830789879,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 0.8388437499999952,
+          "round": 11,
+          "position": 1
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.686365459,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.6899559999999951,
+          "round": 11,
+          "position": 2
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.69524,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.7509243749999825,
+          "round": 12,
+          "position": 1
+        },
+        {
+          "checksum": 873274,
+          "seconds": 0.6616507909493521,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 0.744727083999976,
+          "round": 12,
+          "position": 2
+        }
+      ],
+      "summary": {
+        "JS": {
+          "median_seconds": 0.7001720415428281,
+          "median_wall_seconds": 0.787919000499997,
+          "min_seconds": 0.6616507909493521,
+          "max_seconds": 0.718224540934898,
+          "seconds_per_iteration": 0.009461784345173353
+        },
+        "Rust": {
+          "median_seconds": 0.689208979,
+          "median_wall_seconds": 0.7203674579999984,
+          "min_seconds": 0.683564584,
+          "max_seconds": 0.700157833,
+          "seconds_per_iteration": 0.009313634851351352
+        }
+      },
+      "Rust_over_JS": 0.9843423303240286
+    },
+    "fixture_format_consume": {
+      "iterations": 74,
+      "files": 1,
+      "warmups": [
+        {
+          "checksum": 239853684592,
+          "seconds": 1.130407749908045,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 1.2619977909999989
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 0.9053852499999999,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.9089274579999937
+        }
+      ],
+      "runs": [
+        {
+          "checksum": 239853684592,
+          "seconds": 1.130760500091128,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 1.262785541999989,
+          "round": 1,
+          "position": 1
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 0.904359292,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.9592202500000155,
+          "round": 1,
+          "position": 2
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 0.904183167,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.9077950840000142,
+          "round": 2,
+          "position": 1
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 1.1095462499652058,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 1.2434846660000005,
+          "round": 2,
+          "position": 2
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 1.0872890410246328,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 1.168542541999983,
+          "round": 3,
+          "position": 1
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 0.9067424159999999,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.9605630000000076,
+          "round": 3,
+          "position": 2
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 0.891479209,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.895015208000018,
+          "round": 4,
+          "position": 1
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 1.1050479169934988,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 1.2341409160000012,
+          "round": 4,
+          "position": 2
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 1.1088135830359533,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 1.2377165000000048,
+          "round": 5,
+          "position": 1
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 0.906792958,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.9104855829999963,
+          "round": 5,
+          "position": 2
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 0.903389709,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.9585035419999883,
+          "round": 6,
+          "position": 1
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 1.0921530419727787,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 1.2143858330000228,
+          "round": 6,
+          "position": 2
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 1.1415396248921752,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 1.221695416000017,
+          "round": 7,
+          "position": 1
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 0.8986516670000001,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.9516724169999975,
+          "round": 7,
+          "position": 2
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 0.90657725,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.9101953750000007,
+          "round": 8,
+          "position": 1
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 1.0820605830522254,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 1.2119105410000088,
+          "round": 8,
+          "position": 2
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 1.103503791964613,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 1.231243500000005,
+          "round": 9,
+          "position": 1
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 0.90458175,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.9081877499999962,
+          "round": 9,
+          "position": 2
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 0.906291167,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.96206858299999,
+          "round": 10,
+          "position": 1
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 1.1091725829755887,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 1.1908303749999902,
+          "round": 10,
+          "position": 2
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 1.0841555000515655,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 1.2207397089999859,
+          "round": 11,
+          "position": 1
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 0.914907625,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.9699162499999829,
+          "round": 11,
+          "position": 2
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 0.893438416,
+          "iterations": 74,
+          "files": 1,
+          "backend": "Rust",
+          "wall_seconds": 0.8971167499999808,
+          "round": 12,
+          "position": 1
+        },
+        {
+          "checksum": 239853684592,
+          "seconds": 1.1382091250270605,
+          "iterations": 74,
+          "files": 1,
+          "backend": "JS",
+          "wall_seconds": 1.270086790999983,
+          "round": 12,
+          "position": 2
+        }
+      ],
+      "summary": {
+        "JS": {
+          "median_seconds": 1.106930750014726,
+          "median_wall_seconds": 1.226469458000011,
+          "min_seconds": 1.0820605830522254,
+          "max_seconds": 1.1415396248921752,
+          "seconds_per_iteration": 0.014958523648847649
+        },
+        "Rust": {
+          "median_seconds": 0.9044705209999999,
+          "median_wall_seconds": 0.9310789999999969,
+          "min_seconds": 0.891479209,
+          "max_seconds": 0.914907625,
+          "seconds_per_iteration": 0.012222574608108107
+        }
+      },
+      "Rust_over_JS": 0.8170976558271303
+    }
+  },
+  "historical_control": {
+    "iterations": 10,
+    "warmups": [
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "JS",
+        "wall_seconds": 0.283023208000003
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "Rust",
+        "wall_seconds": 0.12963520799999628
+      }
+    ],
+    "runs": [
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "JS",
+        "wall_seconds": 0.2965321249999988,
+        "round": 1,
+        "position": 1
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "Rust",
+        "wall_seconds": 0.13364904200000183,
+        "round": 1,
+        "position": 2
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "Rust",
+        "wall_seconds": 0.1321419159999948,
+        "round": 2,
+        "position": 1
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "JS",
+        "wall_seconds": 0.30708874999999125,
+        "round": 2,
+        "position": 2
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "JS",
+        "wall_seconds": 0.298826833000021,
+        "round": 3,
+        "position": 1
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "Rust",
+        "wall_seconds": 0.13471916599999645,
+        "round": 3,
+        "position": 2
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "Rust",
+        "wall_seconds": 0.13176912499997684,
+        "round": 4,
+        "position": 1
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "JS",
+        "wall_seconds": 0.29493720799999323,
+        "round": 4,
+        "position": 2
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "JS",
+        "wall_seconds": 0.2969045829999857,
+        "round": 5,
+        "position": 1
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "Rust",
+        "wall_seconds": 0.13213874999999575,
+        "round": 5,
+        "position": 2
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "Rust",
+        "wall_seconds": 0.13226845799999865,
+        "round": 6,
+        "position": 1
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "JS",
+        "wall_seconds": 0.30095995799999287,
+        "round": 6,
+        "position": 2
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "JS",
+        "wall_seconds": 0.30688458299999866,
+        "round": 7,
+        "position": 1
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "Rust",
+        "wall_seconds": 0.13349429199999463,
+        "round": 7,
+        "position": 2
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "Rust",
+        "wall_seconds": 0.1315447919999997,
+        "round": 8,
+        "position": 1
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "JS",
+        "wall_seconds": 0.2825127920000057,
+        "round": 8,
+        "position": 2
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "JS",
+        "wall_seconds": 0.2999131669999997,
+        "round": 9,
+        "position": 1
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "Rust",
+        "wall_seconds": 0.1316340840000123,
+        "round": 9,
+        "position": 2
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "Rust",
+        "wall_seconds": 0.1329838339999867,
+        "round": 10,
+        "position": 1
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "JS",
+        "wall_seconds": 0.2923492500000009,
+        "round": 10,
+        "position": 2
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "JS",
+        "wall_seconds": 0.30940683299999705,
+        "round": 11,
+        "position": 1
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "Rust",
+        "wall_seconds": 0.13221083300001624,
+        "round": 11,
+        "position": 2
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "Rust",
+        "wall_seconds": 0.13254033399999798,
+        "round": 12,
+        "position": 1
+      },
+      {
+        "checksum": 32412660080,
+        "iterations": 10,
+        "files": 1,
+        "backend": "JS",
+        "wall_seconds": 0.3085838749999823,
+        "round": 12,
+        "position": 2
+      }
+    ],
+    "wall_median_seconds": {
+      "JS": 0.29937000000001035,
+      "Rust": 0.13223964550000744
+    },
+    "Rust_over_JS": 0.44172644386546034
+  }
+}
