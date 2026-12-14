@@ -175,6 +175,8 @@ STABLE_BENCHMARKS = (
     'mtl/tagless-appm-2000',
     'rowtolist/record-codec-2000',
     'fold/existential-stream-2000',
+    'optics/profunctor-lens-2000',
+    'variant/open-dispatch-2000',
     'Array Indexing',
     'JSON to Typed AST',
     'JSON Decoding',
