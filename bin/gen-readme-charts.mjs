@@ -191,7 +191,7 @@ function buildChartSpecs(tables) {
   const cppT = findTable(tables, "#### C++");
   const cT = findTable(tables, "#### C (reference)");
   const extT = findTable(tables, "#### Extended Results");
-  const appGoT = findTable(tables, "#### Running on Go (instead of JS)");
+  const appGoT = findTable(tables, "#### Application Results");
   const rwPhpT = findTable(tables, "#### From PHP");
   const feT = findTable(tables, "##### Frontend (");
   const b8xT = findTable(tables, "##### Focus on [b8x]");
