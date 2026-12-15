@@ -407,12 +407,14 @@ function buildChartSpecs(tables) {
   const rwPhpCols = [
     [1, "PHP (FrankenPHP)"],
     [2, "gopurs (Go ext)"],
+    [3, "purust (Rust ext)"],
   ];
   const feCols = [
     [1, "PS → IR, purs official"],
     [2, "PS → IR, purs TAST fork"],
     [3, "PS → IR, iris TAST fork"],
-    [4, "PS → IR, mu"],
+    [4, "PS → IR, mu (Go)"],
+    [5, "PS → IR, mu (Rust)"],
   ];
   const b8xCols = [
     [1, "PS → JS, purs", { color: "yellow" }],
@@ -582,12 +584,12 @@ function buildChartSpecs(tables) {
     ...makeTableRatios("apps-go", "Application runtime benchmarks (Go & Rust vs JS)", appGoT, `${countDataRows(appGoT)} apps`, appGoCols, ["/JS"]),
     {
       id: "rewrites-php",
-      ariaLabel: "Rewrite benchmarks: PureScript Go extension vs PHP (lower is better)",
+      ariaLabel: "Rewrite benchmarks: PureScript Go & Rust extensions vs PHP (lower is better)",
       unit: "ms",
       caption: `${countDataRows(rwPhpT)} tools`,
       rows: fromTotals(rwPhpT, "ms", rwPhpCols),
     },
-    ...makeTableRatios("rewrites-php", "Rewrite benchmarks (Go ext vs PHP)", rwPhpT, `${countDataRows(rwPhpT)} tools`, rwPhpCols, ["/PHP"]),
+    ...makeTableRatios("rewrites-php", "Rewrite benchmarks (Go & Rust ext vs PHP)", rwPhpT, `${countDataRows(rwPhpT)} tools`, rwPhpCols, ["/PHP"]),
     {
       id: "compile-frontend",
       ariaLabel: "Frontend compilation time: mu vs iris TAST fork vs purs TAST fork vs purs official (lower is better)",

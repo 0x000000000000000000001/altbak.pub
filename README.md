@@ -4482,31 +4482,31 @@ App scenario | Hand-written PureScript<br>↓<br>[official](https://github.com/p
 #### From PHP
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/rewrites-php-dark.svg?v=da2f372d">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/rewrites-php-light.svg?v=3c3974db">
-  <img alt="Rewrite benchmarks: PureScript Go extension vs PHP (lower is better)" src="docs/assets/charts/rewrites-php-light.svg?v=3c3974db">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/rewrites-php-dark.svg?v=87577787">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/rewrites-php-light.svg?v=068e4124">
+  <img alt="Rewrite benchmarks: PureScript Go & Rust extensions vs PHP (lower is better)" src="docs/assets/charts/rewrites-php-light.svg?v=068e4124">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/rewrites-php-ratio-php-dark.svg?v=f45d3fdd">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/rewrites-php-ratio-php-light.svg?v=174b3264">
-  <img alt="Rewrite benchmarks: PureScript Go extension vs PHP — ratio vs PHP (lower is better)" src="docs/assets/charts/rewrites-php-ratio-php-light.svg?v=174b3264">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/rewrites-php-ratio-php-dark.svg?v=0e84e7f8">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/rewrites-php-ratio-php-light.svg?v=98c09912">
+  <img alt="Rewrite benchmarks: PureScript Go & Rust extensions vs PHP — ratio vs PHP (lower is better)" src="docs/assets/charts/rewrites-php-ratio-php-light.svg?v=98c09912">
 </picture>
 
-Tool | Hand-written PHP<br>↓<br>Zend / FrankenPHP | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go (FrankenPHP ext)<br>↓<br>go-build
---- | --- | --- |
-| | | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |
-| | | <div align="center">**WIP**<br>↓</div> |
-[symfony/expression-language](https://github.com/symfony/expression-language) → [sfpurs-expression-language](https://github.com/0x000000000000000000001/sfpurs-expression-language):<br>8 ops, JIT OFF | 237.71 μs | 68.97 μs |
-↳ /PHP | — | 0.29x |
-[symfony/expression-language](https://github.com/symfony/expression-language) → [sfpurs-expression-language](https://github.com/0x000000000000000000001/sfpurs-expression-language):<br>8 ops, JIT ON | 164.85 μs | 63.57 μs |
-↳ /PHP | — | 0.39x |
-**Total** | <strong>0.40 ms</strong> | <strong>0.13 ms</strong> |
-↳ /PHP | — | <strong>0.33x</strong> |
-↳ μ/PHP | — | <strong>0.34x</strong> |
-↳ Q₂/PHP | — | <strong>0.34x</strong> |
-↳ Q₄/PHP | — | <strong>0.39x</strong> |
-↳ G/PHP | — | <strong>0.33x</strong> |
+Tool | Hand-written PHP<br>↓<br>Zend / FrankenPHP | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go (FrankenPHP ext)<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust (PHP ext)<br>↓<br>cargo
+--- | --- | --- | --- |
+| | | | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |
+| | | | <div align="center">**WIP**<br>↓</div> |
+[symfony/expression-language](https://github.com/symfony/expression-language) → [sfpurs-expression-language](https://github.com/0x000000000000000000001/sfpurs-expression-language):<br>8 ops, JIT OFF | 237.71 μs | 68.97 μs | 47.13 μs |
+↳ /PHP | — | 0.29x | 0.20x |
+[symfony/expression-language](https://github.com/symfony/expression-language) → [sfpurs-expression-language](https://github.com/0x000000000000000000001/sfpurs-expression-language):<br>8 ops, JIT ON | 164.85 μs | 63.57 μs | 45.46 μs |
+↳ /PHP | — | 0.39x | 0.28x |
+**Total** | <strong>0.40 ms</strong> | <strong>0.13 ms</strong> | <strong>0.09 ms</strong> |
+↳ /PHP | — | <strong>0.33x</strong> | <strong>0.23x</strong> |
+↳ μ/PHP | — | <strong>0.34x</strong> | <strong>0.24x</strong> |
+↳ Q₂/PHP | — | <strong>0.34x</strong> | <strong>0.24x</strong> |
+↳ Q₄/PHP | — | <strong>0.39x</strong> | <strong>0.28x</strong> |
+↳ G/PHP | — | <strong>0.33x</strong> | <strong>0.23x</strong> |
 
 ### Compilation times...
 
@@ -4515,35 +4515,35 @@ Tool | Hand-written PHP<br>↓<br>Zend / FrankenPHP | Hand-written PureScript<br
 ##### Frontend (`PureScript → CoreFn / TAST`, target-agnostic)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-frontend-dark.svg?v=e32a0948">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-frontend-light.svg?v=badc633c">
-  <img alt="Frontend compilation time: mu vs iris TAST fork vs purs TAST fork vs purs official (lower is better)" src="docs/assets/charts/compile-frontend-light.svg?v=badc633c">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-frontend-dark.svg?v=96c26425">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-frontend-light.svg?v=a002fa0d">
+  <img alt="Frontend compilation time: mu vs iris TAST fork vs purs TAST fork vs purs official (lower is better)" src="docs/assets/charts/compile-frontend-light.svg?v=a002fa0d">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-frontend-ratio-purs-dark.svg?v=05262021">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-frontend-ratio-purs-light.svg?v=6cbabc32">
-  <img alt="Frontend compilation: mu vs iris TAST fork vs purs TAST fork vs purs official — ratio vs purs (lower is better)" src="docs/assets/charts/compile-frontend-ratio-purs-light.svg?v=6cbabc32">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-frontend-ratio-purs-dark.svg?v=4e6c8fa8">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-frontend-ratio-purs-light.svg?v=5b7ec333">
+  <img alt="Frontend compilation: mu vs iris TAST fork vs purs TAST fork vs purs official — ratio vs purs (lower is better)" src="docs/assets/charts/compile-frontend-ratio-purs-light.svg?v=5b7ec333">
 </picture>
 
-Scenario | PS → IR,<br>`purs` official | PS → IR,<br>`purs` TAST fork | PS → IR,<br>[iris](https://github.com/purefunctor/purescript-iris) TAST fork | PS → IR,<br>[mu](https://github.com/0x000000000000000000001/mu)
---- | --- | --- | --- | ---
-`altbak.pub` `App` (300 modules) — Cold | **2.52 s** | **1.85 s** | **0.16 s** | **0.28 s**
-↳ /purs | — | 0.73x | 0.06x <sub>(0.15)</sub><br>0.08x <sub>(0.16)</sub> | 0.11x <sub>(0.15)</sub><br>0.15x <sub>(0.16)</sub>
-`altbak.pub` `AppAll` (414 modules) — Cold | **2.68 s** | **2.00 s** | **0.18 s** | **0.28 s**
-↳ /purs | — | 0.75x | 0.07x <sub>(0.15)</sub><br>0.09x <sub>(0.16)</sub> | 0.11x <sub>(0.15)</sub><br>0.14x <sub>(0.16)</sub>
-[b8x](https://github.com/0x000000000000000000001/b8x.pub) (2,711 modules) — Cold | **36.26 s** | **29.20 s** | **4.64 s** | **3.55 s**
-↳ /purs | — | 0.81x | 0.13x <sub>(0.15)</sub><br>0.16x <sub>(0.16)</sub> | 0.10x <sub>(0.15)</sub><br>0.12x <sub>(0.16)</sub>
-[b8x](https://github.com/0x000000000000000000001/b8x.pub) — Inc 1-file (`Test.Main`) | **1.66 s** | **1.28 s** | **1.25 s** | **0.21 s**
-↳ /purs | — | 0.77x | 0.75x <sub>(0.15)</sub><br>0.97x <sub>(0.16)</sub> | 0.13x <sub>(0.15)</sub><br>0.17x <sub>(0.16)</sub>
-[b8x](https://github.com/0x000000000000000000001/b8x.pub) — Inc shared (`Util.Json.String`) | **28.82 s** | **23.38 s** | **4.51 s** | **0.19 s**
-↳ /purs | — | 0.81x | 0.16x <sub>(0.15)</sub><br>0.19x <sub>(0.16)</sub> | 0.01x <sub>(0.15)</sub><br>0.01x <sub>(0.16)</sub>
-**Total** | <strong>71.94 s</strong> | <strong>57.72 s</strong> | <strong>10.74 s</strong> | <strong>4.52 s</strong>
-↳ /purs | — | <strong>0.80x</strong> | <strong>0.15x</strong> <sub>(0.15)</sub><br><strong>0.19x</strong> <sub>(0.16)</sub> | <strong>0.06x</strong> <sub>(0.15)</sub><br><strong>0.08x</strong> <sub>(0.16)</sub>
-↳ μ/purs | — | <strong>0.77x</strong> | <strong>0.23x</strong> <sub>(0.15)</sub><br><strong>0.30x</strong> <sub>(0.16)</sub> | <strong>0.09x</strong> <sub>(0.15)</sub><br><strong>0.12x</strong> <sub>(0.16)</sub>
-↳ Q₂/purs | — | <strong>0.77x</strong> | <strong>0.13x</strong> <sub>(0.15)</sub><br><strong>0.16x</strong> <sub>(0.16)</sub> | <strong>0.11x</strong> <sub>(0.15)</sub><br><strong>0.14x</strong> <sub>(0.16)</sub>
-↳ Q₄/purs | — | <strong>0.81x</strong> | <strong>0.75x</strong> <sub>(0.15)</sub><br><strong>0.97x</strong> <sub>(0.16)</sub> | <strong>0.13x</strong> <sub>(0.15)</sub><br><strong>0.17x</strong> <sub>(0.16)</sub>
-↳ G/purs | — | <strong>0.77x</strong> | <strong>0.14x</strong> <sub>(0.15)</sub><br><strong>0.19x</strong> <sub>(0.16)</sub> | <strong>0.06x</strong> <sub>(0.15)</sub><br><strong>0.08x</strong> <sub>(0.16)</sub>
+Scenario | PS → IR,<br>`purs` official | PS → IR,<br>`purs` TAST fork | PS → IR,<br>[iris](https://github.com/purefunctor/purescript-iris) TAST fork | PS → IR,<br>[mu](https://github.com/0x000000000000000000001/mu) (Go) | PS → IR,<br>[mu](https://github.com/0x000000000000000000001/mu) (Rust)
+--- | --- | --- | --- | --- | ---
+`altbak.pub` `App` (300 modules) — Cold | **2.52 s** | **1.85 s** | **0.16 s** | **0.33 s** | **0.26 s**
+↳ /purs | — | 0.73x | 0.06x <sub>(0.15)</sub><br>0.08x <sub>(0.16)</sub> | 0.13x <sub>(0.15)</sub><br>0.18x <sub>(0.16)</sub> | 0.10x <sub>(0.15)</sub><br>0.14x <sub>(0.16)</sub>
+`altbak.pub` `AppAll` (414 modules) — Cold | **2.68 s** | **2.00 s** | **0.18 s** | **0.47 s** | **0.28 s**
+↳ /purs | — | 0.75x | 0.07x <sub>(0.15)</sub><br>0.09x <sub>(0.16)</sub> | 0.18x <sub>(0.15)</sub><br>0.24x <sub>(0.16)</sub> | 0.11x <sub>(0.15)</sub><br>0.14x <sub>(0.16)</sub>
+[b8x](https://github.com/0x000000000000000000001/b8x.pub) (2,711 modules) — Cold | **36.26 s** | **29.20 s** | **4.64 s** | **3.43 s** | **3.21 s**
+↳ /purs | — | 0.81x | 0.13x <sub>(0.15)</sub><br>0.16x <sub>(0.16)</sub> | 0.09x <sub>(0.15)</sub><br>0.12x <sub>(0.16)</sub> | 0.09x <sub>(0.15)</sub><br>0.11x <sub>(0.16)</sub>
+[b8x](https://github.com/0x000000000000000000001/b8x.pub) — Inc 1-file (`Test.Main`) | **1.66 s** | **1.28 s** | **1.25 s** | **0.29 s** | **0.14 s**
+↳ /purs | — | 0.77x | 0.75x <sub>(0.15)</sub><br>0.97x <sub>(0.16)</sub> | 0.17x <sub>(0.15)</sub><br>0.23x <sub>(0.16)</sub> | 0.08x <sub>(0.15)</sub><br>0.11x <sub>(0.16)</sub>
+[b8x](https://github.com/0x000000000000000000001/b8x.pub) — Inc shared (`Util.Json.String`) | **28.82 s** | **23.38 s** | **4.51 s** | **0.14 s** | **0.13 s**
+↳ /purs | — | 0.81x | 0.16x <sub>(0.15)</sub><br>0.19x <sub>(0.16)</sub> | 0.01x <sub>(0.15)</sub><br>0.01x <sub>(0.16)</sub> | 0.01x <sub>(0.15)</sub><br>0.01x <sub>(0.16)</sub>
+**Total** | <strong>71.94 s</strong> | <strong>57.72 s</strong> | <strong>10.74 s</strong> | <strong>4.67 s</strong> | <strong>4.03 s</strong>
+↳ /purs | — | <strong>0.80x</strong> | <strong>0.15x</strong> <sub>(0.15)</sub><br><strong>0.19x</strong> <sub>(0.16)</sub> | <strong>0.06x</strong> <sub>(0.15)</sub><br><strong>0.08x</strong> <sub>(0.16)</sub> | <strong>0.06x</strong> <sub>(0.15)</sub><br><strong>0.07x</strong> <sub>(0.16)</sub>
+↳ μ/purs | — | <strong>0.77x</strong> | <strong>0.23x</strong> <sub>(0.15)</sub><br><strong>0.30x</strong> <sub>(0.16)</sub> | <strong>0.12x</strong> <sub>(0.15)</sub><br><strong>0.15x</strong> <sub>(0.16)</sub> | <strong>0.08x</strong> <sub>(0.15)</sub><br><strong>0.10x</strong> <sub>(0.16)</sub>
+↳ Q₂/purs | — | <strong>0.77x</strong> | <strong>0.13x</strong> <sub>(0.15)</sub><br><strong>0.16x</strong> <sub>(0.16)</sub> | <strong>0.13x</strong> <sub>(0.15)</sub><br><strong>0.18x</strong> <sub>(0.16)</sub> | <strong>0.09x</strong> <sub>(0.15)</sub><br><strong>0.11x</strong> <sub>(0.16)</sub>
+↳ Q₄/purs | — | <strong>0.81x</strong> | <strong>0.75x</strong> <sub>(0.15)</sub><br><strong>0.97x</strong> <sub>(0.16)</sub> | <strong>0.18x</strong> <sub>(0.15)</sub><br><strong>0.24x</strong> <sub>(0.16)</sub> | <strong>0.11x</strong> <sub>(0.15)</sub><br><strong>0.14x</strong> <sub>(0.16)</sub>
+↳ G/purs | — | <strong>0.77x</strong> | <strong>0.14x</strong> <sub>(0.15)</sub><br><strong>0.19x</strong> <sub>(0.16)</sub> | <strong>0.07x</strong> <sub>(0.15)</sub><br><strong>0.09x</strong> <sub>(0.16)</sub> | <strong>0.05x</strong> <sub>(0.15)</sub><br><strong>0.07x</strong> <sub>(0.16)</sub>
 
 ##### Focus on [b8x](https://github.com/0x000000000000000000001/b8x.pub): JS vs Go vs PHP vs Rust end-to-end compilation (2,711 modules, `Test.Main`)
 

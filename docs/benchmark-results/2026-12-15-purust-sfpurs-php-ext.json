@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-15",
+  "benchmark": "sfpurs-expression-language (8 ops: compile + lint x 4 workloads, 2000 iters)",
+  "environment": "sfpurs-frankenphp (PHP 8.6.0 ZTS, linux/arm64, rustc 1.96.0 -O3 thin LTO, purust with UnboxedAdt + FFI __pborrow)",
+  "phpunit_rust": "234 tests, 485 assertions, OK",
+  "jit_off_us": {
+    "rounds_all": [
+      { "symfony_php": 273.41, "phpurs_php": 1167.26, "frankenphp_go": 112.43, "purust_rust_ext": 47.13 },
+      { "symfony_php": 269.12, "phpurs_php": 1109.94, "frankenphp_go": 96.75, "purust_rust_ext": 47.15 },
+      { "symfony_php": 265.08, "phpurs_php": 1100.03, "frankenphp_go": 100.54, "purust_rust_ext": 46.64 }
+    ],
+    "rounds_isolated_rust": [47.78, 46.63, 47.39],
+    "median_rust_us": 47.13,
+    "readme_baseline_php_us": 237.71,
+    "readme_baseline_go_us": 68.97,
+    "ratio_vs_readme_php": 0.1983,
+    "ratio_vs_readme_go": 0.6833
+  },
+  "jit_on_us": {
+    "rounds_all": [
+      { "symfony_php": 178.86, "phpurs_php": 671.28, "frankenphp_go": 93.39, "purust_rust_ext": 45.82 },
+      { "symfony_php": 182.17, "phpurs_php": 679.06, "frankenphp_go": 101.73, "purust_rust_ext": 45.46 },
+      { "symfony_php": 179.64, "phpurs_php": 672.39, "frankenphp_go": 91.78, "purust_rust_ext": 45.68 }
+    ],
+    "rounds_isolated_rust": [45.33, 45.11, 45.43],
+    "median_rust_us": 45.46,
+    "readme_baseline_php_us": 164.85,
+    "readme_baseline_go_us": 63.57,
+    "ratio_vs_readme_php": 0.2758,
+    "ratio_vs_readme_go": 0.7151
+  },
+  "total_ms": {
+    "php": 0.40256,
+    "go_ext": 0.13254,
+    "rust_ext": 0.09259
+  }
+}
