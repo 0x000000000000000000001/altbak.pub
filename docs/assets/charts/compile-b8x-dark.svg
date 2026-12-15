@@ -8,13 +8,9 @@
       <stop offset="0%" stop-color="#a3e635"/>
       <stop offset="100%" stop-color="#65a30d"/>
     </linearGradient>
-    <linearGradient id="grad-yellow" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#facc15"/>
-      <stop offset="100%" stop-color="#ca8a04"/>
-    </linearGradient>
-    <linearGradient id="grad-orange" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#fb923c"/>
-      <stop offset="100%" stop-color="#ea580c"/>
+    <linearGradient id="grad-red" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="100%" stop-color="#dc2626"/>
     </linearGradient>
   </defs>
   <rect x="0.5" y="0.5" width="859" height="419" rx="12" fill="#0d1117" stroke="#30363d"/>
@@ -47,22 +43,22 @@
   <text x="241.0" y="166.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">9.80 s</text>
   <text x="186" y="206.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">PS → PHP, phpurs</text>
   <rect x="200" y="190.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="190.0" width="38.6" height="24" rx="6" fill="url(#grad-lime)"/>
+  <rect x="200" y="190.0" width="38.6" height="24" rx="6" fill="url(#grad-green)"/>
   <text x="248.6" y="206.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">12.22 s</text>
   <text x="186" y="246.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">PS → Go, gopurs</text>
   <rect x="200" y="230.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="230.0" width="70.4" height="24" rx="6" fill="url(#grad-lime)"/>
+  <rect x="200" y="230.0" width="70.4" height="24" rx="6" fill="url(#grad-green)"/>
   <text x="280.4" y="246.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">22.29 s</text>
   <text x="186" y="286.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">PS → Rust, purust --dev</text>
   <rect x="200" y="270.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="270.0" width="96.3" height="24" rx="6" fill="url(#grad-lime)"/>
+  <rect x="200" y="270.0" width="96.3" height="24" rx="6" fill="url(#grad-green)"/>
   <text x="306.3" y="286.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">30.49 s</text>
   <text x="186" y="326.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">PS → JS, purs</text>
   <rect x="200" y="310.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="310.0" width="152.3" height="24" rx="6" fill="url(#grad-yellow)"/>
+  <rect x="200" y="310.0" width="152.3" height="24" rx="6" fill="url(#grad-lime)"/>
   <text x="362.3" y="326.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">48.21 s</text>
   <text x="186" y="366.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#c9d1d9">PS → Rust, purust</text>
   <rect x="200" y="350.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="350.0" width="478.8" height="24" rx="6" fill="url(#grad-orange)"/>
+  <rect x="200" y="350.0" width="478.8" height="24" rx="6" fill="url(#grad-red)"/>
   <text x="688.8" y="366.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#b1bac4">151.53 s</text>
 </svg>

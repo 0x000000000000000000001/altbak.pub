@@ -27,14 +27,14 @@
   <text x="182" y="164" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#656d76">7 apps</text>
   <text x="186" y="46.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f2328">purust (Rust)</text>
   <rect x="200" y="30.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="30.0" width="86.0" height="24" rx="6" fill="url(#grad-green)"/>
-  <text x="296.0" y="46.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1f2328">40.83 s</text>
+  <rect x="200" y="30.0" width="86.8" height="24" rx="6" fill="url(#grad-green)"/>
+  <text x="296.8" y="46.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1f2328">41.21 s</text>
   <text x="186" y="86.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">gopurs (Go)</text>
   <rect x="200" y="70.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="70.0" width="98.2" height="24" rx="6" fill="url(#grad-green)"/>
-  <text x="308.2" y="86.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">46.61 s</text>
+  <rect x="200" y="70.0" width="99.1" height="24" rx="6" fill="url(#grad-green)"/>
+  <text x="309.1" y="86.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">47.02 s</text>
   <text x="186" y="126.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#424a53">purs (JS)</text>
   <rect x="200" y="110.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="110.0" width="457.5" height="24" rx="6" fill="url(#grad-red)"/>
-  <text x="667.5" y="126.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">217.19 s</text>
+  <rect x="200" y="110.0" width="466.1" height="24" rx="6" fill="url(#grad-red)"/>
+  <text x="676.1" y="126.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#424a53">221.26 s</text>
 </svg>

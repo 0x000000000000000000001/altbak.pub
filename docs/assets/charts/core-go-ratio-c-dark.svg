@@ -8,10 +8,6 @@
       <stop offset="0%" stop-color="#a3e635"/>
       <stop offset="100%" stop-color="#65a30d"/>
     </linearGradient>
-    <linearGradient id="grad-yellow" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#facc15"/>
-      <stop offset="100%" stop-color="#ca8a04"/>
-    </linearGradient>
     <linearGradient id="grad-red" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#f87171"/>
       <stop offset="100%" stop-color="#dc2626"/>
@@ -39,11 +35,11 @@
   <rect x="200" y="44.0" width="632" height="24" rx="6" fill="#161b22"/>
   <rect x="200" y="44.0" width="88.1" height="24" rx="6" fill="url(#grad-green)"/>
   <rect x="200" y="84.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="84.0" width="128.9" height="24" rx="6" fill="url(#grad-lime)"/>
+  <rect x="200" y="84.0" width="128.9" height="24" rx="6" fill="url(#grad-green)"/>
   <rect x="200" y="124.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="124.0" width="220.9" height="24" rx="6" fill="url(#grad-yellow)"/>
+  <rect x="200" y="124.0" width="220.9" height="24" rx="6" fill="url(#grad-lime)"/>
   <rect x="200" y="164.0" width="632" height="24" rx="6" fill="#161b22"/>
-  <rect x="200" y="164.0" width="260.1" height="24" rx="6" fill="url(#grad-yellow)"/>
+  <rect x="200" y="164.0" width="260.1" height="24" rx="6" fill="url(#grad-lime)"/>
   <rect x="200" y="204.0" width="632" height="24" rx="6" fill="#161b22"/>
   <rect x="200" y="204.0" width="457.4" height="24" rx="6" fill="url(#grad-red)"/>
   <rect x="200" y="244.0" width="632" height="24" rx="6" fill="#161b22"/>

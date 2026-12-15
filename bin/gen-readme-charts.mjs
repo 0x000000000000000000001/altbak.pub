@@ -417,15 +417,15 @@ function buildChartSpecs(tables) {
     [5, "PS → IR, mu (Rust)"],
   ];
   const b8xCols = [
-    [1, "PS → JS, purs", { color: "yellow" }],
-    [2, "PS → JS, iris", { color: "green" }],
-    [3, "PS → IR, mu", { color: "green" }],
-    [4, "PS → Go, gopurs", { color: "lime" }],
-    [5, "PS → Go, gopurs --dev", { color: "green" }],
-    [6, "PS → PHP, phpurs", { color: "lime" }],
-    [7, "PS → PHP, phpurs --dev", { color: "green" }],
-    [8, "PS → Rust, purust", { color: "orange" }],
-    [9, "PS → Rust, purust --dev", { color: "lime" }],
+    [1, "PS → JS, purs"],
+    [2, "PS → JS, iris"],
+    [3, "PS → IR, mu"],
+    [4, "PS → Go, gopurs"],
+    [5, "PS → Go, gopurs --dev"],
+    [6, "PS → PHP, phpurs"],
+    [7, "PS → PHP, phpurs --dev"],
+    [8, "PS → Rust, purust"],
+    [9, "PS → Rust, purust --dev"],
   ];
   const compGoCols = [
     [1, "gopurs JS host"],
@@ -449,6 +449,8 @@ function buildChartSpecs(tables) {
     [1, "phpurs JS host"],
     [2, "phpurs Go host"],
     [3, "phpurs Go --dev"],
+    [4, "phpurs Rust host"],
+    [5, "phpurs Rust --dev"],
   ];
 
   return [
@@ -745,24 +747,16 @@ function fitLogAxis(minVal, maxVal, plotWidth, labelReservePx) {
   };
 }
 
-function assignColor(v, minVal, maxVal, isLog) {
-  const ratio = v / minVal;
-  const spread = maxVal / minVal;
-  if (v === minVal || ratio <= 1.15) return "green";
-  const t = isLog
+function assignColor(v, minVal, maxVal, isLog = false) {
+  if (maxVal <= minVal) return "green";
+  const t = isLog && minVal > 0 && v > 0
     ? (Math.log10(v) - Math.log10(minVal)) / (Math.log10(maxVal) - Math.log10(minVal))
     : (v - minVal) / (maxVal - minVal);
-  if (spread <= 1.8) return ratio <= 1.5 ? "lime" : "yellow";
-  if (isLog) {
-    if (t < 0.30) return "lime";
-    if (t < 0.54) return "yellow";
-    if (t < 0.80) return "orange";
-    return "red";
-  }
-  if (t >= 0.82) return "red";
-  if (t >= 0.52) return "orange";
-  if (t >= 0.28 || ratio >= 2.2) return "yellow";
-  return "lime";
+  if (t < 0.2) return "green";
+  if (t < 0.4) return "lime";
+  if (t < 0.6) return "yellow";
+  if (t < 0.8) return "orange";
+  return "red";
 }
 
 function formatRowValue(row, unit) {
@@ -804,7 +798,7 @@ function renderSvg(spec, mode) {
     : 0;
   const coloredRows = rows.map((r, i) => ({
     ...r,
-    color: r.color ?? assignColor(r.value, minVal, maxVal, isLog),
+    color: assignColor(r.value, minVal, maxVal, isLog),
     bold: i === firstBoldIdx,
   }));
 

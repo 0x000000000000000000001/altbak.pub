@@ -4,14 +4,6 @@
       <stop offset="0%" stop-color="#22c55e"/>
       <stop offset="100%" stop-color="#15803d"/>
     </linearGradient>
-    <linearGradient id="grad-lime" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#84cc16"/>
-      <stop offset="100%" stop-color="#4d7c0f"/>
-    </linearGradient>
-    <linearGradient id="grad-yellow" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#eab308"/>
-      <stop offset="100%" stop-color="#a16207"/>
-    </linearGradient>
     <linearGradient id="grad-red" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#ef4444"/>
       <stop offset="100%" stop-color="#b91c1c"/>
@@ -37,9 +29,9 @@
   <rect x="200" y="44.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
   <rect x="200" y="44.0" width="36.9" height="24" rx="6" fill="url(#grad-green)"/>
   <rect x="200" y="84.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="84.0" width="73.7" height="24" rx="6" fill="url(#grad-lime)"/>
+  <rect x="200" y="84.0" width="73.7" height="24" rx="6" fill="url(#grad-green)"/>
   <rect x="200" y="124.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
-  <rect x="200" y="124.0" width="105.3" height="24" rx="6" fill="url(#grad-yellow)"/>
+  <rect x="200" y="124.0" width="105.3" height="24" rx="6" fill="url(#grad-green)"/>
   <rect x="200" y="164.0" width="632" height="24" rx="6" fill="#f3f4f6"/>
   <rect x="200" y="164.0" width="526.7" height="24" rx="6" fill="url(#grad-red)"/>
   <line x1="726.7" y1="30" x2="726.7" y2="200" stroke="#ffffff" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="4 3"/>

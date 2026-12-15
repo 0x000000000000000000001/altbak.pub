@@ -62,21 +62,21 @@ The benchmark suite runs a **wide variety** of computationally intensive tasks: 
 #### JavaScript
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-javascript-dark.svg?v=e4d2ead0">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-javascript-light.svg?v=9a33815c">
-  <img alt="JavaScript core benchmarks total (lower is better)" src="docs/assets/charts/core-javascript-light.svg?v=9a33815c">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-javascript-dark.svg?v=1047e665">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-javascript-light.svg?v=ed1ceefe">
+  <img alt="JavaScript core benchmarks total (lower is better)" src="docs/assets/charts/core-javascript-light.svg?v=ed1ceefe">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-javascript-ratio-c-dark.svg?v=857c88da">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-javascript-ratio-c-light.svg?v=76409303">
-  <img alt="JavaScript core benchmarks ratio vs C (lower is better)" src="docs/assets/charts/core-javascript-ratio-c-light.svg?v=76409303">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-javascript-ratio-c-dark.svg?v=8609cc29">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-javascript-ratio-c-light.svg?v=21857b5b">
+  <img alt="JavaScript core benchmarks ratio vs C (lower is better)" src="docs/assets/charts/core-javascript-ratio-c-light.svg?v=21857b5b">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-javascript-ratio-js-dark.svg?v=6372fd28">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-javascript-ratio-js-light.svg?v=52b02394">
-  <img alt="JavaScript core benchmarks ratio vs JS (lower is better)" src="docs/assets/charts/core-javascript-ratio-js-light.svg?v=52b02394">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-javascript-ratio-js-dark.svg?v=c97da9cf">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-javascript-ratio-js-light.svg?v=8caf2d65">
+  <img alt="JavaScript core benchmarks ratio vs JS (lower is better)" src="docs/assets/charts/core-javascript-ratio-js-light.svg?v=8caf2d65">
 </picture>
 
 JS Benchmark            | Hand-written PureScript<br>↓<br>[official](https://github.com/purescript/purescript)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[Arista](https://github.com/aristanetworks/purescript-backend-optimizer)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written FP-style JS FFI<br>↓<br>[official](https://github.com/purescript/purescript)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written imperative JS FFI<br>↓<br>[official](https://github.com/purescript/purescript)<br>↓<br>JS<br>↓<br>V8 JIT |
@@ -549,21 +549,21 @@ JS Benchmark            | Hand-written PureScript<br>↓<br>[official](https://g
 #### Go
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-go-dark.svg?v=88b38843">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-go-light.svg?v=e2b97869">
-  <img alt="Go core benchmarks total (lower is better, log scale)" src="docs/assets/charts/core-go-light.svg?v=e2b97869">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-go-dark.svg?v=975c8b06">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-go-light.svg?v=84c38b34">
+  <img alt="Go core benchmarks total (lower is better, log scale)" src="docs/assets/charts/core-go-light.svg?v=84c38b34">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-go-ratio-c-dark.svg?v=39387102">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-go-ratio-c-light.svg?v=1a508fa3">
-  <img alt="Go core benchmarks ratio vs C (lower is better, log scale)" src="docs/assets/charts/core-go-ratio-c-light.svg?v=1a508fa3">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-go-ratio-c-dark.svg?v=56c3a105">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-go-ratio-c-light.svg?v=a5bbdb38">
+  <img alt="Go core benchmarks ratio vs C (lower is better, log scale)" src="docs/assets/charts/core-go-ratio-c-light.svg?v=a5bbdb38">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-go-ratio-js-dark.svg?v=77b72e48">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-go-ratio-js-light.svg?v=4471f87c">
-  <img alt="Go core benchmarks ratio vs JS (lower is better, log scale)" src="docs/assets/charts/core-go-ratio-js-light.svg?v=4471f87c">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-go-ratio-js-dark.svg?v=7c0aca36">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-go-ratio-js-light.svg?v=65591952">
+  <img alt="Go core benchmarks ratio vs JS (lower is better, log scale)" src="docs/assets/charts/core-go-ratio-js-light.svg?v=65591952">
 </picture>
 
 Go Benchmark            | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs) <br>`--dev`<br>↓<br>Go<br>↓<br>go-build<br>`-N -l` | Hand-written PureScript<br>↓<br>[psgo](https://github.com/i-am-the-slime/purescript-native)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[googoo](https://github.com/i-am-the-slime/iris-go-backend)<br>↓<br>Go<br>↓<br>go-build | Hand-written FP-style Go FFI<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written imperative Go FFI<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build |
@@ -1463,21 +1463,21 @@ Erlang Benchmark        | Hand-written PureScript<br>↓<br>[purerl](https://git
 #### PHP
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-php-dark.svg?v=ebb1d526">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-php-light.svg?v=075829be">
-  <img alt="PHP core benchmarks total (lower is better)" src="docs/assets/charts/core-php-light.svg?v=075829be">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-php-dark.svg?v=d5c1537f">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-php-light.svg?v=080d24c1">
+  <img alt="PHP core benchmarks total (lower is better)" src="docs/assets/charts/core-php-light.svg?v=080d24c1">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-php-ratio-c-dark.svg?v=4a9e43c1">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-php-ratio-c-light.svg?v=6327b549">
-  <img alt="PHP core benchmarks ratio vs C (lower is better)" src="docs/assets/charts/core-php-ratio-c-light.svg?v=6327b549">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-php-ratio-c-dark.svg?v=2b9c7043">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-php-ratio-c-light.svg?v=4fda5da6">
+  <img alt="PHP core benchmarks ratio vs C (lower is better)" src="docs/assets/charts/core-php-ratio-c-light.svg?v=4fda5da6">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-php-ratio-js-dark.svg?v=d60bf5fb">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-php-ratio-js-light.svg?v=3e218ece">
-  <img alt="PHP core benchmarks ratio vs JS (lower is better)" src="docs/assets/charts/core-php-ratio-js-light.svg?v=3e218ece">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-php-ratio-js-dark.svg?v=8e22cd89">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-php-ratio-js-light.svg?v=4a4c083e">
+  <img alt="PHP core benchmarks ratio vs JS (lower is better)" src="docs/assets/charts/core-php-ratio-js-light.svg?v=4a4c083e">
 </picture>
 
 PHP Benchmark           | Hand-written PureScript<br>↓<br>[phpurs](https://github.com/0x000000000000000000001/phpurs)<br>↓<br>PHP<br>↓<br>Zend JIT | Hand-written FP-style PHP FFI<br>↓<br>[phpurs](https://github.com/0x000000000000000000001/phpurs)<br>↓<br>PHP<br>↓<br>Zend JIT | Hand-written imperative PHP FFI<br>↓<br>[phpurs](https://github.com/0x000000000000000000001/phpurs)<br>↓<br>PHP<br>↓<br>Zend JIT |
@@ -1951,21 +1951,21 @@ PHP Benchmark           | Hand-written PureScript<br>↓<br>[phpurs](https://git
 #### Rust
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-rust-dark.svg?v=faf53de8">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-rust-light.svg?v=c0b09b4f">
-  <img alt="Rust core benchmarks total (lower is better, log scale)" src="docs/assets/charts/core-rust-light.svg?v=c0b09b4f">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-rust-dark.svg?v=078ab43e">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-rust-light.svg?v=507b1c13">
+  <img alt="Rust core benchmarks total (lower is better, log scale)" src="docs/assets/charts/core-rust-light.svg?v=507b1c13">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-rust-ratio-c-dark.svg?v=6be25a36">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-rust-ratio-c-light.svg?v=0bc539d9">
-  <img alt="Rust core benchmarks ratio vs C (lower is better, log scale)" src="docs/assets/charts/core-rust-ratio-c-light.svg?v=0bc539d9">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-rust-ratio-c-dark.svg?v=7e3eac9a">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-rust-ratio-c-light.svg?v=347c3b3b">
+  <img alt="Rust core benchmarks ratio vs C (lower is better, log scale)" src="docs/assets/charts/core-rust-ratio-c-light.svg?v=347c3b3b">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-rust-ratio-js-dark.svg?v=29c95be8">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-rust-ratio-js-light.svg?v=ac0065b5">
-  <img alt="Rust core benchmarks ratio vs JS (lower is better, log scale)" src="docs/assets/charts/core-rust-ratio-js-light.svg?v=ac0065b5">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-rust-ratio-js-dark.svg?v=eb02a30e">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-rust-ratio-js-light.svg?v=acecc22a">
+  <img alt="Rust core benchmarks ratio vs JS (lower is better, log scale)" src="docs/assets/charts/core-rust-ratio-js-light.svg?v=acecc22a">
 </picture>
 
 Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust) (WIP)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written PureScript<br>↓<br>[sharpurs](https://github.com/0x000000000000000000001/sharpurs) (WIP)<br>↓<br>F# (adapted)<br>↓<br>[Fable (patched)](https://github.com/fable-compiler/fable)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written F#<br>↓<br>[Fable](https://github.com/fable-compiler/fable)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written FP-style Rust FFI<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust) (WIP)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written imperative Rust FFI<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust) (WIP)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO |
@@ -2439,9 +2439,9 @@ Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://git
 #### F#/C#
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-fsharp-dark.svg?v=d40c884f">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-fsharp-light.svg?v=2bc697f0">
-  <img alt="F#/C# core benchmarks total (lower is better)" src="docs/assets/charts/core-fsharp-light.svg?v=2bc697f0">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-fsharp-dark.svg?v=12b351fe">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-fsharp-light.svg?v=6947acac">
+  <img alt="F#/C# core benchmarks total (lower is better)" src="docs/assets/charts/core-fsharp-light.svg?v=6947acac">
 </picture>
 
 <picture>
@@ -2451,9 +2451,9 @@ Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://git
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-fsharp-ratio-js-dark.svg?v=42c97b4e">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-fsharp-ratio-js-light.svg?v=d40018b0">
-  <img alt="F#/C# core benchmarks ratio vs JS (lower is better)" src="docs/assets/charts/core-fsharp-ratio-js-light.svg?v=d40018b0">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-fsharp-ratio-js-dark.svg?v=0fbee850">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-fsharp-ratio-js-light.svg?v=2528be08">
+  <img alt="F#/C# core benchmarks ratio vs JS (lower is better)" src="docs/assets/charts/core-fsharp-ratio-js-light.svg?v=2528be08">
 </picture>
 
 F#/C# Benchmark         | Hand-written PureScript<br>↓<br>[sharpurs](https://github.com/0x000000000000000000001/sharpurs) (WIP)<br>↓<br>F#/C#<br>↓<br>dotnet -Release | Hand-written FP-style F#/C# FFI<br>↓<br>[sharpurs](https://github.com/0x000000000000000000001/sharpurs) (WIP)<br>↓<br>F#/C#<br>↓<br>dotnet -Release | Hand-written F#/C# FFI<br>↓<br>[sharpurs](https://github.com/0x000000000000000000001/sharpurs) (WIP)<br>↓<br>F#/C#<br>↓<br>dotnet -Release |
@@ -2844,9 +2844,9 @@ F#/C# Benchmark         | Hand-written PureScript<br>↓<br>[sharpurs](https://g
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-java-ratio-js-dark.svg?v=a8c94301">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-java-ratio-js-light.svg?v=7e44f8b9">
-  <img alt="Java core benchmarks ratio vs JS (lower is better)" src="docs/assets/charts/core-java-ratio-js-light.svg?v=7e44f8b9">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-java-ratio-js-dark.svg?v=059419e4">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-java-ratio-js-light.svg?v=fcc0196f">
+  <img alt="Java core benchmarks ratio vs JS (lower is better)" src="docs/assets/charts/core-java-ratio-js-light.svg?v=fcc0196f">
 </picture>
 
 Java Benchmark          | Hand-written PureScript<br>↓<br>[javapurs](https://github.com/0x000000000000000000001/javapurs) (WIP)<br>↓<br>Java<br>↓<br>HotSpot JIT | Hand-written FP-style Java FFI<br>↓<br>[javapurs](https://github.com/0x000000000000000000001/javapurs) (WIP)<br>↓<br>Java<br>↓<br>HotSpot JIT | Hand-written imperative Java FFI<br>↓<br>[javapurs](https://github.com/0x000000000000000000001/javapurs) (WIP)<br>↓<br>Java<br>↓<br>HotSpot JIT |
@@ -3260,21 +3260,21 @@ Koka Benchmark          | Hand-written Koka<br>↓<br>koka -O3 |
 #### Haskell
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-haskell-dark.svg?v=f546ae4f">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-haskell-light.svg?v=04af8575">
-  <img alt="Haskell vs C and purs JS across 14 tests (lower is better)" src="docs/assets/charts/core-haskell-light.svg?v=04af8575">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-haskell-dark.svg?v=f838e2c6">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-haskell-light.svg?v=81539d7c">
+  <img alt="Haskell vs C and purs JS across 14 tests (lower is better)" src="docs/assets/charts/core-haskell-light.svg?v=81539d7c">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-haskell-ratio-c-dark.svg?v=9d7a1316">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-haskell-ratio-c-light.svg?v=8a41552f">
-  <img alt="Haskell vs C and purs JS across 14 tests — ratio vs C (lower is better)" src="docs/assets/charts/core-haskell-ratio-c-light.svg?v=8a41552f">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-haskell-ratio-c-dark.svg?v=f581646e">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-haskell-ratio-c-light.svg?v=1e0da61b">
+  <img alt="Haskell vs C and purs JS across 14 tests — ratio vs C (lower is better)" src="docs/assets/charts/core-haskell-ratio-c-light.svg?v=1e0da61b">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-haskell-ratio-js-dark.svg?v=1815d07b">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-haskell-ratio-js-light.svg?v=dbbb3c40">
-  <img alt="Haskell vs C and purs JS across 14 tests — ratio vs JS (lower is better)" src="docs/assets/charts/core-haskell-ratio-js-light.svg?v=dbbb3c40">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-haskell-ratio-js-dark.svg?v=d54c0f97">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-haskell-ratio-js-light.svg?v=84161ef5">
+  <img alt="Haskell vs C and purs JS across 14 tests — ratio vs JS (lower is better)" src="docs/assets/charts/core-haskell-ratio-js-light.svg?v=84161ef5">
 </picture>
 
 Haskell Benchmark       | Hand-written Haskell<br>↓<br>GHC -O2 |
@@ -3473,21 +3473,21 @@ Haskell Benchmark       | Hand-written Haskell<br>↓<br>GHC -O2 |
 #### OCaml
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-ocaml-dark.svg?v=027d06c6">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-ocaml-light.svg?v=65191d62">
-  <img alt="OCaml vs C and purs JS across 14 tests (lower is better)" src="docs/assets/charts/core-ocaml-light.svg?v=65191d62">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-ocaml-dark.svg?v=d1f05f6f">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-ocaml-light.svg?v=33375bae">
+  <img alt="OCaml vs C and purs JS across 14 tests (lower is better)" src="docs/assets/charts/core-ocaml-light.svg?v=33375bae">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-ocaml-ratio-c-dark.svg?v=eb61a437">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-ocaml-ratio-c-light.svg?v=d98ca4ed">
-  <img alt="OCaml vs C and purs JS across 14 tests — ratio vs C (lower is better)" src="docs/assets/charts/core-ocaml-ratio-c-light.svg?v=d98ca4ed">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-ocaml-ratio-c-dark.svg?v=2375da9c">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-ocaml-ratio-c-light.svg?v=1ed44450">
+  <img alt="OCaml vs C and purs JS across 14 tests — ratio vs C (lower is better)" src="docs/assets/charts/core-ocaml-ratio-c-light.svg?v=1ed44450">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-ocaml-ratio-js-dark.svg?v=c8cb7b81">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-ocaml-ratio-js-light.svg?v=457c0a2b">
-  <img alt="OCaml vs C and purs JS across 14 tests — ratio vs JS (lower is better)" src="docs/assets/charts/core-ocaml-ratio-js-light.svg?v=457c0a2b">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-ocaml-ratio-js-dark.svg?v=b81f7815">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-ocaml-ratio-js-light.svg?v=578c00e8">
+  <img alt="OCaml vs C and purs JS across 14 tests — ratio vs JS (lower is better)" src="docs/assets/charts/core-ocaml-ratio-js-light.svg?v=578c00e8">
 </picture>
 
 OCaml Benchmark         | Hand-written OCaml<br>↓<br>ocamlopt -O3 |
@@ -3899,21 +3899,21 @@ C++ Benchmark           | Hand-written PureScript<br>↓<br>[pscpp](https://gith
 #### C (reference)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-c-ref-dark.svg?v=8bccb0aa">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-c-ref-light.svg?v=5e3054e5">
-  <img alt="C reference vs full-suite 146-test targets (lower is better)" src="docs/assets/charts/core-c-ref-light.svg?v=5e3054e5">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-c-ref-dark.svg?v=2a2fce2c">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-c-ref-light.svg?v=87900945">
+  <img alt="C reference vs full-suite 146-test targets (lower is better)" src="docs/assets/charts/core-c-ref-light.svg?v=87900945">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-c-ref-ratio-c-dark.svg?v=b987d0c1">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-c-ref-ratio-c-light.svg?v=1da1a8c8">
-  <img alt="C reference vs full-suite 146-test targets — ratio vs C (lower is better)" src="docs/assets/charts/core-c-ref-ratio-c-light.svg?v=1da1a8c8">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-c-ref-ratio-c-dark.svg?v=35219a46">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-c-ref-ratio-c-light.svg?v=2b6b9810">
+  <img alt="C reference vs full-suite 146-test targets — ratio vs C (lower is better)" src="docs/assets/charts/core-c-ref-ratio-c-light.svg?v=2b6b9810">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-c-ref-ratio-js-dark.svg?v=f67aea92">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-c-ref-ratio-js-light.svg?v=a360de25">
-  <img alt="C reference vs full-suite 146-test targets — ratio vs JS (lower is better)" src="docs/assets/charts/core-c-ref-ratio-js-light.svg?v=a360de25">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/core-c-ref-ratio-js-dark.svg?v=9638a877">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-c-ref-ratio-js-light.svg?v=1ee8260c">
+  <img alt="C reference vs full-suite 146-test targets — ratio vs JS (lower is better)" src="docs/assets/charts/core-c-ref-ratio-js-light.svg?v=1ee8260c">
 </picture>
 
 C Benchmark             | [Hand-written imperative C](tmp/bench_native.c)<br>↓<br>clang -O3 |
@@ -4442,9 +4442,9 @@ Benchmark               | Hand-written PureScript<br>↓<br>[official](https://g
 #### Application Results
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/apps-go-dark.svg?v=800d6d55">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/apps-go-light.svg?v=176a4000">
-  <img alt="Application runtime benchmarks: PureScript on Go & Rust vs JS (lower is better)" src="docs/assets/charts/apps-go-light.svg?v=176a4000">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/apps-go-dark.svg?v=943fb5d2">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/apps-go-light.svg?v=8e9940aa">
+  <img alt="Application runtime benchmarks: PureScript on Go & Rust vs JS (lower is better)" src="docs/assets/charts/apps-go-light.svg?v=8e9940aa">
 </picture>
 
 <picture>
@@ -4468,29 +4468,29 @@ App scenario | Hand-written PureScript<br>↓<br>[official](https://github.com/p
 ↳ /JS | — | 1.00x | 1.00x |
 [gopurs](https://github.com/0x000000000000000000001/gopurs) ([50 gopurs-* packages](#-to-go), backend-only) | 158.97 s | 26.15 s | 20.80 s |
 ↳ /JS | — | 0.16x | 0.13x |
-[phpurs](https://github.com/0x000000000000000000001/phpurs) ([20 projects](#-to-php)) | 46.14 s | 8.53 s | 8.15 s |
-↳ /JS | — | 0.18x | 0.18x |
-**Total** | <strong>217.19 s</strong> | <strong>46.61 s</strong> | <strong>40.83 s</strong> |
+[phpurs](https://github.com/0x000000000000000000001/phpurs) ([20 projects](#-to-php)) | 50.22 s | 8.94 s | 8.54 s |
+↳ /JS | — | 0.18x | 0.17x |
+**Total** | <strong>221.26 s</strong> | <strong>47.02 s</strong> | <strong>41.21 s</strong> |
 ↳ /JS | — | <strong>0.21x</strong> | <strong>0.19x</strong> |
 ↳ μ/JS | — | <strong>0.73x</strong> | <strong>0.64x</strong> |
 ↳ Q₂/JS | — | <strong>0.98x</strong> | <strong>0.82x</strong> |
 ↳ Q₄/JS | — | <strong>1.20x</strong> | <strong>1.02x</strong> |
-↳ G/JS | — | <strong>0.57x</strong> | <strong>0.50x</strong> |
+↳ G/JS | — | <strong>0.56x</strong> | <strong>0.50x</strong> |
 
 ### Rewrite benchmark results
 
 #### From PHP
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/rewrites-php-dark.svg?v=87577787">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/rewrites-php-light.svg?v=068e4124">
-  <img alt="Rewrite benchmarks: PureScript Go & Rust extensions vs PHP (lower is better)" src="docs/assets/charts/rewrites-php-light.svg?v=068e4124">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/rewrites-php-dark.svg?v=cdd01842">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/rewrites-php-light.svg?v=618cf2b3">
+  <img alt="Rewrite benchmarks: PureScript Go & Rust extensions vs PHP (lower is better)" src="docs/assets/charts/rewrites-php-light.svg?v=618cf2b3">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/rewrites-php-ratio-php-dark.svg?v=0e84e7f8">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/rewrites-php-ratio-php-light.svg?v=98c09912">
-  <img alt="Rewrite benchmarks: PureScript Go & Rust extensions vs PHP — ratio vs PHP (lower is better)" src="docs/assets/charts/rewrites-php-ratio-php-light.svg?v=98c09912">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/rewrites-php-ratio-php-dark.svg?v=11d369c4">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/rewrites-php-ratio-php-light.svg?v=07f8980c">
+  <img alt="Rewrite benchmarks: PureScript Go & Rust extensions vs PHP — ratio vs PHP (lower is better)" src="docs/assets/charts/rewrites-php-ratio-php-light.svg?v=07f8980c">
 </picture>
 
 Tool | Hand-written PHP<br>↓<br>Zend / FrankenPHP | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go (FrankenPHP ext)<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust (PHP ext)<br>↓<br>cargo
@@ -4515,15 +4515,15 @@ Tool | Hand-written PHP<br>↓<br>Zend / FrankenPHP | Hand-written PureScript<br
 ##### Frontend (`PureScript → CoreFn / TAST`, target-agnostic)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-frontend-dark.svg?v=96c26425">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-frontend-light.svg?v=a002fa0d">
-  <img alt="Frontend compilation time: mu vs iris TAST fork vs purs TAST fork vs purs official (lower is better)" src="docs/assets/charts/compile-frontend-light.svg?v=a002fa0d">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-frontend-dark.svg?v=f79ed622">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-frontend-light.svg?v=292bfa22">
+  <img alt="Frontend compilation time: mu vs iris TAST fork vs purs TAST fork vs purs official (lower is better)" src="docs/assets/charts/compile-frontend-light.svg?v=292bfa22">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-frontend-ratio-purs-dark.svg?v=4e6c8fa8">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-frontend-ratio-purs-light.svg?v=5b7ec333">
-  <img alt="Frontend compilation: mu vs iris TAST fork vs purs TAST fork vs purs official — ratio vs purs (lower is better)" src="docs/assets/charts/compile-frontend-ratio-purs-light.svg?v=5b7ec333">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-frontend-ratio-purs-dark.svg?v=fa0f3379">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-frontend-ratio-purs-light.svg?v=5de58542">
+  <img alt="Frontend compilation: mu vs iris TAST fork vs purs TAST fork vs purs official — ratio vs purs (lower is better)" src="docs/assets/charts/compile-frontend-ratio-purs-light.svg?v=5de58542">
 </picture>
 
 Scenario | PS → IR,<br>`purs` official | PS → IR,<br>`purs` TAST fork | PS → IR,<br>[iris](https://github.com/purefunctor/purescript-iris) TAST fork | PS → IR,<br>[mu](https://github.com/0x000000000000000000001/mu) (Go) | PS → IR,<br>[mu](https://github.com/0x000000000000000000001/mu) (Rust)
@@ -4548,15 +4548,15 @@ Scenario | PS → IR,<br>`purs` official | PS → IR,<br>`purs` TAST fork | PS �
 ##### Focus on [b8x](https://github.com/0x000000000000000000001/b8x.pub): JS vs Go vs PHP vs Rust end-to-end compilation (2,711 modules, `Test.Main`)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-b8x-dark.svg?v=b82c4da5">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-b8x-light.svg?v=694c6f60">
-  <img alt="b8x end-to-end compilation time: JS vs Go vs PHP vs Rust across 2,711 modules (lower is better)" src="docs/assets/charts/compile-b8x-light.svg?v=694c6f60">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-b8x-dark.svg?v=f65105a9">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-b8x-light.svg?v=f6ed1f00">
+  <img alt="b8x end-to-end compilation time: JS vs Go vs PHP vs Rust across 2,711 modules (lower is better)" src="docs/assets/charts/compile-b8x-light.svg?v=f6ed1f00">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-b8x-ratio-js-dark.svg?v=a9413347">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-b8x-ratio-js-light.svg?v=caeecf79">
-  <img alt="b8x end-to-end compilation: JS vs Go vs PHP vs Rust across 2,711 modules, ratio vs JS (lower is better)" src="docs/assets/charts/compile-b8x-ratio-js-light.svg?v=caeecf79">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-b8x-ratio-js-dark.svg?v=6955288e">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-b8x-ratio-js-light.svg?v=19427bdf">
+  <img alt="b8x end-to-end compilation: JS vs Go vs PHP vs Rust across 2,711 modules, ratio vs JS (lower is better)" src="docs/assets/charts/compile-b8x-ratio-js-light.svg?v=19427bdf">
 </picture>
 
 Scenario (`fe + be [+ go / cargo build]`) | PS → JS,<br>`purs`<br>(unoptimized) | PS → JS,<br>[iris](https://github.com/purefunctor/purescript-iris)<br>(unoptimized) | PS → IR,<br>[mu](https://github.com/0x000000000000000000001/mu)<br>(TAST) | PS → Go,<br>[gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | PS → Go,<br>[gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | PS → PHP,<br>[phpurs](https://github.com/0x000000000000000000001/phpurs) (Release) | PS → PHP,<br>[phpurs](https://github.com/0x000000000000000000001/phpurs) `--dev` | PS → Rust,<br>[purust](https://github.com/0x000000000000000000001/purust) (Release)<br>+ `cargo build --release` | PS → Rust,<br>[purust](https://github.com/0x000000000000000000001/purust) `--dev`<br>+ `cargo build`
@@ -4579,15 +4579,15 @@ Inc 1-file — shared utility (`Util.Json.String`) | **20.02 s** | **2.35 s** | 
 #### ... to Go
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-go-dark.svg?v=f601bed6">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-go-light.svg?v=b9f0e9d2">
-  <img alt="Go backend cold compilation time across projects (lower is better)" src="docs/assets/charts/compile-go-light.svg?v=b9f0e9d2">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-go-dark.svg?v=2502787a">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-go-light.svg?v=4f187727">
+  <img alt="Go backend cold compilation time across projects (lower is better)" src="docs/assets/charts/compile-go-light.svg?v=4f187727">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-go-ratio-js-dark.svg?v=96df9e9d">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-go-ratio-js-light.svg?v=60cd52d0">
-  <img alt="Go backend cold compilation across projects — ratio vs JS host (lower is better)" src="docs/assets/charts/compile-go-ratio-js-light.svg?v=60cd52d0">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-go-ratio-js-dark.svg?v=532e0a44">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-go-ratio-js-light.svg?v=4ba86dc1">
+  <img alt="Go backend cold compilation across projects — ratio vs JS host (lower is better)" src="docs/assets/charts/compile-go-ratio-js-light.svg?v=4ba86dc1">
 </picture>
 
 Benchmark   | [gopurs](https://github.com/0x000000000000000000001/gopurs) JS binary<br>(compiled by `purs`)<br>(WIP) | [gopurs](https://github.com/0x000000000000000000001/gopurs) Go binary<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs))<br>(WIP) | [gopurs](https://github.com/0x000000000000000000001/gopurs) Go binary<br>with `--dev`<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs))<br>(WIP) | [gopurs](https://github.com/0x000000000000000000001/gopurs) Rust binary<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust) (WIP))<br>(WIP)
@@ -4710,15 +4710,15 @@ Benchmark   | [gopurs](https://github.com/0x000000000000000000001/gopurs) JS bin
 ##### Focus on [gopurs](https://github.com/0x000000000000000000001/gopurs) & [googoo](https://github.com/i-am-the-slime/iris-go-backend) (where compilation works on both sides)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-gopurs-googoo-dark.svg?v=42e126b4">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-gopurs-googoo-light.svg?v=d8ce52db">
-  <img alt="Go compilation focus: googoo vs gopurs (lower is better)" src="docs/assets/charts/compile-gopurs-googoo-light.svg?v=d8ce52db">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-gopurs-googoo-dark.svg?v=7e6c0904">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-gopurs-googoo-light.svg?v=0e413ae9">
+  <img alt="Go compilation focus: googoo vs gopurs (lower is better)" src="docs/assets/charts/compile-gopurs-googoo-light.svg?v=0e413ae9">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-gopurs-googoo-ratio-googoo-dark.svg?v=5cbbaca4">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-gopurs-googoo-ratio-googoo-light.svg?v=d0d4fda4">
-  <img alt="Go compilation focus: googoo vs gopurs — ratio vs googoo (lower is better)" src="docs/assets/charts/compile-gopurs-googoo-ratio-googoo-light.svg?v=d0d4fda4">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-gopurs-googoo-ratio-googoo-dark.svg?v=fe0c0848">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-gopurs-googoo-ratio-googoo-light.svg?v=fb01cfb6">
+  <img alt="Go compilation focus: googoo vs gopurs — ratio vs googoo (lower is better)" src="docs/assets/charts/compile-gopurs-googoo-ratio-googoo-light.svg?v=fb01cfb6">
 </picture>
 
 Scenario (`fe + be + go build`) | [gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | [gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | [googoo](https://github.com/i-am-the-slime/iris-go-backend) ([iris](https://github.com/purefunctor/purescript-iris) fork)<br>+ `go build`
@@ -4756,15 +4756,15 @@ Scenario (`fe + be + go build`) | [gopurs](https://github.com/0x0000000000000000
 #### ... to Rust
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-rust-dark.svg?v=6c907aca">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-rust-light.svg?v=5e8e666b">
-  <img alt="Rust backend cold compilation time across projects (lower is better)" src="docs/assets/charts/compile-rust-light.svg?v=5e8e666b">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-rust-dark.svg?v=c4f5a004">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-rust-light.svg?v=00104224">
+  <img alt="Rust backend cold compilation time across projects (lower is better)" src="docs/assets/charts/compile-rust-light.svg?v=00104224">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-rust-ratio-js-dark.svg?v=56e33a3b">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-rust-ratio-js-light.svg?v=3486eac3">
-  <img alt="Rust backend cold compilation across projects — ratio vs JS host (lower is better)" src="docs/assets/charts/compile-rust-ratio-js-light.svg?v=3486eac3">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-rust-ratio-js-dark.svg?v=1d6b7b24">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-rust-ratio-js-light.svg?v=65465d08">
+  <img alt="Rust backend cold compilation across projects — ratio vs JS host (lower is better)" src="docs/assets/charts/compile-rust-ratio-js-light.svg?v=65465d08">
 </picture>
 
 Benchmark   | [purust](https://github.com/0x000000000000000000001/purust) JS binary<br>(compiled by `purs`) | [purust](https://github.com/0x000000000000000000001/purust) Go binary<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs)) | [purust](https://github.com/0x000000000000000000001/purust) Go binary<br>with `--dev`<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs)) | [purust](https://github.com/0x000000000000000000001/purust) Rust binary<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust)) | [purust](https://github.com/0x000000000000000000001/purust) Rust binary<br>with `--dev`<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust))
@@ -4901,70 +4901,68 @@ Benchmark   | [purust](https://github.com/0x000000000000000000001/purust) JS bin
 #### ... to PHP
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-php-dark.svg?v=02c39630">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-php-light.svg?v=1d5f389f">
-  <img alt="PHP backend cold end-to-end compilation time across projects (lower is better)" src="docs/assets/charts/compile-php-light.svg?v=1d5f389f">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-php-dark.svg?v=492d42d2">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-php-light.svg?v=5f33fbfa">
+  <img alt="PHP backend cold end-to-end compilation time across projects (lower is better)" src="docs/assets/charts/compile-php-light.svg?v=5f33fbfa">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-php-ratio-js-dark.svg?v=94082643">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-php-ratio-js-light.svg?v=d946354e">
-  <img alt="PHP backend cold end-to-end compilation across projects — ratio vs JS host (lower is better)" src="docs/assets/charts/compile-php-ratio-js-light.svg?v=d946354e">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-php-ratio-js-dark.svg?v=3747f687">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-php-ratio-js-light.svg?v=484367a5">
+  <img alt="PHP backend cold end-to-end compilation across projects — ratio vs JS host (lower is better)" src="docs/assets/charts/compile-php-ratio-js-light.svg?v=484367a5">
 </picture>
 
-Benchmark   | [phpurs](https://github.com/0x000000000000000000001/phpurs) JS binary<br>(Node.js V8) | [phpurs](https://github.com/0x000000000000000000001/phpurs) Go binary<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs)) | [phpurs](https://github.com/0x000000000000000000001/phpurs) Go binary<br>with `--dev`<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs))
------------ | --------- | ------------------ | ---------------------
-[altbak.pub App (core)](https://github.com/0x000000000000000000001/altbak.pub) | 1844.70 ms | 350.60 ms | 292.00 ms
-↳ /JS | — | 0.19x | 0.16x
-[altbak.pub AppAll (143)](https://github.com/0x000000000000000000001/altbak.pub) | 5426.30 ms | 1083.70 ms | 712.30 ms
-↳ /JS | — | 0.20x | 0.13x
-[phpurs-avar](https://github.com/0x000000000000000000001/phpurs-avar) | 1160.80 ms | 254.50 ms | 204.80 ms
-↳ /JS | — | 0.22x | 0.18x
-[phpurs-console](https://github.com/0x000000000000000000001/phpurs-console) | 551.10 ms | 90.20 ms | 84.80 ms
-↳ /JS | — | 0.16x | 0.15x
-[phpurs-enums](https://github.com/0x000000000000000000001/phpurs-enums) | 2389.60 ms | 510.40 ms | 285.40 ms
-↳ /JS | — | 0.21x | 0.12x
-[phpurs-foldable-traversable](https://github.com/0x000000000000000000001/phpurs-foldable-traversable) | 10855.10 ms | 1773.20 ms | 396.50 ms
-↳ /JS | — | 0.16x | 0.04x
-[phpurs-js-promise-aff](https://github.com/0x000000000000000000001/phpurs-js-promise-aff) | 2766.20 ms | 538.90 ms | 417.70 ms
-↳ /JS | — | 0.19x | 0.15x
-[phpurs-node-fs](https://github.com/0x000000000000000000001/phpurs-node-fs) | 4963.70 ms | 890.70 ms | 514.50 ms
-↳ /JS | — | 0.18x | 0.10x
-[phpurs-node-http](https://github.com/0x000000000000000000001/phpurs-node-http) | 3064.50 ms | 568.70 ms | 448.90 ms
-↳ /JS | — | 0.19x | 0.15x
-[phpurs-now](https://github.com/0x000000000000000000001/phpurs-now) | 2878.60 ms | 585.80 ms | 423.50 ms
-↳ /JS | — | 0.20x | 0.15x
-[phpurs-nullable](https://github.com/0x000000000000000000001/phpurs-nullable) | 710.80 ms | 111.50 ms | 97.60 ms
-↳ /JS | — | 0.16x | 0.14x
-[phpurs-partial](https://github.com/0x000000000000000000001/phpurs-partial) | 517.00 ms | 77.30 ms | 72.30 ms
-↳ /JS | — | 0.15x | 0.14x
-[phpurs-record](https://github.com/0x000000000000000000001/phpurs-record) | 598.80 ms | 106.20 ms | 95.80 ms
-↳ /JS | — | 0.18x | 0.16x
-[phpurs-refs](https://github.com/0x000000000000000000001/phpurs-refs) | 544.10 ms | 86.00 ms | 78.30 ms
-↳ /JS | — | 0.16x | 0.14x
-[phpurs-run](https://github.com/0x000000000000000000001/phpurs-run) | 2951.30 ms | 555.70 ms | 415.70 ms
-↳ /JS | — | 0.19x | 0.14x
-[phpurs-simple-json](https://github.com/0x000000000000000000001/phpurs-simple-json) | 2809.50 ms | 612.80 ms | 444.70 ms
-↳ /JS | — | 0.22x | 0.16x
-[phpurs-st](https://github.com/0x000000000000000000001/phpurs-st) | 845.90 ms | 136.40 ms | 126.10 ms
-↳ /JS | — | 0.16x | 0.15x
-[phpurs-strings-extra](https://github.com/0x000000000000000000001/phpurs-strings-extra) | 3004.90 ms | 773.60 ms | 689.50 ms
-↳ /JS | — | 0.26x | 0.23x
-[phpurs-unfoldable](https://github.com/0x000000000000000000001/phpurs-unfoldable) | 1195.90 ms | 243.60 ms | 204.30 ms
-↳ /JS | — | 0.20x | 0.17x
-[phpurs-unsafe-coerce](https://github.com/0x000000000000000000001/phpurs-unsafe-coerce) | 509.90 ms | 77.30 ms | 71.10 ms
-↳ /JS | — | 0.15x | 0.14x
-[phpurs-uuid](https://github.com/0x000000000000000000001/phpurs-uuid) | 1643.30 ms | 312.00 ms | 275.60 ms
-↳ /JS | — | 0.19x | 0.17x
-**Total phpurs-*** | <strong>43.96 s</strong> | <strong>8.30 s</strong> | <strong>5.35 s</strong>
-↳ /JS | — | <strong>0.19x</strong> | <strong>0.12x</strong>
-↳ μ/JS | — | <strong>0.19x</strong> | <strong>0.15x</strong>
-↳ Q₂/JS | — | <strong>0.19x</strong> | <strong>0.15x</strong>
-↳ Q₄/JS | — | <strong>0.26x</strong> | <strong>0.23x</strong>
-↳ G/JS | — | <strong>0.18x</strong> | <strong>0.14x</strong>
-**Total** | <strong>51.23 s</strong> | <strong>9.74 s</strong> | <strong>6.35 s</strong>
-↳ /JS | — | <strong>0.19x</strong> | <strong>0.12x</strong>
-↳ μ/JS | — | <strong>0.19x</strong> | <strong>0.15x</strong>
-↳ Q₂/JS | — | <strong>0.19x</strong> | <strong>0.15x</strong>
-↳ Q₄/JS | — | <strong>0.26x</strong> | <strong>0.23x</strong>
-↳ G/JS | — | <strong>0.19x</strong> | <strong>0.14x</strong>
+Benchmark   | [phpurs](https://github.com/0x000000000000000000001/phpurs) JS binary<br>(Node.js V8) | [phpurs](https://github.com/0x000000000000000000001/phpurs) Go binary<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs)) | [phpurs](https://github.com/0x000000000000000000001/phpurs) Go binary<br>with `--dev`<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs)) | [phpurs](https://github.com/0x000000000000000000001/phpurs) Rust binary<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust)) | [phpurs](https://github.com/0x000000000000000000001/phpurs) Rust binary<br>with `--dev`<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust))
+----------- | --------- | ------------------ | --------------------- | ------------------ | ---------------------
+[altbak.pub AppStable (148)](https://github.com/0x000000000000000000001/altbak.pub) | 7638.50 ms | 1258.80 ms | 887.30 ms | 1104.50 ms | 881.20 ms
+↳ /JS | — | 0.16x | 0.12x | 0.14x | 0.12x
+[phpurs-avar](https://github.com/0x000000000000000000001/phpurs-avar) | 1593.10 ms | 323.50 ms | 225.40 ms | 325.10 ms | 236.20 ms
+↳ /JS | — | 0.20x | 0.14x | 0.20x | 0.15x
+[phpurs-console](https://github.com/0x000000000000000000001/phpurs-console) | 742.80 ms | 102.60 ms | 91.90 ms | 100.20 ms | 95.00 ms
+↳ /JS | — | 0.14x | 0.12x | 0.13x | 0.13x
+[phpurs-enums](https://github.com/0x000000000000000000001/phpurs-enums) | 2435.20 ms | 485.30 ms | 307.70 ms | 496.60 ms | 317.10 ms
+↳ /JS | — | 0.20x | 0.13x | 0.20x | 0.13x
+[phpurs-foldable-traversable](https://github.com/0x000000000000000000001/phpurs-foldable-traversable) | 2392.20 ms | 543.70 ms | 407.40 ms | 583.40 ms | 443.60 ms
+↳ /JS | — | 0.23x | 0.17x | 0.24x | 0.19x
+[phpurs-js-promise-aff](https://github.com/0x000000000000000000001/phpurs-js-promise-aff) | 3779.60 ms | 676.20 ms | 420.50 ms | 687.70 ms | 468.80 ms
+↳ /JS | — | 0.18x | 0.11x | 0.18x | 0.12x
+[phpurs-node-fs](https://github.com/0x000000000000000000001/phpurs-node-fs) | 4517.80 ms | 824.10 ms | 568.10 ms | 713.30 ms | 579.60 ms
+↳ /JS | — | 0.18x | 0.13x | 0.16x | 0.13x
+[phpurs-node-http](https://github.com/0x000000000000000000001/phpurs-node-http) | 3951.30 ms | 642.10 ms | 471.60 ms | 579.10 ms | 473.30 ms
+↳ /JS | — | 0.16x | 0.12x | 0.15x | 0.12x
+[phpurs-now](https://github.com/0x000000000000000000001/phpurs-now) | 3769.50 ms | 625.60 ms | 439.10 ms | 547.20 ms | 460.90 ms
+↳ /JS | — | 0.17x | 0.12x | 0.15x | 0.12x
+[phpurs-nullable](https://github.com/0x000000000000000000001/phpurs-nullable) | 976.60 ms | 139.20 ms | 107.60 ms | 141.00 ms | 112.90 ms
+↳ /JS | — | 0.14x | 0.11x | 0.14x | 0.12x
+[phpurs-partial](https://github.com/0x000000000000000000001/phpurs-partial) | 901.20 ms | 120.00 ms | 108.30 ms | 120.80 ms | 115.10 ms
+↳ /JS | — | 0.13x | 0.12x | 0.13x | 0.13x
+[phpurs-record](https://github.com/0x000000000000000000001/phpurs-record) | 738.90 ms | 111.20 ms | 98.00 ms | 112.30 ms | 106.80 ms
+↳ /JS | — | 0.15x | 0.13x | 0.15x | 0.14x
+[phpurs-refs](https://github.com/0x000000000000000000001/phpurs-refs) | 681.50 ms | 98.40 ms | 83.60 ms | 100.70 ms | 91.10 ms
+↳ /JS | — | 0.14x | 0.12x | 0.15x | 0.13x
+[phpurs-run](https://github.com/0x000000000000000000001/phpurs-run) | 3722.00 ms | 633.50 ms | 438.80 ms | 552.20 ms | 455.80 ms
+↳ /JS | — | 0.17x | 0.12x | 0.15x | 0.12x
+[phpurs-simple-json](https://github.com/0x000000000000000000001/phpurs-simple-json) | 3790.50 ms | 719.80 ms | 476.00 ms | 750.30 ms | 492.40 ms
+↳ /JS | — | 0.19x | 0.13x | 0.20x | 0.13x
+[phpurs-st](https://github.com/0x000000000000000000001/phpurs-st) | 1088.00 ms | 156.50 ms | 135.00 ms | 159.20 ms | 143.80 ms
+↳ /JS | — | 0.14x | 0.12x | 0.15x | 0.13x
+[phpurs-strings-extra](https://github.com/0x000000000000000000001/phpurs-strings-extra) | 3274.30 ms | 769.70 ms | 716.70 ms | 759.60 ms | 691.40 ms
+↳ /JS | — | 0.24x | 0.22x | 0.23x | 0.21x
+[phpurs-unfoldable](https://github.com/0x000000000000000000001/phpurs-unfoldable) | 1510.30 ms | 265.70 ms | 209.20 ms | 269.00 ms | 227.00 ms
+↳ /JS | — | 0.18x | 0.14x | 0.18x | 0.15x
+[phpurs-unsafe-coerce](https://github.com/0x000000000000000000001/phpurs-unsafe-coerce) | 681.50 ms | 91.10 ms | 82.60 ms | 89.80 ms | 86.00 ms
+↳ /JS | — | 0.13x | 0.12x | 0.13x | 0.13x
+[phpurs-uuid](https://github.com/0x000000000000000000001/phpurs-uuid) | 2036.60 ms | 355.10 ms | 293.20 ms | 350.80 ms | 316.00 ms
+↳ /JS | — | 0.17x | 0.14x | 0.17x | 0.16x
+**Total phpurs-*** | <strong>42.58 s</strong> | <strong>7.68 s</strong> | <strong>5.68 s</strong> | <strong>7.44 s</strong> | <strong>5.91 s</strong>
+↳ /JS | — | <strong>0.18x</strong> | <strong>0.13x</strong> | <strong>0.17x</strong> | <strong>0.14x</strong>
+↳ μ/JS | — | <strong>0.17x</strong> | <strong>0.13x</strong> | <strong>0.17x</strong> | <strong>0.14x</strong>
+↳ Q₂/JS | — | <strong>0.17x</strong> | <strong>0.12x</strong> | <strong>0.15x</strong> | <strong>0.13x</strong>
+↳ Q₄/JS | — | <strong>0.24x</strong> | <strong>0.22x</strong> | <strong>0.24x</strong> | <strong>0.21x</strong>
+↳ G/JS | — | <strong>0.17x</strong> | <strong>0.13x</strong> | <strong>0.17x</strong> | <strong>0.14x</strong>
+**Total** | <strong>50.22 s</strong> | <strong>8.94 s</strong> | <strong>6.57 s</strong> | <strong>8.54 s</strong> | <strong>6.79 s</strong>
+↳ /JS | — | <strong>0.18x</strong> | <strong>0.13x</strong> | <strong>0.17x</strong> | <strong>0.14x</strong>
+↳ μ/JS | — | <strong>0.17x</strong> | <strong>0.13x</strong> | <strong>0.17x</strong> | <strong>0.14x</strong>
+↳ Q₂/JS | — | <strong>0.17x</strong> | <strong>0.12x</strong> | <strong>0.15x</strong> | <strong>0.13x</strong>
+↳ Q₄/JS | — | <strong>0.24x</strong> | <strong>0.22x</strong> | <strong>0.24x</strong> | <strong>0.21x</strong>
+↳ G/JS | — | <strong>0.17x</strong> | <strong>0.13x</strong> | <strong>0.16x</strong> | <strong>0.14x</strong>
