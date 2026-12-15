@@ -440,7 +440,10 @@ function buildChartSpecs(tables) {
   ];
   const compRsCols = [
     [1, "purust JS host"],
-    [2, "purust Rust host"],
+    [2, "purust Go host"],
+    [3, "purust Go --dev"],
+    [4, "purust Rust host"],
+    [5, "purust Rust --dev"],
   ];
   const compPhpCols = [
     [1, "phpurs JS host"],

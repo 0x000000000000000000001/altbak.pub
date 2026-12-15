@@ -4756,147 +4756,147 @@ Scenario (`fe + be + go build`) | [gopurs](https://github.com/0x0000000000000000
 #### ... to Rust
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-rust-dark.svg?v=b769eb83">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-rust-light.svg?v=a49719a4">
-  <img alt="Rust backend cold compilation time across projects (lower is better)" src="docs/assets/charts/compile-rust-light.svg?v=a49719a4">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-rust-dark.svg?v=6c907aca">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-rust-light.svg?v=5e8e666b">
+  <img alt="Rust backend cold compilation time across projects (lower is better)" src="docs/assets/charts/compile-rust-light.svg?v=5e8e666b">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-rust-ratio-js-dark.svg?v=88bc7033">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-rust-ratio-js-light.svg?v=f44b7163">
-  <img alt="Rust backend cold compilation across projects — ratio vs JS host (lower is better)" src="docs/assets/charts/compile-rust-ratio-js-light.svg?v=f44b7163">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/charts/compile-rust-ratio-js-dark.svg?v=56e33a3b">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-rust-ratio-js-light.svg?v=3486eac3">
+  <img alt="Rust backend cold compilation across projects — ratio vs JS host (lower is better)" src="docs/assets/charts/compile-rust-ratio-js-light.svg?v=3486eac3">
 </picture>
 
-Benchmark   | [purust](https://github.com/0x000000000000000000001/purust) (WIP) JS binary<br>(compiled by `purs`)<br>(WIP) | [purust](https://github.com/0x000000000000000000001/purust) (WIP) Rust binary<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust) (WIP))<br>(WIP)
------------ | --------- | ---------------------
-[b8x](https://github.com/0x000000000000000000001/b8x.pub) | 44.31 s | 20.62 s
-↳ /JS | — | 0.47x
-[purust-aff](https://github.com/0x000000000000000000001/purust-aff) | 6218.00 ms | 2076.00 ms
-↳ /JS | — | 0.33x
-[purust-argonaut-codecs](https://github.com/0x000000000000000000001/purust-argonaut-codecs) | 6090.00 ms | 2120.00 ms
-↳ /JS | — | 0.35x
-[purust-argonaut-core](https://github.com/0x000000000000000000001/purust-argonaut-core) | 5122.00 ms | 1682.00 ms
-↳ /JS | — | 0.33x
-[purust-arraybuffer-types](https://github.com/0x000000000000000000001/purust-arraybuffer-types) | 591.00 ms | 158.00 ms
-↳ /JS | — | 0.27x
-[purust-arrays](https://github.com/0x000000000000000000001/purust-arrays) | 15134.00 ms | 4291.00 ms
-↳ /JS | — | 0.28x
-[purust-assert](https://github.com/0x000000000000000000001/purust-assert) | 631.00 ms | 170.00 ms
-↳ /JS | — | 0.27x
-[purust-avar](https://github.com/0x000000000000000000001/purust-avar) | 5942.00 ms | 1938.00 ms
-↳ /JS | — | 0.33x
-[purust-catenable-lists](https://github.com/0x000000000000000000001/purust-catenable-lists) | 3474.00 ms | 1177.00 ms
-↳ /JS | — | 0.34x
-[purust-console](https://github.com/0x000000000000000000001/purust-console) | 664.00 ms | 183.00 ms
-↳ /JS | — | 0.28x
-[purust-datetime](https://github.com/0x000000000000000000001/purust-datetime) | 5659.00 ms | 1902.00 ms
-↳ /JS | — | 0.34x
-[purust-effect](https://github.com/0x000000000000000000001/purust-effect) | 1240.00 ms | 475.00 ms
-↳ /JS | — | 0.38x
-[purust-enums](https://github.com/0x000000000000000000001/purust-enums) | 2950.00 ms | 923.00 ms
-↳ /JS | — | 0.31x
-[purust-exceptions](https://github.com/0x000000000000000000001/purust-exceptions) | 924.00 ms | 276.00 ms
-↳ /JS | — | 0.30x
-[purust-exists](https://github.com/0x000000000000000000001/purust-exists) | 629.00 ms | 171.00 ms
-↳ /JS | — | 0.27x
-[purust-foldable-traversable](https://github.com/0x000000000000000000001/purust-foldable-traversable) | 3593.00 ms | 1220.00 ms
-↳ /JS | — | 0.34x
-[purust-foreign](https://github.com/0x000000000000000000001/purust-foreign) | 4949.00 ms | 1647.00 ms
-↳ /JS | — | 0.33x
-[purust-foreign-object](https://github.com/0x000000000000000000001/purust-foreign-object) | 6320.00 ms | 2217.00 ms
-↳ /JS | — | 0.35x
-[purust-free](https://github.com/0x000000000000000000001/purust-free) | 4570.00 ms | 1520.00 ms
-↳ /JS | — | 0.33x
-[purust-functions](https://github.com/0x000000000000000000001/purust-functions) | 1365.00 ms | 508.00 ms
-↳ /JS | — | 0.37x
-[purust-integers](https://github.com/0x000000000000000000001/purust-integers) | 4359.00 ms | 1398.00 ms
-↳ /JS | — | 0.32x
-[purust-js-bigints](https://github.com/0x000000000000000000001/purust-js-bigints) | 6620.00 ms | 2336.00 ms
-↳ /JS | — | 0.35x
-[purust-js-date](https://github.com/0x000000000000000000001/purust-js-date) | 5642.00 ms | 1933.00 ms
-↳ /JS | — | 0.34x
-[purust-js-promise](https://github.com/0x000000000000000000001/purust-js-promise) | 6029.00 ms | 2018.00 ms
-↳ /JS | — | 0.33x
-[purust-js-promise-aff](https://github.com/0x000000000000000000001/purust-js-promise-aff) | 6165.00 ms | 2078.00 ms
-↳ /JS | — | 0.34x
-[purust-lazy](https://github.com/0x000000000000000000001/purust-lazy) | 2140.00 ms | 693.00 ms
-↳ /JS | — | 0.32x
-[purust-node-buffer](https://github.com/0x000000000000000000001/purust-node-buffer) | 4894.00 ms | 1601.00 ms
-↳ /JS | — | 0.33x
-[purust-node-child-process](https://github.com/0x000000000000000000001/purust-node-child-process) | 7651.00 ms | 2609.00 ms
-↳ /JS | — | 0.34x
-[purust-node-event-emitter](https://github.com/0x000000000000000000001/purust-node-event-emitter) | 8202.00 ms | 2809.00 ms
-↳ /JS | — | 0.34x
-[purust-node-fs](https://github.com/0x000000000000000000001/purust-node-fs) | 7430.00 ms | 2508.00 ms
-↳ /JS | — | 0.34x
-[purust-node-http](https://github.com/0x000000000000000000001/purust-node-http) | 7105.00 ms | 2452.00 ms
-↳ /JS | — | 0.35x
-[purust-node-net](https://github.com/0x000000000000000000001/purust-node-net) | 6805.00 ms | 2310.00 ms
-↳ /JS | — | 0.34x
-[purust-node-os](https://github.com/0x000000000000000000001/purust-node-os) | 6032.00 ms | 2086.00 ms
-↳ /JS | — | 0.35x
-[purust-node-path](https://github.com/0x000000000000000000001/purust-node-path) | 650.00 ms | 175.00 ms
-↳ /JS | — | 0.27x
-[purust-node-process](https://github.com/0x000000000000000000001/purust-node-process) | 7196.00 ms | 2443.00 ms
-↳ /JS | — | 0.34x
-[purust-node-streams](https://github.com/0x000000000000000000001/purust-node-streams) | 9197.00 ms | 3489.00 ms
-↳ /JS | — | 0.38x
-[purust-now](https://github.com/0x000000000000000000001/purust-now) | 6780.00 ms | 2310.00 ms
-↳ /JS | — | 0.34x
-[purust-nullable](https://github.com/0x000000000000000000001/purust-nullable) | 4653.00 ms | 1557.00 ms
-↳ /JS | — | 0.33x
-[purust-numbers](https://github.com/0x000000000000000000001/purust-numbers) | 4401.00 ms | 1408.00 ms
-↳ /JS | — | 0.32x
-[purust-ordered-collections](https://github.com/0x000000000000000000001/purust-ordered-collections) | 8217.00 ms | 2986.00 ms
-↳ /JS | — | 0.36x
-[purust-partial](https://github.com/0x000000000000000000001/purust-partial) | 871.00 ms | 268.00 ms
-↳ /JS | — | 0.31x
-[purust-prelude](https://github.com/0x000000000000000000001/purust-prelude) | 2793.00 ms | 985.00 ms
-↳ /JS | — | 0.35x
-[purust-quickcheck](https://github.com/0x000000000000000000001/purust-quickcheck) | 4753.00 ms | 1624.00 ms
-↳ /JS | — | 0.34x
-[purust-random](https://github.com/0x000000000000000000001/purust-random) | 2660.00 ms | 898.00 ms
-↳ /JS | — | 0.34x
-[purust-record](https://github.com/0x000000000000000000001/purust-record) | 2641.00 ms | 896.00 ms
-↳ /JS | — | 0.34x
-[purust-refs](https://github.com/0x000000000000000000001/purust-refs) | 718.00 ms | 196.00 ms
-↳ /JS | — | 0.27x
-[purust-run](https://github.com/0x000000000000000000001/purust-run) | 6914.00 ms | 2262.00 ms
-↳ /JS | — | 0.33x
-[purust-spec](https://github.com/0x000000000000000000001/purust-spec) | 12717.00 ms | 4633.00 ms
-↳ /JS | — | 0.36x
-[purust-spec-discovery](https://github.com/0x000000000000000000001/purust-spec-discovery) | 11401.00 ms | 4318.00 ms
-↳ /JS | — | 0.38x
-[purust-spec-node](https://github.com/0x000000000000000000001/purust-spec-node) | 11931.00 ms | 4307.00 ms
-↳ /JS | — | 0.36x
-[purust-st](https://github.com/0x000000000000000000001/purust-st) | 2554.00 ms | 866.00 ms
-↳ /JS | — | 0.34x
-[purust-strings](https://github.com/0x000000000000000000001/purust-strings) | 6589.00 ms | 1851.00 ms
-↳ /JS | — | 0.28x
-[purust-strings-extra](https://github.com/0x000000000000000000001/purust-strings-extra) | 7666.00 ms | 11028.00 ms
-↳ /JS | — | 1.44x
-[purust-unfoldable](https://github.com/0x000000000000000000001/purust-unfoldable) | 2651.00 ms | 920.00 ms
-↳ /JS | — | 0.35x
-[purust-unsafe-coerce](https://github.com/0x000000000000000000001/purust-unsafe-coerce) | 2089.00 ms | 669.00 ms
-↳ /JS | — | 0.32x
-[purust-uuid](https://github.com/0x000000000000000000001/purust-uuid) | 7613.00 ms | 2588.00 ms
-↳ /JS | — | 0.34x
-[purust-variant](https://github.com/0x000000000000000000001/purust-variant) | 4537.00 ms | 1405.00 ms
-↳ /JS | — | 0.31x
-[purust-yoga-json](https://github.com/0x000000000000000000001/purust-yoga-json) | 16694.00 ms | 14548.00 ms
-↳ /JS | — | 0.87x
-**Total purust-*** | <strong>304.03 s</strong> | <strong>120.12 s</strong>
-↳ /JS | — | <strong>0.40x</strong>
-↳ μ/JS | — | <strong>0.36x</strong>
-↳ Q₂/JS | — | <strong>0.34x</strong>
-↳ Q₄/JS | — | <strong>1.44x</strong>
-↳ G/JS | — | <strong>0.34x</strong>
-**Total** | <strong>348.34 s</strong> | <strong>140.73 s</strong>
-↳ /JS | — | <strong>0.40x</strong>
-↳ μ/JS | — | <strong>0.36x</strong>
-↳ Q₂/JS | — | <strong>0.34x</strong>
-↳ Q₄/JS | — | <strong>1.44x</strong>
-↳ G/JS | — | <strong>0.35x</strong>
+Benchmark   | [purust](https://github.com/0x000000000000000000001/purust) JS binary<br>(compiled by `purs`) | [purust](https://github.com/0x000000000000000000001/purust) Go binary<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs)) | [purust](https://github.com/0x000000000000000000001/purust) Go binary<br>with `--dev`<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs)) | [purust](https://github.com/0x000000000000000000001/purust) Rust binary<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust)) | [purust](https://github.com/0x000000000000000000001/purust) Rust binary<br>with `--dev`<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust))
+----------- | --------- | ------------------ | --------------------- | ------------------ | ---------------------
+[b8x](https://github.com/0x000000000000000000001/b8x.pub) | 132.67 s | 27.17 s | 10.87 s | 19.17 s | 6.50 s
+↳ /JS | — | 0.20x | 0.08x | 0.14x | 0.05x
+[purust-aff](https://github.com/0x000000000000000000001/purust-aff) | 5655.34 ms | 1148.78 ms | 785.31 ms | 1444.55 ms | 926.29 ms
+↳ /JS | — | 0.20x | 0.14x | 0.26x | 0.16x
+[purust-argonaut-codecs](https://github.com/0x000000000000000000001/purust-argonaut-codecs) | 12165.20 ms | 3138.51 ms | 934.39 ms | 3242.76 ms | 980.81 ms
+↳ /JS | — | 0.26x | 0.08x | 0.27x | 0.08x
+[purust-argonaut-core](https://github.com/0x000000000000000000001/purust-argonaut-core) | 6387.45 ms | 991.09 ms | 647.11 ms | 1296.58 ms | 833.71 ms
+↳ /JS | — | 0.16x | 0.10x | 0.20x | 0.13x
+[purust-arraybuffer-types](https://github.com/0x000000000000000000001/purust-arraybuffer-types) | 1008.56 ms | 133.56 ms | 106.47 ms | 162.31 ms | 118.10 ms
+↳ /JS | — | 0.13x | 0.11x | 0.16x | 0.12x
+[purust-arrays](https://github.com/0x000000000000000000001/purust-arrays) | 55780.89 ms | 26979.39 ms | 6829.22 ms | 12797.92 ms | 7591.96 ms
+↳ /JS | — | 0.48x | 0.12x | 0.23x | 0.14x
+[purust-assert](https://github.com/0x000000000000000000001/purust-assert) | 980.04 ms | 130.31 ms | 104.55 ms | 153.12 ms | 120.66 ms
+↳ /JS | — | 0.13x | 0.11x | 0.16x | 0.12x
+[purust-avar](https://github.com/0x000000000000000000001/purust-avar) | 2475.29 ms | 462.52 ms | 297.70 ms | 514.00 ms | 329.13 ms
+↳ /JS | — | 0.19x | 0.12x | 0.21x | 0.13x
+[purust-catenable-lists](https://github.com/0x000000000000000000001/purust-catenable-lists) | 4391.53 ms | 746.68 ms | 486.21 ms | 791.32 ms | 517.35 ms
+↳ /JS | — | 0.17x | 0.11x | 0.18x | 0.12x
+[purust-console](https://github.com/0x000000000000000000001/purust-console) | 1064.65 ms | 150.27 ms | 124.34 ms | 181.70 ms | 196.46 ms
+↳ /JS | — | 0.14x | 0.12x | 0.17x | 0.18x
+[purust-datetime](https://github.com/0x000000000000000000001/purust-datetime) | 16808.78 ms | 21595.64 ms | 1688.20 ms | 3567.61 ms | 1852.94 ms
+↳ /JS | — | 1.28x | 0.10x | 0.21x | 0.11x
+[purust-effect](https://github.com/0x000000000000000000001/purust-effect) | 3941.86 ms | 896.20 ms | 607.99 ms | 972.85 ms | 624.48 ms
+↳ /JS | — | 0.23x | 0.15x | 0.25x | 0.16x
+[purust-enums](https://github.com/0x000000000000000000001/purust-enums) | 7900.63 ms | 1601.34 ms | 437.37 ms | 1590.45 ms | 472.39 ms
+↳ /JS | — | 0.20x | 0.06x | 0.20x | 0.06x
+[purust-exceptions](https://github.com/0x000000000000000000001/purust-exceptions) | 1545.34 ms | 243.25 ms | 184.43 ms | 283.93 ms | 205.45 ms
+↳ /JS | — | 0.16x | 0.12x | 0.18x | 0.13x
+[purust-exists](https://github.com/0x000000000000000000001/purust-exists) | 950.42 ms | 118.82 ms | 100.46 ms | 140.45 ms | 119.26 ms
+↳ /JS | — | 0.13x | 0.11x | 0.15x | 0.13x
+[purust-foldable-traversable](https://github.com/0x000000000000000000001/purust-foldable-traversable) | 9578.21 ms | 2506.28 ms | 593.93 ms | 2436.20 ms | 666.10 ms
+↳ /JS | — | 0.26x | 0.06x | 0.25x | 0.07x
+[purust-foreign](https://github.com/0x000000000000000000001/purust-foreign) | 6838.87 ms | 1112.15 ms | 778.71 ms | 1365.38 ms | 892.12 ms
+↳ /JS | — | 0.16x | 0.11x | 0.20x | 0.13x
+[purust-foreign-object](https://github.com/0x000000000000000000001/purust-foreign-object) | 10577.19 ms | 1812.90 ms | 1025.16 ms | 2119.02 ms | 1122.42 ms
+↳ /JS | — | 0.17x | 0.10x | 0.20x | 0.11x
+[purust-free](https://github.com/0x000000000000000000001/purust-free) | 4042.86 ms | 729.04 ms | 452.18 ms | 812.08 ms | 508.30 ms
+↳ /JS | — | 0.18x | 0.11x | 0.20x | 0.13x
+[purust-functions](https://github.com/0x000000000000000000001/purust-functions) | 3235.00 ms | 672.27 ms | 433.53 ms | 745.06 ms | 459.02 ms
+↳ /JS | — | 0.21x | 0.13x | 0.23x | 0.14x
+[purust-integers](https://github.com/0x000000000000000000001/purust-integers) | 9082.46 ms | 2827.87 ms | 1863.40 ms | 2085.88 ms | 2181.00 ms
+↳ /JS | — | 0.31x | 0.21x | 0.23x | 0.24x
+[purust-js-bigints](https://github.com/0x000000000000000000001/purust-js-bigints) | 11732.84 ms | 2294.62 ms | 1731.80 ms | 2438.87 ms | 1877.51 ms
+↳ /JS | — | 0.20x | 0.15x | 0.21x | 0.16x
+[purust-js-date](https://github.com/0x000000000000000000001/purust-js-date) | 5084.71 ms | 773.28 ms | 553.78 ms | 899.25 ms | 624.35 ms
+↳ /JS | — | 0.15x | 0.11x | 0.18x | 0.12x
+[purust-js-promise](https://github.com/0x000000000000000000001/purust-js-promise) | 5719.38 ms | 936.83 ms | 652.12 ms | 1548.95 ms | 980.27 ms
+↳ /JS | — | 0.16x | 0.11x | 0.27x | 0.17x
+[purust-js-promise-aff](https://github.com/0x000000000000000000001/purust-js-promise-aff) | 6199.12 ms | 961.04 ms | 614.79 ms | 1553.29 ms | 980.55 ms
+↳ /JS | — | 0.16x | 0.10x | 0.25x | 0.16x
+[purust-lazy](https://github.com/0x000000000000000000001/purust-lazy) | 2428.82 ms | 373.20 ms | 295.95 ms | 437.91 ms | 336.73 ms
+↳ /JS | — | 0.15x | 0.12x | 0.18x | 0.14x
+[purust-node-buffer](https://github.com/0x000000000000000000001/purust-node-buffer) | 2676.30 ms | 422.40 ms | 317.22 ms | 492.76 ms | 342.93 ms
+↳ /JS | — | 0.16x | 0.12x | 0.18x | 0.13x
+[purust-node-child-process](https://github.com/0x000000000000000000001/purust-node-child-process) | 6867.28 ms | 1074.85 ms | 698.46 ms | 1691.12 ms | 1020.12 ms
+↳ /JS | — | 0.16x | 0.10x | 0.25x | 0.15x
+[purust-node-event-emitter](https://github.com/0x000000000000000000001/purust-node-event-emitter) | 14858.38 ms | 2221.63 ms | 1141.65 ms | 2713.01 ms | 1315.62 ms
+↳ /JS | — | 0.15x | 0.08x | 0.18x | 0.09x
+[purust-node-fs](https://github.com/0x000000000000000000001/purust-node-fs) | 7857.69 ms | 1223.91 ms | 734.90 ms | 1723.17 ms | 1051.31 ms
+↳ /JS | — | 0.16x | 0.09x | 0.22x | 0.13x
+[purust-node-http](https://github.com/0x000000000000000000001/purust-node-http) | 6992.45 ms | 1055.15 ms | 704.71 ms | 1724.91 ms | 1035.43 ms
+↳ /JS | — | 0.15x | 0.10x | 0.25x | 0.15x
+[purust-node-net](https://github.com/0x000000000000000000001/purust-node-net) | 1978.49 ms | 354.72 ms | 253.17 ms | 480.80 ms | 311.61 ms
+↳ /JS | — | 0.18x | 0.13x | 0.24x | 0.16x
+[purust-node-os](https://github.com/0x000000000000000000001/purust-node-os) | 5280.52 ms | 850.99 ms | 578.19 ms | 1006.46 ms | 612.48 ms
+↳ /JS | — | 0.16x | 0.11x | 0.19x | 0.12x
+[purust-node-path](https://github.com/0x000000000000000000001/purust-node-path) | 981.38 ms | 146.74 ms | 108.99 ms | 170.16 ms | 124.23 ms
+↳ /JS | — | 0.15x | 0.11x | 0.17x | 0.13x
+[purust-node-process](https://github.com/0x000000000000000000001/purust-node-process) | 9455.36 ms | 1979.48 ms | 737.97 ms | 2019.69 ms | 1024.51 ms
+↳ /JS | — | 0.21x | 0.08x | 0.21x | 0.11x
+[purust-node-streams](https://github.com/0x000000000000000000001/purust-node-streams) | 4095.25 ms | 661.62 ms | 546.13 ms | 831.49 ms | 558.32 ms
+↳ /JS | — | 0.16x | 0.13x | 0.20x | 0.14x
+[purust-now](https://github.com/0x000000000000000000001/purust-now) | 6487.89 ms | 923.11 ms | 619.82 ms | 1188.22 ms | 758.30 ms
+↳ /JS | — | 0.14x | 0.10x | 0.18x | 0.12x
+[purust-nullable](https://github.com/0x000000000000000000001/purust-nullable) | 1301.41 ms | 185.68 ms | 147.78 ms | 213.91 ms | 160.39 ms
+↳ /JS | — | 0.14x | 0.11x | 0.16x | 0.12x
+[purust-numbers](https://github.com/0x000000000000000000001/purust-numbers) | 1709.72 ms | 374.74 ms | 290.60 ms | 401.81 ms | 305.45 ms
+↳ /JS | — | 0.22x | 0.17x | 0.24x | 0.18x
+[purust-ordered-collections](https://github.com/0x000000000000000000001/purust-ordered-collections) | 11190.36 ms | 2133.24 ms | 1358.21 ms | 2408.92 ms | 1449.52 ms
+↳ /JS | — | 0.19x | 0.12x | 0.22x | 0.13x
+[purust-partial](https://github.com/0x000000000000000000001/purust-partial) | 1351.54 ms | 196.40 ms | 158.32 ms | 225.13 ms | 169.42 ms
+↳ /JS | — | 0.15x | 0.12x | 0.17x | 0.13x
+[purust-prelude](https://github.com/0x000000000000000000001/purust-prelude) | 1647.58 ms | 420.10 ms | 248.48 ms | 590.31 ms | 306.43 ms
+↳ /JS | — | 0.25x | 0.15x | 0.36x | 0.19x
+[purust-quickcheck](https://github.com/0x000000000000000000001/purust-quickcheck) | 5964.10 ms | 930.55 ms | 610.78 ms | 1205.87 ms | 683.40 ms
+↳ /JS | — | 0.16x | 0.10x | 0.20x | 0.11x
+[purust-random](https://github.com/0x000000000000000000001/purust-random) | 1307.19 ms | 193.95 ms | 155.96 ms | 222.62 ms | 176.78 ms
+↳ /JS | — | 0.15x | 0.12x | 0.17x | 0.14x
+[purust-record](https://github.com/0x000000000000000000001/purust-record) | 1031.17 ms | 154.76 ms | 130.61 ms | 226.02 ms | 151.50 ms
+↳ /JS | — | 0.15x | 0.13x | 0.22x | 0.15x
+[purust-refs](https://github.com/0x000000000000000000001/purust-refs) | 1194.76 ms | 189.10 ms | 135.45 ms | 219.57 ms | 157.14 ms
+↳ /JS | — | 0.16x | 0.11x | 0.18x | 0.13x
+[purust-run](https://github.com/0x000000000000000000001/purust-run) | 7146.50 ms | 1020.87 ms | 684.48 ms | 1664.92 ms | 1047.67 ms
+↳ /JS | — | 0.14x | 0.10x | 0.23x | 0.15x
+[purust-spec](https://github.com/0x000000000000000000001/purust-spec) | 23626.31 ms | 8052.82 ms | 5293.17 ms | 4939.59 ms | 2552.76 ms
+↳ /JS | — | 0.34x | 0.22x | 0.21x | 0.11x
+[purust-spec-discovery](https://github.com/0x000000000000000000001/purust-spec-discovery) | 23806.19 ms | 8492.47 ms | 5515.04 ms | 5295.53 ms | 2880.53 ms
+↳ /JS | — | 0.36x | 0.23x | 0.22x | 0.12x
+[purust-spec-node](https://github.com/0x000000000000000000001/purust-spec-node) | 20723.31 ms | 8178.07 ms | 5366.41 ms | 4750.87 ms | 2609.41 ms
+↳ /JS | — | 0.39x | 0.26x | 0.23x | 0.13x
+[purust-st](https://github.com/0x000000000000000000001/purust-st) | 1635.71 ms | 244.05 ms | 202.52 ms | 288.57 ms | 247.30 ms
+↳ /JS | — | 0.15x | 0.12x | 0.18x | 0.15x
+[purust-strings](https://github.com/0x000000000000000000001/purust-strings) | 24703.02 ms | 6861.53 ms | 4621.33 ms | 3463.19 ms | 1942.76 ms
+↳ /JS | — | 0.28x | 0.19x | 0.14x | 0.08x
+[purust-strings-extra](https://github.com/0x000000000000000000001/purust-strings-extra) | 6392.56 ms | 7157.91 ms | 4902.27 ms | 3370.48 ms | 2246.65 ms
+↳ /JS | — | 1.12x | 0.77x | 0.53x | 0.35x
+[purust-unfoldable](https://github.com/0x000000000000000000001/purust-unfoldable) | 3574.01 ms | 539.11 ms | 422.75 ms | 670.69 ms | 497.12 ms
+↳ /JS | — | 0.15x | 0.12x | 0.19x | 0.14x
+[purust-unsafe-coerce](https://github.com/0x000000000000000000001/purust-unsafe-coerce) | 2019.54 ms | 323.25 ms | 249.88 ms | 356.16 ms | 255.88 ms
+↳ /JS | — | 0.16x | 0.12x | 0.18x | 0.13x
+[purust-uuid](https://github.com/0x000000000000000000001/purust-uuid) | 12006.89 ms | 1801.68 ms | 982.21 ms | 2249.14 ms | 1339.93 ms
+↳ /JS | — | 0.15x | 0.08x | 0.19x | 0.11x
+[purust-variant](https://github.com/0x000000000000000000001/purust-variant) | 8497.81 ms | 1746.72 ms | 540.75 ms | 1963.81 ms | 609.49 ms
+↳ /JS | — | 0.21x | 0.06x | 0.23x | 0.07x
+[purust-yoga-json](https://github.com/0x000000000000000000001/purust-yoga-json) | 30712.60 ms | 13263.49 ms | 5641.38 ms | 6612.64 ms | 2909.52 ms
+↳ /JS | — | 0.43x | 0.18x | 0.22x | 0.09x
+**Total purust-*** | <strong>454.65 s</strong> | <strong>146.71 s</strong> | <strong>66.43 s</strong> | <strong>98.96 s</strong> | <strong>56.37 s</strong>
+↳ /JS | — | <strong>0.32x</strong> | <strong>0.15x</strong> | <strong>0.22x</strong> | <strong>0.12x</strong>
+↳ μ/JS | — | <strong>0.23x</strong> | <strong>0.13x</strong> | <strong>0.21x</strong> | <strong>0.13x</strong>
+↳ Q₂/JS | — | <strong>0.16x</strong> | <strong>0.11x</strong> | <strong>0.20x</strong> | <strong>0.13x</strong>
+↳ Q₄/JS | — | <strong>1.28x</strong> | <strong>0.77x</strong> | <strong>0.53x</strong> | <strong>0.35x</strong>
+↳ G/JS | — | <strong>0.20x</strong> | <strong>0.12x</strong> | <strong>0.21x</strong> | <strong>0.13x</strong>
+**Total** | <strong>587.32 s</strong> | <strong>173.88 s</strong> | <strong>77.30 s</strong> | <strong>118.13 s</strong> | <strong>62.87 s</strong>
+↳ /JS | — | <strong>0.30x</strong> | <strong>0.13x</strong> | <strong>0.20x</strong> | <strong>0.11x</strong>
+↳ μ/JS | — | <strong>0.23x</strong> | <strong>0.13x</strong> | <strong>0.21x</strong> | <strong>0.13x</strong>
+↳ Q₂/JS | — | <strong>0.16x</strong> | <strong>0.11x</strong> | <strong>0.20x</strong> | <strong>0.13x</strong>
+↳ Q₄/JS | — | <strong>1.28x</strong> | <strong>0.77x</strong> | <strong>0.53x</strong> | <strong>0.35x</strong>
+↳ G/JS | — | <strong>0.20x</strong> | <strong>0.12x</strong> | <strong>0.21x</strong> | <strong>0.13x</strong>
 
 #### ... to PHP
 

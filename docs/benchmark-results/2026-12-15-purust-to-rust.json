@@ -1,0 +1,5348 @@
+{
+  "date": "2026-12-15",
+  "created_at_utc": "2026-12-15T14:11:22.575963+00:00",
+  "rounds": 3,
+  "protocol": "Cold end-to-end compilation (mu frontend + PBO + Rust codegen + workspace emit, --rust-only --spago-test), fresh --output per run, 1 warmup + interleaved rounds, median wall-clock ms reported; byte-exact JS == Go == Rust verified per project.",
+  "platform": "macOS-26.1-arm64-arm-64bit",
+  "node_version": "v24.8.0",
+  "go_bin": "/tmp/purust-go-native",
+  "rust_bin": "/tmp/purust-rust-native",
+  "results": [
+    {
+      "name": "b8x",
+      "url": "https://github.com/0x000000000000000000001/b8x.pub",
+      "main": "Test.Main",
+      "modules": 1289,
+      "identical_files": 815,
+      "js_matches_native": false,
+      "parity_release_sha256": "e901d5a40c2484fd83d194fa7b6eb36feb7ac99aa22f8cda8fd6b236f3bd49b4",
+      "parity_dev_sha256": "dcf4e86f05db84722ebcc7318d2acf90869bf059a7f3b332f99ccad46340c411",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            133723.26,
+            132666.58,
+            131081.3
+          ],
+          "wall_median_ms": 132666.58,
+          "backend_samples_ms": [
+            133341,
+            132297,
+            130719
+          ],
+          "backend_median_ms": 132297,
+          "frontend_median_ms": 6499,
+          "optimize_emit_median_ms": 114859
+        },
+        "go": {
+          "wall_samples_ms": [
+            27173.55,
+            27880.47,
+            26960.3
+          ],
+          "wall_median_ms": 27173.55,
+          "backend_samples_ms": [
+            27062,
+            27756,
+            26857
+          ],
+          "backend_median_ms": 27062,
+          "frontend_median_ms": 1488,
+          "optimize_emit_median_ms": 8744
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            10870.99,
+            10775.63,
+            10905.33
+          ],
+          "wall_median_ms": 10870.99,
+          "backend_samples_ms": [
+            10786,
+            10689,
+            10813
+          ],
+          "backend_median_ms": 10786,
+          "frontend_median_ms": 1521,
+          "optimize_emit_median_ms": 5109
+        },
+        "rust": {
+          "wall_samples_ms": [
+            19505.21,
+            19159.91,
+            19170.38
+          ],
+          "wall_median_ms": 19170.38,
+          "backend_samples_ms": [
+            19382,
+            19034,
+            19056
+          ],
+          "backend_median_ms": 19056,
+          "frontend_median_ms": 1637,
+          "optimize_emit_median_ms": 8131
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            6554.77,
+            6503.32,
+            6444.21
+          ],
+          "wall_median_ms": 6503.32,
+          "backend_samples_ms": [
+            6477,
+            6425,
+            6369
+          ],
+          "backend_median_ms": 6425,
+          "frontend_median_ms": 1613,
+          "optimize_emit_median_ms": 3523
+        }
+      }
+    },
+    {
+      "name": "purust-aff",
+      "url": "https://github.com/0x000000000000000000001/purust-aff",
+      "main": "Test.Main",
+      "modules": 130,
+      "identical_files": 268,
+      "js_matches_native": true,
+      "parity_release_sha256": "def1042020d9e657545b968886ad36a26088fbab70b499585e9ac73c996a4ec2",
+      "parity_dev_sha256": "f0a3605b81997004107fa185af74b0b2298d88dca04f9d3f31aa876b903cb434",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            5407.3,
+            5655.34,
+            5820.84
+          ],
+          "wall_median_ms": 5655.34,
+          "backend_samples_ms": [
+            5198,
+            5453,
+            5610
+          ],
+          "backend_median_ms": 5453,
+          "frontend_median_ms": 644,
+          "optimize_emit_median_ms": 4129
+        },
+        "go": {
+          "wall_samples_ms": [
+            1148.78,
+            1156.18,
+            1116.79
+          ],
+          "wall_median_ms": 1148.78,
+          "backend_samples_ms": [
+            1133,
+            1139,
+            1101
+          ],
+          "backend_median_ms": 1133,
+          "frontend_median_ms": 136,
+          "optimize_emit_median_ms": 677
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            785.31,
+            792.84,
+            753.01
+          ],
+          "wall_median_ms": 785.31,
+          "backend_samples_ms": [
+            770,
+            731,
+            739
+          ],
+          "backend_median_ms": 739,
+          "frontend_median_ms": 134,
+          "optimize_emit_median_ms": 479
+        },
+        "rust": {
+          "wall_samples_ms": [
+            1444.55,
+            1430.33,
+            1534.58
+          ],
+          "wall_median_ms": 1444.55,
+          "backend_samples_ms": [
+            1413,
+            1399,
+            1502
+          ],
+          "backend_median_ms": 1413,
+          "frontend_median_ms": 182,
+          "optimize_emit_median_ms": 611
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            869.75,
+            926.29,
+            954.14
+          ],
+          "wall_median_ms": 926.29,
+          "backend_samples_ms": [
+            840,
+            898,
+            927
+          ],
+          "backend_median_ms": 898,
+          "frontend_median_ms": 220,
+          "optimize_emit_median_ms": 538
+        }
+      }
+    },
+    {
+      "name": "purust-argonaut-codecs",
+      "url": "https://github.com/0x000000000000000000001/purust-argonaut-codecs",
+      "main": "Test.Main",
+      "modules": 137,
+      "identical_files": 282,
+      "js_matches_native": true,
+      "parity_release_sha256": "3e50084d18f1cbbde556792fe129c387f4597aef33f18a56e8f2b608bfee07ba",
+      "parity_dev_sha256": "4f9b35d10762dcbc51e58578c7a4f1f11cc104c4825657533936bbfa11019d63",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            12109.77,
+            12165.2,
+            12221.98
+          ],
+          "wall_median_ms": 12165.2,
+          "backend_samples_ms": [
+            11909,
+            11910,
+            12019
+          ],
+          "backend_median_ms": 11910,
+          "frontend_median_ms": 696,
+          "optimize_emit_median_ms": 10565
+        },
+        "go": {
+          "wall_samples_ms": [
+            3138.51,
+            3460.11,
+            3132.03
+          ],
+          "wall_median_ms": 3138.51,
+          "backend_samples_ms": [
+            3122,
+            3441,
+            3116
+          ],
+          "backend_median_ms": 3122,
+          "frontend_median_ms": 165,
+          "optimize_emit_median_ms": 2691
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            934.39,
+            1091.47,
+            925.91
+          ],
+          "wall_median_ms": 934.39,
+          "backend_samples_ms": [
+            874,
+            1032,
+            865
+          ],
+          "backend_median_ms": 874,
+          "frontend_median_ms": 167,
+          "optimize_emit_median_ms": 599
+        },
+        "rust": {
+          "wall_samples_ms": [
+            3242.76,
+            3539.23,
+            3198.8
+          ],
+          "wall_median_ms": 3242.76,
+          "backend_samples_ms": [
+            3220,
+            3512,
+            3177
+          ],
+          "backend_median_ms": 3220,
+          "frontend_median_ms": 221,
+          "optimize_emit_median_ms": 2413
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            955.51,
+            1031.84,
+            980.81
+          ],
+          "wall_median_ms": 980.81,
+          "backend_samples_ms": [
+            932,
+            1008,
+            957
+          ],
+          "backend_median_ms": 957,
+          "frontend_median_ms": 262,
+          "optimize_emit_median_ms": 583
+        }
+      }
+    },
+    {
+      "name": "purust-argonaut-core",
+      "url": "https://github.com/0x000000000000000000001/purust-argonaut-core",
+      "main": "Test.Main",
+      "modules": 151,
+      "identical_files": 310,
+      "js_matches_native": true,
+      "parity_release_sha256": "dab89e0bc8fd7200fd84bd1b122f1816c09e8b5026eb002a2cf6b79357f7db4a",
+      "parity_dev_sha256": "ab9074e88afb5e8f18f014c222718dd45adb90858b673b84b172a0258692a98b",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            6236.33,
+            6596.14,
+            6387.45
+          ],
+          "wall_median_ms": 6387.45,
+          "backend_samples_ms": [
+            6000,
+            6343,
+            6149
+          ],
+          "backend_median_ms": 6149,
+          "frontend_median_ms": 682,
+          "optimize_emit_median_ms": 4904
+        },
+        "go": {
+          "wall_samples_ms": [
+            959.85,
+            993.1,
+            991.09
+          ],
+          "wall_median_ms": 991.09,
+          "backend_samples_ms": [
+            904,
+            976,
+            931
+          ],
+          "backend_median_ms": 931,
+          "frontend_median_ms": 132,
+          "optimize_emit_median_ms": 528
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            601.63,
+            821.1,
+            647.11
+          ],
+          "wall_median_ms": 647.11,
+          "backend_samples_ms": [
+            588,
+            757,
+            630
+          ],
+          "backend_median_ms": 630,
+          "frontend_median_ms": 134,
+          "optimize_emit_median_ms": 376
+        },
+        "rust": {
+          "wall_samples_ms": [
+            1271.34,
+            1296.58,
+            1379.71
+          ],
+          "wall_median_ms": 1296.58,
+          "backend_samples_ms": [
+            1246,
+            1268,
+            1353
+          ],
+          "backend_median_ms": 1268,
+          "frontend_median_ms": 189,
+          "optimize_emit_median_ms": 570
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            833.71,
+            870.43,
+            807.87
+          ],
+          "wall_median_ms": 833.71,
+          "backend_samples_ms": [
+            812,
+            847,
+            783
+          ],
+          "backend_median_ms": 812,
+          "frontend_median_ms": 227,
+          "optimize_emit_median_ms": 470
+        }
+      }
+    },
+    {
+      "name": "purust-arraybuffer-types",
+      "url": "https://github.com/0x000000000000000000001/purust-arraybuffer-types",
+      "main": "Test.Main",
+      "modules": 36,
+      "identical_files": 80,
+      "js_matches_native": true,
+      "parity_release_sha256": "e0a906df1ce3ef5805d7a22bb1de84132a96327293f2415521b8fac4c02f5b44",
+      "parity_dev_sha256": "9acb17c05632c260137cf2416fdfaa5048cc4366d5c3387fa77ed0935d93aaa6",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1022.19,
+            940.74,
+            1008.56
+          ],
+          "wall_median_ms": 1008.56,
+          "backend_samples_ms": [
+            781,
+            748,
+            823
+          ],
+          "backend_median_ms": 781,
+          "frontend_median_ms": 146,
+          "optimize_emit_median_ms": 527
+        },
+        "go": {
+          "wall_samples_ms": [
+            130.45,
+            135.07,
+            133.56
+          ],
+          "wall_median_ms": 133.56,
+          "backend_samples_ms": [
+            121,
+            125,
+            124
+          ],
+          "backend_median_ms": 124,
+          "frontend_median_ms": 20,
+          "optimize_emit_median_ms": 57
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            105.03,
+            107.88,
+            106.47
+          ],
+          "wall_median_ms": 106.47,
+          "backend_samples_ms": [
+            96,
+            98,
+            97
+          ],
+          "backend_median_ms": 97,
+          "frontend_median_ms": 20,
+          "optimize_emit_median_ms": 43
+        },
+        "rust": {
+          "wall_samples_ms": [
+            151.47,
+            201.13,
+            162.31
+          ],
+          "wall_median_ms": 162.31,
+          "backend_samples_ms": [
+            142,
+            191,
+            152
+          ],
+          "backend_median_ms": 152,
+          "frontend_median_ms": 31,
+          "optimize_emit_median_ms": 57
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            117.8,
+            120.76,
+            118.1
+          ],
+          "wall_median_ms": 118.1,
+          "backend_samples_ms": [
+            108,
+            111,
+            108
+          ],
+          "backend_median_ms": 108,
+          "frontend_median_ms": 30,
+          "optimize_emit_median_ms": 43
+        }
+      }
+    },
+    {
+      "name": "purust-arrays",
+      "url": "https://github.com/0x000000000000000000001/purust-arrays",
+      "main": "Test.Runner",
+      "modules": 108,
+      "identical_files": 224,
+      "js_matches_native": true,
+      "parity_release_sha256": "b20386fd0a24719b95745f470c90bcf3cbb056eb108f807bb0553caa00da29fe",
+      "parity_dev_sha256": "65c837594ff58f82d98cf8d04d2dffbca773ce46e176ec5330fd87579cce71a5",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            56058.9,
+            55780.89,
+            55777.25
+          ],
+          "wall_median_ms": 55780.89,
+          "backend_samples_ms": [
+            55813,
+            55540,
+            55580
+          ],
+          "backend_median_ms": 55580,
+          "frontend_median_ms": 591,
+          "optimize_emit_median_ms": 54550
+        },
+        "go": {
+          "wall_samples_ms": [
+            27143.53,
+            26979.39,
+            26587.78
+          ],
+          "wall_median_ms": 26979.39,
+          "backend_samples_ms": [
+            27119,
+            26909,
+            26564
+          ],
+          "backend_median_ms": 26909,
+          "frontend_median_ms": 126,
+          "optimize_emit_median_ms": 26600
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            6872.17,
+            6829.22,
+            6652.01
+          ],
+          "wall_median_ms": 6829.22,
+          "backend_samples_ms": [
+            6798,
+            6756,
+            6581
+          ],
+          "backend_median_ms": 6756,
+          "frontend_median_ms": 130,
+          "optimize_emit_median_ms": 6533
+        },
+        "rust": {
+          "wall_samples_ms": [
+            13441.51,
+            12797.92,
+            12657.17
+          ],
+          "wall_median_ms": 12797.92,
+          "backend_samples_ms": [
+            13424,
+            12780,
+            12639
+          ],
+          "backend_median_ms": 12780,
+          "frontend_median_ms": 208,
+          "optimize_emit_median_ms": 12310
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            7591.96,
+            7345.22,
+            7752.35
+          ],
+          "wall_median_ms": 7591.96,
+          "backend_samples_ms": [
+            7573,
+            7327,
+            7732
+          ],
+          "backend_median_ms": 7573,
+          "frontend_median_ms": 212,
+          "optimize_emit_median_ms": 7254
+        }
+      }
+    },
+    {
+      "name": "purust-assert",
+      "url": "https://github.com/0x000000000000000000001/purust-assert",
+      "main": "Test.Main",
+      "modules": 35,
+      "identical_files": 78,
+      "js_matches_native": true,
+      "parity_release_sha256": "d59d827dfb8941fc8917501952c90be4c99ae7e65b5c3e7ef6c3c15ec72c8037",
+      "parity_dev_sha256": "ac754b69fc70811f7d11dfabf054572032eb64de64b7cea4537e17a125095496",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            980.04,
+            997.46,
+            941.45
+          ],
+          "wall_median_ms": 980.04,
+          "backend_samples_ms": [
+            781,
+            808,
+            754
+          ],
+          "backend_median_ms": 781,
+          "frontend_median_ms": 147,
+          "optimize_emit_median_ms": 500
+        },
+        "go": {
+          "wall_samples_ms": [
+            130.31,
+            127.07,
+            156.74
+          ],
+          "wall_median_ms": 130.31,
+          "backend_samples_ms": [
+            121,
+            118,
+            148
+          ],
+          "backend_median_ms": 121,
+          "frontend_median_ms": 20,
+          "optimize_emit_median_ms": 51
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            106.21,
+            103.02,
+            104.55
+          ],
+          "wall_median_ms": 104.55,
+          "backend_samples_ms": [
+            97,
+            94,
+            96
+          ],
+          "backend_median_ms": 96,
+          "frontend_median_ms": 19,
+          "optimize_emit_median_ms": 42
+        },
+        "rust": {
+          "wall_samples_ms": [
+            154.81,
+            151.04,
+            153.12
+          ],
+          "wall_median_ms": 153.12,
+          "backend_samples_ms": [
+            145,
+            142,
+            143
+          ],
+          "backend_median_ms": 143,
+          "frontend_median_ms": 29,
+          "optimize_emit_median_ms": 51
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            120.66,
+            120.14,
+            120.93
+          ],
+          "wall_median_ms": 120.66,
+          "backend_samples_ms": [
+            111,
+            111,
+            111
+          ],
+          "backend_median_ms": 111,
+          "frontend_median_ms": 29,
+          "optimize_emit_median_ms": 42
+        }
+      }
+    },
+    {
+      "name": "purust-avar",
+      "url": "https://github.com/0x000000000000000000001/purust-avar",
+      "main": "Test.Runner",
+      "modules": 76,
+      "identical_files": 160,
+      "js_matches_native": true,
+      "parity_release_sha256": "8d87be465c8e0678ad2eefd6e01d766173b202e8c0ece732cb382c217f1cf686",
+      "parity_dev_sha256": "53095fecb8d44f6b37067caa5b5950d11e7fbe72c0ed33f362e48ecab6b40303",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            2511.28,
+            2463.24,
+            2475.29
+          ],
+          "wall_median_ms": 2475.29,
+          "backend_samples_ms": [
+            2311,
+            2263,
+            2275
+          ],
+          "backend_median_ms": 2275,
+          "frontend_median_ms": 311,
+          "optimize_emit_median_ms": 1677
+        },
+        "go": {
+          "wall_samples_ms": [
+            441.06,
+            462.52,
+            474.29
+          ],
+          "wall_median_ms": 462.52,
+          "backend_samples_ms": [
+            430,
+            417,
+            417
+          ],
+          "backend_median_ms": 417,
+          "frontend_median_ms": 65,
+          "optimize_emit_median_ms": 250
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            299.24,
+            297.7,
+            289.71
+          ],
+          "wall_median_ms": 297.7,
+          "backend_samples_ms": [
+            289,
+            287,
+            280
+          ],
+          "backend_median_ms": 287,
+          "frontend_median_ms": 65,
+          "optimize_emit_median_ms": 160
+        },
+        "rust": {
+          "wall_samples_ms": [
+            508.52,
+            514.0,
+            514.58
+          ],
+          "wall_median_ms": 514.0,
+          "backend_samples_ms": [
+            497,
+            502,
+            503
+          ],
+          "backend_median_ms": 502,
+          "frontend_median_ms": 89,
+          "optimize_emit_median_ms": 254
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            379.61,
+            327.08,
+            329.13
+          ],
+          "wall_median_ms": 329.13,
+          "backend_samples_ms": [
+            369,
+            316,
+            318
+          ],
+          "backend_median_ms": 318,
+          "frontend_median_ms": 91,
+          "optimize_emit_median_ms": 155
+        }
+      }
+    },
+    {
+      "name": "purust-catenable-lists",
+      "url": "https://github.com/0x000000000000000000001/purust-catenable-lists",
+      "main": "Test.Main",
+      "modules": 93,
+      "identical_files": 194,
+      "js_matches_native": true,
+      "parity_release_sha256": "99521473380ae445304698729743bb38d11194e009774968a6dc08893d9e45f4",
+      "parity_dev_sha256": "5561398bd0f17bb163a85362f096b5ee476fecc3aa3bb208a5b2d5f04c2f9081",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            4230.41,
+            4535.08,
+            4391.53
+          ],
+          "wall_median_ms": 4391.53,
+          "backend_samples_ms": [
+            3991,
+            4336,
+            4143
+          ],
+          "backend_median_ms": 4143,
+          "frontend_median_ms": 471,
+          "optimize_emit_median_ms": 3309
+        },
+        "go": {
+          "wall_samples_ms": [
+            746.68,
+            839.64,
+            736.7
+          ],
+          "wall_median_ms": 746.68,
+          "backend_samples_ms": [
+            689,
+            780,
+            674
+          ],
+          "backend_median_ms": 689,
+          "frontend_median_ms": 100,
+          "optimize_emit_median_ms": 455
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            460.7,
+            486.21,
+            513.85
+          ],
+          "wall_median_ms": 486.21,
+          "backend_samples_ms": [
+            447,
+            474,
+            456
+          ],
+          "backend_median_ms": 456,
+          "frontend_median_ms": 106,
+          "optimize_emit_median_ms": 286
+        },
+        "rust": {
+          "wall_samples_ms": [
+            791.32,
+            794.47,
+            774.65
+          ],
+          "wall_median_ms": 791.32,
+          "backend_samples_ms": [
+            778,
+            781,
+            761
+          ],
+          "backend_median_ms": 778,
+          "frontend_median_ms": 144,
+          "optimize_emit_median_ms": 422
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            517.35,
+            537.15,
+            516.16
+          ],
+          "wall_median_ms": 517.35,
+          "backend_samples_ms": [
+            505,
+            525,
+            503
+          ],
+          "backend_median_ms": 505,
+          "frontend_median_ms": 144,
+          "optimize_emit_median_ms": 284
+        }
+      }
+    },
+    {
+      "name": "purust-console",
+      "url": "https://github.com/0x000000000000000000001/purust-console",
+      "main": "Test.Main",
+      "modules": 38,
+      "identical_files": 84,
+      "js_matches_native": true,
+      "parity_release_sha256": "85422ffc114ab739044a4a1fbc6d5170be88401dd2716570aaf99112a53f4025",
+      "parity_dev_sha256": "b97ab3395ef16f4f0952d2eab6ee71b9e48c26e09a622d1e8d97e471de760637",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1064.65,
+            1067.21,
+            1034.16
+          ],
+          "wall_median_ms": 1064.65,
+          "backend_samples_ms": [
+            873,
+            877,
+            841
+          ],
+          "backend_median_ms": 873,
+          "frontend_median_ms": 153,
+          "optimize_emit_median_ms": 572
+        },
+        "go": {
+          "wall_samples_ms": [
+            157.26,
+            150.27,
+            149.22
+          ],
+          "wall_median_ms": 150.27,
+          "backend_samples_ms": [
+            147,
+            141,
+            140
+          ],
+          "backend_median_ms": 141,
+          "frontend_median_ms": 24,
+          "optimize_emit_median_ms": 65
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            130.3,
+            124.34,
+            121.69
+          ],
+          "wall_median_ms": 124.34,
+          "backend_samples_ms": [
+            120,
+            115,
+            113
+          ],
+          "backend_median_ms": 115,
+          "frontend_median_ms": 23,
+          "optimize_emit_median_ms": 54
+        },
+        "rust": {
+          "wall_samples_ms": [
+            187.38,
+            176.4,
+            181.7
+          ],
+          "wall_median_ms": 181.7,
+          "backend_samples_ms": [
+            177,
+            166,
+            171
+          ],
+          "backend_median_ms": 171,
+          "frontend_median_ms": 35,
+          "optimize_emit_median_ms": 65
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            196.46,
+            151.44,
+            199.32
+          ],
+          "wall_median_ms": 196.46,
+          "backend_samples_ms": [
+            185,
+            142,
+            189
+          ],
+          "backend_median_ms": 185,
+          "frontend_median_ms": 83,
+          "optimize_emit_median_ms": 63
+        }
+      }
+    },
+    {
+      "name": "purust-datetime",
+      "url": "https://github.com/0x000000000000000000001/purust-datetime",
+      "main": "Test.Main",
+      "modules": 127,
+      "identical_files": 262,
+      "js_matches_native": true,
+      "parity_release_sha256": "b539826f4838eed0d6923db45c36327f4c9078f31669ef0f82dd216d82d0b293",
+      "parity_dev_sha256": "0bea7125f801953e4819a327a5f871469edd237a87749f6b442f496018652e5e",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            16684.42,
+            17291.05,
+            16808.78
+          ],
+          "wall_median_ms": 16808.78,
+          "backend_samples_ms": [
+            16440,
+            17045,
+            16564
+          ],
+          "backend_median_ms": 16564,
+          "frontend_median_ms": 644,
+          "optimize_emit_median_ms": 15333
+        },
+        "go": {
+          "wall_samples_ms": [
+            21587.76,
+            21605.52,
+            21595.64
+          ],
+          "wall_median_ms": 21595.64,
+          "backend_samples_ms": [
+            21521,
+            21541,
+            21531
+          ],
+          "backend_median_ms": 21531,
+          "frontend_median_ms": 144,
+          "optimize_emit_median_ms": 21122
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            1627.73,
+            1693.4,
+            1688.2
+          ],
+          "wall_median_ms": 1688.2,
+          "backend_samples_ms": [
+            1564,
+            1631,
+            1630
+          ],
+          "backend_median_ms": 1630,
+          "frontend_median_ms": 144,
+          "optimize_emit_median_ms": 1382
+        },
+        "rust": {
+          "wall_samples_ms": [
+            3519.52,
+            3567.61,
+            3727.57
+          ],
+          "wall_median_ms": 3567.61,
+          "backend_samples_ms": [
+            3502,
+            3551,
+            3711
+          ],
+          "backend_median_ms": 3551,
+          "frontend_median_ms": 243,
+          "optimize_emit_median_ms": 2930
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            1850.93,
+            1855.16,
+            1852.94
+          ],
+          "wall_median_ms": 1852.94,
+          "backend_samples_ms": [
+            1836,
+            1840,
+            1838
+          ],
+          "backend_median_ms": 1838,
+          "frontend_median_ms": 244,
+          "optimize_emit_median_ms": 1481
+        }
+      }
+    },
+    {
+      "name": "purust-effect",
+      "url": "https://github.com/0x000000000000000000001/purust-effect",
+      "main": "Test.Main",
+      "modules": 44,
+      "identical_files": 96,
+      "js_matches_native": true,
+      "parity_release_sha256": "a8320586a6c77de537b980df0ac9a25059320fc561e84870e33a5e463265741c",
+      "parity_dev_sha256": "acfb6878f5d2ee6d6265a892c9ea07f05d8d9eae055d2951e13bec1219994171",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            3941.86,
+            3853.43,
+            4016.01
+          ],
+          "wall_median_ms": 3941.86,
+          "backend_samples_ms": [
+            3734,
+            3608,
+            3764
+          ],
+          "backend_median_ms": 3734,
+          "frontend_median_ms": 246,
+          "optimize_emit_median_ms": 3296
+        },
+        "go": {
+          "wall_samples_ms": [
+            960.69,
+            849.11,
+            896.2
+          ],
+          "wall_median_ms": 896.2,
+          "backend_samples_ms": [
+            902,
+            839,
+            885
+          ],
+          "backend_median_ms": 885,
+          "frontend_median_ms": 51,
+          "optimize_emit_median_ms": 741
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            638.12,
+            567.87,
+            607.99
+          ],
+          "wall_median_ms": 607.99,
+          "backend_samples_ms": [
+            586,
+            558,
+            555
+          ],
+          "backend_median_ms": 558,
+          "frontend_median_ms": 52,
+          "optimize_emit_median_ms": 454
+        },
+        "rust": {
+          "wall_samples_ms": [
+            983.61,
+            961.64,
+            972.85
+          ],
+          "wall_median_ms": 972.85,
+          "backend_samples_ms": [
+            969,
+            948,
+            959
+          ],
+          "backend_median_ms": 959,
+          "frontend_median_ms": 68,
+          "optimize_emit_median_ms": 760
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            624.48,
+            596.69,
+            638.11
+          ],
+          "wall_median_ms": 624.48,
+          "backend_samples_ms": [
+            612,
+            584,
+            625
+          ],
+          "backend_median_ms": 612,
+          "frontend_median_ms": 115,
+          "optimize_emit_median_ms": 442
+        }
+      }
+    },
+    {
+      "name": "purust-enums",
+      "url": "https://github.com/0x000000000000000000001/purust-enums",
+      "main": "Test.Main",
+      "modules": 92,
+      "identical_files": 192,
+      "js_matches_native": true,
+      "parity_release_sha256": "f4aef9fdd30611231cbcdfbb2600fb9facce3cfe6c92836eabb3fe8f4f2d9aa5",
+      "parity_dev_sha256": "0e12d458baff278d208093a41c92f62b1707b80a0f15054d76a4ee8afd560ba9",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            7683.49,
+            8059.64,
+            7900.63
+          ],
+          "wall_median_ms": 7900.63,
+          "backend_samples_ms": [
+            7491,
+            7823,
+            7653
+          ],
+          "backend_median_ms": 7653,
+          "frontend_median_ms": 423,
+          "optimize_emit_median_ms": 6824
+        },
+        "go": {
+          "wall_samples_ms": [
+            1601.34,
+            1582.14,
+            1681.11
+          ],
+          "wall_median_ms": 1601.34,
+          "backend_samples_ms": [
+            1543,
+            1569,
+            1622
+          ],
+          "backend_median_ms": 1569,
+          "frontend_median_ms": 85,
+          "optimize_emit_median_ms": 1319
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            411.19,
+            437.37,
+            446.57
+          ],
+          "wall_median_ms": 437.37,
+          "backend_samples_ms": [
+            400,
+            382,
+            389
+          ],
+          "backend_median_ms": 389,
+          "frontend_median_ms": 85,
+          "optimize_emit_median_ms": 235
+        },
+        "rust": {
+          "wall_samples_ms": [
+            1633.0,
+            1590.45,
+            1584.83
+          ],
+          "wall_median_ms": 1590.45,
+          "backend_samples_ms": [
+            1614,
+            1574,
+            1568
+          ],
+          "backend_median_ms": 1574,
+          "frontend_median_ms": 161,
+          "optimize_emit_median_ms": 1142
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            472.39,
+            458.66,
+            499.47
+          ],
+          "wall_median_ms": 472.39,
+          "backend_samples_ms": [
+            460,
+            447,
+            487
+          ],
+          "backend_median_ms": 460,
+          "frontend_median_ms": 156,
+          "optimize_emit_median_ms": 239
+        }
+      }
+    },
+    {
+      "name": "purust-exceptions",
+      "url": "https://github.com/0x000000000000000000001/purust-exceptions",
+      "main": "Test.Runner",
+      "modules": 63,
+      "identical_files": 134,
+      "js_matches_native": true,
+      "parity_release_sha256": "92284725cba64ab7bbee5e1820b8ab3af512338c98d7d0e5f988f2c586e7956e",
+      "parity_dev_sha256": "c1a2c85a9e3a1b19bee5d04388fcca0706738f2aab6896399ca88a9654ab8cbb",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1530.96,
+            1545.34,
+            1545.69
+          ],
+          "wall_median_ms": 1545.34,
+          "backend_samples_ms": [
+            1345,
+            1350,
+            1359
+          ],
+          "backend_median_ms": 1350,
+          "frontend_median_ms": 219,
+          "optimize_emit_median_ms": 895
+        },
+        "go": {
+          "wall_samples_ms": [
+            238.99,
+            243.83,
+            243.25
+          ],
+          "wall_median_ms": 243.25,
+          "backend_samples_ms": [
+            229,
+            234,
+            233
+          ],
+          "backend_median_ms": 233,
+          "frontend_median_ms": 33,
+          "optimize_emit_median_ms": 120
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            184.43,
+            180.53,
+            233.06
+          ],
+          "wall_median_ms": 184.43,
+          "backend_samples_ms": [
+            174,
+            171,
+            223
+          ],
+          "backend_median_ms": 174,
+          "frontend_median_ms": 35,
+          "optimize_emit_median_ms": 86
+        },
+        "rust": {
+          "wall_samples_ms": [
+            331.47,
+            282.03,
+            283.93
+          ],
+          "wall_median_ms": 283.93,
+          "backend_samples_ms": [
+            321,
+            271,
+            274
+          ],
+          "backend_median_ms": 274,
+          "frontend_median_ms": 50,
+          "optimize_emit_median_ms": 120
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            205.45,
+            205.92,
+            204.5
+          ],
+          "wall_median_ms": 205.45,
+          "backend_samples_ms": [
+            196,
+            196,
+            194
+          ],
+          "backend_median_ms": 196,
+          "frontend_median_ms": 50,
+          "optimize_emit_median_ms": 87
+        }
+      }
+    },
+    {
+      "name": "purust-exists",
+      "url": "https://github.com/0x000000000000000000001/purust-exists",
+      "main": "Test.Main",
+      "modules": 37,
+      "identical_files": 82,
+      "js_matches_native": true,
+      "parity_release_sha256": "deb55c95eb00711a1a7aa81cb1e2ef9828ee93d40746a2f26e22d795f8f2d890",
+      "parity_dev_sha256": "07edf7c6d77c1e5fcc00046e8f593f1f382bab1a86b75fa1818e80af1897c778",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            935.31,
+            953.93,
+            950.42
+          ],
+          "wall_median_ms": 950.42,
+          "backend_samples_ms": [
+            745,
+            769,
+            767
+          ],
+          "backend_median_ms": 767,
+          "frontend_median_ms": 139,
+          "optimize_emit_median_ms": 500
+        },
+        "go": {
+          "wall_samples_ms": [
+            118.82,
+            122.49,
+            117.72
+          ],
+          "wall_median_ms": 118.82,
+          "backend_samples_ms": [
+            110,
+            113,
+            108
+          ],
+          "backend_median_ms": 110,
+          "frontend_median_ms": 20,
+          "optimize_emit_median_ms": 44
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            99.75,
+            100.56,
+            100.46
+          ],
+          "wall_median_ms": 100.46,
+          "backend_samples_ms": [
+            90,
+            91,
+            91
+          ],
+          "backend_median_ms": 91,
+          "frontend_median_ms": 20,
+          "optimize_emit_median_ms": 38
+        },
+        "rust": {
+          "wall_samples_ms": [
+            140.45,
+            138.23,
+            143.28
+          ],
+          "wall_median_ms": 140.45,
+          "backend_samples_ms": [
+            131,
+            129,
+            133
+          ],
+          "backend_median_ms": 131,
+          "frontend_median_ms": 30,
+          "optimize_emit_median_ms": 42
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            156.31,
+            110.86,
+            119.26
+          ],
+          "wall_median_ms": 119.26,
+          "backend_samples_ms": [
+            147,
+            102,
+            109
+          ],
+          "backend_median_ms": 109,
+          "frontend_median_ms": 30,
+          "optimize_emit_median_ms": 38
+        }
+      }
+    },
+    {
+      "name": "purust-foldable-traversable",
+      "url": "https://github.com/0x000000000000000000001/purust-foldable-traversable",
+      "main": "Test.Runner",
+      "modules": 100,
+      "identical_files": 208,
+      "js_matches_native": true,
+      "parity_release_sha256": "4964e204936535a2b257e6b452c54408dc491cf6af0fbf238b97c417b2313c90",
+      "parity_dev_sha256": "118655290ef14cd44750e0ed0877aa2a8edb8d923c0cf6e98fd22a746982a5cb",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            9557.99,
+            9600.26,
+            9578.21
+          ],
+          "wall_median_ms": 9578.21,
+          "backend_samples_ms": [
+            9325,
+            9370,
+            9345
+          ],
+          "backend_median_ms": 9345,
+          "frontend_median_ms": 466,
+          "optimize_emit_median_ms": 8468
+        },
+        "go": {
+          "wall_samples_ms": [
+            2523.42,
+            2506.28,
+            2502.86
+          ],
+          "wall_median_ms": 2506.28,
+          "backend_samples_ms": [
+            2462,
+            2444,
+            2442
+          ],
+          "backend_median_ms": 2444,
+          "frontend_median_ms": 102,
+          "optimize_emit_median_ms": 2140
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            593.93,
+            625.58,
+            586.47
+          ],
+          "wall_median_ms": 593.93,
+          "backend_samples_ms": [
+            581,
+            569,
+            574
+          ],
+          "backend_median_ms": 574,
+          "frontend_median_ms": 101,
+          "optimize_emit_median_ms": 391
+        },
+        "rust": {
+          "wall_samples_ms": [
+            2436.2,
+            2364.83,
+            2440.46
+          ],
+          "wall_median_ms": 2436.2,
+          "backend_samples_ms": [
+            2420,
+            2349,
+            2424
+          ],
+          "backend_median_ms": 2420,
+          "frontend_median_ms": 187,
+          "optimize_emit_median_ms": 1888
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            669.94,
+            666.1,
+            656.45
+          ],
+          "wall_median_ms": 666.1,
+          "backend_samples_ms": [
+            657,
+            653,
+            644
+          ],
+          "backend_median_ms": 653,
+          "frontend_median_ms": 187,
+          "optimize_emit_median_ms": 371
+        }
+      }
+    },
+    {
+      "name": "purust-foreign",
+      "url": "https://github.com/0x000000000000000000001/purust-foreign",
+      "main": "Test.Main",
+      "modules": 120,
+      "identical_files": 248,
+      "js_matches_native": true,
+      "parity_release_sha256": "f499f1203301347ec7a775c26039991448c72ab9e5f62831d34688ee5198b558",
+      "parity_dev_sha256": "661b997d55f624b8a32bfdd14b3b93346157cdbc07d00b4c5e76ef2623bec124",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            6838.87,
+            6848.06,
+            6831.42
+          ],
+          "wall_median_ms": 6838.87,
+          "backend_samples_ms": [
+            6646,
+            6611,
+            6639
+          ],
+          "backend_median_ms": 6639,
+          "frontend_median_ms": 525,
+          "optimize_emit_median_ms": 5671
+        },
+        "go": {
+          "wall_samples_ms": [
+            1124.41,
+            1112.15,
+            1096.97
+          ],
+          "wall_median_ms": 1112.15,
+          "backend_samples_ms": [
+            1111,
+            1099,
+            1084
+          ],
+          "backend_median_ms": 1099,
+          "frontend_median_ms": 115,
+          "optimize_emit_median_ms": 805
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            778.71,
+            781.95,
+            745.57
+          ],
+          "wall_median_ms": 778.71,
+          "backend_samples_ms": [
+            720,
+            722,
+            733
+          ],
+          "backend_median_ms": 722,
+          "frontend_median_ms": 115,
+          "optimize_emit_median_ms": 518
+        },
+        "rust": {
+          "wall_samples_ms": [
+            1365.38,
+            1359.91,
+            1412.95
+          ],
+          "wall_median_ms": 1365.38,
+          "backend_samples_ms": [
+            1351,
+            1345,
+            1398
+          ],
+          "backend_median_ms": 1351,
+          "frontend_median_ms": 161,
+          "optimize_emit_median_ms": 900
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            885.37,
+            903.99,
+            892.12
+          ],
+          "wall_median_ms": 892.12,
+          "backend_samples_ms": [
+            871,
+            890,
+            878
+          ],
+          "backend_median_ms": 878,
+          "frontend_median_ms": 206,
+          "optimize_emit_median_ms": 574
+        }
+      }
+    },
+    {
+      "name": "purust-foreign-object",
+      "url": "https://github.com/0x000000000000000000001/purust-foreign-object",
+      "main": "Test.Main",
+      "modules": 152,
+      "identical_files": 312,
+      "js_matches_native": true,
+      "parity_release_sha256": "9bc92280435c698db7d004acacdf8715e89ca091132f14cc58ba4f1fa4207497",
+      "parity_dev_sha256": "9df666055002c482d69cfc56a2b7caf961f6c8cda0d1cd107ff4acceb716ebc2",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            10567.14,
+            10577.19,
+            10615.45
+          ],
+          "wall_median_ms": 10577.19,
+          "backend_samples_ms": [
+            10326,
+            10336,
+            10420
+          ],
+          "backend_median_ms": 10336,
+          "frontend_median_ms": 735,
+          "optimize_emit_median_ms": 8937
+        },
+        "go": {
+          "wall_samples_ms": [
+            1812.9,
+            1818.13,
+            1796.36
+          ],
+          "wall_median_ms": 1812.9,
+          "backend_samples_ms": [
+            1795,
+            1801,
+            1780
+          ],
+          "backend_median_ms": 1795,
+          "frontend_median_ms": 149,
+          "optimize_emit_median_ms": 1374
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            1007.3,
+            1066.63,
+            1025.16
+          ],
+          "wall_median_ms": 1025.16,
+          "backend_samples_ms": [
+            944,
+            1007,
+            965
+          ],
+          "backend_median_ms": 965,
+          "frontend_median_ms": 150,
+          "optimize_emit_median_ms": 694
+        },
+        "rust": {
+          "wall_samples_ms": [
+            2126.0,
+            2089.0,
+            2119.02
+          ],
+          "wall_median_ms": 2119.02,
+          "backend_samples_ms": [
+            2108,
+            2071,
+            2101
+          ],
+          "backend_median_ms": 2101,
+          "frontend_median_ms": 245,
+          "optimize_emit_median_ms": 1397
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            1130.35,
+            1122.12,
+            1122.42
+          ],
+          "wall_median_ms": 1122.42,
+          "backend_samples_ms": [
+            1114,
+            1107,
+            1107
+          ],
+          "backend_median_ms": 1107,
+          "frontend_median_ms": 254,
+          "optimize_emit_median_ms": 724
+        }
+      }
+    },
+    {
+      "name": "purust-free",
+      "url": "https://github.com/0x000000000000000000001/purust-free",
+      "main": "Test.Main",
+      "modules": 95,
+      "identical_files": 198,
+      "js_matches_native": true,
+      "parity_release_sha256": "92c05386631dc1e7688e12bba2c921758414b5c4496ff1c0fb1685df5670c891",
+      "parity_dev_sha256": "5a228bfdf205456cbd14ac8ea77cdd93a012100f0be2ffa335281dcb2c8c4c51",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            4042.86,
+            4021.51,
+            4073.47
+          ],
+          "wall_median_ms": 4042.86,
+          "backend_samples_ms": [
+            3805,
+            3827,
+            3836
+          ],
+          "backend_median_ms": 3827,
+          "frontend_median_ms": 448,
+          "optimize_emit_median_ms": 3036
+        },
+        "go": {
+          "wall_samples_ms": [
+            727.75,
+            729.04,
+            794.2
+          ],
+          "wall_median_ms": 729.04,
+          "backend_samples_ms": [
+            670,
+            717,
+            735
+          ],
+          "backend_median_ms": 717,
+          "frontend_median_ms": 104,
+          "optimize_emit_median_ms": 422
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            452.18,
+            449.3,
+            456.64
+          ],
+          "wall_median_ms": 452.18,
+          "backend_samples_ms": [
+            441,
+            439,
+            445
+          ],
+          "backend_median_ms": 441,
+          "frontend_median_ms": 103,
+          "optimize_emit_median_ms": 262
+        },
+        "rust": {
+          "wall_samples_ms": [
+            812.08,
+            817.82,
+            769.43
+          ],
+          "wall_median_ms": 812.08,
+          "backend_samples_ms": [
+            800,
+            806,
+            756
+          ],
+          "backend_median_ms": 800,
+          "frontend_median_ms": 194,
+          "optimize_emit_median_ms": 398
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            503.81,
+            518.72,
+            508.3
+          ],
+          "wall_median_ms": 508.3,
+          "backend_samples_ms": [
+            492,
+            507,
+            497
+          ],
+          "backend_median_ms": 497,
+          "frontend_median_ms": 146,
+          "optimize_emit_median_ms": 272
+        }
+      }
+    },
+    {
+      "name": "purust-functions",
+      "url": "https://github.com/0x000000000000000000001/purust-functions",
+      "main": "Test.Main",
+      "modules": 38,
+      "identical_files": 84,
+      "js_matches_native": true,
+      "parity_release_sha256": "8aeb89aa06d1b93c4be32de3ae1ae67c2bbf2cd5b80c0ea9305d0e4f6af76720",
+      "parity_dev_sha256": "519fe5f3268222efde4ae705a8650292473915e44d41c897bfbebf6712025137",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            3251.99,
+            3235.0,
+            3219.32
+          ],
+          "wall_median_ms": 3235.0,
+          "backend_samples_ms": [
+            3059,
+            3002,
+            2988
+          ],
+          "backend_median_ms": 3002,
+          "frontend_median_ms": 188,
+          "optimize_emit_median_ms": 2687
+        },
+        "go": {
+          "wall_samples_ms": [
+            672.27,
+            625.97,
+            684.91
+          ],
+          "wall_median_ms": 672.27,
+          "backend_samples_ms": [
+            613,
+            616,
+            630
+          ],
+          "backend_median_ms": 616,
+          "frontend_median_ms": 38,
+          "optimize_emit_median_ms": 515
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            431.38,
+            433.69,
+            433.53
+          ],
+          "wall_median_ms": 433.53,
+          "backend_samples_ms": [
+            421,
+            424,
+            424
+          ],
+          "backend_median_ms": 424,
+          "frontend_median_ms": 37,
+          "optimize_emit_median_ms": 348
+        },
+        "rust": {
+          "wall_samples_ms": [
+            760.2,
+            745.06,
+            686.27
+          ],
+          "wall_median_ms": 745.06,
+          "backend_samples_ms": [
+            749,
+            733,
+            674
+          ],
+          "backend_median_ms": 733,
+          "frontend_median_ms": 97,
+          "optimize_emit_median_ms": 555
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            454.93,
+            459.02,
+            476.14
+          ],
+          "wall_median_ms": 459.02,
+          "backend_samples_ms": [
+            444,
+            448,
+            465
+          ],
+          "backend_median_ms": 448,
+          "frontend_median_ms": 47,
+          "optimize_emit_median_ms": 361
+        }
+      }
+    },
+    {
+      "name": "purust-integers",
+      "url": "https://github.com/0x000000000000000000001/purust-integers",
+      "main": "Test.Main",
+      "modules": 62,
+      "identical_files": 132,
+      "js_matches_native": true,
+      "parity_release_sha256": "3a2edd1088a4b0f0d6291d61366db84d64d6a34ecffb861a096d44e55c40c7fb",
+      "parity_dev_sha256": "c33dcc7cca930e123f58ff75fa2aed767ac70c2b90ceee9c6d11d9dbf1676208",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            9082.64,
+            9082.46,
+            9078.25
+          ],
+          "wall_median_ms": 9082.46,
+          "backend_samples_ms": [
+            8840,
+            8844,
+            8888
+          ],
+          "backend_median_ms": 8844,
+          "frontend_median_ms": 223,
+          "optimize_emit_median_ms": 8465
+        },
+        "go": {
+          "wall_samples_ms": [
+            2827.87,
+            2855.02,
+            2823.71
+          ],
+          "wall_median_ms": 2827.87,
+          "backend_samples_ms": [
+            2815,
+            2798,
+            2810
+          ],
+          "backend_median_ms": 2810,
+          "frontend_median_ms": 43,
+          "optimize_emit_median_ms": 2689
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            1862.58,
+            1863.4,
+            1870.81
+          ],
+          "wall_median_ms": 1863.4,
+          "backend_samples_ms": [
+            1804,
+            1805,
+            1811
+          ],
+          "backend_median_ms": 1805,
+          "frontend_median_ms": 45,
+          "optimize_emit_median_ms": 1711
+        },
+        "rust": {
+          "wall_samples_ms": [
+            2075.19,
+            2101.16,
+            2085.88
+          ],
+          "wall_median_ms": 2085.88,
+          "backend_samples_ms": [
+            2063,
+            2089,
+            2074
+          ],
+          "backend_median_ms": 2074,
+          "frontend_median_ms": 106,
+          "optimize_emit_median_ms": 1870
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            2181.0,
+            2182.22,
+            2164.45
+          ],
+          "wall_median_ms": 2181.0,
+          "backend_samples_ms": [
+            2169,
+            2170,
+            2153
+          ],
+          "backend_median_ms": 2169,
+          "frontend_median_ms": 104,
+          "optimize_emit_median_ms": 2009
+        }
+      }
+    },
+    {
+      "name": "purust-js-bigints",
+      "url": "https://github.com/0x000000000000000000001/purust-js-bigints",
+      "main": "Test.Main",
+      "modules": 159,
+      "identical_files": 326,
+      "js_matches_native": true,
+      "parity_release_sha256": "aa4bbc947475f4187887ba66d45f44ca8395f544a4fe0d296c29371c404330f2",
+      "parity_dev_sha256": "04628e989caa863ffd3f12128887b86b68fccb21c76128f2260345f60bc3c945",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            11732.84,
+            11898.01,
+            11715.74
+          ],
+          "wall_median_ms": 11732.84,
+          "backend_samples_ms": [
+            11497,
+            11659,
+            11519
+          ],
+          "backend_median_ms": 11519,
+          "frontend_median_ms": 682,
+          "optimize_emit_median_ms": 10269
+        },
+        "go": {
+          "wall_samples_ms": [
+            2258.94,
+            2294.62,
+            2302.82
+          ],
+          "wall_median_ms": 2294.62,
+          "backend_samples_ms": [
+            2241,
+            2235,
+            2241
+          ],
+          "backend_median_ms": 2241,
+          "frontend_median_ms": 143,
+          "optimize_emit_median_ms": 1846
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            1731.8,
+            1707.08,
+            1744.25
+          ],
+          "wall_median_ms": 1731.8,
+          "backend_samples_ms": [
+            1669,
+            1649,
+            1683
+          ],
+          "backend_median_ms": 1669,
+          "frontend_median_ms": 141,
+          "optimize_emit_median_ms": 1408
+        },
+        "rust": {
+          "wall_samples_ms": [
+            2431.63,
+            2438.87,
+            2457.13
+          ],
+          "wall_median_ms": 2438.87,
+          "backend_samples_ms": [
+            2415,
+            2422,
+            2440
+          ],
+          "backend_median_ms": 2422,
+          "frontend_median_ms": 239,
+          "optimize_emit_median_ms": 1788
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            1865.99,
+            1877.51,
+            1880.11
+          ],
+          "wall_median_ms": 1877.51,
+          "backend_samples_ms": [
+            1851,
+            1862,
+            1864
+          ],
+          "backend_median_ms": 1862,
+          "frontend_median_ms": 240,
+          "optimize_emit_median_ms": 1497
+        }
+      }
+    },
+    {
+      "name": "purust-js-date",
+      "url": "https://github.com/0x000000000000000000001/purust-js-date",
+      "main": "Test.Main",
+      "modules": 121,
+      "identical_files": 250,
+      "js_matches_native": true,
+      "parity_release_sha256": "1787e606aa034fcdacc11bb13b97aab5e810934249e9e2e7d688a44a7d25dd76",
+      "parity_dev_sha256": "8aaab734cdb4f2708b74c523602d37ad1229ba13ebfeb3b91b733797a3174732",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            5084.71,
+            5064.74,
+            5157.96
+          ],
+          "wall_median_ms": 5084.71,
+          "backend_samples_ms": [
+            4893,
+            4874,
+            4970
+          ],
+          "backend_median_ms": 4893,
+          "frontend_median_ms": 536,
+          "optimize_emit_median_ms": 3916
+        },
+        "go": {
+          "wall_samples_ms": [
+            772.94,
+            776.93,
+            773.28
+          ],
+          "wall_median_ms": 773.28,
+          "backend_samples_ms": [
+            760,
+            764,
+            760
+          ],
+          "backend_median_ms": 760,
+          "frontend_median_ms": 112,
+          "optimize_emit_median_ms": 466
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            510.83,
+            553.78,
+            567.06
+          ],
+          "wall_median_ms": 553.78,
+          "backend_samples_ms": [
+            498,
+            499,
+            508
+          ],
+          "backend_median_ms": 499,
+          "frontend_median_ms": 117,
+          "optimize_emit_median_ms": 296
+        },
+        "rust": {
+          "wall_samples_ms": [
+            899.25,
+            918.12,
+            893.95
+          ],
+          "wall_median_ms": 899.25,
+          "backend_samples_ms": [
+            885,
+            903,
+            879
+          ],
+          "backend_median_ms": 885,
+          "frontend_median_ms": 161,
+          "optimize_emit_median_ms": 441
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            579.47,
+            624.35,
+            628.67
+          ],
+          "wall_median_ms": 624.35,
+          "backend_samples_ms": [
+            566,
+            610,
+            615
+          ],
+          "backend_median_ms": 610,
+          "frontend_median_ms": 204,
+          "optimize_emit_median_ms": 311
+        }
+      }
+    },
+    {
+      "name": "purust-js-promise",
+      "url": "https://github.com/0x000000000000000000001/purust-js-promise",
+      "main": "Test.Main",
+      "modules": 136,
+      "identical_files": 280,
+      "js_matches_native": true,
+      "parity_release_sha256": "fc933d32ac7575216334f62b8b8fbab8f5bf5c7175e12a9638958bc86333709d",
+      "parity_dev_sha256": "a86c409cc51798c277187a49dc10257b84a08927d1e04e620d5494e03a18c4a7",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            6095.25,
+            5715.91,
+            5719.38
+          ],
+          "wall_median_ms": 5719.38,
+          "backend_samples_ms": [
+            5899,
+            5521,
+            5528
+          ],
+          "backend_median_ms": 5528,
+          "frontend_median_ms": 596,
+          "optimize_emit_median_ms": 4354
+        },
+        "go": {
+          "wall_samples_ms": [
+            1183.09,
+            903.22,
+            936.83
+          ],
+          "wall_median_ms": 936.83,
+          "backend_samples_ms": [
+            1161,
+            888,
+            873
+          ],
+          "backend_median_ms": 888,
+          "frontend_median_ms": 164,
+          "optimize_emit_median_ms": 498
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            763.74,
+            652.12,
+            588.9
+          ],
+          "wall_median_ms": 652.12,
+          "backend_samples_ms": [
+            746,
+            591,
+            574
+          ],
+          "backend_median_ms": 591,
+          "frontend_median_ms": 124,
+          "optimize_emit_median_ms": 351
+        },
+        "rust": {
+          "wall_samples_ms": [
+            1683.7,
+            1431.59,
+            1548.95
+          ],
+          "wall_median_ms": 1548.95,
+          "backend_samples_ms": [
+            1650,
+            1400,
+            1520
+          ],
+          "backend_median_ms": 1520,
+          "frontend_median_ms": 173,
+          "optimize_emit_median_ms": 706
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            980.27,
+            1196.1,
+            897.75
+          ],
+          "wall_median_ms": 980.27,
+          "backend_samples_ms": [
+            949,
+            1166,
+            869
+          ],
+          "backend_median_ms": 949,
+          "frontend_median_ms": 223,
+          "optimize_emit_median_ms": 604
+        }
+      }
+    },
+    {
+      "name": "purust-js-promise-aff",
+      "url": "https://github.com/0x000000000000000000001/purust-js-promise-aff",
+      "main": "Test.Main",
+      "modules": 141,
+      "identical_files": 290,
+      "js_matches_native": true,
+      "parity_release_sha256": "a5fbeb96122726fa900a02fd533d05d8619179a944f0e972ca67efb333514ae0",
+      "parity_dev_sha256": "970b28f22af4b6a40a9bc2e39c759ddc0551fbee50c0cb3235ea56dff743b0ba",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            6326.06,
+            6199.12,
+            6157.06
+          ],
+          "wall_median_ms": 6199.12,
+          "backend_samples_ms": [
+            6132,
+            5961,
+            5966
+          ],
+          "backend_median_ms": 5966,
+          "frontend_median_ms": 642,
+          "optimize_emit_median_ms": 4692
+        },
+        "go": {
+          "wall_samples_ms": [
+            974.41,
+            909.82,
+            961.04
+          ],
+          "wall_median_ms": 961.04,
+          "backend_samples_ms": [
+            913,
+            894,
+            900
+          ],
+          "backend_median_ms": 900,
+          "frontend_median_ms": 126,
+          "optimize_emit_median_ms": 510
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            614.79,
+            650.99,
+            614.25
+          ],
+          "wall_median_ms": 614.79,
+          "backend_samples_ms": [
+            601,
+            591,
+            599
+          ],
+          "backend_median_ms": 599,
+          "frontend_median_ms": 132,
+          "optimize_emit_median_ms": 348
+        },
+        "rust": {
+          "wall_samples_ms": [
+            1553.29,
+            1562.27,
+            1551.25
+          ],
+          "wall_median_ms": 1553.29,
+          "backend_samples_ms": [
+            1521,
+            1530,
+            1520
+          ],
+          "backend_median_ms": 1521,
+          "frontend_median_ms": 223,
+          "optimize_emit_median_ms": 733
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            1004.4,
+            960.43,
+            980.55
+          ],
+          "wall_median_ms": 980.55,
+          "backend_samples_ms": [
+            975,
+            930,
+            954
+          ],
+          "backend_median_ms": 954,
+          "frontend_median_ms": 219,
+          "optimize_emit_median_ms": 625
+        }
+      }
+    },
+    {
+      "name": "purust-lazy",
+      "url": "https://github.com/0x000000000000000000001/purust-lazy",
+      "main": "Test.Main",
+      "modules": 82,
+      "identical_files": 172,
+      "js_matches_native": true,
+      "parity_release_sha256": "36c5f5c62a54961d34893885ba81d6570096af1ad5d24ae560f3315920a341bc",
+      "parity_dev_sha256": "9477f9b9a39047c96f08ac67a18d301dc1742a44eaf0c3732d2790a7cbaa9284",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            2454.16,
+            2428.82,
+            2394.72
+          ],
+          "wall_median_ms": 2428.82,
+          "backend_samples_ms": [
+            2252,
+            2190,
+            2194
+          ],
+          "backend_median_ms": 2194,
+          "frontend_median_ms": 341,
+          "optimize_emit_median_ms": 1589
+        },
+        "go": {
+          "wall_samples_ms": [
+            381.66,
+            364.43,
+            373.2
+          ],
+          "wall_median_ms": 373.2,
+          "backend_samples_ms": [
+            370,
+            354,
+            362
+          ],
+          "backend_median_ms": 362,
+          "frontend_median_ms": 69,
+          "optimize_emit_median_ms": 176
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            294.81,
+            295.95,
+            335.71
+          ],
+          "wall_median_ms": 295.95,
+          "backend_samples_ms": [
+            284,
+            285,
+            280
+          ],
+          "backend_median_ms": 284,
+          "frontend_median_ms": 70,
+          "optimize_emit_median_ms": 153
+        },
+        "rust": {
+          "wall_samples_ms": [
+            435.81,
+            444.72,
+            437.91
+          ],
+          "wall_median_ms": 437.91,
+          "backend_samples_ms": [
+            425,
+            433,
+            427
+          ],
+          "backend_median_ms": 427,
+          "frontend_median_ms": 95,
+          "optimize_emit_median_ms": 170
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            414.42,
+            322.6,
+            336.73
+          ],
+          "wall_median_ms": 336.73,
+          "backend_samples_ms": [
+            404,
+            312,
+            326
+          ],
+          "backend_median_ms": 326,
+          "frontend_median_ms": 96,
+          "optimize_emit_median_ms": 148
+        }
+      }
+    },
+    {
+      "name": "purust-node-buffer",
+      "url": "https://github.com/0x000000000000000000001/purust-node-buffer",
+      "main": "Test.Main",
+      "modules": 94,
+      "identical_files": 196,
+      "js_matches_native": true,
+      "parity_release_sha256": "ad94abb97542fe22771ea58ee5d08747b6e9a66e6ab91a9dc433952202fe5007",
+      "parity_dev_sha256": "6bc8851850b1f33803aa000210b0514d2911aaf05c3e9d1022af5eec0d53d0b0",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            2673.32,
+            2719.57,
+            2676.3
+          ],
+          "wall_median_ms": 2676.3,
+          "backend_samples_ms": [
+            2468,
+            2511,
+            2474
+          ],
+          "backend_median_ms": 2474,
+          "frontend_median_ms": 359,
+          "optimize_emit_median_ms": 1833
+        },
+        "go": {
+          "wall_samples_ms": [
+            412.83,
+            422.4,
+            460.32
+          ],
+          "wall_median_ms": 422.4,
+          "backend_samples_ms": [
+            402,
+            410,
+            406
+          ],
+          "backend_median_ms": 406,
+          "frontend_median_ms": 71,
+          "optimize_emit_median_ms": 211
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            363.95,
+            311.25,
+            317.22
+          ],
+          "wall_median_ms": 317.22,
+          "backend_samples_ms": [
+            308,
+            301,
+            306
+          ],
+          "backend_median_ms": 306,
+          "frontend_median_ms": 73,
+          "optimize_emit_median_ms": 164
+        },
+        "rust": {
+          "wall_samples_ms": [
+            484.95,
+            544.36,
+            492.76
+          ],
+          "wall_median_ms": 492.76,
+          "backend_samples_ms": [
+            473,
+            532,
+            480
+          ],
+          "backend_median_ms": 480,
+          "frontend_median_ms": 102,
+          "optimize_emit_median_ms": 198
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            344.29,
+            342.93,
+            341.79
+          ],
+          "wall_median_ms": 342.93,
+          "backend_samples_ms": [
+            333,
+            332,
+            330
+          ],
+          "backend_median_ms": 332,
+          "frontend_median_ms": 103,
+          "optimize_emit_median_ms": 156
+        }
+      }
+    },
+    {
+      "name": "purust-node-child-process",
+      "url": "https://github.com/0x000000000000000000001/purust-node-child-process",
+      "main": "Test.Main",
+      "modules": 165,
+      "identical_files": 338,
+      "js_matches_native": true,
+      "parity_release_sha256": "59b1d4f184e361863b3f9e2517a085956dd0603e90a845ee8c1f0c0dfa86aa14",
+      "parity_dev_sha256": "b30b20c3148570d50bb56d5a3cf9638abc5e76addfc7b09511c3b1c0baacc6e7",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            7030.13,
+            6867.28,
+            6806.55
+          ],
+          "wall_median_ms": 6867.28,
+          "backend_samples_ms": [
+            6838,
+            6631,
+            6566
+          ],
+          "backend_median_ms": 6631,
+          "frontend_median_ms": 699,
+          "optimize_emit_median_ms": 5207
+        },
+        "go": {
+          "wall_samples_ms": [
+            1072.77,
+            1074.85,
+            1112.56
+          ],
+          "wall_median_ms": 1074.85,
+          "backend_samples_ms": [
+            1054,
+            1058,
+            1094
+          ],
+          "backend_median_ms": 1058,
+          "frontend_median_ms": 146,
+          "optimize_emit_median_ms": 586
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            698.46,
+            721.39,
+            665.1
+          ],
+          "wall_median_ms": 698.46,
+          "backend_samples_ms": [
+            683,
+            659,
+            649
+          ],
+          "backend_median_ms": 659,
+          "frontend_median_ms": 145,
+          "optimize_emit_median_ms": 371
+        },
+        "rust": {
+          "wall_samples_ms": [
+            1713.06,
+            1671.69,
+            1691.12
+          ],
+          "wall_median_ms": 1691.12,
+          "backend_samples_ms": [
+            1682,
+            1642,
+            1660
+          ],
+          "backend_median_ms": 1660,
+          "frontend_median_ms": 194,
+          "optimize_emit_median_ms": 734
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            971.54,
+            1020.12,
+            1023.94
+          ],
+          "wall_median_ms": 1020.12,
+          "backend_samples_ms": [
+            943,
+            992,
+            993
+          ],
+          "backend_median_ms": 992,
+          "frontend_median_ms": 233,
+          "optimize_emit_median_ms": 615
+        }
+      }
+    },
+    {
+      "name": "purust-node-event-emitter",
+      "url": "https://github.com/0x000000000000000000001/purust-node-event-emitter",
+      "main": "Test.Main",
+      "modules": 204,
+      "identical_files": 416,
+      "js_matches_native": true,
+      "parity_release_sha256": "c37ac69016971acc0b69060ffc2ca013f31dc44eca8c08f71f0aabb55e1b63c8",
+      "parity_dev_sha256": "aa24b4f9f79a0fc790c899ae790bb4d423a4fbe39b99ae3a855790f16112f385",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            14767.96,
+            15832.92,
+            14858.38
+          ],
+          "wall_median_ms": 14858.38,
+          "backend_samples_ms": [
+            14515,
+            15548,
+            14658
+          ],
+          "backend_median_ms": 14658,
+          "frontend_median_ms": 1041,
+          "optimize_emit_median_ms": 12369
+        },
+        "go": {
+          "wall_samples_ms": [
+            2221.63,
+            2427.04,
+            2187.47
+          ],
+          "wall_median_ms": 2221.63,
+          "backend_samples_ms": [
+            2197,
+            2355,
+            2119
+          ],
+          "backend_median_ms": 2197,
+          "frontend_median_ms": 205,
+          "optimize_emit_median_ms": 1501
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            1158.88,
+            1141.65,
+            1105.75
+          ],
+          "wall_median_ms": 1141.65,
+          "backend_samples_ms": [
+            1095,
+            1079,
+            1084
+          ],
+          "backend_median_ms": 1084,
+          "frontend_median_ms": 195,
+          "optimize_emit_median_ms": 709
+        },
+        "rust": {
+          "wall_samples_ms": [
+            2706.85,
+            2727.09,
+            2713.01
+          ],
+          "wall_median_ms": 2713.01,
+          "backend_samples_ms": [
+            2674,
+            2693,
+            2681
+          ],
+          "backend_median_ms": 2681,
+          "frontend_median_ms": 315,
+          "optimize_emit_median_ms": 1383
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            1303.76,
+            1315.62,
+            1354.17
+          ],
+          "wall_median_ms": 1315.62,
+          "backend_samples_ms": [
+            1270,
+            1281,
+            1323
+          ],
+          "backend_median_ms": 1281,
+          "frontend_median_ms": 315,
+          "optimize_emit_median_ms": 768
+        }
+      }
+    },
+    {
+      "name": "purust-node-fs",
+      "url": "https://github.com/0x000000000000000000001/purust-node-fs",
+      "main": "Test.Main",
+      "modules": 173,
+      "identical_files": 354,
+      "js_matches_native": true,
+      "parity_release_sha256": "b458f4c5c12ae12f0e3f05f09880116ca9081068d288b604ac5d3b44072f357e",
+      "parity_dev_sha256": "52a451ee1a5d7ab86a96456f8caef09a3d773647da9adb1422258b882f90caf3",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            7844.01,
+            7857.69,
+            8009.39
+          ],
+          "wall_median_ms": 7857.69,
+          "backend_samples_ms": [
+            7650,
+            7618,
+            7815
+          ],
+          "backend_median_ms": 7650,
+          "frontend_median_ms": 748,
+          "optimize_emit_median_ms": 6088
+        },
+        "go": {
+          "wall_samples_ms": [
+            1190.82,
+            1225.86,
+            1223.91
+          ],
+          "wall_median_ms": 1223.91,
+          "backend_samples_ms": [
+            1173,
+            1162,
+            1168
+          ],
+          "backend_median_ms": 1168,
+          "frontend_median_ms": 151,
+          "optimize_emit_median_ms": 689
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            756.19,
+            728.07,
+            734.9
+          ],
+          "wall_median_ms": 734.9,
+          "backend_samples_ms": [
+            700,
+            713,
+            717
+          ],
+          "backend_median_ms": 713,
+          "frontend_median_ms": 156,
+          "optimize_emit_median_ms": 415
+        },
+        "rust": {
+          "wall_samples_ms": [
+            1685.94,
+            1786.51,
+            1723.17
+          ],
+          "wall_median_ms": 1723.17,
+          "backend_samples_ms": [
+            1655,
+            1755,
+            1689
+          ],
+          "backend_median_ms": 1689,
+          "frontend_median_ms": 196,
+          "optimize_emit_median_ms": 766
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            1051.31,
+            1048.64,
+            1061.55
+          ],
+          "wall_median_ms": 1051.31,
+          "backend_samples_ms": [
+            1022,
+            1021,
+            1032
+          ],
+          "backend_median_ms": 1022,
+          "frontend_median_ms": 239,
+          "optimize_emit_median_ms": 643
+        }
+      }
+    },
+    {
+      "name": "purust-node-http",
+      "url": "https://github.com/0x000000000000000000001/purust-node-http",
+      "main": "Test.Main",
+      "modules": 172,
+      "identical_files": 352,
+      "js_matches_native": true,
+      "parity_release_sha256": "7fba93ff7a764901ff1db007c7d8279978011d7367062e0f5b6af435c61c5b95",
+      "parity_dev_sha256": "b6ad1207a76b66f2b4442b1245bdd5c59e8a33051d5c748586408bf41c3ff3ba",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            7004.09,
+            6959.61,
+            6992.45
+          ],
+          "wall_median_ms": 6992.45,
+          "backend_samples_ms": [
+            6813,
+            6724,
+            6755
+          ],
+          "backend_median_ms": 6755,
+          "frontend_median_ms": 732,
+          "optimize_emit_median_ms": 5265
+        },
+        "go": {
+          "wall_samples_ms": [
+            1032.62,
+            1055.15,
+            1094.51
+          ],
+          "wall_median_ms": 1055.15,
+          "backend_samples_ms": [
+            1015,
+            1035,
+            1036
+          ],
+          "backend_median_ms": 1035,
+          "frontend_median_ms": 155,
+          "optimize_emit_median_ms": 555
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            664.23,
+            749.28,
+            704.71
+          ],
+          "wall_median_ms": 704.71,
+          "backend_samples_ms": [
+            649,
+            689,
+            688
+          ],
+          "backend_median_ms": 688,
+          "frontend_median_ms": 150,
+          "optimize_emit_median_ms": 390
+        },
+        "rust": {
+          "wall_samples_ms": [
+            1681.55,
+            1765.49,
+            1724.91
+          ],
+          "wall_median_ms": 1724.91,
+          "backend_samples_ms": [
+            1650,
+            1732,
+            1692
+          ],
+          "backend_median_ms": 1692,
+          "frontend_median_ms": 201,
+          "optimize_emit_median_ms": 750
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            1046.9,
+            1021.81,
+            1035.43
+          ],
+          "wall_median_ms": 1035.43,
+          "backend_samples_ms": [
+            1018,
+            991,
+            1007
+          ],
+          "backend_median_ms": 1007,
+          "frontend_median_ms": 246,
+          "optimize_emit_median_ms": 612
+        }
+      }
+    },
+    {
+      "name": "purust-node-net",
+      "url": "https://github.com/0x000000000000000000001/purust-node-net",
+      "main": "Test.Main",
+      "modules": 77,
+      "identical_files": 162,
+      "js_matches_native": true,
+      "parity_release_sha256": "b939116f8bab5a400b5e94c7e3475b67393fa529b6edcab23afc7fddcf952238",
+      "parity_dev_sha256": "481b9a558de87d979dc1f9dd71a888b541803d81514ec9359d514b22f3ec7d9a",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1978.49,
+            1969.4,
+            1985.27
+          ],
+          "wall_median_ms": 1978.49,
+          "backend_samples_ms": [
+            1779,
+            1775,
+            1743
+          ],
+          "backend_median_ms": 1775,
+          "frontend_median_ms": 282,
+          "optimize_emit_median_ms": 1184
+        },
+        "go": {
+          "wall_samples_ms": [
+            389.22,
+            354.72,
+            350.28
+          ],
+          "wall_median_ms": 354.72,
+          "backend_samples_ms": [
+            343,
+            343,
+            340
+          ],
+          "backend_median_ms": 343,
+          "frontend_median_ms": 71,
+          "optimize_emit_median_ms": 141
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            253.17,
+            254.05,
+            250.56
+          ],
+          "wall_median_ms": 253.17,
+          "backend_samples_ms": [
+            242,
+            243,
+            240
+          ],
+          "backend_median_ms": 242,
+          "frontend_median_ms": 68,
+          "optimize_emit_median_ms": 107
+        },
+        "rust": {
+          "wall_samples_ms": [
+            480.8,
+            537.59,
+            480.42
+          ],
+          "wall_median_ms": 480.8,
+          "backend_samples_ms": [
+            466,
+            522,
+            465
+          ],
+          "backend_median_ms": 466,
+          "frontend_median_ms": 85,
+          "optimize_emit_median_ms": 154
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            311.61,
+            310.37,
+            318.59
+          ],
+          "wall_median_ms": 311.61,
+          "backend_samples_ms": [
+            297,
+            296,
+            304
+          ],
+          "backend_median_ms": 297,
+          "frontend_median_ms": 86,
+          "optimize_emit_median_ms": 142
+        }
+      }
+    },
+    {
+      "name": "purust-node-os",
+      "url": "https://github.com/0x000000000000000000001/purust-node-os",
+      "main": "Test.Main",
+      "modules": 135,
+      "identical_files": 278,
+      "js_matches_native": true,
+      "parity_release_sha256": "36fe76d28a29409f004a42d49dd0979a3e527e6c88ca33867ff777f3e057848c",
+      "parity_dev_sha256": "27417d6f2a19d4f3d58ead037fe91620b837089887025d1d331ad797a908287f",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            5280.52,
+            5171.08,
+            5403.96
+          ],
+          "wall_median_ms": 5280.52,
+          "backend_samples_ms": [
+            5085,
+            4978,
+            5210
+          ],
+          "backend_median_ms": 5085,
+          "frontend_median_ms": 577,
+          "optimize_emit_median_ms": 4016
+        },
+        "go": {
+          "wall_samples_ms": [
+            804.42,
+            859.27,
+            850.99
+          ],
+          "wall_median_ms": 850.99,
+          "backend_samples_ms": [
+            791,
+            845,
+            837
+          ],
+          "backend_median_ms": 837,
+          "frontend_median_ms": 119,
+          "optimize_emit_median_ms": 477
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            581.36,
+            514.94,
+            578.19
+          ],
+          "wall_median_ms": 578.19,
+          "backend_samples_ms": [
+            521,
+            502,
+            527
+          ],
+          "backend_median_ms": 521,
+          "frontend_median_ms": 121,
+          "optimize_emit_median_ms": 299
+        },
+        "rust": {
+          "wall_samples_ms": [
+            1054.7,
+            1006.46,
+            971.91
+          ],
+          "wall_median_ms": 1006.46,
+          "backend_samples_ms": [
+            1040,
+            991,
+            957
+          ],
+          "backend_median_ms": 991,
+          "frontend_median_ms": 171,
+          "optimize_emit_median_ms": 440
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            611.51,
+            612.48,
+            664.96
+          ],
+          "wall_median_ms": 612.48,
+          "backend_samples_ms": [
+            598,
+            599,
+            652
+          ],
+          "backend_median_ms": 599,
+          "frontend_median_ms": 173,
+          "optimize_emit_median_ms": 323
+        }
+      }
+    },
+    {
+      "name": "purust-node-path",
+      "url": "https://github.com/0x000000000000000000001/purust-node-path",
+      "main": "Test.Main",
+      "modules": 36,
+      "identical_files": 80,
+      "js_matches_native": true,
+      "parity_release_sha256": "0f85d965f51b531d10be8cdbf767f338d6faaa163b7e68c3b707c884b27ceb86",
+      "parity_dev_sha256": "715ca8bec8dcac17043c22b21dd772a52e3694a89ca9897fea291344c605b4f1",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            980.17,
+            981.38,
+            1027.02
+          ],
+          "wall_median_ms": 981.38,
+          "backend_samples_ms": [
+            790,
+            795,
+            793
+          ],
+          "backend_median_ms": 793,
+          "frontend_median_ms": 139,
+          "optimize_emit_median_ms": 554
+        },
+        "go": {
+          "wall_samples_ms": [
+            150.11,
+            146.74,
+            145.54
+          ],
+          "wall_median_ms": 146.74,
+          "backend_samples_ms": [
+            141,
+            137,
+            136
+          ],
+          "backend_median_ms": 137,
+          "frontend_median_ms": 20,
+          "optimize_emit_median_ms": 70
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            108.99,
+            110.66,
+            107.51
+          ],
+          "wall_median_ms": 108.99,
+          "backend_samples_ms": [
+            100,
+            101,
+            99
+          ],
+          "backend_median_ms": 100,
+          "frontend_median_ms": 21,
+          "optimize_emit_median_ms": 47
+        },
+        "rust": {
+          "wall_samples_ms": [
+            209.87,
+            169.86,
+            170.16
+          ],
+          "wall_median_ms": 170.16,
+          "backend_samples_ms": [
+            200,
+            160,
+            160
+          ],
+          "backend_median_ms": 160,
+          "frontend_median_ms": 31,
+          "optimize_emit_median_ms": 70
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            120.18,
+            124.23,
+            162.22
+          ],
+          "wall_median_ms": 124.23,
+          "backend_samples_ms": [
+            111,
+            115,
+            152
+          ],
+          "backend_median_ms": 115,
+          "frontend_median_ms": 30,
+          "optimize_emit_median_ms": 47
+        }
+      }
+    },
+    {
+      "name": "purust-node-process",
+      "url": "https://github.com/0x000000000000000000001/purust-node-process",
+      "main": "Test.Main",
+      "modules": 163,
+      "identical_files": 334,
+      "js_matches_native": true,
+      "parity_release_sha256": "5b8b80fb6856abf90d9eadf5026aa60c3de3cb86adb52f36e6c7a3242b8d0cd9",
+      "parity_dev_sha256": "d35369aba21c51aae0dc051f9bc76585eb83f3424020b1f80b64d6150c32bf63",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            9454.61,
+            9456.01,
+            9455.36
+          ],
+          "wall_median_ms": 9455.36,
+          "backend_samples_ms": [
+            9214,
+            9218,
+            9263
+          ],
+          "backend_median_ms": 9218,
+          "frontend_median_ms": 682,
+          "optimize_emit_median_ms": 7816
+        },
+        "go": {
+          "wall_samples_ms": [
+            2002.97,
+            1979.48,
+            1909.88
+          ],
+          "wall_median_ms": 1979.48,
+          "backend_samples_ms": [
+            1940,
+            1915,
+            1893
+          ],
+          "backend_median_ms": 1915,
+          "frontend_median_ms": 145,
+          "optimize_emit_median_ms": 1458
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            743.32,
+            729.67,
+            737.97
+          ],
+          "wall_median_ms": 737.97,
+          "backend_samples_ms": [
+            679,
+            667,
+            677
+          ],
+          "backend_median_ms": 677,
+          "frontend_median_ms": 148,
+          "optimize_emit_median_ms": 385
+        },
+        "rust": {
+          "wall_samples_ms": [
+            2025.57,
+            2019.69,
+            2000.35
+          ],
+          "wall_median_ms": 2019.69,
+          "backend_samples_ms": [
+            2000,
+            1993,
+            1973
+          ],
+          "backend_median_ms": 1993,
+          "frontend_median_ms": 229,
+          "optimize_emit_median_ms": 1119
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            1024.51,
+            977.76,
+            1034.17
+          ],
+          "wall_median_ms": 1024.51,
+          "backend_samples_ms": [
+            994,
+            948,
+            1007
+          ],
+          "backend_median_ms": 994,
+          "frontend_median_ms": 231,
+          "optimize_emit_median_ms": 624
+        }
+      }
+    },
+    {
+      "name": "purust-node-streams",
+      "url": "https://github.com/0x000000000000000000001/purust-node-streams",
+      "main": "Test.Main",
+      "modules": 117,
+      "identical_files": 242,
+      "js_matches_native": true,
+      "parity_release_sha256": "704f2fb846540159d00aa0c04a0f9c1b12a85e48b1cfc429ca0bcd83d9d697f7",
+      "parity_dev_sha256": "0d015f75874f4b0a449daf8e31560750f9fe66432bb9600c9c1749cc75733fc3",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            4095.18,
+            4115.78,
+            4095.25
+          ],
+          "wall_median_ms": 4095.25,
+          "backend_samples_ms": [
+            3855,
+            3930,
+            3862
+          ],
+          "backend_median_ms": 3862,
+          "frontend_median_ms": 497,
+          "optimize_emit_median_ms": 2919
+        },
+        "go": {
+          "wall_samples_ms": [
+            661.62,
+            678.43,
+            658.06
+          ],
+          "wall_median_ms": 661.62,
+          "backend_samples_ms": [
+            649,
+            665,
+            646
+          ],
+          "backend_median_ms": 649,
+          "frontend_median_ms": 114,
+          "optimize_emit_median_ms": 348
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            554.84,
+            546.13,
+            541.55
+          ],
+          "wall_median_ms": 546.13,
+          "backend_samples_ms": [
+            499,
+            490,
+            489
+          ],
+          "backend_median_ms": 490,
+          "frontend_median_ms": 117,
+          "optimize_emit_median_ms": 283
+        },
+        "rust": {
+          "wall_samples_ms": [
+            831.49,
+            827.52,
+            840.25
+          ],
+          "wall_median_ms": 831.49,
+          "backend_samples_ms": [
+            817,
+            812,
+            825
+          ],
+          "backend_median_ms": 817,
+          "frontend_median_ms": 151,
+          "optimize_emit_median_ms": 350
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            617.68,
+            557.42,
+            558.32
+          ],
+          "wall_median_ms": 558.32,
+          "backend_samples_ms": [
+            604,
+            544,
+            545
+          ],
+          "backend_median_ms": 545,
+          "frontend_median_ms": 150,
+          "optimize_emit_median_ms": 294
+        }
+      }
+    },
+    {
+      "name": "purust-now",
+      "url": "https://github.com/0x000000000000000000001/purust-now",
+      "main": "Test.Main",
+      "modules": 157,
+      "identical_files": 322,
+      "js_matches_native": true,
+      "parity_release_sha256": "3a8caa782476038497ab5881c5a6f8c966d594d2f02e95db389c36dfe79f192d",
+      "parity_dev_sha256": "0062320d40de8d88ac8c3766c1e8a05f310e1b6934bbf3964aa7fc480844e51d",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            6493.81,
+            6487.89,
+            6485.42
+          ],
+          "wall_median_ms": 6487.89,
+          "backend_samples_ms": [
+            6256,
+            6295,
+            6293
+          ],
+          "backend_median_ms": 6293,
+          "frontend_median_ms": 649,
+          "optimize_emit_median_ms": 4965
+        },
+        "go": {
+          "wall_samples_ms": [
+            918.48,
+            928.43,
+            923.11
+          ],
+          "wall_median_ms": 923.11,
+          "backend_samples_ms": [
+            904,
+            912,
+            908
+          ],
+          "backend_median_ms": 908,
+          "frontend_median_ms": 138,
+          "optimize_emit_median_ms": 515
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            618.87,
+            660.33,
+            619.82
+          ],
+          "wall_median_ms": 619.82,
+          "backend_samples_ms": [
+            604,
+            600,
+            605
+          ],
+          "backend_median_ms": 604,
+          "frontend_median_ms": 135,
+          "optimize_emit_median_ms": 351
+        },
+        "rust": {
+          "wall_samples_ms": [
+            1158.21,
+            1188.31,
+            1188.22
+          ],
+          "wall_median_ms": 1188.22,
+          "backend_samples_ms": [
+            1142,
+            1171,
+            1172
+          ],
+          "backend_median_ms": 1171,
+          "frontend_median_ms": 222,
+          "optimize_emit_median_ms": 525
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            758.3,
+            705.45,
+            766.96
+          ],
+          "wall_median_ms": 758.3,
+          "backend_samples_ms": [
+            744,
+            691,
+            752
+          ],
+          "backend_median_ms": 744,
+          "frontend_median_ms": 175,
+          "optimize_emit_median_ms": 394
+        }
+      }
+    },
+    {
+      "name": "purust-nullable",
+      "url": "https://github.com/0x000000000000000000001/purust-nullable",
+      "main": "Test.Main",
+      "modules": 57,
+      "identical_files": 122,
+      "js_matches_native": true,
+      "parity_release_sha256": "fae047d1c1c643cffe8f03983a4bd1132245d01a742fc81535a1003e9c6d23db",
+      "parity_dev_sha256": "a604f6cda7c308fed33ab761f111a3424ff9099e4bc7a7fbc48cc614364fde1d",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1301.41,
+            1310.04,
+            1234.66
+          ],
+          "wall_median_ms": 1301.41,
+          "backend_samples_ms": [
+            1103,
+            1115,
+            1048
+          ],
+          "backend_median_ms": 1103,
+          "frontend_median_ms": 204,
+          "optimize_emit_median_ms": 718
+        },
+        "go": {
+          "wall_samples_ms": [
+            185.68,
+            182.59,
+            278.91
+          ],
+          "wall_median_ms": 185.68,
+          "backend_samples_ms": [
+            175,
+            173,
+            268
+          ],
+          "backend_median_ms": 175,
+          "frontend_median_ms": 38,
+          "optimize_emit_median_ms": 67
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            147.78,
+            147.89,
+            144.41
+          ],
+          "wall_median_ms": 147.78,
+          "backend_samples_ms": [
+            138,
+            139,
+            135
+          ],
+          "backend_median_ms": 138,
+          "frontend_median_ms": 38,
+          "optimize_emit_median_ms": 51
+        },
+        "rust": {
+          "wall_samples_ms": [
+            228.71,
+            211.81,
+            213.91
+          ],
+          "wall_median_ms": 213.91,
+          "backend_samples_ms": [
+            218,
+            202,
+            204
+          ],
+          "backend_median_ms": 204,
+          "frontend_median_ms": 54,
+          "optimize_emit_median_ms": 65
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            160.39,
+            204.06,
+            153.64
+          ],
+          "wall_median_ms": 160.39,
+          "backend_samples_ms": [
+            150,
+            194,
+            144
+          ],
+          "backend_median_ms": 150,
+          "frontend_median_ms": 53,
+          "optimize_emit_median_ms": 49
+        }
+      }
+    },
+    {
+      "name": "purust-numbers",
+      "url": "https://github.com/0x000000000000000000001/purust-numbers",
+      "main": "Test.Main",
+      "modules": 59,
+      "identical_files": 126,
+      "js_matches_native": true,
+      "parity_release_sha256": "e59eb3359ba18a0a30fca9f8d3b771824bdc6a460007aa34f8386a78b03931ff",
+      "parity_dev_sha256": "cf6a0893952fe9c3b2b2a4f295770ccb93b932d22cb2f1250deb2a6d79120fd9",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1681.06,
+            1711.49,
+            1709.72
+          ],
+          "wall_median_ms": 1709.72,
+          "backend_samples_ms": [
+            1441,
+            1518,
+            1508
+          ],
+          "backend_median_ms": 1508,
+          "frontend_median_ms": 280,
+          "optimize_emit_median_ms": 1059
+        },
+        "go": {
+          "wall_samples_ms": [
+            409.0,
+            371.11,
+            374.74
+          ],
+          "wall_median_ms": 374.74,
+          "backend_samples_ms": [
+            366,
+            361,
+            363
+          ],
+          "backend_median_ms": 363,
+          "frontend_median_ms": 47,
+          "optimize_emit_median_ms": 233
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            286.59,
+            290.6,
+            342.18
+          ],
+          "wall_median_ms": 290.6,
+          "backend_samples_ms": [
+            277,
+            280,
+            287
+          ],
+          "backend_median_ms": 280,
+          "frontend_median_ms": 49,
+          "optimize_emit_median_ms": 186
+        },
+        "rust": {
+          "wall_samples_ms": [
+            394.37,
+            451.99,
+            401.81
+          ],
+          "wall_median_ms": 401.81,
+          "backend_samples_ms": [
+            382,
+            440,
+            390
+          ],
+          "backend_median_ms": 390,
+          "frontend_median_ms": 65,
+          "optimize_emit_median_ms": 218
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            306.69,
+            305.45,
+            304.42
+          ],
+          "wall_median_ms": 305.45,
+          "backend_samples_ms": [
+            294,
+            293,
+            292
+          ],
+          "backend_median_ms": 293,
+          "frontend_median_ms": 64,
+          "optimize_emit_median_ms": 179
+        }
+      }
+    },
+    {
+      "name": "purust-ordered-collections",
+      "url": "https://github.com/0x000000000000000000001/purust-ordered-collections",
+      "main": "Test.Main",
+      "modules": 143,
+      "identical_files": 294,
+      "js_matches_native": true,
+      "parity_release_sha256": "19cb93f0a622c1726f2ab4b62177d899b32cedfdf24be3d90a30fc33fffe2a38",
+      "parity_dev_sha256": "dfd5e655c1f312242fb92d32cf3c5c55ffdd0dd6662161c6bbf229dfc930f244",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            11221.47,
+            11185.85,
+            11190.36
+          ],
+          "wall_median_ms": 11190.36,
+          "backend_samples_ms": [
+            10979,
+            10944,
+            10992
+          ],
+          "backend_median_ms": 10979,
+          "frontend_median_ms": 704,
+          "optimize_emit_median_ms": 9627
+        },
+        "go": {
+          "wall_samples_ms": [
+            2133.24,
+            2163.13,
+            2074.47
+          ],
+          "wall_median_ms": 2133.24,
+          "backend_samples_ms": [
+            2115,
+            2097,
+            2056
+          ],
+          "backend_median_ms": 2097,
+          "frontend_median_ms": 162,
+          "optimize_emit_median_ms": 1623
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            1358.21,
+            1357.73,
+            1369.41
+          ],
+          "wall_median_ms": 1358.21,
+          "backend_samples_ms": [
+            1296,
+            1298,
+            1308
+          ],
+          "backend_median_ms": 1298,
+          "frontend_median_ms": 158,
+          "optimize_emit_median_ms": 1023
+        },
+        "rust": {
+          "wall_samples_ms": [
+            2419.12,
+            2408.92,
+            2398.37
+          ],
+          "wall_median_ms": 2408.92,
+          "backend_samples_ms": [
+            2400,
+            2390,
+            2380
+          ],
+          "backend_median_ms": 2390,
+          "frontend_median_ms": 219,
+          "optimize_emit_median_ms": 1678
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            1441.43,
+            1458.97,
+            1449.52
+          ],
+          "wall_median_ms": 1449.52,
+          "backend_samples_ms": [
+            1426,
+            1443,
+            1433
+          ],
+          "backend_median_ms": 1433,
+          "frontend_median_ms": 264,
+          "optimize_emit_median_ms": 1037
+        }
+      }
+    },
+    {
+      "name": "purust-partial",
+      "url": "https://github.com/0x000000000000000000001/purust-partial",
+      "main": "Test.Runner",
+      "modules": 62,
+      "identical_files": 132,
+      "js_matches_native": true,
+      "parity_release_sha256": "5caf833719e920b5884a61b6f8d40fd1600008f8482da69e36e74a3ab576a2ce",
+      "parity_dev_sha256": "d4fe80d0ebc48b65c993b342277dc4319d28cfc5b1ff4c51d7c8216a3bee1e51",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1338.56,
+            1351.54,
+            1396.41
+          ],
+          "wall_median_ms": 1351.54,
+          "backend_samples_ms": [
+            1146,
+            1162,
+            1200
+          ],
+          "backend_median_ms": 1162,
+          "frontend_median_ms": 200,
+          "optimize_emit_median_ms": 810
+        },
+        "go": {
+          "wall_samples_ms": [
+            197.8,
+            196.4,
+            195.21
+          ],
+          "wall_median_ms": 196.4,
+          "backend_samples_ms": [
+            188,
+            187,
+            185
+          ],
+          "backend_median_ms": 187,
+          "frontend_median_ms": 32,
+          "optimize_emit_median_ms": 82
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            163.92,
+            158.32,
+            151.32
+          ],
+          "wall_median_ms": 158.32,
+          "backend_samples_ms": [
+            154,
+            148,
+            142
+          ],
+          "backend_median_ms": 148,
+          "frontend_median_ms": 33,
+          "optimize_emit_median_ms": 67
+        },
+        "rust": {
+          "wall_samples_ms": [
+            229.9,
+            225.13,
+            223.1
+          ],
+          "wall_median_ms": 225.13,
+          "backend_samples_ms": [
+            220,
+            215,
+            213
+          ],
+          "backend_median_ms": 215,
+          "frontend_median_ms": 46,
+          "optimize_emit_median_ms": 79
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            169.42,
+            213.13,
+            167.33
+          ],
+          "wall_median_ms": 169.42,
+          "backend_samples_ms": [
+            159,
+            203,
+            158
+          ],
+          "backend_median_ms": 159,
+          "frontend_median_ms": 47,
+          "optimize_emit_median_ms": 64
+        }
+      }
+    },
+    {
+      "name": "purust-prelude",
+      "url": "https://github.com/0x000000000000000000001/purust-prelude",
+      "main": "Test.Main",
+      "modules": 43,
+      "identical_files": 94,
+      "js_matches_native": true,
+      "parity_release_sha256": "91f9ee1baab7622732d25dc628a024e60e7e0c44d8a27b6790b15cbaba797107",
+      "parity_dev_sha256": "0dbc27e7b4c079c59ca8eb7af724ac0991d5644475844e42d2859cf18cc254ac",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1664.41,
+            1647.58,
+            1587.01
+          ],
+          "wall_median_ms": 1647.58,
+          "backend_samples_ms": [
+            1480,
+            1457,
+            1396
+          ],
+          "backend_median_ms": 1457,
+          "frontend_median_ms": 229,
+          "optimize_emit_median_ms": 1001
+        },
+        "go": {
+          "wall_samples_ms": [
+            401.22,
+            420.1,
+            447.42
+          ],
+          "wall_median_ms": 420.1,
+          "backend_samples_ms": [
+            391,
+            409,
+            390
+          ],
+          "backend_median_ms": 391,
+          "frontend_median_ms": 49,
+          "optimize_emit_median_ms": 237
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            249.21,
+            248.48,
+            246.83
+          ],
+          "wall_median_ms": 248.48,
+          "backend_samples_ms": [
+            239,
+            239,
+            237
+          ],
+          "backend_median_ms": 239,
+          "frontend_median_ms": 49,
+          "optimize_emit_median_ms": 148
+        },
+        "rust": {
+          "wall_samples_ms": [
+            639.27,
+            590.31,
+            585.14
+          ],
+          "wall_median_ms": 590.31,
+          "backend_samples_ms": [
+            624,
+            575,
+            570
+          ],
+          "backend_median_ms": 575,
+          "frontend_median_ms": 71,
+          "optimize_emit_median_ms": 285
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            306.43,
+            301.87,
+            307.25
+          ],
+          "wall_median_ms": 306.43,
+          "backend_samples_ms": [
+            295,
+            291,
+            296
+          ],
+          "backend_median_ms": 295,
+          "frontend_median_ms": 70,
+          "optimize_emit_median_ms": 182
+        }
+      }
+    },
+    {
+      "name": "purust-quickcheck",
+      "url": "https://github.com/0x000000000000000000001/purust-quickcheck",
+      "main": "Test.Main",
+      "modules": 139,
+      "identical_files": 286,
+      "js_matches_native": true,
+      "parity_release_sha256": "50f04688943bb52e85a619793936c19cdfc00bd551211867a80f95cd3ab006dd",
+      "parity_dev_sha256": "e60f9c755cce04f4efdfeb994b2362dc747f586ead3f0440642d7fa4bc50a84c",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            5964.1,
+            6030.54,
+            5940.91
+          ],
+          "wall_median_ms": 5964.1,
+          "backend_samples_ms": [
+            5768,
+            5789,
+            5744
+          ],
+          "backend_median_ms": 5768,
+          "frontend_median_ms": 623,
+          "optimize_emit_median_ms": 4581
+        },
+        "go": {
+          "wall_samples_ms": [
+            944.39,
+            920.58,
+            930.55
+          ],
+          "wall_median_ms": 930.55,
+          "backend_samples_ms": [
+            930,
+            907,
+            916
+          ],
+          "backend_median_ms": 916,
+          "frontend_median_ms": 127,
+          "optimize_emit_median_ms": 544
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            610.78,
+            643.83,
+            608.36
+          ],
+          "wall_median_ms": 610.78,
+          "backend_samples_ms": [
+            598,
+            583,
+            595
+          ],
+          "backend_median_ms": 595,
+          "frontend_median_ms": 130,
+          "optimize_emit_median_ms": 356
+        },
+        "rust": {
+          "wall_samples_ms": [
+            1206.7,
+            1158.49,
+            1205.87
+          ],
+          "wall_median_ms": 1205.87,
+          "backend_samples_ms": [
+            1190,
+            1142,
+            1190
+          ],
+          "backend_median_ms": 1190,
+          "frontend_median_ms": 184,
+          "optimize_emit_median_ms": 565
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            683.4,
+            727.87,
+            682.45
+          ],
+          "wall_median_ms": 683.4,
+          "backend_samples_ms": [
+            669,
+            714,
+            668
+          ],
+          "backend_median_ms": 669,
+          "frontend_median_ms": 186,
+          "optimize_emit_median_ms": 365
+        }
+      }
+    },
+    {
+      "name": "purust-random",
+      "url": "https://github.com/0x000000000000000000001/purust-random",
+      "main": "Test.Main",
+      "modules": 60,
+      "identical_files": 128,
+      "js_matches_native": true,
+      "parity_release_sha256": "e7eff156fe0674d279913e4f8e640d3e0ad6294a59939d2c6cddba515ddac265",
+      "parity_dev_sha256": "614d69452c8bf5972926db7904a8c4f7ef6ab4b1eb729dc67c0cc022ad11c43c",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1307.19,
+            1245.81,
+            1337.26
+          ],
+          "wall_median_ms": 1307.19,
+          "backend_samples_ms": [
+            1117,
+            1054,
+            1148
+          ],
+          "backend_median_ms": 1117,
+          "frontend_median_ms": 206,
+          "optimize_emit_median_ms": 727
+        },
+        "go": {
+          "wall_samples_ms": [
+            193.95,
+            234.68,
+            187.46
+          ],
+          "wall_median_ms": 193.95,
+          "backend_samples_ms": [
+            184,
+            182,
+            178
+          ],
+          "backend_median_ms": 182,
+          "frontend_median_ms": 37,
+          "optimize_emit_median_ms": 73
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            155.22,
+            155.96,
+            158.05
+          ],
+          "wall_median_ms": 155.96,
+          "backend_samples_ms": [
+            145,
+            146,
+            149
+          ],
+          "backend_median_ms": 146,
+          "frontend_median_ms": 37,
+          "optimize_emit_median_ms": 65
+        },
+        "rust": {
+          "wall_samples_ms": [
+            226.5,
+            222.45,
+            222.62
+          ],
+          "wall_median_ms": 222.62,
+          "backend_samples_ms": [
+            216,
+            212,
+            213
+          ],
+          "backend_median_ms": 213,
+          "frontend_median_ms": 52,
+          "optimize_emit_median_ms": 72
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            174.05,
+            176.78,
+            212.17
+          ],
+          "wall_median_ms": 176.78,
+          "backend_samples_ms": [
+            164,
+            167,
+            202
+          ],
+          "backend_median_ms": 167,
+          "frontend_median_ms": 54,
+          "optimize_emit_median_ms": 65
+        }
+      }
+    },
+    {
+      "name": "purust-record",
+      "url": "https://github.com/0x000000000000000000001/purust-record",
+      "main": "Test.Main",
+      "modules": 40,
+      "identical_files": 88,
+      "js_matches_native": true,
+      "parity_release_sha256": "776f8bb766172a4d5637f4d94ccc0eb9a1037736ef4d7b7d22abbba6bd6e27ef",
+      "parity_dev_sha256": "a6838ce1a44884519697601a886d0dfe8c94be36924cf803f40cf2322c86178f",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1029.87,
+            1057.71,
+            1031.17
+          ],
+          "wall_median_ms": 1031.17,
+          "backend_samples_ms": [
+            840,
+            867,
+            840
+          ],
+          "backend_median_ms": 840,
+          "frontend_median_ms": 171,
+          "optimize_emit_median_ms": 561
+        },
+        "go": {
+          "wall_samples_ms": [
+            154.76,
+            154.95,
+            154.49
+          ],
+          "wall_median_ms": 154.76,
+          "backend_samples_ms": [
+            145,
+            144,
+            145
+          ],
+          "backend_median_ms": 145,
+          "frontend_median_ms": 31,
+          "optimize_emit_median_ms": 60
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            130.26,
+            130.61,
+            135.84
+          ],
+          "wall_median_ms": 130.61,
+          "backend_samples_ms": [
+            121,
+            121,
+            127
+          ],
+          "backend_median_ms": 121,
+          "frontend_median_ms": 31,
+          "optimize_emit_median_ms": 58
+        },
+        "rust": {
+          "wall_samples_ms": [
+            231.12,
+            186.12,
+            226.02
+          ],
+          "wall_median_ms": 226.02,
+          "backend_samples_ms": [
+            221,
+            176,
+            216
+          ],
+          "backend_median_ms": 216,
+          "frontend_median_ms": 86,
+          "optimize_emit_median_ms": 66
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            152.95,
+            151.5,
+            150.27
+          ],
+          "wall_median_ms": 151.5,
+          "backend_samples_ms": [
+            142,
+            141,
+            140
+          ],
+          "backend_median_ms": 141,
+          "frontend_median_ms": 43,
+          "optimize_emit_median_ms": 63
+        }
+      }
+    },
+    {
+      "name": "purust-refs",
+      "url": "https://github.com/0x000000000000000000001/purust-refs",
+      "main": "Test.Runner",
+      "modules": 38,
+      "identical_files": 84,
+      "js_matches_native": true,
+      "parity_release_sha256": "258b732dbc8a39b2a8b2fd9503a0281e979174c7be56ea3b61e073d86e7265e2",
+      "parity_dev_sha256": "63248e7911436fa4f877291776c86437812c5066cf43281fd27d74b681bbaadb",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1173.12,
+            1194.76,
+            1219.6
+          ],
+          "wall_median_ms": 1194.76,
+          "backend_samples_ms": [
+            984,
+            1005,
+            1027
+          ],
+          "backend_median_ms": 1005,
+          "frontend_median_ms": 161,
+          "optimize_emit_median_ms": 699
+        },
+        "go": {
+          "wall_samples_ms": [
+            189.1,
+            193.06,
+            187.99
+          ],
+          "wall_median_ms": 189.1,
+          "backend_samples_ms": [
+            179,
+            183,
+            179
+          ],
+          "backend_median_ms": 179,
+          "frontend_median_ms": 23,
+          "optimize_emit_median_ms": 101
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            183.45,
+            135.45,
+            134.67
+          ],
+          "wall_median_ms": 135.45,
+          "backend_samples_ms": [
+            128,
+            126,
+            125
+          ],
+          "backend_median_ms": 126,
+          "frontend_median_ms": 24,
+          "optimize_emit_median_ms": 66
+        },
+        "rust": {
+          "wall_samples_ms": [
+            220.46,
+            219.22,
+            219.57
+          ],
+          "wall_median_ms": 219.57,
+          "backend_samples_ms": [
+            210,
+            209,
+            209
+          ],
+          "backend_median_ms": 209,
+          "frontend_median_ms": 34,
+          "optimize_emit_median_ms": 102
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            157.14,
+            157.08,
+            157.2
+          ],
+          "wall_median_ms": 157.14,
+          "backend_samples_ms": [
+            147,
+            147,
+            147
+          ],
+          "backend_median_ms": 147,
+          "frontend_median_ms": 35,
+          "optimize_emit_median_ms": 68
+        }
+      }
+    },
+    {
+      "name": "purust-run",
+      "url": "https://github.com/0x000000000000000000001/purust-run",
+      "main": "Test.Main",
+      "modules": 145,
+      "identical_files": 298,
+      "js_matches_native": true,
+      "parity_release_sha256": "857e5bf163983feabf35d3ac49d95eb0188d33c3966787f8175ea09de6fd105a",
+      "parity_dev_sha256": "4e35a0ca991469876ae992b0c3dba8b4b2797b1177f1ddbd88fd7d306a137901",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            7169.25,
+            7146.5,
+            7122.93
+          ],
+          "wall_median_ms": 7146.5,
+          "backend_samples_ms": [
+            6931,
+            6947,
+            6879
+          ],
+          "backend_median_ms": 6931,
+          "frontend_median_ms": 748,
+          "optimize_emit_median_ms": 5463
+        },
+        "go": {
+          "wall_samples_ms": [
+            1020.87,
+            1014.36,
+            1076.51
+          ],
+          "wall_median_ms": 1020.87,
+          "backend_samples_ms": [
+            1004,
+            996,
+            1015
+          ],
+          "backend_median_ms": 1004,
+          "frontend_median_ms": 143,
+          "optimize_emit_median_ms": 579
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            657.24,
+            713.32,
+            684.48
+          ],
+          "wall_median_ms": 684.48,
+          "backend_samples_ms": [
+            642,
+            698,
+            668
+          ],
+          "backend_median_ms": 668,
+          "frontend_median_ms": 143,
+          "optimize_emit_median_ms": 382
+        },
+        "rust": {
+          "wall_samples_ms": [
+            1660.67,
+            1682.01,
+            1664.92
+          ],
+          "wall_median_ms": 1664.92,
+          "backend_samples_ms": [
+            1629,
+            1650,
+            1632
+          ],
+          "backend_median_ms": 1632,
+          "frontend_median_ms": 243,
+          "optimize_emit_median_ms": 774
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            1019.11,
+            1047.67,
+            1048.36
+          ],
+          "wall_median_ms": 1047.67,
+          "backend_samples_ms": [
+            989,
+            1019,
+            1019
+          ],
+          "backend_median_ms": 1019,
+          "frontend_median_ms": 232,
+          "optimize_emit_median_ms": 650
+        }
+      }
+    },
+    {
+      "name": "purust-spec",
+      "url": "https://github.com/0x000000000000000000001/purust-spec",
+      "main": "Test.Main",
+      "modules": 295,
+      "identical_files": 598,
+      "js_matches_native": true,
+      "parity_release_sha256": "8b3577060f8178a65be91971949698dc773b5c665618567cde3cf8dbc214a9dd",
+      "parity_dev_sha256": "460c6115524c35b1e6775cf12358061e73f022a5c587b8017b483d886e9a6508",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            23550.84,
+            23626.31,
+            24200.02
+          ],
+          "wall_median_ms": 23626.31,
+          "backend_samples_ms": [
+            23294,
+            23371,
+            23939
+          ],
+          "backend_median_ms": 23371,
+          "frontend_median_ms": 1588,
+          "optimize_emit_median_ms": 19718
+        },
+        "go": {
+          "wall_samples_ms": [
+            7973.18,
+            8276.51,
+            8052.82
+          ],
+          "wall_median_ms": 8052.82,
+          "backend_samples_ms": [
+            7936,
+            8192,
+            7968
+          ],
+          "backend_median_ms": 7968,
+          "frontend_median_ms": 292,
+          "optimize_emit_median_ms": 4916
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            5256.38,
+            5293.17,
+            5311.79
+          ],
+          "wall_median_ms": 5293.17,
+          "backend_samples_ms": [
+            5185,
+            5226,
+            5239
+          ],
+          "backend_median_ms": 5226,
+          "frontend_median_ms": 307,
+          "optimize_emit_median_ms": 4638
+        },
+        "rust": {
+          "wall_samples_ms": [
+            4939.59,
+            4991.88,
+            4753.96
+          ],
+          "wall_median_ms": 4939.59,
+          "backend_samples_ms": [
+            4894,
+            4946,
+            4707
+          ],
+          "backend_median_ms": 4894,
+          "frontend_median_ms": 420,
+          "optimize_emit_median_ms": 2017
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            2552.76,
+            2589.39,
+            2526.51
+          ],
+          "wall_median_ms": 2552.76,
+          "backend_samples_ms": [
+            2521,
+            2557,
+            2494
+          ],
+          "backend_median_ms": 2521,
+          "frontend_median_ms": 423,
+          "optimize_emit_median_ms": 1781
+        }
+      }
+    },
+    {
+      "name": "purust-spec-discovery",
+      "url": "https://github.com/0x000000000000000000001/purust-spec-discovery",
+      "main": "Test.Main",
+      "modules": 381,
+      "identical_files": 770,
+      "js_matches_native": true,
+      "parity_release_sha256": "f7640be60722ea3db7cb576c6e683612d73b1bcccf83417023684e3669198f62",
+      "parity_dev_sha256": "b715e02dd3a4ba53abc698207a722857d9d8be1626f983683da17da41ba9481e",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            23539.95,
+            23806.19,
+            24536.8
+          ],
+          "wall_median_ms": 23806.19,
+          "backend_samples_ms": [
+            23280,
+            23482,
+            24268
+          ],
+          "backend_median_ms": 23482,
+          "frontend_median_ms": 1809,
+          "optimize_emit_median_ms": 19366
+        },
+        "go": {
+          "wall_samples_ms": [
+            8314.42,
+            8492.47,
+            8538.84
+          ],
+          "wall_median_ms": 8492.47,
+          "backend_samples_ms": [
+            8268,
+            8408,
+            8453
+          ],
+          "backend_median_ms": 8408,
+          "frontend_median_ms": 320,
+          "optimize_emit_median_ms": 5194
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            5515.04,
+            5671.93,
+            5438.62
+          ],
+          "wall_median_ms": 5515.04,
+          "backend_samples_ms": [
+            5435,
+            5598,
+            5370
+          ],
+          "backend_median_ms": 5435,
+          "frontend_median_ms": 326,
+          "optimize_emit_median_ms": 4736
+        },
+        "rust": {
+          "wall_samples_ms": [
+            5295.53,
+            5376.05,
+            5169.07
+          ],
+          "wall_median_ms": 5295.53,
+          "backend_samples_ms": [
+            5246,
+            5329,
+            5123
+          ],
+          "backend_median_ms": 5246,
+          "frontend_median_ms": 437,
+          "optimize_emit_median_ms": 2268
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            2880.53,
+            3001.73,
+            2848.99
+          ],
+          "wall_median_ms": 2880.53,
+          "backend_samples_ms": [
+            2845,
+            2967,
+            2810
+          ],
+          "backend_median_ms": 2845,
+          "frontend_median_ms": 455,
+          "optimize_emit_median_ms": 2029
+        }
+      }
+    },
+    {
+      "name": "purust-spec-node",
+      "url": "https://github.com/0x000000000000000000001/purust-spec-node",
+      "main": "Test.Main",
+      "modules": 280,
+      "identical_files": 568,
+      "js_matches_native": true,
+      "parity_release_sha256": "4a611b6c8d1f2088da7cde245b0bd89b8c3b9dfa9dfbe82b41c8d044ecd094ae",
+      "parity_dev_sha256": "6234c37f7e21f487e0a8b9b30550611f5636d6d9d95af9077c57163b13263be5",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            19601.4,
+            20883.95,
+            20723.31
+          ],
+          "wall_median_ms": 20723.31,
+          "backend_samples_ms": [
+            19348,
+            20566,
+            20408
+          ],
+          "backend_median_ms": 20408,
+          "frontend_median_ms": 1601,
+          "optimize_emit_median_ms": 16755
+        },
+        "go": {
+          "wall_samples_ms": [
+            7986.9,
+            8397.05,
+            8178.07
+          ],
+          "wall_median_ms": 8178.07,
+          "backend_samples_ms": [
+            7955,
+            8317,
+            8145
+          ],
+          "backend_median_ms": 8145,
+          "frontend_median_ms": 298,
+          "optimize_emit_median_ms": 5053
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            5196.96,
+            5418.5,
+            5366.41
+          ],
+          "wall_median_ms": 5366.41,
+          "backend_samples_ms": [
+            5129,
+            5341,
+            5295
+          ],
+          "backend_median_ms": 5295,
+          "frontend_median_ms": 307,
+          "optimize_emit_median_ms": 4703
+        },
+        "rust": {
+          "wall_samples_ms": [
+            4750.87,
+            4761.52,
+            4746.72
+          ],
+          "wall_median_ms": 4750.87,
+          "backend_samples_ms": [
+            4710,
+            4721,
+            4705
+          ],
+          "backend_median_ms": 4710,
+          "frontend_median_ms": 416,
+          "optimize_emit_median_ms": 2025
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            2618.2,
+            2609.41,
+            2516.9
+          ],
+          "wall_median_ms": 2609.41,
+          "backend_samples_ms": [
+            2586,
+            2576,
+            2486
+          ],
+          "backend_median_ms": 2576,
+          "frontend_median_ms": 424,
+          "optimize_emit_median_ms": 1822
+        }
+      }
+    },
+    {
+      "name": "purust-st",
+      "url": "https://github.com/0x000000000000000000001/purust-st",
+      "main": "Test.Main",
+      "modules": 68,
+      "identical_files": 144,
+      "js_matches_native": true,
+      "parity_release_sha256": "095a93d95b7f01bce234c4c19d80b9ec7c1ed03421543229c14c637d3e701b96",
+      "parity_dev_sha256": "0ccbb660f949caa6ba3c02c0cc9c2739a4dea44a74894ce69f91a2c94ccdbd6d",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1634.39,
+            1679.74,
+            1635.71
+          ],
+          "wall_median_ms": 1635.71,
+          "backend_samples_ms": [
+            1434,
+            1487,
+            1443
+          ],
+          "backend_median_ms": 1443,
+          "frontend_median_ms": 240,
+          "optimize_emit_median_ms": 987
+        },
+        "go": {
+          "wall_samples_ms": [
+            239.29,
+            246.7,
+            244.05
+          ],
+          "wall_median_ms": 244.05,
+          "backend_samples_ms": [
+            229,
+            236,
+            234
+          ],
+          "backend_median_ms": 234,
+          "frontend_median_ms": 45,
+          "optimize_emit_median_ms": 106
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            202.52,
+            194.56,
+            203.06
+          ],
+          "wall_median_ms": 202.52,
+          "backend_samples_ms": [
+            192,
+            184,
+            192
+          ],
+          "backend_median_ms": 192,
+          "frontend_median_ms": 45,
+          "optimize_emit_median_ms": 91
+        },
+        "rust": {
+          "wall_samples_ms": [
+            288.57,
+            288.7,
+            286.71
+          ],
+          "wall_median_ms": 288.57,
+          "backend_samples_ms": [
+            278,
+            277,
+            276
+          ],
+          "backend_median_ms": 277,
+          "frontend_median_ms": 63,
+          "optimize_emit_median_ms": 108
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            211.35,
+            247.3,
+            256.22
+          ],
+          "wall_median_ms": 247.3,
+          "backend_samples_ms": [
+            201,
+            237,
+            245
+          ],
+          "backend_median_ms": 237,
+          "frontend_median_ms": 98,
+          "optimize_emit_median_ms": 87
+        }
+      }
+    },
+    {
+      "name": "purust-strings",
+      "url": "https://github.com/0x000000000000000000001/purust-strings",
+      "main": "Test.Main",
+      "modules": 122,
+      "identical_files": 252,
+      "js_matches_native": true,
+      "parity_release_sha256": "bde6eefd62a06f157946073ba5b3ac419261fe09004d711235ced14a3bdbcfea",
+      "parity_dev_sha256": "ebb867ccb231754fb951fc806566ddbfc508515fb84b2665aebcbcb7d3be5c5d",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            24703.02,
+            24507.2,
+            24756.97
+          ],
+          "wall_median_ms": 24703.02,
+          "backend_samples_ms": [
+            24457,
+            24249,
+            24515
+          ],
+          "backend_median_ms": 24457,
+          "frontend_median_ms": 618,
+          "optimize_emit_median_ms": 23335
+        },
+        "go": {
+          "wall_samples_ms": [
+            6803.87,
+            6861.53,
+            7076.72
+          ],
+          "wall_median_ms": 6861.53,
+          "backend_samples_ms": [
+            6737,
+            6788,
+            6921
+          ],
+          "backend_median_ms": 6788,
+          "frontend_median_ms": 121,
+          "optimize_emit_median_ms": 4446
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            4621.33,
+            4653.08,
+            4609.52
+          ],
+          "wall_median_ms": 4621.33,
+          "backend_samples_ms": [
+            4553,
+            4591,
+            4545
+          ],
+          "backend_median_ms": 4553,
+          "frontend_median_ms": 120,
+          "optimize_emit_median_ms": 4329
+        },
+        "rust": {
+          "wall_samples_ms": [
+            3463.19,
+            3358.41,
+            3930.9
+          ],
+          "wall_median_ms": 3463.19,
+          "backend_samples_ms": [
+            3440,
+            3335,
+            3828
+          ],
+          "backend_median_ms": 3440,
+          "frontend_median_ms": 208,
+          "optimize_emit_median_ms": 2220
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            1923.12,
+            1961.68,
+            1942.76
+          ],
+          "wall_median_ms": 1942.76,
+          "backend_samples_ms": [
+            1899,
+            1938,
+            1918
+          ],
+          "backend_median_ms": 1918,
+          "frontend_median_ms": 206,
+          "optimize_emit_median_ms": 1595
+        }
+      }
+    },
+    {
+      "name": "purust-strings-extra",
+      "url": "https://github.com/0x000000000000000000001/purust-strings-extra",
+      "main": "Test.Main",
+      "modules": 115,
+      "identical_files": 238,
+      "js_matches_native": true,
+      "parity_release_sha256": "6767ba125638eea68b6261abd04966103d3ddd1deac81679198960791cfd3fbb",
+      "parity_dev_sha256": "deeaaf43d747abbb925796bfcd94ad5585cc14f01580dbd4a56e6b856f708c12",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            6411.34,
+            6246.53,
+            6392.56
+          ],
+          "wall_median_ms": 6392.56,
+          "backend_samples_ms": [
+            6136,
+            5998,
+            6164
+          ],
+          "backend_median_ms": 6136,
+          "frontend_median_ms": 825,
+          "optimize_emit_median_ms": 4512
+        },
+        "go": {
+          "wall_samples_ms": [
+            7157.91,
+            7129.34,
+            7178.76
+          ],
+          "wall_median_ms": 7157.91,
+          "backend_samples_ms": [
+            7113,
+            7072,
+            7162
+          ],
+          "backend_median_ms": 7113,
+          "frontend_median_ms": 248,
+          "optimize_emit_median_ms": 4534
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            4973.24,
+            4871.43,
+            4902.27
+          ],
+          "wall_median_ms": 4902.27,
+          "backend_samples_ms": [
+            4917,
+            4817,
+            4849
+          ],
+          "backend_median_ms": 4849,
+          "frontend_median_ms": 262,
+          "optimize_emit_median_ms": 4475
+        },
+        "rust": {
+          "wall_samples_ms": [
+            3358.21,
+            3370.48,
+            3400.65
+          ],
+          "wall_median_ms": 3370.48,
+          "backend_samples_ms": [
+            3333,
+            3344,
+            3375
+          ],
+          "backend_median_ms": 3344,
+          "frontend_median_ms": 359,
+          "optimize_emit_median_ms": 1735
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            2246.65,
+            2247.21,
+            2217.01
+          ],
+          "wall_median_ms": 2246.65,
+          "backend_samples_ms": [
+            2223,
+            2223,
+            2194
+          ],
+          "backend_median_ms": 2223,
+          "frontend_median_ms": 358,
+          "optimize_emit_median_ms": 1726
+        }
+      }
+    },
+    {
+      "name": "purust-unfoldable",
+      "url": "https://github.com/0x000000000000000000001/purust-unfoldable",
+      "main": "Test.Runner",
+      "modules": 98,
+      "identical_files": 204,
+      "js_matches_native": true,
+      "parity_release_sha256": "1f1ea9b16f824433243b5c9e267ae917407d01ff5529153c8037c1f7e77849d7",
+      "parity_dev_sha256": "f933d7d7960853ba8cd07e3dd3c5e54296df65f8aa38d391b9d4226125e5c47b",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            3479.51,
+            3574.01,
+            3594.81
+          ],
+          "wall_median_ms": 3574.01,
+          "backend_samples_ms": [
+            3280,
+            3369,
+            3351
+          ],
+          "backend_median_ms": 3351,
+          "frontend_median_ms": 448,
+          "optimize_emit_median_ms": 2524
+        },
+        "go": {
+          "wall_samples_ms": [
+            572.52,
+            522.35,
+            539.11
+          ],
+          "wall_median_ms": 539.11,
+          "backend_samples_ms": [
+            515,
+            510,
+            526
+          ],
+          "backend_median_ms": 515,
+          "frontend_median_ms": 92,
+          "optimize_emit_median_ms": 278
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            414.02,
+            422.75,
+            457.23
+          ],
+          "wall_median_ms": 422.75,
+          "backend_samples_ms": [
+            401,
+            411,
+            401
+          ],
+          "backend_median_ms": 401,
+          "frontend_median_ms": 97,
+          "optimize_emit_median_ms": 231
+        },
+        "rust": {
+          "wall_samples_ms": [
+            670.69,
+            761.33,
+            638.84
+          ],
+          "wall_median_ms": 670.69,
+          "backend_samples_ms": [
+            656,
+            748,
+            626
+          ],
+          "backend_median_ms": 656,
+          "frontend_median_ms": 137,
+          "optimize_emit_median_ms": 292
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            497.12,
+            471.75,
+            499.54
+          ],
+          "wall_median_ms": 497.12,
+          "backend_samples_ms": [
+            484,
+            460,
+            487
+          ],
+          "backend_median_ms": 484,
+          "frontend_median_ms": 137,
+          "optimize_emit_median_ms": 241
+        }
+      }
+    },
+    {
+      "name": "purust-unsafe-coerce",
+      "url": "https://github.com/0x000000000000000000001/purust-unsafe-coerce",
+      "main": "Test.Runner",
+      "modules": 73,
+      "identical_files": 154,
+      "js_matches_native": true,
+      "parity_release_sha256": "67ac3557a79da274ff1a3225e496f9cf2569022f54da1e648890fc1c9339978a",
+      "parity_dev_sha256": "b8e729159d314673dd158fd928607b599f11d2098d3300c4eeb771e502fca846",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            2088.87,
+            2016.47,
+            2019.54
+          ],
+          "wall_median_ms": 2019.54,
+          "backend_samples_ms": [
+            1875,
+            1804,
+            1816
+          ],
+          "backend_median_ms": 1816,
+          "frontend_median_ms": 282,
+          "optimize_emit_median_ms": 1325
+        },
+        "go": {
+          "wall_samples_ms": [
+            323.25,
+            326.97,
+            308.92
+          ],
+          "wall_median_ms": 323.25,
+          "backend_samples_ms": [
+            312,
+            316,
+            299
+          ],
+          "backend_median_ms": 312,
+          "frontend_median_ms": 53,
+          "optimize_emit_median_ms": 156
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            252.97,
+            249.88,
+            244.07
+          ],
+          "wall_median_ms": 249.88,
+          "backend_samples_ms": [
+            242,
+            239,
+            234
+          ],
+          "backend_median_ms": 239,
+          "frontend_median_ms": 53,
+          "optimize_emit_median_ms": 132
+        },
+        "rust": {
+          "wall_samples_ms": [
+            397.12,
+            350.69,
+            356.16
+          ],
+          "wall_median_ms": 356.16,
+          "backend_samples_ms": [
+            386,
+            340,
+            345
+          ],
+          "backend_median_ms": 345,
+          "frontend_median_ms": 74,
+          "optimize_emit_median_ms": 143
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            255.88,
+            253.66,
+            268.78
+          ],
+          "wall_median_ms": 255.88,
+          "backend_samples_ms": [
+            245,
+            243,
+            258
+          ],
+          "backend_median_ms": 245,
+          "frontend_median_ms": 75,
+          "optimize_emit_median_ms": 111
+        }
+      }
+    },
+    {
+      "name": "purust-uuid",
+      "url": "https://github.com/0x000000000000000000001/purust-uuid",
+      "main": "Test.Main",
+      "modules": 199,
+      "identical_files": 406,
+      "js_matches_native": true,
+      "parity_release_sha256": "20634ab054b78768894287b3a2202cfe56ec8d239ba8ad211351714639720417",
+      "parity_dev_sha256": "c73634c1fd5110607d33da83455227eb7452eff930220dc0badc1b413b4cc8cc",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            12006.89,
+            11977.68,
+            12123.74
+          ],
+          "wall_median_ms": 12006.89,
+          "backend_samples_ms": [
+            11759,
+            11726,
+            11859
+          ],
+          "backend_median_ms": 11759,
+          "frontend_median_ms": 1045,
+          "optimize_emit_median_ms": 9494
+        },
+        "go": {
+          "wall_samples_ms": [
+            1801.68,
+            1638.76,
+            1819.85
+          ],
+          "wall_median_ms": 1801.68,
+          "backend_samples_ms": [
+            1736,
+            1569,
+            1743
+          ],
+          "backend_median_ms": 1736,
+          "frontend_median_ms": 211,
+          "optimize_emit_median_ms": 1053
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            982.21,
+            977.55,
+            1010.68
+          ],
+          "wall_median_ms": 982.21,
+          "backend_samples_ms": [
+            918,
+            917,
+            943
+          ],
+          "backend_median_ms": 918,
+          "frontend_median_ms": 202,
+          "optimize_emit_median_ms": 545
+        },
+        "rust": {
+          "wall_samples_ms": [
+            2326.11,
+            2249.14,
+            2224.18
+          ],
+          "wall_median_ms": 2249.14,
+          "backend_samples_ms": [
+            2292,
+            2218,
+            2192
+          ],
+          "backend_median_ms": 2218,
+          "frontend_median_ms": 282,
+          "optimize_emit_median_ms": 962
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            1339.93,
+            1335.76,
+            1349.2
+          ],
+          "wall_median_ms": 1339.93,
+          "backend_samples_ms": [
+            1303,
+            1303,
+            1317
+          ],
+          "backend_median_ms": 1303,
+          "frontend_median_ms": 318,
+          "optimize_emit_median_ms": 787
+        }
+      }
+    },
+    {
+      "name": "purust-variant",
+      "url": "https://github.com/0x000000000000000000001/purust-variant",
+      "main": "Test.Main",
+      "modules": 100,
+      "identical_files": 208,
+      "js_matches_native": true,
+      "parity_release_sha256": "4790d9b6cdc686617f91e9ae457dfe315c02dbe6e73a3a3d0d005c6aabdb324f",
+      "parity_dev_sha256": "7af940fe6f032dbd00148364ab251ab8891413b33c2e46ee5d232fab69da25ad",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            8212.07,
+            8535.48,
+            8497.81
+          ],
+          "wall_median_ms": 8497.81,
+          "backend_samples_ms": [
+            8009,
+            8275,
+            8244
+          ],
+          "backend_median_ms": 8244,
+          "frontend_median_ms": 551,
+          "optimize_emit_median_ms": 7206
+        },
+        "go": {
+          "wall_samples_ms": [
+            1741.66,
+            1746.72,
+            1759.04
+          ],
+          "wall_median_ms": 1746.72,
+          "backend_samples_ms": [
+            1684,
+            1732,
+            1743
+          ],
+          "backend_median_ms": 1732,
+          "frontend_median_ms": 112,
+          "optimize_emit_median_ms": 1437
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            565.22,
+            540.75,
+            538.86
+          ],
+          "wall_median_ms": 540.75,
+          "backend_samples_ms": [
+            510,
+            487,
+            480
+          ],
+          "backend_median_ms": 487,
+          "frontend_median_ms": 112,
+          "optimize_emit_median_ms": 296
+        },
+        "rust": {
+          "wall_samples_ms": [
+            1918.97,
+            1969.6,
+            1963.81
+          ],
+          "wall_median_ms": 1963.81,
+          "backend_samples_ms": [
+            1901,
+            1951,
+            1946
+          ],
+          "backend_median_ms": 1946,
+          "frontend_median_ms": 168,
+          "optimize_emit_median_ms": 1453
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            602.65,
+            616.7,
+            609.49
+          ],
+          "wall_median_ms": 609.49,
+          "backend_samples_ms": [
+            589,
+            603,
+            596
+          ],
+          "backend_median_ms": 596,
+          "frontend_median_ms": 204,
+          "optimize_emit_median_ms": 302
+        }
+      }
+    },
+    {
+      "name": "purust-yoga-json",
+      "url": "https://github.com/0x000000000000000000001/purust-yoga-json",
+      "main": "Test.Main",
+      "modules": 296,
+      "identical_files": 600,
+      "js_matches_native": true,
+      "parity_release_sha256": "b3bb8d237b6166e15e64c833ef780ae5d211254fea4e60c0dd287391b8f4ef88",
+      "parity_dev_sha256": "299c605420d36f42de27c2b693c2d34d7ffcd91cfce3102233cd4d4eb03fadf3",
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            31053.21,
+            30149.94,
+            30712.6
+          ],
+          "wall_median_ms": 30712.6,
+          "backend_samples_ms": [
+            30759,
+            29865,
+            30436
+          ],
+          "backend_median_ms": 30436,
+          "frontend_median_ms": 2008,
+          "optimize_emit_median_ms": 25964
+        },
+        "go": {
+          "wall_samples_ms": [
+            13479.69,
+            13261.53,
+            13263.49
+          ],
+          "wall_median_ms": 13263.49,
+          "backend_samples_ms": [
+            13385,
+            13180,
+            13182
+          ],
+          "backend_median_ms": 13182,
+          "frontend_median_ms": 408,
+          "optimize_emit_median_ms": 9912
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            5677.45,
+            5641.38,
+            5600.35
+          ],
+          "wall_median_ms": 5641.38,
+          "backend_samples_ms": [
+            5608,
+            5564,
+            5524
+          ],
+          "backend_median_ms": 5564,
+          "frontend_median_ms": 373,
+          "optimize_emit_median_ms": 4884
+        },
+        "rust": {
+          "wall_samples_ms": [
+            7370.13,
+            6555.86,
+            6612.64
+          ],
+          "wall_median_ms": 6612.64,
+          "backend_samples_ms": [
+            7244,
+            6513,
+            6569
+          ],
+          "backend_median_ms": 6569,
+          "frontend_median_ms": 495,
+          "optimize_emit_median_ms": 3567
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            2938.17,
+            2909.52,
+            2896.51
+          ],
+          "wall_median_ms": 2909.52,
+          "backend_samples_ms": [
+            2903,
+            2877,
+            2861
+          ],
+          "backend_median_ms": 2877,
+          "frontend_median_ms": 492,
+          "optimize_emit_median_ms": 2045
+        }
+      }
+    }
+  ]
+}
