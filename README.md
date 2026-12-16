@@ -3,6 +3,8 @@
 ## Project goal
 This project is a **proof of concept** demonstrating the power of abstraction and portability offered by **PureScript**. The goal is to show how the exact same pure functional code (without any manual FFI) can be compiled and executed natively on radically different ecosystems. Backends consume either standard `CoreFn` or, for the local AOT backends, the typed `TAST/tcorefn` representation exported by a local PureScript fork (may be subject to an official PR soon).
 
+![altbak.pub prism: one pure PureScript codebase refracted through CoreFn / TAST into Rust, Go, C / C++, PHP, JavaScript, Java / C#, Erlang, and Scheme](docs/assets/altbak-prism.png)
+
 ## Contents
 
 - [Core stresstest (pure computational)](#core-stresstest-benchmark-results-pure-computational)
@@ -36,6 +38,8 @@ This project is a **proof of concept** demonstrating the power of abstraction an
 
 ## Comprehensive benchmarks
 The benchmark suite runs a **wide variety** of computationally intensive tasks: AST evaluation, massive list processing, tail call optimization, deep record updates... These tests apply massive **pressure** on the call stack, garbage collector, disk I/O, event loops, and runtime execution engines to measure the raw ability of the compiler and the underlying virtual machine.
+
+![altbak.pub four empirical benchmark layers: Core CPU, Extended, Applications, and Compilation](docs/assets/altbak-layers.png)
 
 **Methodology (generality & empiricism):** Across every target language in this suite, benchmarks serve strictly as empirical diagnostic probes—paired with generated-code inspection and CPU/allocation profiling—to uncover structural bottlenecks (boxing, closures, monadic overhead, ownership, loop lowering, data-structure dispatch). Every optimization added to a backend, `purescript-backend-optimizer`, or `mu` must remain a **general, semantics-preserving pass**, never a narrow pattern match tailored to an individual benchmark.
 
