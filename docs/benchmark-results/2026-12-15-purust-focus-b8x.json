@@ -1,0 +1,709 @@
+{
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T06:18:50.456595+00:00",
+  "protocol": {
+    "rounds": "1 warmup + 3 measured (median reported)",
+    "platform": "macOS-26.1-arm64-arm-64bit",
+    "mu_sha256": "1827770da9b68e010bab560bed2f5f11d09d4a130cd2dd3fc5d1ee2dd49a391d",
+    "gopurs_native_sha256": "74d9174e35b6afb119352dea375a7b81659eaff644ff9eb88af5fbeb669ac662",
+    "phpurs_native_sha256": "be0839f5071fc70c9e91e29dc825e7212d44e805bbc9d8a6c689485926f3c5ce",
+    "purust_native_sha256": "197360bfd59b33d431f593fbeb88b98ccba846a7f72bad2ebcea713ccb808164",
+    "workspace_modules": 2711,
+    "entrypoint": "Test.Main",
+    "shared_module": "Util.Json.String"
+  },
+  "results": {
+    "mu": {
+      "cold": {
+        "total_s": 2.3270754169999996,
+        "samples": [
+          {
+            "total_s": 2.31461025
+          },
+          {
+            "total_s": 2.3270754169999996
+          },
+          {
+            "total_s": 2.3833698749999996
+          }
+        ]
+      },
+      "inc_literal": {
+        "total_s": 0.12252491699999979,
+        "samples": [
+          {
+            "total_s": 0.12093112500000025
+          },
+          {
+            "total_s": 0.12265866699999961
+          },
+          {
+            "total_s": 0.12252491699999979
+          }
+        ]
+      },
+      "inc_structural": {
+        "total_s": 0.12235108299999986,
+        "samples": [
+          {
+            "total_s": 0.12265008299999991
+          },
+          {
+            "total_s": 0.12235108299999986
+          },
+          {
+            "total_s": 0.12210991699999951
+          }
+        ]
+      },
+      "inc_shared": {
+        "total_s": 0.10830187499999955,
+        "samples": [
+          {
+            "total_s": 0.10830187499999955
+          },
+          {
+            "total_s": 0.10780004200000093
+          },
+          {
+            "total_s": 0.11104762499999943
+          }
+        ]
+      }
+    },
+    "gopurs": {
+      "dev": {
+        "cold": {
+          "fe_s": 1.436,
+          "be_s": 2.105704125000002,
+          "go_s": 2.421,
+          "total_s": 5.962704125000002,
+          "samples": [
+            {
+              "fe_s": 1.435,
+              "be_s": 2.0952497080000003,
+              "go_s": 2.469,
+              "total_s": 5.999249708000001,
+              "log_tail": "[gopurs] cache miss: recipe-absent\n[gopurs] prepare delta: 91 ms\n[gopurs] prepared fingerprints: computed=1288, reused=0\n[gopurs] module cache: optimized=1288, reused=0, emitted=1288, restored=0; invalidations=[[\"no-entry\",1288]]\n[gopurs] pbo module attempts: 1288, codegen: 1288\n[gopurs] optimize + emit: 1355 ms\n[gopurs] FFI validation: 25 ms\n[gopurs] Go packages: 153 ms\n[gopurs] cache publish: 194 ms\n[gopurs] go build: 2469 ms\n[gopurs] backend total: 5814 ms\n"
+            },
+            {
+              "fe_s": 1.436,
+              "be_s": 2.105704125000002,
+              "go_s": 2.421,
+              "total_s": 5.962704125000002,
+              "log_tail": "[gopurs] cache miss: recipe-absent\n[gopurs] prepare delta: 87 ms\n[gopurs] prepared fingerprints: computed=1288, reused=0\n[gopurs] module cache: optimized=1288, reused=0, emitted=1288, restored=0; invalidations=[[\"no-entry\",1288]]\n[gopurs] pbo module attempts: 1288, codegen: 1288\n[gopurs] optimize + emit: 1346 ms\n[gopurs] FFI validation: 26 ms\n[gopurs] Go packages: 146 ms\n[gopurs] cache publish: 200 ms\n[gopurs] go build: 2421 ms\n[gopurs] backend total: 5780 ms\n"
+            },
+            {
+              "fe_s": 1.441,
+              "be_s": 2.124428374999997,
+              "go_s": 2.387,
+              "total_s": 5.952428374999997,
+              "log_tail": "[gopurs] cache miss: recipe-absent\n[gopurs] prepare delta: 90 ms\n[gopurs] prepared fingerprints: computed=1288, reused=0\n[gopurs] module cache: optimized=1288, reused=0, emitted=1288, restored=0; invalidations=[[\"no-entry\",1288]]\n[gopurs] pbo module attempts: 1288, codegen: 1288\n[gopurs] optimize + emit: 1389 ms\n[gopurs] FFI validation: 27 ms\n[gopurs] Go packages: 143 ms\n[gopurs] cache publish: 227 ms\n[gopurs] go build: 2387 ms\n[gopurs] backend total: 5770 ms\n"
+            }
+          ]
+        },
+        "inc_literal": {
+          "fe_s": 0.07,
+          "be_s": 0.241298832999997,
+          "go_s": 0.365,
+          "total_s": 0.6784007089999946,
+          "samples": [
+            {
+              "fe_s": 0.07,
+              "be_s": 0.26676050000000084,
+              "go_s": 0.355,
+              "total_s": 0.6917605000000009,
+              "log_tail": "[gopurs] cache miss: inputs-changed\n[gopurs] prepare delta: 42 ms\n[gopurs] prepared fingerprints: computed=1, reused=1287\n[gopurs] module cache: optimized=1, reused=1287, emitted=1, restored=1287; invalidations=[[\"prepared-or-callers\",1]]\n[gopurs] pbo module attempts: 1288, codegen: 1\n[gopurs] optimize + emit: 45 ms\n[gopurs] FFI validation: 5 ms\n[gopurs] Go packages: 2 ms\n[gopurs] cache publish: 65 ms\n[gopurs] go build: 355 ms\n[gopurs] backend total: 650 ms\n"
+            },
+            {
+              "fe_s": 0.07,
+              "be_s": 0.241298832999997,
+              "go_s": 0.365,
+              "total_s": 0.676298832999997,
+              "log_tail": "[gopurs] cache miss: inputs-changed\n[gopurs] prepare delta: 42 ms\n[gopurs] prepared fingerprints: computed=1, reused=1287\n[gopurs] module cache: optimized=1, reused=1287, emitted=1, restored=1287; invalidations=[[\"prepared-or-callers\",1]]\n[gopurs] pbo module attempts: 1288, codegen: 1\n[gopurs] optimize + emit: 47 ms\n[gopurs] FFI validation: 5 ms\n[gopurs] Go packages: 2 ms\n[gopurs] cache publish: 38 ms\n[gopurs] go build: 365 ms\n[gopurs] backend total: 635 ms\n"
+            },
+            {
+              "fe_s": 0.07,
+              "be_s": 0.23940070899999455,
+              "go_s": 0.369,
+              "total_s": 0.6784007089999946,
+              "log_tail": "[gopurs] cache miss: inputs-changed\n[gopurs] prepare delta: 44 ms\n[gopurs] prepared fingerprints: computed=1, reused=1287\n[gopurs] module cache: optimized=1, reused=1287, emitted=1, restored=1287; invalidations=[[\"prepared-or-callers\",1]]\n[gopurs] pbo module attempts: 1288, codegen: 1\n[gopurs] optimize + emit: 45 ms\n[gopurs] FFI validation: 5 ms\n[gopurs] Go packages: 2 ms\n[gopurs] cache publish: 38 ms\n[gopurs] go build: 369 ms\n[gopurs] backend total: 637 ms\n"
+            }
+          ]
+        },
+        "inc_structural": {
+          "fe_s": 0.069,
+          "be_s": 0.1995103340000019,
+          "go_s": 0.0,
+          "total_s": 0.2690564169999945,
+          "samples": [
+            {
+              "fe_s": 0.069,
+              "be_s": 0.1995103340000019,
+              "go_s": 0.0,
+              "total_s": 0.2685103340000019,
+              "log_tail": "[gopurs] cache miss: inputs-changed\n[gopurs] prepare delta: 23 ms\n[gopurs] prepared fingerprints: computed=1, reused=1287\n[gopurs] module cache: optimized=1, reused=1287, emitted=0, restored=1288; invalidations=[[\"prepared-or-callers\",1]]\n[gopurs] pbo module attempts: 1288, codegen: 1\n[gopurs] optimize + emit: 41 ms\n[gopurs] FFI validation: 4 ms\n[gopurs] Go packages: 2 ms\n[gopurs] cache publish: 35 ms\n[gopurs] go build: 0 ms (cached binary)\n[gopurs] backend total: 239 ms\n"
+            },
+            {
+              "fe_s": 0.069,
+              "be_s": 0.22160187500000011,
+              "go_s": 0.0,
+              "total_s": 0.2906018750000001,
+              "log_tail": "[gopurs] cache miss: inputs-changed\n[gopurs] prepare delta: 21 ms\n[gopurs] prepared fingerprints: computed=1, reused=1287\n[gopurs] module cache: optimized=1, reused=1287, emitted=0, restored=1288; invalidations=[[\"prepared-or-callers\",1]]\n[gopurs] pbo module attempts: 1288, codegen: 1\n[gopurs] optimize + emit: 40 ms\n[gopurs] FFI validation: 4 ms\n[gopurs] Go packages: 2 ms\n[gopurs] cache publish: 35 ms\n[gopurs] go build: 0 ms (cached binary)\n[gopurs] backend total: 260 ms\n"
+            },
+            {
+              "fe_s": 0.07,
+              "be_s": 0.1990564169999945,
+              "go_s": 0.0,
+              "total_s": 0.2690564169999945,
+              "log_tail": "[gopurs] cache miss: inputs-changed\n[gopurs] prepare delta: 22 ms\n[gopurs] prepared fingerprints: computed=1, reused=1287\n[gopurs] module cache: optimized=1, reused=1287, emitted=0, restored=1288; invalidations=[[\"prepared-or-callers\",1]]\n[gopurs] pbo module attempts: 1288, codegen: 1\n[gopurs] optimize + emit: 40 ms\n[gopurs] FFI validation: 4 ms\n[gopurs] Go packages: 2 ms\n[gopurs] cache publish: 34 ms\n[gopurs] go build: 0 ms (cached binary)\n[gopurs] backend total: 239 ms\n"
+            }
+          ]
+        },
+        "inc_shared": {
+          "fe_s": 0.053,
+          "be_s": 0.23494591700000167,
+          "go_s": 0.473,
+          "total_s": 0.7597231250000007,
+          "samples": [
+            {
+              "fe_s": 0.053,
+              "be_s": 0.2337231250000007,
+              "go_s": 0.473,
+              "total_s": 0.7597231250000007,
+              "log_tail": "[gopurs] cache miss: inputs-changed\n[gopurs] prepare delta: 29 ms\n[gopurs] prepared fingerprints: computed=1, reused=1287\n[gopurs] module cache: optimized=1, reused=1287, emitted=1, restored=1287; invalidations=[[\"prepared-or-callers\",1]]\n[gopurs] pbo module attempts: 1288, codegen: 1\n[gopurs] optimize + emit: 60 ms\n[gopurs] FFI validation: 5 ms\n[gopurs] Go packages: 2 ms\n[gopurs] cache publish: 38 ms\n[gopurs] go build: 473 ms\n[gopurs] backend total: 724 ms\n"
+            },
+            {
+              "fe_s": 0.053,
+              "be_s": 0.23564533400000054,
+              "go_s": 0.47,
+              "total_s": 0.7586453340000006,
+              "log_tail": "[gopurs] cache miss: inputs-changed\n[gopurs] prepare delta: 29 ms\n[gopurs] prepared fingerprints: computed=1, reused=1287\n[gopurs] module cache: optimized=1, reused=1287, emitted=1, restored=1287; invalidations=[[\"prepared-or-callers\",1]]\n[gopurs] pbo module attempts: 1288, codegen: 1\n[gopurs] optimize + emit: 60 ms\n[gopurs] FFI validation: 5 ms\n[gopurs] Go packages: 2 ms\n[gopurs] cache publish: 38 ms\n[gopurs] go build: 470 ms\n[gopurs] backend total: 723 ms\n"
+            },
+            {
+              "fe_s": 0.054,
+              "be_s": 0.23494591700000167,
+              "go_s": 0.496,
+              "total_s": 0.7849459170000017,
+              "log_tail": "[gopurs] cache miss: inputs-changed\n[gopurs] prepare delta: 29 ms\n[gopurs] prepared fingerprints: computed=1, reused=1287\n[gopurs] module cache: optimized=1, reused=1287, emitted=1, restored=1287; invalidations=[[\"prepared-or-callers\",1]]\n[gopurs] pbo module attempts: 1288, codegen: 1\n[gopurs] optimize + emit: 60 ms\n[gopurs] FFI validation: 5 ms\n[gopurs] Go packages: 2 ms\n[gopurs] cache publish: 39 ms\n[gopurs] go build: 496 ms\n[gopurs] backend total: 749 ms\n"
+            }
+          ]
+        }
+      },
+      "release": {
+        "cold": {
+          "fe_s": 1.449,
+          "be_s": 6.70930483299999,
+          "go_s": 6.045,
+          "total_s": 14.20030483299999,
+          "samples": [
+            {
+              "fe_s": 1.449,
+              "be_s": 6.633956458000002,
+              "go_s": 6.099,
+              "total_s": 14.181956458000002,
+              "log_tail": "[gopurs] cache miss: recipe-absent\n[gopurs] prepare delta: 2133 ms\n[gopurs] prepared fingerprints: computed=1288, reused=0\n[gopurs] module cache: optimized=1288, reused=0, emitted=1288, restored=0; invalidations=[[\"no-entry\",1288]]\n[gopurs] pbo module attempts: 1288, codegen: 1288\n[gopurs] optimize + emit: 3702 ms\n[gopurs] FFI validation: 32 ms\n[gopurs] Go packages: 291 ms\n[gopurs] cache publish: 196 ms\n[gopurs] go build: 6099 ms\n[gopurs] backend total: 13981 ms\n"
+            },
+            {
+              "fe_s": 1.472,
+              "be_s": 6.724076624999996,
+              "go_s": 6.04,
+              "total_s": 14.236076624999995,
+              "log_tail": "[gopurs] cache miss: recipe-absent\n[gopurs] prepare delta: 2135 ms\n[gopurs] prepared fingerprints: computed=1288, reused=0\n[gopurs] module cache: optimized=1288, reused=0, emitted=1288, restored=0; invalidations=[[\"no-entry\",1288]]\n[gopurs] pbo module attempts: 1288, codegen: 1288\n[gopurs] optimize + emit: 3792 ms\n[gopurs] FFI validation: 33 ms\n[gopurs] Go packages: 287 ms\n[gopurs] cache publish: 200 ms\n[gopurs] go build: 6040 ms\n[gopurs] backend total: 14037 ms\n"
+            },
+            {
+              "fe_s": 1.446,
+              "be_s": 6.70930483299999,
+              "go_s": 6.045,
+              "total_s": 14.20030483299999,
+              "log_tail": "[gopurs] cache miss: recipe-absent\n[gopurs] prepare delta: 2151 ms\n[gopurs] prepared fingerprints: computed=1288, reused=0\n[gopurs] module cache: optimized=1288, reused=0, emitted=1288, restored=0; invalidations=[[\"no-entry\",1288]]\n[gopurs] pbo module attempts: 1288, codegen: 1288\n[gopurs] optimize + emit: 3765 ms\n[gopurs] FFI validation: 32 ms\n[gopurs] Go packages: 284 ms\n[gopurs] cache publish: 199 ms\n[gopurs] go build: 6045 ms\n[gopurs] backend total: 14000 ms\n"
+            }
+          ]
+        },
+        "inc_literal": {
+          "fe_s": 0.071,
+          "be_s": 0.2717857920000065,
+          "go_s": 0.65,
+          "total_s": 0.9927857920000065,
+          "samples": [
+            {
+              "fe_s": 0.071,
+              "be_s": 0.2717857920000065,
+              "go_s": 0.65,
+              "total_s": 0.9927857920000065,
+              "log_tail": "[gopurs] cache miss: inputs-changed\n[gopurs] prepare delta: 46 ms\n[gopurs] prepared fingerprints: computed=1, reused=1287\n[gopurs] module cache: optimized=1, reused=1287, emitted=1, restored=1287; invalidations=[[\"prepared-or-callers\",1]]\n[gopurs] pbo module attempts: 1288, codegen: 1\n[gopurs] optimize + emit: 67 ms\n[gopurs] FFI validation: 6 ms\n[gopurs] Go packages: 2 ms\n[gopurs] cache publish: 41 ms\n[gopurs] go build: 650 ms\n[gopurs] backend total: 950 ms\n"
+            },
+            {
+              "fe_s": 0.069,
+              "be_s": 0.2719162919999989,
+              "go_s": 0.645,
+              "total_s": 0.9859162919999989,
+              "log_tail": "[gopurs] cache miss: inputs-changed\n[gopurs] prepare delta: 46 ms\n[gopurs] prepared fingerprints: computed=1, reused=1287\n[gopurs] module cache: optimized=1, reused=1287, emitted=1, restored=1287; invalidations=[[\"prepared-or-callers\",1]]\n[gopurs] pbo module attempts: 1288, codegen: 1\n[gopurs] optimize + emit: 66 ms\n[gopurs] FFI validation: 6 ms\n[gopurs] Go packages: 2 ms\n[gopurs] cache publish: 41 ms\n[gopurs] go build: 645 ms\n[gopurs] backend total: 944 ms\n"
+            },
+            {
+              "fe_s": 0.072,
+              "be_s": 0.26939758400000746,
+              "go_s": 0.655,
+              "total_s": 0.9963975840000074,
+              "log_tail": "[gopurs] cache miss: inputs-changed\n[gopurs] prepare delta: 46 ms\n[gopurs] prepared fingerprints: computed=1, reused=1287\n[gopurs] module cache: optimized=1, reused=1287, emitted=1, restored=1287; invalidations=[[\"prepared-or-callers\",1]]\n[gopurs] pbo module attempts: 1288, codegen: 1\n[gopurs] optimize + emit: 67 ms\n[gopurs] FFI validation: 5 ms\n[gopurs] Go packages: 2 ms\n[gopurs] cache publish: 41 ms\n[gopurs] go build: 655 ms\n[gopurs] backend total: 955 ms\n"
+            }
+          ]
+        },
+        "inc_structural": {
+          "fe_s": 0.069,
+          "be_s": 0.3168739170000026,
+          "go_s": 0.0,
+          "total_s": 0.3867817080000009,
+          "samples": [
+            {
+              "fe_s": 0.069,
+              "be_s": 0.3166451660000033,
+              "go_s": 0.0,
+              "total_s": 0.3856451660000033,
+              "log_tail": "[gopurs] cache miss: inputs-changed\n[gopurs] prepare delta: 111 ms\n[gopurs] prepared fingerprints: computed=1, reused=1287\n[gopurs] module cache: optimized=1, reused=1287, emitted=0, restored=1288; invalidations=[[\"prepared-or-callers\",1]]\n[gopurs] pbo module attempts: 1288, codegen: 1\n[gopurs] optimize + emit: 51 ms\n[gopurs] FFI validation: 4 ms\n[gopurs] Go packages: 2 ms\n[gopurs] cache publish: 38 ms\n[gopurs] go build: 0 ms (cached binary)\n[gopurs] backend total: 343 ms\n"
+            },
+            {
+              "fe_s": 0.07,
+              "be_s": 0.3168739170000026,
+              "go_s": 0.0,
+              "total_s": 0.3868739170000026,
+              "log_tail": "[gopurs] cache miss: inputs-changed\n[gopurs] prepare delta: 110 ms\n[gopurs] prepared fingerprints: computed=1, reused=1287\n[gopurs] module cache: optimized=1, reused=1287, emitted=0, restored=1288; invalidations=[[\"prepared-or-callers\",1]]\n[gopurs] pbo module attempts: 1288, codegen: 1\n[gopurs] optimize + emit: 52 ms\n[gopurs] FFI validation: 5 ms\n[gopurs] Go packages: 2 ms\n[gopurs] cache publish: 38 ms\n[gopurs] go build: 0 ms (cached binary)\n[gopurs] backend total: 343 ms\n"
+            },
+            {
+              "fe_s": 0.069,
+              "be_s": 0.3177817080000009,
+              "go_s": 0.0,
+              "total_s": 0.3867817080000009,
+              "log_tail": "[gopurs] cache miss: inputs-changed\n[gopurs] prepare delta: 111 ms\n[gopurs] prepared fingerprints: computed=1, reused=1287\n[gopurs] module cache: optimized=1, reused=1287, emitted=0, restored=1288; invalidations=[[\"prepared-or-callers\",1]]\n[gopurs] pbo module attempts: 1288, codegen: 1\n[gopurs] optimize + emit: 52 ms\n[gopurs] FFI validation: 4 ms\n[gopurs] Go packages: 2 ms\n[gopurs] cache publish: 38 ms\n[gopurs] go build: 0 ms (cached binary)\n[gopurs] backend total: 344 ms\n"
+            }
+          ]
+        },
+        "inc_shared": {
+          "fe_s": 0.053,
+          "be_s": 1.0593911669999958,
+          "go_s": 0.931,
+          "total_s": 2.0419163749999996,
+          "samples": [
+            {
+              "fe_s": 0.053,
+              "be_s": 1.0673305409999942,
+              "go_s": 0.936,
+              "total_s": 2.056330540999994,
+              "log_tail": "[gopurs] cache miss: inputs-changed\n[gopurs] prepare delta: 33 ms\n[gopurs] prepared fingerprints: computed=1, reused=1287\n[gopurs] module cache: optimized=9, reused=1279, emitted=1, restored=1287; invalidations=[[\"optimizer-reads\",8],[\"prepared-or-callers\",1]]\n[gopurs] pbo module attempts: 1288, codegen: 9\n[gopurs] optimize + emit: 844 ms\n[gopurs] FFI validation: 5 ms\n[gopurs] Go packages: 2 ms\n[gopurs] cache publish: 49 ms\n[gopurs] go build: 936 ms\n[gopurs] backend total: 1991 ms\n"
+            },
+            {
+              "fe_s": 0.054,
+              "be_s": 1.0569163749999995,
+              "go_s": 0.931,
+              "total_s": 2.0419163749999996,
+              "log_tail": "[gopurs] cache miss: inputs-changed\n[gopurs] prepare delta: 34 ms\n[gopurs] prepared fingerprints: computed=1, reused=1287\n[gopurs] module cache: optimized=9, reused=1279, emitted=1, restored=1287; invalidations=[[\"optimizer-reads\",8],[\"prepared-or-callers\",1]]\n[gopurs] pbo module attempts: 1288, codegen: 9\n[gopurs] optimize + emit: 834 ms\n[gopurs] FFI validation: 5 ms\n[gopurs] Go packages: 2 ms\n[gopurs] cache publish: 50 ms\n[gopurs] go build: 931 ms\n[gopurs] backend total: 1979 ms\n"
+            },
+            {
+              "fe_s": 0.053,
+              "be_s": 1.0593911669999958,
+              "go_s": 0.928,
+              "total_s": 2.0403911669999957,
+              "log_tail": "[gopurs] cache miss: inputs-changed\n[gopurs] prepare delta: 33 ms\n[gopurs] prepared fingerprints: computed=1, reused=1287\n[gopurs] module cache: optimized=9, reused=1279, emitted=1, restored=1287; invalidations=[[\"optimizer-reads\",8],[\"prepared-or-callers\",1]]\n[gopurs] pbo module attempts: 1288, codegen: 9\n[gopurs] optimize + emit: 838 ms\n[gopurs] FFI validation: 5 ms\n[gopurs] Go packages: 2 ms\n[gopurs] cache publish: 49 ms\n[gopurs] go build: 928 ms\n[gopurs] backend total: 1976 ms\n"
+            }
+          ]
+        }
+      }
+    },
+    "phpurs": {
+      "dev": {
+        "cold": {
+          "fe_s": 1.365,
+          "be_s": 2.106111708000014,
+          "total_s": 3.478905624999996,
+          "samples": [
+            {
+              "fe_s": 1.365,
+              "be_s": 2.1139056249999957,
+              "total_s": 3.478905624999996
+            },
+            {
+              "fe_s": 1.414,
+              "be_s": 2.0959507920000124,
+              "total_s": 3.509950792000012
+            },
+            {
+              "fe_s": 1.363,
+              "be_s": 2.106111708000014,
+              "total_s": 3.469111708000014
+            }
+          ]
+        },
+        "inc_literal": {
+          "fe_s": 0.068,
+          "be_s": 0.13463804100000015,
+          "total_s": 0.20263804100000016,
+          "samples": [
+            {
+              "fe_s": 0.068,
+              "be_s": 0.139028207999997,
+              "total_s": 0.207028207999997
+            },
+            {
+              "fe_s": 0.068,
+              "be_s": 0.13463804100000015,
+              "total_s": 0.20263804100000016
+            },
+            {
+              "fe_s": 0.068,
+              "be_s": 0.13416466700000523,
+              "total_s": 0.20216466700000524
+            }
+          ]
+        },
+        "inc_structural": {
+          "fe_s": 0.068,
+          "be_s": 0.13386620899997365,
+          "total_s": 0.20186620899997365,
+          "samples": [
+            {
+              "fe_s": 0.068,
+              "be_s": 0.13323704099999883,
+              "total_s": 0.20123704099999884
+            },
+            {
+              "fe_s": 0.067,
+              "be_s": 0.13492450000001827,
+              "total_s": 0.20192450000001827
+            },
+            {
+              "fe_s": 0.068,
+              "be_s": 0.13386620899997365,
+              "total_s": 0.20186620899997365
+            }
+          ]
+        },
+        "inc_shared": {
+          "fe_s": 0.052,
+          "be_s": 0.1734899159999866,
+          "total_s": 0.22548991599998658,
+          "samples": [
+            {
+              "fe_s": 0.052,
+              "be_s": 0.17190262500000802,
+              "total_s": 0.22390262500000802
+            },
+            {
+              "fe_s": 0.052,
+              "be_s": 0.1734899159999866,
+              "total_s": 0.22548991599998658
+            },
+            {
+              "fe_s": 0.053,
+              "be_s": 0.17658016699999463,
+              "total_s": 0.22958016699999462
+            }
+          ]
+        }
+      },
+      "release": {
+        "cold": {
+          "fe_s": 1.363,
+          "be_s": 4.505544583000007,
+          "total_s": 5.8738122500000145,
+          "samples": [
+            {
+              "fe_s": 1.351,
+              "be_s": 4.498866124999977,
+              "total_s": 5.849866124999977
+            },
+            {
+              "fe_s": 1.363,
+              "be_s": 4.510812250000015,
+              "total_s": 5.8738122500000145
+            },
+            {
+              "fe_s": 1.373,
+              "be_s": 4.505544583000007,
+              "total_s": 5.878544583000007
+            }
+          ]
+        },
+        "inc_literal": {
+          "fe_s": 0.068,
+          "be_s": 0.15280070799998452,
+          "total_s": 0.22080070799998452,
+          "samples": [
+            {
+              "fe_s": 0.068,
+              "be_s": 0.15196987500000386,
+              "total_s": 0.21996987500000387
+            },
+            {
+              "fe_s": 0.068,
+              "be_s": 0.15346591599999965,
+              "total_s": 0.22146591599999965
+            },
+            {
+              "fe_s": 0.068,
+              "be_s": 0.15280070799998452,
+              "total_s": 0.22080070799998452
+            }
+          ]
+        },
+        "inc_structural": {
+          "fe_s": 0.068,
+          "be_s": 0.15241058300001736,
+          "total_s": 0.2202101660000153,
+          "samples": [
+            {
+              "fe_s": 0.068,
+              "be_s": 0.15241058300001736,
+              "total_s": 0.22041058300001737
+            },
+            {
+              "fe_s": 0.067,
+              "be_s": 0.1532101660000153,
+              "total_s": 0.2202101660000153
+            },
+            {
+              "fe_s": 0.068,
+              "be_s": 0.15128712500002234,
+              "total_s": 0.21928712500002234
+            }
+          ]
+        },
+        "inc_shared": {
+          "fe_s": 0.052,
+          "be_s": 1.5480761669999974,
+          "total_s": 1.6000761669999974,
+          "samples": [
+            {
+              "fe_s": 0.052,
+              "be_s": 1.5480761669999974,
+              "total_s": 1.6000761669999974
+            },
+            {
+              "fe_s": 0.052,
+              "be_s": 1.546873874999981,
+              "total_s": 1.5988738749999811
+            },
+            {
+              "fe_s": 0.052,
+              "be_s": 1.5488986660000061,
+              "total_s": 1.6008986660000062
+            }
+          ]
+        }
+      }
+    },
+    "purust": {
+      "dev": {
+        "cold": {
+          "fe_s": 1.518,
+          "be_s": 3.9093813329999927,
+          "cargo_s": 15.698848374999997,
+          "total_s": 21.125339957999998,
+          "samples": [
+            {
+              "fe_s": 1.515,
+              "be_s": 3.943609084000003,
+              "cargo_s": 15.606074125,
+              "total_s": 21.064683209000002
+            },
+            {
+              "fe_s": 1.518,
+              "be_s": 3.9093813329999927,
+              "cargo_s": 15.918023707999993,
+              "total_s": 21.345405040999985
+            },
+            {
+              "fe_s": 1.529,
+              "be_s": 3.8974915830000008,
+              "cargo_s": 15.698848374999997,
+              "total_s": 21.125339957999998
+            }
+          ]
+        },
+        "inc_literal": {
+          "fe_s": 0.065,
+          "be_s": 0.4071254580000007,
+          "cargo_s": 0.7455117500000057,
+          "total_s": 1.21773850000001,
+          "samples": [
+            {
+              "fe_s": 0.065,
+              "be_s": 0.4071254580000007,
+              "cargo_s": 0.7601422500000012,
+              "total_s": 1.232267708000002
+            },
+            {
+              "fe_s": 0.064,
+              "be_s": 0.4067909999999913,
+              "cargo_s": 0.7436786249999869,
+              "total_s": 1.2144696249999782
+            },
+            {
+              "fe_s": 0.065,
+              "be_s": 0.40722675000000436,
+              "cargo_s": 0.7455117500000057,
+              "total_s": 1.21773850000001
+            }
+          ]
+        },
+        "inc_structural": {
+          "fe_s": 0.065,
+          "be_s": 0.40740704099999675,
+          "cargo_s": 0.7493879999999962,
+          "total_s": 1.226511207999991,
+          "samples": [
+            {
+              "fe_s": 0.065,
+              "be_s": 0.40688249999999954,
+              "cargo_s": 0.7609290000000044,
+              "total_s": 1.232811500000004
+            },
+            {
+              "fe_s": 0.064,
+              "be_s": 0.4138941659999987,
+              "cargo_s": 0.7486170419999922,
+              "total_s": 1.226511207999991
+            },
+            {
+              "fe_s": 0.065,
+              "be_s": 0.40740704099999675,
+              "cargo_s": 0.7493879999999962,
+              "total_s": 1.221795040999993
+            }
+          ]
+        },
+        "inc_shared": {
+          "fe_s": 0.048,
+          "be_s": 0.45118345800000453,
+          "cargo_s": 3.0380879579999913,
+          "total_s": 3.5357428749999826,
+          "samples": [
+            {
+              "fe_s": 0.048,
+              "be_s": 0.45324245899999666,
+              "cargo_s": 3.0660990830000046,
+              "total_s": 3.567341542000001
+            },
+            {
+              "fe_s": 0.048,
+              "be_s": 0.45118345800000453,
+              "cargo_s": 2.979355499999997,
+              "total_s": 3.4785389580000015
+            },
+            {
+              "fe_s": 0.047,
+              "be_s": 0.45065491699999133,
+              "cargo_s": 3.0380879579999913,
+              "total_s": 3.5357428749999826
+            }
+          ]
+        }
+      },
+      "release": {
+        "cold": {
+          "fe_s": 1.509,
+          "be_s": 11.881689624999936,
+          "cargo_s": 95.78572558300004,
+          "total_s": 109.16999141600007,
+          "samples": [
+            {
+              "fe_s": 1.5,
+              "be_s": 11.884265833000029,
+              "cargo_s": 95.78572558300004,
+              "total_s": 109.16999141600007
+            },
+            {
+              "fe_s": 1.515,
+              "be_s": 11.868325667000008,
+              "cargo_s": 95.50332316699996,
+              "total_s": 108.88664883399997
+            },
+            {
+              "fe_s": 1.509,
+              "be_s": 11.881689624999936,
+              "cargo_s": 96.15033058400002,
+              "total_s": 109.54102020899995
+            }
+          ]
+        },
+        "inc_literal": {
+          "fe_s": 0.065,
+          "be_s": 0.49931674999998904,
+          "cargo_s": 1.2067982500000198,
+          "total_s": 1.7711150000000089,
+          "samples": [
+            {
+              "fe_s": 0.065,
+              "be_s": 0.4998482919999651,
+              "cargo_s": 1.2094344170000113,
+              "total_s": 1.7742827089999764
+            },
+            {
+              "fe_s": 0.065,
+              "be_s": 0.49931674999998904,
+              "cargo_s": 1.2067982500000198,
+              "total_s": 1.7711150000000089
+            },
+            {
+              "fe_s": 0.065,
+              "be_s": 0.4989631249999866,
+              "cargo_s": 1.1899064169999747,
+              "total_s": 1.7538695419999613
+            }
+          ]
+        },
+        "inc_structural": {
+          "fe_s": 0.064,
+          "be_s": 0.500225542000031,
+          "cargo_s": 1.1823582920000035,
+          "total_s": 1.7615324999999302,
+          "samples": [
+            {
+              "fe_s": 0.083,
+              "be_s": 0.49911933299998007,
+              "cargo_s": 1.1823582920000035,
+              "total_s": 1.7644776249999836
+            },
+            {
+              "fe_s": 0.064,
+              "be_s": 0.500225542000031,
+              "cargo_s": 1.1973069579998992,
+              "total_s": 1.7615324999999302
+            },
+            {
+              "fe_s": 0.063,
+              "be_s": 0.502691333000018,
+              "cargo_s": 1.1767547079999758,
+              "total_s": 1.7424460409999938
+            }
+          ]
+        },
+        "inc_shared": {
+          "fe_s": 0.047,
+          "be_s": 6.333781959000047,
+          "cargo_s": 39.58070424999994,
+          "total_s": 45.961486208999986,
+          "samples": [
+            {
+              "fe_s": 0.047,
+              "be_s": 6.327113541999975,
+              "cargo_s": 40.39527883299996,
+              "total_s": 46.76939237499994
+            },
+            {
+              "fe_s": 0.047,
+              "be_s": 6.333781959000047,
+              "cargo_s": 39.58070424999994,
+              "total_s": 45.961486208999986
+            },
+            {
+              "fe_s": 0.047,
+              "be_s": 6.34994233299997,
+              "cargo_s": 39.093206750000036,
+              "total_s": 45.490149083000006
+            }
+          ]
+        }
+      }
+    }
+  }
+}

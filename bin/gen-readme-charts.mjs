@@ -432,6 +432,7 @@ function buildChartSpecs(tables) {
     [2, "gopurs Go host"],
     [3, "gopurs Go --dev"],
     [4, "gopurs Rust host"],
+    [5, "gopurs Rust --dev"],
   ];
   const compGgCols = [
     [1, "gopurs"],

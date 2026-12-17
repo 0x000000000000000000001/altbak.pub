@@ -1,0 +1,2530 @@
+{
+  "created_at_utc": "2026-12-16T17:20:51Z",
+  "rounds": 3,
+  "hosts": [
+    "js",
+    "go",
+    "go_dev",
+    "rust",
+    "rust_dev"
+  ],
+  "protocol": "Cold end-to-end (mu frontend + PBO + PHP codegen + emit), fresh output/.phpurs-cache/.mu-cache per run, 1 warmup + interleaved rounds, byte-exact JS == Go == Rust (Release) and Go --dev == Rust --dev verified per project.",
+  "phpurs_version": "phpurs 1.3.1",
+  "node_version": "v24.8.0",
+  "totals_wall_ms": {
+    "js": 47444.0,
+    "go": 8120.2,
+    "go_dev": 5904.4,
+    "rust": 5886.8,
+    "rust_dev": 4879.7
+  },
+  "totals_backend_ms": {
+    "js": 44296.0,
+    "go": 7957.0,
+    "go_dev": 5755.0,
+    "rust": 5731.0,
+    "rust_dev": 4727.0
+  },
+  "results": [
+    {
+      "name": "altbak.pub AppStable (148)",
+      "url": "https://github.com/0x000000000000000000001/altbak.pub",
+      "main": "AppStable",
+      "modules": 303,
+      "identical_files": 306,
+      "identical_dev_files": 306,
+      "hosts": {
+        "js": {
+          "samples_ms": [
+            6619,
+            6603,
+            6565
+          ],
+          "median_ms": 6603.0,
+          "wall_samples_ms": [
+            6780.9,
+            6766.8,
+            6757.3
+          ],
+          "wall_median_ms": 6766.8,
+          "min_ms": 6565,
+          "max_ms": 6619,
+          "phases_median_ms": {
+            "mu frontend": 1126.0,
+            "prepare": 36.0,
+            "optimize + emit": 5419.0,
+            "finalize": 2.0,
+            "backend total": 6603.0
+          }
+        },
+        "go": {
+          "samples_ms": [
+            1064,
+            1129,
+            1138
+          ],
+          "median_ms": 1129.0,
+          "wall_samples_ms": [
+            1076.7,
+            1148.3,
+            1152.6
+          ],
+          "wall_median_ms": 1148.3,
+          "min_ms": 1064,
+          "max_ms": 1138,
+          "phases_median_ms": {
+            "mu frontend": 212.0,
+            "prepare": 15.0,
+            "optimize + emit": 895.0,
+            "finalize": 3.0,
+            "backend total": 1129.0
+          }
+        },
+        "go_dev": {
+          "samples_ms": [
+            714,
+            744,
+            714
+          ],
+          "median_ms": 714.0,
+          "wall_samples_ms": [
+            726.6,
+            757.7,
+            724.9
+          ],
+          "wall_median_ms": 726.6,
+          "min_ms": 714,
+          "max_ms": 744,
+          "phases_median_ms": {
+            "mu frontend": 215.0,
+            "prepare": 15.0,
+            "optimize + emit": 477.0,
+            "finalize": 2.0,
+            "backend total": 714.0
+          }
+        },
+        "rust": {
+          "samples_ms": [
+            697,
+            702,
+            693
+          ],
+          "median_ms": 697.0,
+          "wall_samples_ms": [
+            706.8,
+            711.9,
+            703.4
+          ],
+          "wall_median_ms": 706.8,
+          "min_ms": 693,
+          "max_ms": 702,
+          "phases_median_ms": {
+            "mu frontend": 216.0,
+            "prepare": 16.0,
+            "optimize + emit": 439.0,
+            "finalize": 24.0,
+            "backend total": 697.0
+          }
+        },
+        "rust_dev": {
+          "samples_ms": [
+            558,
+            550,
+            547
+          ],
+          "median_ms": 550.0,
+          "wall_samples_ms": [
+            568.0,
+            560.4,
+            556.5
+          ],
+          "wall_median_ms": 560.4,
+          "min_ms": 547,
+          "max_ms": 558,
+          "phases_median_ms": {
+            "mu frontend": 212.0,
+            "prepare": 16.0,
+            "optimize + emit": 299.0,
+            "finalize": 24.0,
+            "backend total": 550.0
+          }
+        }
+      }
+    },
+    {
+      "name": "phpurs-avar",
+      "url": "https://github.com/0x000000000000000000001/phpurs-avar",
+      "main": "Test.Main",
+      "modules": 73,
+      "identical_files": 76,
+      "identical_dev_files": 76,
+      "hosts": {
+        "js": {
+          "samples_ms": [
+            1296,
+            1315,
+            1330
+          ],
+          "median_ms": 1315.0,
+          "wall_samples_ms": [
+            1448.9,
+            1471.0,
+            1484.0
+          ],
+          "wall_median_ms": 1471.0,
+          "min_ms": 1296,
+          "max_ms": 1330,
+          "phases_median_ms": {
+            "mu frontend": 304.0,
+            "prepare": 17.0,
+            "optimize + emit": 987.0,
+            "finalize": 2.0,
+            "backend total": 1315.0
+          }
+        },
+        "go": {
+          "samples_ms": [
+            277,
+            280,
+            274
+          ],
+          "median_ms": 277.0,
+          "wall_samples_ms": [
+            284.3,
+            287.3,
+            280.5
+          ],
+          "wall_median_ms": 284.3,
+          "min_ms": 274,
+          "max_ms": 280,
+          "phases_median_ms": {
+            "mu frontend": 61.0,
+            "prepare": 9.0,
+            "optimize + emit": 205.0,
+            "finalize": 1.0,
+            "backend total": 277.0
+          }
+        },
+        "go_dev": {
+          "samples_ms": [
+            189,
+            188,
+            187
+          ],
+          "median_ms": 188.0,
+          "wall_samples_ms": [
+            195.6,
+            194.5,
+            194.0
+          ],
+          "wall_median_ms": 194.5,
+          "min_ms": 187,
+          "max_ms": 189,
+          "phases_median_ms": {
+            "mu frontend": 61.0,
+            "prepare": 10.0,
+            "optimize + emit": 115.0,
+            "finalize": 1.0,
+            "backend total": 188.0
+          }
+        },
+        "rust": {
+          "samples_ms": [
+            200,
+            200,
+            199
+          ],
+          "median_ms": 200.0,
+          "wall_samples_ms": [
+            207.4,
+            207.4,
+            206.5
+          ],
+          "wall_median_ms": 207.4,
+          "min_ms": 199,
+          "max_ms": 200,
+          "phases_median_ms": {
+            "mu frontend": 63.0,
+            "prepare": 8.0,
+            "optimize + emit": 124.0,
+            "finalize": 4.0,
+            "backend total": 200.0
+          }
+        },
+        "rust_dev": {
+          "samples_ms": [
+            155,
+            153,
+            154
+          ],
+          "median_ms": 154.0,
+          "wall_samples_ms": [
+            161.8,
+            160.3,
+            160.5
+          ],
+          "wall_median_ms": 160.5,
+          "min_ms": 153,
+          "max_ms": 155,
+          "phases_median_ms": {
+            "mu frontend": 62.0,
+            "prepare": 8.0,
+            "optimize + emit": 80.0,
+            "finalize": 4.0,
+            "backend total": 154.0
+          }
+        }
+      }
+    },
+    {
+      "name": "phpurs-console",
+      "url": "https://github.com/0x000000000000000000001/phpurs-console",
+      "main": "Test.Main",
+      "modules": 37,
+      "identical_files": 40,
+      "identical_dev_files": 40,
+      "hosts": {
+        "js": {
+          "samples_ms": [
+            528,
+            524,
+            522
+          ],
+          "median_ms": 524.0,
+          "wall_samples_ms": [
+            681.2,
+            675.6,
+            671.1
+          ],
+          "wall_median_ms": 675.6,
+          "min_ms": 522,
+          "max_ms": 528,
+          "phases_median_ms": {
+            "mu frontend": 153.0,
+            "prepare": 11.0,
+            "optimize + emit": 359.0,
+            "finalize": 2.0,
+            "backend total": 524.0
+          }
+        },
+        "go": {
+          "samples_ms": [
+            82,
+            83,
+            83
+          ],
+          "median_ms": 83.0,
+          "wall_samples_ms": [
+            88.6,
+            88.9,
+            90.4
+          ],
+          "wall_median_ms": 88.9,
+          "min_ms": 82,
+          "max_ms": 83,
+          "phases_median_ms": {
+            "mu frontend": 27.0,
+            "prepare": 8.0,
+            "optimize + emit": 47.0,
+            "finalize": 1.0,
+            "backend total": 83.0
+          }
+        },
+        "go_dev": {
+          "samples_ms": [
+            73,
+            76,
+            72
+          ],
+          "median_ms": 73.0,
+          "wall_samples_ms": [
+            78.8,
+            81.8,
+            78.1
+          ],
+          "wall_median_ms": 78.8,
+          "min_ms": 72,
+          "max_ms": 76,
+          "phases_median_ms": {
+            "mu frontend": 26.0,
+            "prepare": 9.0,
+            "optimize + emit": 37.0,
+            "finalize": 1.0,
+            "backend total": 73.0
+          }
+        },
+        "rust": {
+          "samples_ms": [
+            67,
+            67,
+            72
+          ],
+          "median_ms": 67.0,
+          "wall_samples_ms": [
+            73.8,
+            74.1,
+            78.3
+          ],
+          "wall_median_ms": 74.1,
+          "min_ms": 67,
+          "max_ms": 72,
+          "phases_median_ms": {
+            "mu frontend": 28.0,
+            "prepare": 7.0,
+            "optimize + emit": 31.0,
+            "finalize": 2.0,
+            "backend total": 67.0
+          }
+        },
+        "rust_dev": {
+          "samples_ms": [
+            63,
+            63,
+            64
+          ],
+          "median_ms": 63.0,
+          "wall_samples_ms": [
+            69.9,
+            69.4,
+            70.2
+          ],
+          "wall_median_ms": 69.9,
+          "min_ms": 63,
+          "max_ms": 64,
+          "phases_median_ms": {
+            "mu frontend": 28.0,
+            "prepare": 7.0,
+            "optimize + emit": 27.0,
+            "finalize": 1.0,
+            "backend total": 63.0
+          }
+        }
+      }
+    },
+    {
+      "name": "phpurs-enums",
+      "url": "https://github.com/0x000000000000000000001/phpurs-enums",
+      "main": "Test.Main",
+      "modules": 92,
+      "identical_files": 95,
+      "identical_dev_files": 95,
+      "hosts": {
+        "js": {
+          "samples_ms": [
+            2119,
+            2178,
+            2171
+          ],
+          "median_ms": 2171.0,
+          "wall_samples_ms": [
+            2275.3,
+            2337.2,
+            2326.0
+          ],
+          "wall_median_ms": 2326.0,
+          "min_ms": 2119,
+          "max_ms": 2178,
+          "phases_median_ms": {
+            "mu frontend": 406.0,
+            "prepare": 19.0,
+            "optimize + emit": 1743.0,
+            "finalize": 2.0,
+            "backend total": 2171.0
+          }
+        },
+        "go": {
+          "samples_ms": [
+            429,
+            426,
+            429
+          ],
+          "median_ms": 429.0,
+          "wall_samples_ms": [
+            436.2,
+            433.1,
+            436.5
+          ],
+          "wall_median_ms": 436.2,
+          "min_ms": 426,
+          "max_ms": 429,
+          "phases_median_ms": {
+            "mu frontend": 84.0,
+            "prepare": 10.0,
+            "optimize + emit": 332.0,
+            "finalize": 1.0,
+            "backend total": 429.0
+          }
+        },
+        "go_dev": {
+          "samples_ms": [
+            255,
+            262,
+            258
+          ],
+          "median_ms": 258.0,
+          "wall_samples_ms": [
+            262.0,
+            269.8,
+            265.4
+          ],
+          "wall_median_ms": 265.4,
+          "min_ms": 255,
+          "max_ms": 262,
+          "phases_median_ms": {
+            "mu frontend": 86.0,
+            "prepare": 9.0,
+            "optimize + emit": 162.0,
+            "finalize": 1.0,
+            "backend total": 258.0
+          }
+        },
+        "rust": {
+          "samples_ms": [
+            331,
+            329,
+            329
+          ],
+          "median_ms": 329.0,
+          "wall_samples_ms": [
+            339.1,
+            336.5,
+            336.8
+          ],
+          "wall_median_ms": 336.8,
+          "min_ms": 329,
+          "max_ms": 331,
+          "phases_median_ms": {
+            "mu frontend": 87.0,
+            "prepare": 9.0,
+            "optimize + emit": 226.0,
+            "finalize": 6.0,
+            "backend total": 329.0
+          }
+        },
+        "rust_dev": {
+          "samples_ms": [
+            219,
+            216,
+            215
+          ],
+          "median_ms": 216.0,
+          "wall_samples_ms": [
+            226.3,
+            222.9,
+            221.8
+          ],
+          "wall_median_ms": 222.9,
+          "min_ms": 215,
+          "max_ms": 219,
+          "phases_median_ms": {
+            "mu frontend": 86.0,
+            "prepare": 9.0,
+            "optimize + emit": 114.0,
+            "finalize": 7.0,
+            "backend total": 216.0
+          }
+        }
+      }
+    },
+    {
+      "name": "phpurs-foldable-traversable",
+      "url": "https://github.com/0x000000000000000000001/phpurs-foldable-traversable",
+      "main": "Test.Main",
+      "modules": 96,
+      "identical_files": 99,
+      "identical_dev_files": 99,
+      "hosts": {
+        "js": {
+          "samples_ms": [
+            2001,
+            2035,
+            2007
+          ],
+          "median_ms": 2007.0,
+          "wall_samples_ms": [
+            2154.3,
+            2187.3,
+            2160.6
+          ],
+          "wall_median_ms": 2160.6,
+          "min_ms": 2001,
+          "max_ms": 2035,
+          "phases_median_ms": {
+            "mu frontend": 455.0,
+            "prepare": 23.0,
+            "optimize + emit": 1528.0,
+            "finalize": 2.0,
+            "backend total": 2007.0
+          }
+        },
+        "go": {
+          "samples_ms": [
+            463,
+            464,
+            467
+          ],
+          "median_ms": 464.0,
+          "wall_samples_ms": [
+            470.3,
+            471.8,
+            474.3
+          ],
+          "wall_median_ms": 471.8,
+          "min_ms": 463,
+          "max_ms": 467,
+          "phases_median_ms": {
+            "mu frontend": 99.0,
+            "prepare": 11.0,
+            "optimize + emit": 354.0,
+            "finalize": 1.0,
+            "backend total": 464.0
+          }
+        },
+        "go_dev": {
+          "samples_ms": [
+            351,
+            349,
+            349
+          ],
+          "median_ms": 349.0,
+          "wall_samples_ms": [
+            358.2,
+            356.2,
+            356.1
+          ],
+          "wall_median_ms": 356.2,
+          "min_ms": 349,
+          "max_ms": 351,
+          "phases_median_ms": {
+            "mu frontend": 97.0,
+            "prepare": 11.0,
+            "optimize + emit": 238.0,
+            "finalize": 1.0,
+            "backend total": 349.0
+          }
+        },
+        "rust": {
+          "samples_ms": [
+            363,
+            368,
+            364
+          ],
+          "median_ms": 364.0,
+          "wall_samples_ms": [
+            370.8,
+            375.4,
+            371.6
+          ],
+          "wall_median_ms": 371.6,
+          "min_ms": 363,
+          "max_ms": 368,
+          "phases_median_ms": {
+            "mu frontend": 99.0,
+            "prepare": 10.0,
+            "optimize + emit": 249.0,
+            "finalize": 8.0,
+            "backend total": 364.0
+          }
+        },
+        "rust_dev": {
+          "samples_ms": [
+            281,
+            283,
+            279
+          ],
+          "median_ms": 281.0,
+          "wall_samples_ms": [
+            289.1,
+            290.5,
+            286.5
+          ],
+          "wall_median_ms": 289.1,
+          "min_ms": 279,
+          "max_ms": 283,
+          "phases_median_ms": {
+            "mu frontend": 98.0,
+            "prepare": 10.0,
+            "optimize + emit": 166.0,
+            "finalize": 8.0,
+            "backend total": 281.0
+          }
+        }
+      }
+    },
+    {
+      "name": "phpurs-js-promise-aff",
+      "url": "https://github.com/0x000000000000000000001/phpurs-js-promise-aff",
+      "main": "Test.Main",
+      "modules": 141,
+      "identical_files": 144,
+      "identical_dev_files": 144,
+      "hosts": {
+        "js": {
+          "samples_ms": [
+            3401,
+            3330,
+            3431
+          ],
+          "median_ms": 3401.0,
+          "wall_samples_ms": [
+            3561.7,
+            3488.0,
+            3590.3
+          ],
+          "wall_median_ms": 3561.7,
+          "min_ms": 3330,
+          "max_ms": 3431,
+          "phases_median_ms": {
+            "mu frontend": 641.0,
+            "prepare": 53.0,
+            "optimize + emit": 2704.0,
+            "finalize": 2.0,
+            "backend total": 3401.0
+          }
+        },
+        "go": {
+          "samples_ms": [
+            607,
+            616,
+            624
+          ],
+          "median_ms": 616.0,
+          "wall_samples_ms": [
+            616.5,
+            624.6,
+            634.9
+          ],
+          "wall_median_ms": 624.6,
+          "min_ms": 607,
+          "max_ms": 624,
+          "phases_median_ms": {
+            "mu frontend": 122.0,
+            "prepare": 15.0,
+            "optimize + emit": 474.0,
+            "finalize": 1.0,
+            "backend total": 616.0
+          }
+        },
+        "go_dev": {
+          "samples_ms": [
+            390,
+            392,
+            391
+          ],
+          "median_ms": 391.0,
+          "wall_samples_ms": [
+            398.4,
+            400.1,
+            399.1
+          ],
+          "wall_median_ms": 399.1,
+          "min_ms": 390,
+          "max_ms": 392,
+          "phases_median_ms": {
+            "mu frontend": 125.0,
+            "prepare": 16.0,
+            "optimize + emit": 248.0,
+            "finalize": 1.0,
+            "backend total": 391.0
+          }
+        },
+        "rust": {
+          "samples_ms": [
+            448,
+            449,
+            445
+          ],
+          "median_ms": 448.0,
+          "wall_samples_ms": [
+            457.4,
+            458.3,
+            453.8
+          ],
+          "wall_median_ms": 457.4,
+          "min_ms": 445,
+          "max_ms": 449,
+          "phases_median_ms": {
+            "mu frontend": 132.0,
+            "prepare": 16.0,
+            "optimize + emit": 288.0,
+            "finalize": 12.0,
+            "backend total": 448.0
+          }
+        },
+        "rust_dev": {
+          "samples_ms": [
+            328,
+            327,
+            332
+          ],
+          "median_ms": 328.0,
+          "wall_samples_ms": [
+            336.5,
+            334.9,
+            339.9
+          ],
+          "wall_median_ms": 336.5,
+          "min_ms": 327,
+          "max_ms": 332,
+          "phases_median_ms": {
+            "mu frontend": 130.0,
+            "prepare": 16.0,
+            "optimize + emit": 169.0,
+            "finalize": 12.0,
+            "backend total": 328.0
+          }
+        }
+      }
+    },
+    {
+      "name": "phpurs-node-fs",
+      "url": "https://github.com/0x000000000000000000001/phpurs-node-fs",
+      "main": "Test.Main",
+      "modules": 171,
+      "identical_files": 174,
+      "identical_dev_files": 174,
+      "hosts": {
+        "js": {
+          "samples_ms": [
+            3784,
+            3984,
+            3982
+          ],
+          "median_ms": 3982.0,
+          "wall_samples_ms": [
+            3942.1,
+            4151.0,
+            4147.5
+          ],
+          "wall_median_ms": 4147.5,
+          "min_ms": 3784,
+          "max_ms": 3984,
+          "phases_median_ms": {
+            "mu frontend": 771.0,
+            "prepare": 67.0,
+            "optimize + emit": 3114.0,
+            "finalize": 2.0,
+            "backend total": 3982.0
+          }
+        },
+        "go": {
+          "samples_ms": [
+            664,
+            636,
+            670
+          ],
+          "median_ms": 664.0,
+          "wall_samples_ms": [
+            674.1,
+            645.1,
+            679.9
+          ],
+          "wall_median_ms": 674.1,
+          "min_ms": 636,
+          "max_ms": 670,
+          "phases_median_ms": {
+            "mu frontend": 145.0,
+            "prepare": 24.0,
+            "optimize + emit": 471.0,
+            "finalize": 1.0,
+            "backend total": 664.0
+          }
+        },
+        "go_dev": {
+          "samples_ms": [
+            462,
+            463,
+            463
+          ],
+          "median_ms": 463.0,
+          "wall_samples_ms": [
+            470.2,
+            471.2,
+            471.0
+          ],
+          "wall_median_ms": 471.0,
+          "min_ms": 462,
+          "max_ms": 463,
+          "phases_median_ms": {
+            "mu frontend": 143.0,
+            "prepare": 22.0,
+            "optimize + emit": 294.0,
+            "finalize": 1.0,
+            "backend total": 463.0
+          }
+        },
+        "rust": {
+          "samples_ms": [
+            441,
+            444,
+            445
+          ],
+          "median_ms": 444.0,
+          "wall_samples_ms": [
+            449.6,
+            452.7,
+            454.3
+          ],
+          "wall_median_ms": 452.7,
+          "min_ms": 441,
+          "max_ms": 445,
+          "phases_median_ms": {
+            "mu frontend": 147.0,
+            "prepare": 21.0,
+            "optimize + emit": 260.0,
+            "finalize": 14.0,
+            "backend total": 444.0
+          }
+        },
+        "rust_dev": {
+          "samples_ms": [
+            380,
+            388,
+            392
+          ],
+          "median_ms": 388.0,
+          "wall_samples_ms": [
+            388.6,
+            396.3,
+            402.1
+          ],
+          "wall_median_ms": 396.3,
+          "min_ms": 380,
+          "max_ms": 392,
+          "phases_median_ms": {
+            "mu frontend": 149.0,
+            "prepare": 22.0,
+            "optimize + emit": 202.0,
+            "finalize": 14.0,
+            "backend total": 388.0
+          }
+        }
+      }
+    },
+    {
+      "name": "phpurs-node-http",
+      "url": "https://github.com/0x000000000000000000001/phpurs-node-http",
+      "main": "Test.Main",
+      "modules": 171,
+      "identical_files": 174,
+      "identical_dev_files": 174,
+      "hosts": {
+        "js": {
+          "samples_ms": [
+            3459,
+            3725,
+            3593
+          ],
+          "median_ms": 3593.0,
+          "wall_samples_ms": [
+            3613.4,
+            3892.0,
+            3754.9
+          ],
+          "wall_median_ms": 3754.9,
+          "min_ms": 3459,
+          "max_ms": 3725,
+          "phases_median_ms": {
+            "mu frontend": 750.0,
+            "prepare": 70.0,
+            "optimize + emit": 2739.0,
+            "finalize": 2.0,
+            "backend total": 3593.0
+          }
+        },
+        "go": {
+          "samples_ms": [
+            570,
+            605,
+            591
+          ],
+          "median_ms": 591.0,
+          "wall_samples_ms": [
+            578.6,
+            614.9,
+            601.1
+          ],
+          "wall_median_ms": 601.1,
+          "min_ms": 570,
+          "max_ms": 605,
+          "phases_median_ms": {
+            "mu frontend": 142.0,
+            "prepare": 21.0,
+            "optimize + emit": 425.0,
+            "finalize": 1.0,
+            "backend total": 591.0
+          }
+        },
+        "go_dev": {
+          "samples_ms": [
+            433,
+            427,
+            421
+          ],
+          "median_ms": 427.0,
+          "wall_samples_ms": [
+            441.9,
+            435.2,
+            431.1
+          ],
+          "wall_median_ms": 435.2,
+          "min_ms": 421,
+          "max_ms": 433,
+          "phases_median_ms": {
+            "mu frontend": 144.0,
+            "prepare": 24.0,
+            "optimize + emit": 258.0,
+            "finalize": 1.0,
+            "backend total": 427.0
+          }
+        },
+        "rust": {
+          "samples_ms": [
+            408,
+            440,
+            426
+          ],
+          "median_ms": 426.0,
+          "wall_samples_ms": [
+            417.1,
+            449.2,
+            435.7
+          ],
+          "wall_median_ms": 435.7,
+          "min_ms": 408,
+          "max_ms": 440,
+          "phases_median_ms": {
+            "mu frontend": 151.0,
+            "prepare": 21.0,
+            "optimize + emit": 238.0,
+            "finalize": 14.0,
+            "backend total": 426.0
+          }
+        },
+        "rust_dev": {
+          "samples_ms": [
+            355,
+            376,
+            363
+          ],
+          "median_ms": 363.0,
+          "wall_samples_ms": [
+            364.1,
+            387.2,
+            371.7
+          ],
+          "wall_median_ms": 371.7,
+          "min_ms": 355,
+          "max_ms": 376,
+          "phases_median_ms": {
+            "mu frontend": 152.0,
+            "prepare": 23.0,
+            "optimize + emit": 172.0,
+            "finalize": 14.0,
+            "backend total": 363.0
+          }
+        }
+      }
+    },
+    {
+      "name": "phpurs-now",
+      "url": "https://github.com/0x000000000000000000001/phpurs-now",
+      "main": "Test.Main",
+      "modules": 157,
+      "identical_files": 160,
+      "identical_dev_files": 160,
+      "hosts": {
+        "js": {
+          "samples_ms": [
+            3567,
+            3565,
+            3488
+          ],
+          "median_ms": 3565.0,
+          "wall_samples_ms": [
+            3734.8,
+            3732.7,
+            3656.4
+          ],
+          "wall_median_ms": 3732.7,
+          "min_ms": 3488,
+          "max_ms": 3567,
+          "phases_median_ms": {
+            "mu frontend": 696.0,
+            "prepare": 66.0,
+            "optimize + emit": 2780.0,
+            "finalize": 2.0,
+            "backend total": 3565.0
+          }
+        },
+        "go": {
+          "samples_ms": [
+            528,
+            551,
+            561
+          ],
+          "median_ms": 551.0,
+          "wall_samples_ms": [
+            538.0,
+            560.2,
+            569.9
+          ],
+          "wall_median_ms": 560.2,
+          "min_ms": 528,
+          "max_ms": 561,
+          "phases_median_ms": {
+            "mu frontend": 137.0,
+            "prepare": 17.0,
+            "optimize + emit": 395.0,
+            "finalize": 1.0,
+            "backend total": 551.0
+          }
+        },
+        "go_dev": {
+          "samples_ms": [
+            403,
+            414,
+            414
+          ],
+          "median_ms": 414.0,
+          "wall_samples_ms": [
+            411.6,
+            423.1,
+            422.9
+          ],
+          "wall_median_ms": 422.9,
+          "min_ms": 403,
+          "max_ms": 414,
+          "phases_median_ms": {
+            "mu frontend": 133.0,
+            "prepare": 16.0,
+            "optimize + emit": 256.0,
+            "finalize": 1.0,
+            "backend total": 414.0
+          }
+        },
+        "rust": {
+          "samples_ms": [
+            405,
+            404,
+            403
+          ],
+          "median_ms": 404.0,
+          "wall_samples_ms": [
+            414.0,
+            412.8,
+            411.9
+          ],
+          "wall_median_ms": 412.8,
+          "min_ms": 403,
+          "max_ms": 405,
+          "phases_median_ms": {
+            "mu frontend": 141.0,
+            "prepare": 19.0,
+            "optimize + emit": 231.0,
+            "finalize": 12.0,
+            "backend total": 404.0
+          }
+        },
+        "rust_dev": {
+          "samples_ms": [
+            343,
+            349,
+            334
+          ],
+          "median_ms": 343.0,
+          "wall_samples_ms": [
+            352.0,
+            358.0,
+            343.1
+          ],
+          "wall_median_ms": 352.0,
+          "min_ms": 334,
+          "max_ms": 349,
+          "phases_median_ms": {
+            "mu frontend": 138.0,
+            "prepare": 19.0,
+            "optimize + emit": 173.0,
+            "finalize": 12.0,
+            "backend total": 343.0
+          }
+        }
+      }
+    },
+    {
+      "name": "phpurs-nullable",
+      "url": "https://github.com/0x000000000000000000001/phpurs-nullable",
+      "main": "Test.Main",
+      "modules": 57,
+      "identical_files": 60,
+      "identical_dev_files": 60,
+      "hosts": {
+        "js": {
+          "samples_ms": [
+            788,
+            800,
+            819
+          ],
+          "median_ms": 800.0,
+          "wall_samples_ms": [
+            946.6,
+            957.3,
+            977.4
+          ],
+          "wall_median_ms": 957.3,
+          "min_ms": 788,
+          "max_ms": 819,
+          "phases_median_ms": {
+            "mu frontend": 207.0,
+            "prepare": 15.0,
+            "optimize + emit": 576.0,
+            "finalize": 2.0,
+            "backend total": 800.0
+          }
+        },
+        "go": {
+          "samples_ms": [
+            128,
+            124,
+            125
+          ],
+          "median_ms": 125.0,
+          "wall_samples_ms": [
+            134.6,
+            130.4,
+            131.2
+          ],
+          "wall_median_ms": 131.2,
+          "min_ms": 124,
+          "max_ms": 128,
+          "phases_median_ms": {
+            "mu frontend": 36.0,
+            "prepare": 8.0,
+            "optimize + emit": 79.0,
+            "finalize": 1.0,
+            "backend total": 125.0
+          }
+        },
+        "go_dev": {
+          "samples_ms": [
+            94,
+            94,
+            97
+          ],
+          "median_ms": 94.0,
+          "wall_samples_ms": [
+            101.2,
+            100.4,
+            103.4
+          ],
+          "wall_median_ms": 101.2,
+          "min_ms": 94,
+          "max_ms": 97,
+          "phases_median_ms": {
+            "mu frontend": 35.0,
+            "prepare": 9.0,
+            "optimize + emit": 49.0,
+            "finalize": 1.0,
+            "backend total": 94.0
+          }
+        },
+        "rust": {
+          "samples_ms": [
+            97,
+            98,
+            99
+          ],
+          "median_ms": 98.0,
+          "wall_samples_ms": [
+            104.2,
+            105.3,
+            106.5
+          ],
+          "wall_median_ms": 105.3,
+          "min_ms": 97,
+          "max_ms": 99,
+          "phases_median_ms": {
+            "mu frontend": 36.0,
+            "prepare": 8.0,
+            "optimize + emit": 53.0,
+            "finalize": 2.0,
+            "backend total": 98.0
+          }
+        },
+        "rust_dev": {
+          "samples_ms": [
+            80,
+            81,
+            82
+          ],
+          "median_ms": 81.0,
+          "wall_samples_ms": [
+            87.2,
+            88.5,
+            88.9
+          ],
+          "wall_median_ms": 88.5,
+          "min_ms": 80,
+          "max_ms": 82,
+          "phases_median_ms": {
+            "mu frontend": 36.0,
+            "prepare": 8.0,
+            "optimize + emit": 35.0,
+            "finalize": 2.0,
+            "backend total": 81.0
+          }
+        }
+      }
+    },
+    {
+      "name": "phpurs-partial",
+      "url": "https://github.com/0x000000000000000000001/phpurs-partial",
+      "main": "Test.Main",
+      "modules": 59,
+      "identical_files": 62,
+      "identical_dev_files": 62,
+      "hosts": {
+        "js": {
+          "samples_ms": [
+            760,
+            761,
+            724
+          ],
+          "median_ms": 760.0,
+          "wall_samples_ms": [
+            914.8,
+            916.1,
+            871.5
+          ],
+          "wall_median_ms": 914.8,
+          "min_ms": 724,
+          "max_ms": 761,
+          "phases_median_ms": {
+            "mu frontend": 199.0,
+            "prepare": 13.0,
+            "optimize + emit": 537.0,
+            "finalize": 1.0,
+            "backend total": 760.0
+          }
+        },
+        "go": {
+          "samples_ms": [
+            110,
+            109,
+            107
+          ],
+          "median_ms": 109.0,
+          "wall_samples_ms": [
+            116.3,
+            115.4,
+            113.2
+          ],
+          "wall_median_ms": 115.4,
+          "min_ms": 107,
+          "max_ms": 110,
+          "phases_median_ms": {
+            "mu frontend": 36.0,
+            "prepare": 8.0,
+            "optimize + emit": 63.0,
+            "finalize": 1.0,
+            "backend total": 109.0
+          }
+        },
+        "go_dev": {
+          "samples_ms": [
+            93,
+            99,
+            100
+          ],
+          "median_ms": 99.0,
+          "wall_samples_ms": [
+            99.0,
+            105.6,
+            106.9
+          ],
+          "wall_median_ms": 105.6,
+          "min_ms": 93,
+          "max_ms": 100,
+          "phases_median_ms": {
+            "mu frontend": 37.0,
+            "prepare": 8.0,
+            "optimize + emit": 51.0,
+            "finalize": 1.0,
+            "backend total": 99.0
+          }
+        },
+        "rust": {
+          "samples_ms": [
+            88,
+            91,
+            87
+          ],
+          "median_ms": 88.0,
+          "wall_samples_ms": [
+            94.4,
+            97.8,
+            93.7
+          ],
+          "wall_median_ms": 94.4,
+          "min_ms": 87,
+          "max_ms": 91,
+          "phases_median_ms": {
+            "mu frontend": 36.0,
+            "prepare": 7.0,
+            "optimize + emit": 43.0,
+            "finalize": 2.0,
+            "backend total": 88.0
+          }
+        },
+        "rust_dev": {
+          "samples_ms": [
+            82,
+            84,
+            82
+          ],
+          "median_ms": 82.0,
+          "wall_samples_ms": [
+            89.2,
+            91.5,
+            88.3
+          ],
+          "wall_median_ms": 89.2,
+          "min_ms": 82,
+          "max_ms": 84,
+          "phases_median_ms": {
+            "mu frontend": 37.0,
+            "prepare": 7.0,
+            "optimize + emit": 36.0,
+            "finalize": 2.0,
+            "backend total": 82.0
+          }
+        }
+      }
+    },
+    {
+      "name": "phpurs-record",
+      "url": "https://github.com/0x000000000000000000001/phpurs-record",
+      "main": "Test.Main",
+      "modules": 40,
+      "identical_files": 43,
+      "identical_dev_files": 43,
+      "hosts": {
+        "js": {
+          "samples_ms": [
+            581,
+            571,
+            572
+          ],
+          "median_ms": 572.0,
+          "wall_samples_ms": [
+            734.0,
+            722.0,
+            728.3
+          ],
+          "wall_median_ms": 728.3,
+          "min_ms": 571,
+          "max_ms": 581,
+          "phases_median_ms": {
+            "mu frontend": 170.0,
+            "prepare": 13.0,
+            "optimize + emit": 387.0,
+            "finalize": 2.0,
+            "backend total": 572.0
+          }
+        },
+        "go": {
+          "samples_ms": [
+            98,
+            96,
+            97
+          ],
+          "median_ms": 97.0,
+          "wall_samples_ms": [
+            104.4,
+            102.5,
+            102.8
+          ],
+          "wall_median_ms": 102.8,
+          "min_ms": 96,
+          "max_ms": 98,
+          "phases_median_ms": {
+            "mu frontend": 29.0,
+            "prepare": 8.0,
+            "optimize + emit": 59.0,
+            "finalize": 1.0,
+            "backend total": 97.0
+          }
+        },
+        "go_dev": {
+          "samples_ms": [
+            89,
+            87,
+            93
+          ],
+          "median_ms": 89.0,
+          "wall_samples_ms": [
+            94.6,
+            92.6,
+            99.2
+          ],
+          "wall_median_ms": 94.6,
+          "min_ms": 87,
+          "max_ms": 93,
+          "phases_median_ms": {
+            "mu frontend": 29.0,
+            "prepare": 9.0,
+            "optimize + emit": 50.0,
+            "finalize": 1.0,
+            "backend total": 89.0
+          }
+        },
+        "rust": {
+          "samples_ms": [
+            77,
+            76,
+            79
+          ],
+          "median_ms": 77.0,
+          "wall_samples_ms": [
+            82.9,
+            82.2,
+            86.0
+          ],
+          "wall_median_ms": 82.9,
+          "min_ms": 76,
+          "max_ms": 79,
+          "phases_median_ms": {
+            "mu frontend": 29.0,
+            "prepare": 7.0,
+            "optimize + emit": 38.0,
+            "finalize": 2.0,
+            "backend total": 77.0
+          }
+        },
+        "rust_dev": {
+          "samples_ms": [
+            74,
+            80,
+            76
+          ],
+          "median_ms": 76.0,
+          "wall_samples_ms": [
+            80.7,
+            85.9,
+            82.7
+          ],
+          "wall_median_ms": 82.7,
+          "min_ms": 74,
+          "max_ms": 80,
+          "phases_median_ms": {
+            "mu frontend": 30.0,
+            "prepare": 8.0,
+            "optimize + emit": 35.0,
+            "finalize": 2.0,
+            "backend total": 76.0
+          }
+        }
+      }
+    },
+    {
+      "name": "phpurs-refs",
+      "url": "https://github.com/0x000000000000000000001/phpurs-refs",
+      "main": "Test.Main",
+      "modules": 36,
+      "identical_files": 39,
+      "identical_dev_files": 39,
+      "hosts": {
+        "js": {
+          "samples_ms": [
+            517,
+            515,
+            524
+          ],
+          "median_ms": 517.0,
+          "wall_samples_ms": [
+            667.3,
+            661.2,
+            669.8
+          ],
+          "wall_median_ms": 667.3,
+          "min_ms": 515,
+          "max_ms": 524,
+          "phases_median_ms": {
+            "mu frontend": 147.0,
+            "prepare": 12.0,
+            "optimize + emit": 357.0,
+            "finalize": 1.0,
+            "backend total": 517.0
+          }
+        },
+        "go": {
+          "samples_ms": [
+            85,
+            85,
+            84
+          ],
+          "median_ms": 85.0,
+          "wall_samples_ms": [
+            90.9,
+            91.5,
+            89.8
+          ],
+          "wall_median_ms": 90.9,
+          "min_ms": 84,
+          "max_ms": 85,
+          "phases_median_ms": {
+            "mu frontend": 25.0,
+            "prepare": 8.0,
+            "optimize + emit": 51.0,
+            "finalize": 1.0,
+            "backend total": 85.0
+          }
+        },
+        "go_dev": {
+          "samples_ms": [
+            72,
+            73,
+            71
+          ],
+          "median_ms": 72.0,
+          "wall_samples_ms": [
+            78.4,
+            79.4,
+            76.5
+          ],
+          "wall_median_ms": 78.4,
+          "min_ms": 71,
+          "max_ms": 73,
+          "phases_median_ms": {
+            "mu frontend": 25.0,
+            "prepare": 8.0,
+            "optimize + emit": 38.0,
+            "finalize": 1.0,
+            "backend total": 72.0
+          }
+        },
+        "rust": {
+          "samples_ms": [
+            69,
+            68,
+            68
+          ],
+          "median_ms": 68.0,
+          "wall_samples_ms": [
+            75.1,
+            73.8,
+            74.5
+          ],
+          "wall_median_ms": 74.5,
+          "min_ms": 68,
+          "max_ms": 69,
+          "phases_median_ms": {
+            "mu frontend": 27.0,
+            "prepare": 7.0,
+            "optimize + emit": 33.0,
+            "finalize": 1.0,
+            "backend total": 68.0
+          }
+        },
+        "rust_dev": {
+          "samples_ms": [
+            62,
+            64,
+            64
+          ],
+          "median_ms": 64.0,
+          "wall_samples_ms": [
+            68.1,
+            70.2,
+            70.0
+          ],
+          "wall_median_ms": 70.0,
+          "min_ms": 62,
+          "max_ms": 64,
+          "phases_median_ms": {
+            "mu frontend": 27.0,
+            "prepare": 7.0,
+            "optimize + emit": 28.0,
+            "finalize": 1.0,
+            "backend total": 64.0
+          }
+        }
+      }
+    },
+    {
+      "name": "phpurs-run",
+      "url": "https://github.com/0x000000000000000000001/phpurs-run",
+      "main": "Test.Main",
+      "modules": 143,
+      "identical_files": 146,
+      "identical_dev_files": 146,
+      "hosts": {
+        "js": {
+          "samples_ms": [
+            3454,
+            3356,
+            3350
+          ],
+          "median_ms": 3356.0,
+          "wall_samples_ms": [
+            3610.6,
+            3510.9,
+            3503.3
+          ],
+          "wall_median_ms": 3510.9,
+          "min_ms": 3350,
+          "max_ms": 3454,
+          "phases_median_ms": {
+            "mu frontend": 696.0,
+            "prepare": 51.0,
+            "optimize + emit": 2604.0,
+            "finalize": 1.0,
+            "backend total": 3356.0
+          }
+        },
+        "go": {
+          "samples_ms": [
+            552,
+            591,
+            556
+          ],
+          "median_ms": 556.0,
+          "wall_samples_ms": [
+            561.7,
+            600.5,
+            565.0
+          ],
+          "wall_median_ms": 565.0,
+          "min_ms": 552,
+          "max_ms": 591,
+          "phases_median_ms": {
+            "mu frontend": 143.0,
+            "prepare": 13.0,
+            "optimize + emit": 398.0,
+            "finalize": 1.0,
+            "backend total": 556.0
+          }
+        },
+        "go_dev": {
+          "samples_ms": [
+            400,
+            407,
+            391
+          ],
+          "median_ms": 400.0,
+          "wall_samples_ms": [
+            408.6,
+            414.8,
+            399.0
+          ],
+          "wall_median_ms": 408.6,
+          "min_ms": 391,
+          "max_ms": 407,
+          "phases_median_ms": {
+            "mu frontend": 143.0,
+            "prepare": 14.0,
+            "optimize + emit": 238.0,
+            "finalize": 1.0,
+            "backend total": 400.0
+          }
+        },
+        "rust": {
+          "samples_ms": [
+            397,
+            397,
+            398
+          ],
+          "median_ms": 397.0,
+          "wall_samples_ms": [
+            405.6,
+            405.2,
+            407.0
+          ],
+          "wall_median_ms": 405.6,
+          "min_ms": 397,
+          "max_ms": 398,
+          "phases_median_ms": {
+            "mu frontend": 148.0,
+            "prepare": 13.0,
+            "optimize + emit": 222.0,
+            "finalize": 14.0,
+            "backend total": 397.0
+          }
+        },
+        "rust_dev": {
+          "samples_ms": [
+            332,
+            328,
+            332
+          ],
+          "median_ms": 332.0,
+          "wall_samples_ms": [
+            340.4,
+            336.4,
+            339.7
+          ],
+          "wall_median_ms": 339.7,
+          "min_ms": 328,
+          "max_ms": 332,
+          "phases_median_ms": {
+            "mu frontend": 144.0,
+            "prepare": 13.0,
+            "optimize + emit": 159.0,
+            "finalize": 13.0,
+            "backend total": 332.0
+          }
+        }
+      }
+    },
+    {
+      "name": "phpurs-simple-json",
+      "url": "https://github.com/0x000000000000000000001/phpurs-simple-json",
+      "main": "Test.Main",
+      "modules": 146,
+      "identical_files": 149,
+      "identical_dev_files": 149,
+      "hosts": {
+        "js": {
+          "samples_ms": [
+            3642,
+            3576,
+            3642
+          ],
+          "median_ms": 3642.0,
+          "wall_samples_ms": [
+            3807.3,
+            3742.7,
+            3805.2
+          ],
+          "wall_median_ms": 3805.2,
+          "min_ms": 3576,
+          "max_ms": 3642,
+          "phases_median_ms": {
+            "mu frontend": 688.0,
+            "prepare": 46.0,
+            "optimize + emit": 2905.0,
+            "finalize": 2.0,
+            "backend total": 3642.0
+          }
+        },
+        "go": {
+          "samples_ms": [
+            705,
+            695,
+            691
+          ],
+          "median_ms": 695.0,
+          "wall_samples_ms": [
+            713.4,
+            703.1,
+            699.5
+          ],
+          "wall_median_ms": 703.1,
+          "min_ms": 691,
+          "max_ms": 705,
+          "phases_median_ms": {
+            "mu frontend": 142.0,
+            "prepare": 17.0,
+            "optimize + emit": 535.0,
+            "finalize": 1.0,
+            "backend total": 695.0
+          }
+        },
+        "go_dev": {
+          "samples_ms": [
+            438,
+            438,
+            435
+          ],
+          "median_ms": 438.0,
+          "wall_samples_ms": [
+            446.5,
+            445.8,
+            443.0
+          ],
+          "wall_median_ms": 445.8,
+          "min_ms": 435,
+          "max_ms": 438,
+          "phases_median_ms": {
+            "mu frontend": 137.0,
+            "prepare": 17.0,
+            "optimize + emit": 281.0,
+            "finalize": 2.0,
+            "backend total": 438.0
+          }
+        },
+        "rust": {
+          "samples_ms": [
+            515,
+            522,
+            513
+          ],
+          "median_ms": 515.0,
+          "wall_samples_ms": [
+            523.8,
+            531.0,
+            522.0
+          ],
+          "wall_median_ms": 523.8,
+          "min_ms": 513,
+          "max_ms": 522,
+          "phases_median_ms": {
+            "mu frontend": 147.0,
+            "prepare": 15.0,
+            "optimize + emit": 341.0,
+            "finalize": 12.0,
+            "backend total": 515.0
+          }
+        },
+        "rust_dev": {
+          "samples_ms": [
+            368,
+            378,
+            375
+          ],
+          "median_ms": 375.0,
+          "wall_samples_ms": [
+            376.3,
+            387.1,
+            383.9
+          ],
+          "wall_median_ms": 383.9,
+          "min_ms": 368,
+          "max_ms": 378,
+          "phases_median_ms": {
+            "mu frontend": 149.0,
+            "prepare": 16.0,
+            "optimize + emit": 198.0,
+            "finalize": 12.0,
+            "backend total": 375.0
+          }
+        }
+      }
+    },
+    {
+      "name": "phpurs-st",
+      "url": "https://github.com/0x000000000000000000001/phpurs-st",
+      "main": "Test.Main",
+      "modules": 69,
+      "identical_files": 72,
+      "identical_dev_files": 72,
+      "hosts": {
+        "js": {
+          "samples_ms": [
+            884,
+            892,
+            903
+          ],
+          "median_ms": 892.0,
+          "wall_samples_ms": [
+            1035.3,
+            1046.2,
+            1051.9
+          ],
+          "wall_median_ms": 1046.2,
+          "min_ms": 884,
+          "max_ms": 903,
+          "phases_median_ms": {
+            "mu frontend": 226.0,
+            "prepare": 14.0,
+            "optimize + emit": 645.0,
+            "finalize": 1.0,
+            "backend total": 892.0
+          }
+        },
+        "go": {
+          "samples_ms": [
+            139,
+            138,
+            138
+          ],
+          "median_ms": 138.0,
+          "wall_samples_ms": [
+            145.5,
+            144.3,
+            144.0
+          ],
+          "wall_median_ms": 144.3,
+          "min_ms": 138,
+          "max_ms": 139,
+          "phases_median_ms": {
+            "mu frontend": 43.0,
+            "prepare": 7.0,
+            "optimize + emit": 86.0,
+            "finalize": 1.0,
+            "backend total": 138.0
+          }
+        },
+        "go_dev": {
+          "samples_ms": [
+            119,
+            123,
+            120
+          ],
+          "median_ms": 120.0,
+          "wall_samples_ms": [
+            124.8,
+            130.0,
+            125.9
+          ],
+          "wall_median_ms": 125.9,
+          "min_ms": 119,
+          "max_ms": 123,
+          "phases_median_ms": {
+            "mu frontend": 42.0,
+            "prepare": 8.0,
+            "optimize + emit": 68.0,
+            "finalize": 1.0,
+            "backend total": 120.0
+          }
+        },
+        "rust": {
+          "samples_ms": [
+            108,
+            112,
+            109
+          ],
+          "median_ms": 109.0,
+          "wall_samples_ms": [
+            114.6,
+            118.6,
+            115.6
+          ],
+          "wall_median_ms": 115.6,
+          "min_ms": 108,
+          "max_ms": 112,
+          "phases_median_ms": {
+            "mu frontend": 43.0,
+            "prepare": 8.0,
+            "optimize + emit": 57.0,
+            "finalize": 3.0,
+            "backend total": 109.0
+          }
+        },
+        "rust_dev": {
+          "samples_ms": [
+            102,
+            105,
+            103
+          ],
+          "median_ms": 103.0,
+          "wall_samples_ms": [
+            108.5,
+            111.1,
+            109.3
+          ],
+          "wall_median_ms": 109.3,
+          "min_ms": 102,
+          "max_ms": 105,
+          "phases_median_ms": {
+            "mu frontend": 44.0,
+            "prepare": 7.0,
+            "optimize + emit": 49.0,
+            "finalize": 3.0,
+            "backend total": 103.0
+          }
+        }
+      }
+    },
+    {
+      "name": "phpurs-strings-extra",
+      "url": "https://github.com/0x000000000000000000001/phpurs-strings-extra",
+      "main": "Test.Main",
+      "modules": 115,
+      "identical_files": 118,
+      "identical_dev_files": 118,
+      "hosts": {
+        "js": {
+          "samples_ms": [
+            2950,
+            2921,
+            2973
+          ],
+          "median_ms": 2950.0,
+          "wall_samples_ms": [
+            3107.6,
+            3079.2,
+            3129.2
+          ],
+          "wall_median_ms": 3107.6,
+          "min_ms": 2921,
+          "max_ms": 2973,
+          "phases_median_ms": {
+            "mu frontend": 814.0,
+            "prepare": 34.0,
+            "optimize + emit": 2092.0,
+            "finalize": 2.0,
+            "backend total": 2950.0
+          }
+        },
+        "go": {
+          "samples_ms": [
+            708,
+            711,
+            691
+          ],
+          "median_ms": 708.0,
+          "wall_samples_ms": [
+            717.3,
+            719.4,
+            699.3
+          ],
+          "wall_median_ms": 717.3,
+          "min_ms": 691,
+          "max_ms": 711,
+          "phases_median_ms": {
+            "mu frontend": 251.0,
+            "prepare": 14.0,
+            "optimize + emit": 441.0,
+            "finalize": 1.0,
+            "backend total": 708.0
+          }
+        },
+        "go_dev": {
+          "samples_ms": [
+            638,
+            652,
+            638
+          ],
+          "median_ms": 638.0,
+          "wall_samples_ms": [
+            646.3,
+            660.0,
+            645.6
+          ],
+          "wall_median_ms": 646.3,
+          "min_ms": 638,
+          "max_ms": 652,
+          "phases_median_ms": {
+            "mu frontend": 248.0,
+            "prepare": 12.0,
+            "optimize + emit": 378.0,
+            "finalize": 1.0,
+            "backend total": 638.0
+          }
+        },
+        "rust": {
+          "samples_ms": [
+            510,
+            504,
+            528
+          ],
+          "median_ms": 510.0,
+          "wall_samples_ms": [
+            518.9,
+            512.6,
+            536.8
+          ],
+          "wall_median_ms": 518.9,
+          "min_ms": 504,
+          "max_ms": 528,
+          "phases_median_ms": {
+            "mu frontend": 209.0,
+            "prepare": 15.0,
+            "optimize + emit": 275.0,
+            "finalize": 11.0,
+            "backend total": 510.0
+          }
+        },
+        "rust_dev": {
+          "samples_ms": [
+            473,
+            482,
+            484
+          ],
+          "median_ms": 482.0,
+          "wall_samples_ms": [
+            481.8,
+            489.9,
+            493.0
+          ],
+          "wall_median_ms": 489.9,
+          "min_ms": 473,
+          "max_ms": 484,
+          "phases_median_ms": {
+            "mu frontend": 208.0,
+            "prepare": 15.0,
+            "optimize + emit": 246.0,
+            "finalize": 11.0,
+            "backend total": 482.0
+          }
+        }
+      }
+    },
+    {
+      "name": "phpurs-unfoldable",
+      "url": "https://github.com/0x000000000000000000001/phpurs-unfoldable",
+      "main": "Test.Main",
+      "modules": 80,
+      "identical_files": 83,
+      "identical_dev_files": 83,
+      "hosts": {
+        "js": {
+          "samples_ms": [
+            1254,
+            1385,
+            1311
+          ],
+          "median_ms": 1311.0,
+          "wall_samples_ms": [
+            1405.5,
+            1536.0,
+            1463.5
+          ],
+          "wall_median_ms": 1463.5,
+          "min_ms": 1254,
+          "max_ms": 1385,
+          "phases_median_ms": {
+            "mu frontend": 309.0,
+            "prepare": 17.0,
+            "optimize + emit": 980.0,
+            "finalize": 2.0,
+            "backend total": 1311.0
+          }
+        },
+        "go": {
+          "samples_ms": [
+            243,
+            248,
+            240
+          ],
+          "median_ms": 243.0,
+          "wall_samples_ms": [
+            249.9,
+            255.6,
+            247.0
+          ],
+          "wall_median_ms": 249.9,
+          "min_ms": 240,
+          "max_ms": 248,
+          "phases_median_ms": {
+            "mu frontend": 64.0,
+            "prepare": 10.0,
+            "optimize + emit": 169.0,
+            "finalize": 1.0,
+            "backend total": 243.0
+          }
+        },
+        "go_dev": {
+          "samples_ms": [
+            191,
+            190,
+            194
+          ],
+          "median_ms": 191.0,
+          "wall_samples_ms": [
+            197.8,
+            197.2,
+            201.0
+          ],
+          "wall_median_ms": 197.8,
+          "min_ms": 190,
+          "max_ms": 194,
+          "phases_median_ms": {
+            "mu frontend": 64.0,
+            "prepare": 10.0,
+            "optimize + emit": 116.0,
+            "finalize": 1.0,
+            "backend total": 191.0
+          }
+        },
+        "rust": {
+          "samples_ms": [
+            185,
+            189,
+            184
+          ],
+          "median_ms": 185.0,
+          "wall_samples_ms": [
+            191.5,
+            196.1,
+            191.7
+          ],
+          "wall_median_ms": 191.7,
+          "min_ms": 184,
+          "max_ms": 189,
+          "phases_median_ms": {
+            "mu frontend": 65.0,
+            "prepare": 9.0,
+            "optimize + emit": 107.0,
+            "finalize": 4.0,
+            "backend total": 185.0
+          }
+        },
+        "rust_dev": {
+          "samples_ms": [
+            156,
+            158,
+            162
+          ],
+          "median_ms": 158.0,
+          "wall_samples_ms": [
+            162.8,
+            165.6,
+            168.9
+          ],
+          "wall_median_ms": 165.6,
+          "min_ms": 156,
+          "max_ms": 162,
+          "phases_median_ms": {
+            "mu frontend": 65.0,
+            "prepare": 8.0,
+            "optimize + emit": 82.0,
+            "finalize": 4.0,
+            "backend total": 158.0
+          }
+        }
+      }
+    },
+    {
+      "name": "phpurs-unsafe-coerce",
+      "url": "https://github.com/0x000000000000000000001/phpurs-unsafe-coerce",
+      "main": "Test.Main",
+      "modules": 36,
+      "identical_files": 39,
+      "identical_dev_files": 39,
+      "hosts": {
+        "js": {
+          "samples_ms": [
+            503,
+            517,
+            531
+          ],
+          "median_ms": 517.0,
+          "wall_samples_ms": [
+            653.6,
+            673.3,
+            680.3
+          ],
+          "wall_median_ms": 673.3,
+          "min_ms": 503,
+          "max_ms": 531,
+          "phases_median_ms": {
+            "mu frontend": 147.0,
+            "prepare": 12.0,
+            "optimize + emit": 356.0,
+            "finalize": 1.0,
+            "backend total": 517.0
+          }
+        },
+        "go": {
+          "samples_ms": [
+            77,
+            77,
+            77
+          ],
+          "median_ms": 77.0,
+          "wall_samples_ms": [
+            83.4,
+            82.5,
+            83.9
+          ],
+          "wall_median_ms": 83.4,
+          "min_ms": 77,
+          "max_ms": 77,
+          "phases_median_ms": {
+            "mu frontend": 26.0,
+            "prepare": 8.0,
+            "optimize + emit": 42.0,
+            "finalize": 1.0,
+            "backend total": 77.0
+          }
+        },
+        "go_dev": {
+          "samples_ms": [
+            67,
+            68,
+            67
+          ],
+          "median_ms": 67.0,
+          "wall_samples_ms": [
+            73.4,
+            74.4,
+            73.2
+          ],
+          "wall_median_ms": 73.4,
+          "min_ms": 67,
+          "max_ms": 68,
+          "phases_median_ms": {
+            "mu frontend": 26.0,
+            "prepare": 8.0,
+            "optimize + emit": 32.0,
+            "finalize": 1.0,
+            "backend total": 67.0
+          }
+        },
+        "rust": {
+          "samples_ms": [
+            62,
+            61,
+            61
+          ],
+          "median_ms": 61.0,
+          "wall_samples_ms": [
+            69.2,
+            67.8,
+            67.3
+          ],
+          "wall_median_ms": 67.8,
+          "min_ms": 61,
+          "max_ms": 62,
+          "phases_median_ms": {
+            "mu frontend": 26.0,
+            "prepare": 7.0,
+            "optimize + emit": 27.0,
+            "finalize": 1.0,
+            "backend total": 61.0
+          }
+        },
+        "rust_dev": {
+          "samples_ms": [
+            58,
+            61,
+            60
+          ],
+          "median_ms": 60.0,
+          "wall_samples_ms": [
+            64.9,
+            68.2,
+            66.0
+          ],
+          "wall_median_ms": 66.0,
+          "min_ms": 58,
+          "max_ms": 61,
+          "phases_median_ms": {
+            "mu frontend": 26.0,
+            "prepare": 7.0,
+            "optimize + emit": 24.0,
+            "finalize": 1.0,
+            "backend total": 60.0
+          }
+        }
+      }
+    },
+    {
+      "name": "phpurs-uuid",
+      "url": "https://github.com/0x000000000000000000001/phpurs-uuid",
+      "main": "Test.Main",
+      "modules": 105,
+      "identical_files": 108,
+      "identical_dev_files": 108,
+      "hosts": {
+        "js": {
+          "samples_ms": [
+            1800,
+            1857,
+            1818
+          ],
+          "median_ms": 1818.0,
+          "wall_samples_ms": [
+            1957.1,
+            2015.0,
+            1972.8
+          ],
+          "wall_median_ms": 1972.8,
+          "min_ms": 1800,
+          "max_ms": 1857,
+          "phases_median_ms": {
+            "mu frontend": 438.0,
+            "prepare": 34.0,
+            "optimize + emit": 1343.0,
+            "finalize": 1.0,
+            "backend total": 1818.0
+          }
+        },
+        "go": {
+          "samples_ms": [
+            338,
+            313,
+            320
+          ],
+          "median_ms": 320.0,
+          "wall_samples_ms": [
+            345.1,
+            320.6,
+            327.4
+          ],
+          "wall_median_ms": 327.4,
+          "min_ms": 313,
+          "max_ms": 338,
+          "phases_median_ms": {
+            "mu frontend": 85.0,
+            "prepare": 12.0,
+            "optimize + emit": 221.0,
+            "finalize": 1.0,
+            "backend total": 320.0
+          }
+        },
+        "go_dev": {
+          "samples_ms": [
+            273,
+            270,
+            263
+          ],
+          "median_ms": 270.0,
+          "wall_samples_ms": [
+            279.9,
+            277.1,
+            270.0
+          ],
+          "wall_median_ms": 277.1,
+          "min_ms": 263,
+          "max_ms": 273,
+          "phases_median_ms": {
+            "mu frontend": 85.0,
+            "prepare": 13.0,
+            "optimize + emit": 168.0,
+            "finalize": 1.0,
+            "backend total": 270.0
+          }
+        },
+        "rust": {
+          "samples_ms": [
+            251,
+            244,
+            241
+          ],
+          "median_ms": 244.0,
+          "wall_samples_ms": [
+            258.2,
+            251.0,
+            248.5
+          ],
+          "wall_median_ms": 251.0,
+          "min_ms": 241,
+          "max_ms": 251,
+          "phases_median_ms": {
+            "mu frontend": 88.0,
+            "prepare": 14.0,
+            "optimize + emit": 135.0,
+            "finalize": 7.0,
+            "backend total": 244.0
+          }
+        },
+        "rust_dev": {
+          "samples_ms": [
+            233,
+            228,
+            225
+          ],
+          "median_ms": 228.0,
+          "wall_samples_ms": [
+            240.6,
+            235.6,
+            232.6
+          ],
+          "wall_median_ms": 235.6,
+          "min_ms": 225,
+          "max_ms": 233,
+          "phases_median_ms": {
+            "mu frontend": 89.0,
+            "prepare": 16.0,
+            "optimize + emit": 117.0,
+            "finalize": 7.0,
+            "backend total": 228.0
+          }
+        }
+      }
+    }
+  ]
+}

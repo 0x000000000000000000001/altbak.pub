@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-16",
+  "created_at_utc": "2026-12-16T17:23:13.248593+00:00",
+  "protocol": "1 warmup + 3 measured interleaved rounds (median reported), mu (Go) vs mu (Rust)",
+  "counts": {
+    "app": 289,
+    "appall": 383,
+    "b8x": 2710
+  },
+  "go_bin": "/tmp/bench-go-hosts/mu-go",
+  "rust_bin": "/Users/0x1/Documents/htdocs/mu-purust/bin/mu",
+  "raw_rounds": {
+    "mu_go": [
+      {
+        "app_cold": 0.20558137499999996,
+        "appall_cold": 0.23588220799999982,
+        "b8x_cold": 2.279621042,
+        "b8x_inc_entry": 0.1559214579999999,
+        "b8x_inc_shared": 0.12261420799999989
+      },
+      {
+        "app_cold": 0.2051995840000007,
+        "appall_cold": 0.23258258399999931,
+        "b8x_cold": 2.2808880830000007,
+        "b8x_inc_entry": 0.1356165830000009,
+        "b8x_inc_shared": 0.12102604099999859
+      },
+      {
+        "app_cold": 0.21311066700000048,
+        "appall_cold": 0.2333960830000006,
+        "b8x_cold": 2.273125249999998,
+        "b8x_inc_entry": 0.1366743750000019,
+        "b8x_inc_shared": 0.1223064160000007
+      },
+      {
+        "app_cold": 0.21792770799999772,
+        "appall_cold": 0.2387302499999997,
+        "b8x_cold": 2.308753499999998,
+        "b8x_inc_entry": 0.13651062500000322,
+        "b8x_inc_shared": 0.12056962500000168
+      }
+    ],
+    "mu_rust": [
+      {
+        "app_cold": 0.1542084999999993,
+        "appall_cold": 0.1683135,
+        "b8x_cold": 1.6957692919999996,
+        "b8x_inc_entry": 0.11913862500000061,
+        "b8x_inc_shared": 0.10294304199999971
+      },
+      {
+        "app_cold": 0.15462779199999943,
+        "appall_cold": 0.18175354100000085,
+        "b8x_cold": 1.6818847080000001,
+        "b8x_inc_entry": 0.13159979199999938,
+        "b8x_inc_shared": 0.10357149999999926
+      },
+      {
+        "app_cold": 0.15348808299999916,
+        "appall_cold": 0.16422874999999948,
+        "b8x_cold": 1.786046916,
+        "b8x_inc_entry": 0.13746645800000223,
+        "b8x_inc_shared": 0.10249312499999874
+      },
+      {
+        "app_cold": 0.16987341700000158,
+        "appall_cold": 0.2115329999999993,
+        "b8x_cold": 2.0140961249999982,
+        "b8x_inc_entry": 0.12984133300000167,
+        "b8x_inc_shared": 0.11636562500000025
+      }
+    ]
+  },
+  "medians": {
+    "mu_go": {
+      "app_cold": 0.2131,
+      "appall_cold": 0.2334,
+      "b8x_cold": 2.2809,
+      "b8x_inc_entry": 0.1365,
+      "b8x_inc_shared": 0.121,
+      "total": 2.9849
+    },
+    "mu_rust": {
+      "app_cold": 0.1546,
+      "appall_cold": 0.1818,
+      "b8x_cold": 1.786,
+      "b8x_inc_entry": 0.1316,
+      "b8x_inc_shared": 0.1036,
+      "total": 2.3576
+    }
+  }
+}

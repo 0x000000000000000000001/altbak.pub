@@ -1,0 +1,2529 @@
+{
+  "created_at_utc": "2026-12-16T04:32:54Z",
+  "rounds": 3,
+  "hosts": [
+    "js",
+    "go",
+    "go_dev",
+    "rust",
+    "rust_dev"
+  ],
+  "protocol": "Cold end-to-end Go emission (mu frontend + PBO + Go codegen + emit, GOPURS_DAEMON=0), fresh output/.mu-cache per run, 1 warmup + interleaved rounds, byte-exact Go == Rust (Release and --dev) verified per project.",
+  "gopurs_version": "gopurs 1.6.0",
+  "node_version": "v24.8.0",
+  "totals_wall_ms": {
+    "js": 277929.08,
+    "go": 36404.18,
+    "go_dev": 17979.6,
+    "rust": 34810.3,
+    "rust_dev": 17551.35
+  },
+  "totals_libs_wall_ms": {
+    "js": 197565.94,
+    "go": 27709.35,
+    "go_dev": 14559.77,
+    "rust": 26854.78,
+    "rust_dev": 14545.83
+  },
+  "results": [
+    {
+      "name": "b8x",
+      "url": "https://github.com/0x000000000000000000001/b8x.pub",
+      "main": "Test.Main",
+      "identical_go_files": 481,
+      "identical_dev_go_files": 413,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            80363.14,
+            79694.39,
+            82083.17
+          ],
+          "wall_median_ms": 80363.14
+        },
+        "go": {
+          "wall_samples_ms": [
+            8730.69,
+            8588.78,
+            8694.83
+          ],
+          "wall_median_ms": 8694.83
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            3376.1,
+            3459.14,
+            3419.83
+          ],
+          "wall_median_ms": 3419.83
+        },
+        "rust": {
+          "wall_samples_ms": [
+            8014.32,
+            7915.94,
+            7955.52
+          ],
+          "wall_median_ms": 7955.52
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            3009.08,
+            2981.37,
+            3005.52
+          ],
+          "wall_median_ms": 3005.52
+        }
+      }
+    },
+    {
+      "name": "gopurs-aff",
+      "url": "https://github.com/0x000000000000000000001/gopurs-aff",
+      "main": "Test.Main",
+      "identical_go_files": 23,
+      "identical_dev_go_files": 19,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            4368.4,
+            4743.13,
+            4327.69
+          ],
+          "wall_median_ms": 4368.4
+        },
+        "go": {
+          "wall_samples_ms": [
+            607.02,
+            609.64,
+            605.6
+          ],
+          "wall_median_ms": 607.02
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            402.43,
+            395.29,
+            398.59
+          ],
+          "wall_median_ms": 398.59
+        },
+        "rust": {
+          "wall_samples_ms": [
+            588.95,
+            592.37,
+            593.23
+          ],
+          "wall_median_ms": 592.37
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            388.07,
+            391.1,
+            391.92
+          ],
+          "wall_median_ms": 391.1
+        }
+      }
+    },
+    {
+      "name": "gopurs-argonaut-core",
+      "url": "https://github.com/0x000000000000000000001/gopurs-argonaut-core",
+      "main": "Test.Main",
+      "identical_go_files": 37,
+      "identical_dev_go_files": 43,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            4406.79,
+            4519.92,
+            4259.13
+          ],
+          "wall_median_ms": 4406.79
+        },
+        "go": {
+          "wall_samples_ms": [
+            493.4,
+            489.85,
+            471.49
+          ],
+          "wall_median_ms": 489.85
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            304.75,
+            302.41,
+            305.12
+          ],
+          "wall_median_ms": 304.75
+        },
+        "rust": {
+          "wall_samples_ms": [
+            464.75,
+            465.38,
+            461.52
+          ],
+          "wall_median_ms": 464.75
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            304.81,
+            309.83,
+            312.54
+          ],
+          "wall_median_ms": 309.83
+        }
+      }
+    },
+    {
+      "name": "gopurs-arrays",
+      "url": "https://github.com/0x000000000000000000001/gopurs-arrays",
+      "main": "Test.Main",
+      "identical_go_files": 27,
+      "identical_dev_go_files": 23,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            8579.48,
+            9293.93,
+            8911.02
+          ],
+          "wall_median_ms": 8911.02
+        },
+        "go": {
+          "wall_samples_ms": [
+            1539.07,
+            1543.65,
+            1525.51
+          ],
+          "wall_median_ms": 1539.07
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            611.38,
+            619.38,
+            613.4
+          ],
+          "wall_median_ms": 613.4
+        },
+        "rust": {
+          "wall_samples_ms": [
+            1503.72,
+            1495.17,
+            1479.58
+          ],
+          "wall_median_ms": 1495.17
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            633.77,
+            632.91,
+            627.57
+          ],
+          "wall_median_ms": 632.91
+        }
+      }
+    },
+    {
+      "name": "gopurs-assert",
+      "url": "https://github.com/0x000000000000000000001/gopurs-assert",
+      "main": "Test.Main",
+      "identical_go_files": 19,
+      "identical_dev_go_files": 21,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1529.65,
+            1531.54,
+            1491.93
+          ],
+          "wall_median_ms": 1529.65
+        },
+        "go": {
+          "wall_samples_ms": [
+            144.46,
+            145.0,
+            146.94
+          ],
+          "wall_median_ms": 145.0
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            110.92,
+            109.57,
+            112.04
+          ],
+          "wall_median_ms": 110.92
+        },
+        "rust": {
+          "wall_samples_ms": [
+            168.82,
+            155.22,
+            151.35
+          ],
+          "wall_median_ms": 155.22
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            117.45,
+            117.5,
+            118.32
+          ],
+          "wall_median_ms": 117.5
+        }
+      }
+    },
+    {
+      "name": "gopurs-avar",
+      "url": "https://github.com/0x000000000000000000001/gopurs-avar",
+      "main": "Test.Main",
+      "identical_go_files": 25,
+      "identical_dev_go_files": 11,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            3310.36,
+            3382.7,
+            3108.68
+          ],
+          "wall_median_ms": 3310.36
+        },
+        "go": {
+          "wall_samples_ms": [
+            363.57,
+            375.47,
+            368.88
+          ],
+          "wall_median_ms": 368.88
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            263.83,
+            263.48,
+            258.92
+          ],
+          "wall_median_ms": 263.48
+        },
+        "rust": {
+          "wall_samples_ms": [
+            355.08,
+            351.58,
+            356.06
+          ],
+          "wall_median_ms": 355.08
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            263.65,
+            278.63,
+            264.87
+          ],
+          "wall_median_ms": 264.87
+        }
+      }
+    },
+    {
+      "name": "gopurs-catenable-lists",
+      "url": "https://github.com/0x000000000000000000001/gopurs-catenable-lists",
+      "main": "Test.Main",
+      "identical_go_files": 33,
+      "identical_dev_go_files": 13,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            5850.48,
+            2614.64,
+            2960.69
+          ],
+          "wall_median_ms": 2960.69
+        },
+        "go": {
+          "wall_samples_ms": [
+            329.82,
+            336.21,
+            328.82
+          ],
+          "wall_median_ms": 329.82
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            218.87,
+            219.09,
+            219.33
+          ],
+          "wall_median_ms": 219.09
+        },
+        "rust": {
+          "wall_samples_ms": [
+            351.62,
+            349.88,
+            354.6
+          ],
+          "wall_median_ms": 351.62
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            228.09,
+            239.19,
+            233.54
+          ],
+          "wall_median_ms": 233.54
+        }
+      }
+    },
+    {
+      "name": "gopurs-console",
+      "url": "https://github.com/0x000000000000000000001/gopurs-console",
+      "main": "Test.Main",
+      "identical_go_files": 17,
+      "identical_dev_go_files": 25,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1283.77,
+            1311.28,
+            1378.47
+          ],
+          "wall_median_ms": 1311.28
+        },
+        "go": {
+          "wall_samples_ms": [
+            100.96,
+            101.87,
+            101.58
+          ],
+          "wall_median_ms": 101.58
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            85.27,
+            86.0,
+            85.85
+          ],
+          "wall_median_ms": 85.85
+        },
+        "rust": {
+          "wall_samples_ms": [
+            113.93,
+            115.42,
+            115.38
+          ],
+          "wall_median_ms": 115.38
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            97.34,
+            97.09,
+            95.46
+          ],
+          "wall_median_ms": 97.09
+        }
+      }
+    },
+    {
+      "name": "gopurs-datetime",
+      "url": "https://github.com/0x000000000000000000001/gopurs-datetime",
+      "main": "Test.Main",
+      "identical_go_files": 23,
+      "identical_dev_go_files": 25,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            5214.76,
+            5307.9,
+            5336.34
+          ],
+          "wall_median_ms": 5307.9
+        },
+        "go": {
+          "wall_samples_ms": [
+            1025.06,
+            1019.57,
+            1025.67
+          ],
+          "wall_median_ms": 1025.06
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            466.13,
+            471.16,
+            466.51
+          ],
+          "wall_median_ms": 466.51
+        },
+        "rust": {
+          "wall_samples_ms": [
+            944.26,
+            939.29,
+            945.82
+          ],
+          "wall_median_ms": 944.26
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            469.52,
+            474.0,
+            468.98
+          ],
+          "wall_median_ms": 469.52
+        }
+      }
+    },
+    {
+      "name": "gopurs-effect",
+      "url": "https://github.com/0x000000000000000000001/gopurs-effect",
+      "main": "Test.Main",
+      "identical_go_files": 19,
+      "identical_dev_go_files": 25,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1684.28,
+            1718.28,
+            1720.43
+          ],
+          "wall_median_ms": 1718.28
+        },
+        "go": {
+          "wall_samples_ms": [
+            195.79,
+            194.86,
+            195.83
+          ],
+          "wall_median_ms": 195.79
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            145.85,
+            134.28,
+            130.13
+          ],
+          "wall_median_ms": 134.28
+        },
+        "rust": {
+          "wall_samples_ms": [
+            192.81,
+            192.52,
+            189.11
+          ],
+          "wall_median_ms": 192.52
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            133.8,
+            132.63,
+            133.03
+          ],
+          "wall_median_ms": 133.03
+        }
+      }
+    },
+    {
+      "name": "gopurs-enums",
+      "url": "https://github.com/0x000000000000000000001/gopurs-enums",
+      "main": "Test.Main",
+      "identical_go_files": 21,
+      "identical_dev_go_files": 19,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            4280.71,
+            4394.44,
+            4323.01
+          ],
+          "wall_median_ms": 4323.01
+        },
+        "go": {
+          "wall_samples_ms": [
+            616.92,
+            610.01,
+            607.3
+          ],
+          "wall_median_ms": 610.01
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            256.71,
+            257.66,
+            258.04
+          ],
+          "wall_median_ms": 257.66
+        },
+        "rust": {
+          "wall_samples_ms": [
+            623.66,
+            614.1,
+            618.86
+          ],
+          "wall_median_ms": 618.86
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            271.9,
+            265.27,
+            266.23
+          ],
+          "wall_median_ms": 266.23
+        }
+      }
+    },
+    {
+      "name": "gopurs-exceptions",
+      "url": "https://github.com/0x000000000000000000001/gopurs-exceptions",
+      "main": "Test.Main",
+      "identical_go_files": 21,
+      "identical_dev_go_files": 29,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1697.89,
+            1727.5,
+            1723.4
+          ],
+          "wall_median_ms": 1723.4
+        },
+        "go": {
+          "wall_samples_ms": [
+            176.89,
+            179.63,
+            187.34
+          ],
+          "wall_median_ms": 179.63
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            140.75,
+            165.21,
+            124.95
+          ],
+          "wall_median_ms": 140.75
+        },
+        "rust": {
+          "wall_samples_ms": [
+            177.82,
+            178.02,
+            178.16
+          ],
+          "wall_median_ms": 178.02
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            131.36,
+            130.48,
+            129.09
+          ],
+          "wall_median_ms": 130.48
+        }
+      }
+    },
+    {
+      "name": "gopurs-foldable-traversable",
+      "url": "https://github.com/0x000000000000000000001/gopurs-foldable-traversable",
+      "main": "Test.Main",
+      "identical_go_files": 25,
+      "identical_dev_go_files": 27,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            4086.56,
+            4089.58,
+            4071.38
+          ],
+          "wall_median_ms": 4086.56
+        },
+        "go": {
+          "wall_samples_ms": [
+            803.03,
+            796.36,
+            790.88
+          ],
+          "wall_median_ms": 796.36
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            440.2,
+            439.93,
+            435.36
+          ],
+          "wall_median_ms": 439.93
+        },
+        "rust": {
+          "wall_samples_ms": [
+            752.3,
+            745.82,
+            751.89
+          ],
+          "wall_median_ms": 751.89
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            432.02,
+            430.67,
+            432.77
+          ],
+          "wall_median_ms": 432.02
+        }
+      }
+    },
+    {
+      "name": "gopurs-foreign",
+      "url": "https://github.com/0x000000000000000000001/gopurs-foreign",
+      "main": "Test.Main",
+      "identical_go_files": 13,
+      "identical_dev_go_files": 23,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            3799.55,
+            4001.79,
+            3987.48
+          ],
+          "wall_median_ms": 3987.48
+        },
+        "go": {
+          "wall_samples_ms": [
+            436.26,
+            445.97,
+            438.36
+          ],
+          "wall_median_ms": 438.36
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            313.07,
+            310.64,
+            311.79
+          ],
+          "wall_median_ms": 311.79
+        },
+        "rust": {
+          "wall_samples_ms": [
+            465.03,
+            439.68,
+            436.96
+          ],
+          "wall_median_ms": 439.68
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            319.65,
+            317.04,
+            318.57
+          ],
+          "wall_median_ms": 318.57
+        }
+      }
+    },
+    {
+      "name": "gopurs-foreign-object",
+      "url": "https://github.com/0x000000000000000000001/gopurs-foreign-object",
+      "main": "Test.Main",
+      "identical_go_files": 31,
+      "identical_dev_go_files": 33,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            7170.34,
+            6900.94,
+            6774.6
+          ],
+          "wall_median_ms": 6900.94
+        },
+        "go": {
+          "wall_samples_ms": [
+            1029.49,
+            1039.01,
+            1034.49
+          ],
+          "wall_median_ms": 1034.49
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            419.22,
+            418.39,
+            423.18
+          ],
+          "wall_median_ms": 419.22
+        },
+        "rust": {
+          "wall_samples_ms": [
+            1009.41,
+            1001.93,
+            1002.93
+          ],
+          "wall_median_ms": 1002.93
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            430.18,
+            428.89,
+            424.98
+          ],
+          "wall_median_ms": 428.89
+        }
+      }
+    },
+    {
+      "name": "gopurs-free",
+      "url": "https://github.com/0x000000000000000000001/gopurs-free",
+      "main": "Test.Main",
+      "identical_go_files": 15,
+      "identical_dev_go_files": 25,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            3094.16,
+            3075.66,
+            2999.71
+          ],
+          "wall_median_ms": 3075.66
+        },
+        "go": {
+          "wall_samples_ms": [
+            299.25,
+            299.6,
+            301.7
+          ],
+          "wall_median_ms": 299.6
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            204.94,
+            217.16,
+            203.06
+          ],
+          "wall_median_ms": 204.94
+        },
+        "rust": {
+          "wall_samples_ms": [
+            294.7,
+            290.41,
+            295.94
+          ],
+          "wall_median_ms": 294.7
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            207.9,
+            208.15,
+            203.36
+          ],
+          "wall_median_ms": 207.9
+        }
+      }
+    },
+    {
+      "name": "gopurs-functions",
+      "url": "https://github.com/0x000000000000000000001/gopurs-functions",
+      "main": "Test.Main",
+      "identical_go_files": 21,
+      "identical_dev_go_files": 21,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1609.51,
+            1615.91,
+            1627.09
+          ],
+          "wall_median_ms": 1615.91
+        },
+        "go": {
+          "wall_samples_ms": [
+            163.69,
+            165.13,
+            164.87
+          ],
+          "wall_median_ms": 164.87
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            124.67,
+            123.28,
+            124.34
+          ],
+          "wall_median_ms": 124.34
+        },
+        "rust": {
+          "wall_samples_ms": [
+            162.35,
+            175.4,
+            159.92
+          ],
+          "wall_median_ms": 162.35
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            127.81,
+            181.97,
+            127.26
+          ],
+          "wall_median_ms": 127.81
+        }
+      }
+    },
+    {
+      "name": "gopurs-integers",
+      "url": "https://github.com/0x000000000000000000001/gopurs-integers",
+      "main": "Test.Main",
+      "identical_go_files": 29,
+      "identical_dev_go_files": 29,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            2349.0,
+            2492.78,
+            2340.78
+          ],
+          "wall_median_ms": 2349.0
+        },
+        "go": {
+          "wall_samples_ms": [
+            383.37,
+            380.56,
+            380.21
+          ],
+          "wall_median_ms": 380.56
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            232.65,
+            236.96,
+            234.12
+          ],
+          "wall_median_ms": 234.12
+        },
+        "rust": {
+          "wall_samples_ms": [
+            367.54,
+            366.09,
+            385.08
+          ],
+          "wall_median_ms": 367.54
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            231.16,
+            229.22,
+            229.97
+          ],
+          "wall_median_ms": 229.97
+        }
+      }
+    },
+    {
+      "name": "gopurs-js-bigints",
+      "url": "https://github.com/0x000000000000000000001/gopurs-js-bigints",
+      "main": "Test.Main",
+      "identical_go_files": 31,
+      "identical_dev_go_files": 31,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            2572.01,
+            2798.34,
+            2725.07
+          ],
+          "wall_median_ms": 2725.07
+        },
+        "go": {
+          "wall_samples_ms": [
+            466.24,
+            470.31,
+            466.58
+          ],
+          "wall_median_ms": 466.58
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            236.64,
+            236.62,
+            236.9
+          ],
+          "wall_median_ms": 236.64
+        },
+        "rust": {
+          "wall_samples_ms": [
+            457.12,
+            454.07,
+            456.37
+          ],
+          "wall_median_ms": 456.37
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            238.79,
+            253.66,
+            237.46
+          ],
+          "wall_median_ms": 238.79
+        }
+      }
+    },
+    {
+      "name": "gopurs-js-date",
+      "url": "https://github.com/0x000000000000000000001/gopurs-js-date",
+      "main": "Test.Main",
+      "identical_go_files": 21,
+      "identical_dev_go_files": 25,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            4366.05,
+            3999.57,
+            4198.56
+          ],
+          "wall_median_ms": 4198.56
+        },
+        "go": {
+          "wall_samples_ms": [
+            509.65,
+            505.19,
+            501.06
+          ],
+          "wall_median_ms": 505.19
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            340.06,
+            343.21,
+            350.85
+          ],
+          "wall_median_ms": 343.21
+        },
+        "rust": {
+          "wall_samples_ms": [
+            532.82,
+            517.53,
+            518.77
+          ],
+          "wall_median_ms": 518.77
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            359.14,
+            360.48,
+            352.08
+          ],
+          "wall_median_ms": 359.14
+        }
+      }
+    },
+    {
+      "name": "gopurs-js-promise",
+      "url": "https://github.com/0x000000000000000000001/gopurs-js-promise",
+      "main": "Test.Main",
+      "identical_go_files": 27,
+      "identical_dev_go_files": 27,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            2368.23,
+            2258.61,
+            2240.76
+          ],
+          "wall_median_ms": 2258.61
+        },
+        "go": {
+          "wall_samples_ms": [
+            282.68,
+            279.02,
+            279.5
+          ],
+          "wall_median_ms": 279.5
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            205.81,
+            207.6,
+            210.94
+          ],
+          "wall_median_ms": 207.6
+        },
+        "rust": {
+          "wall_samples_ms": [
+            285.77,
+            282.48,
+            284.9
+          ],
+          "wall_median_ms": 284.9
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            216.43,
+            212.16,
+            222.08
+          ],
+          "wall_median_ms": 216.43
+        }
+      }
+    },
+    {
+      "name": "gopurs-js-promise-aff",
+      "url": "https://github.com/0x000000000000000000001/gopurs-js-promise-aff",
+      "main": "Test.Main",
+      "identical_go_files": 23,
+      "identical_dev_go_files": 21,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            3927.68,
+            4114.22,
+            4104.15
+          ],
+          "wall_median_ms": 4104.15
+        },
+        "go": {
+          "wall_samples_ms": [
+            496.75,
+            496.87,
+            488.65
+          ],
+          "wall_median_ms": 496.75
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            314.33,
+            320.85,
+            315.19
+          ],
+          "wall_median_ms": 315.19
+        },
+        "rust": {
+          "wall_samples_ms": [
+            481.21,
+            476.95,
+            476.55
+          ],
+          "wall_median_ms": 476.95
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            318.05,
+            319.31,
+            357.33
+          ],
+          "wall_median_ms": 319.31
+        }
+      }
+    },
+    {
+      "name": "gopurs-js-uri",
+      "url": "https://github.com/0x000000000000000000001/gopurs-js-uri",
+      "main": "Test.Main",
+      "identical_go_files": 21,
+      "identical_dev_go_files": 21,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1721.91,
+            1826.8,
+            1820.96
+          ],
+          "wall_median_ms": 1820.96
+        },
+        "go": {
+          "wall_samples_ms": [
+            241.66,
+            232.97,
+            231.24
+          ],
+          "wall_median_ms": 232.97
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            123.22,
+            124.03,
+            124.47
+          ],
+          "wall_median_ms": 124.03
+        },
+        "rust": {
+          "wall_samples_ms": [
+            235.66,
+            246.32,
+            237.26
+          ],
+          "wall_median_ms": 237.26
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            129.95,
+            128.84,
+            128.69
+          ],
+          "wall_median_ms": 128.84
+        }
+      }
+    },
+    {
+      "name": "gopurs-lazy",
+      "url": "https://github.com/0x000000000000000000001/gopurs-lazy",
+      "main": "Test.Main",
+      "identical_go_files": 21,
+      "identical_dev_go_files": 13,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            2543.63,
+            2536.17,
+            2366.14
+          ],
+          "wall_median_ms": 2536.17
+        },
+        "go": {
+          "wall_samples_ms": [
+            329.16,
+            326.03,
+            442.12
+          ],
+          "wall_median_ms": 329.16
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            218.87,
+            219.2,
+            243.98
+          ],
+          "wall_median_ms": 219.2
+        },
+        "rust": {
+          "wall_samples_ms": [
+            319.13,
+            332.8,
+            348.59
+          ],
+          "wall_median_ms": 332.8
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            221.88,
+            222.75,
+            229.09
+          ],
+          "wall_median_ms": 222.75
+        }
+      }
+    },
+    {
+      "name": "gopurs-node-buffer",
+      "url": "https://github.com/0x000000000000000000001/gopurs-node-buffer",
+      "main": "Test.Main",
+      "identical_go_files": 17,
+      "identical_dev_go_files": 19,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            4380.54,
+            4376.06,
+            4620.17
+          ],
+          "wall_median_ms": 4380.54
+        },
+        "go": {
+          "wall_samples_ms": [
+            705.63,
+            681.85,
+            687.78
+          ],
+          "wall_median_ms": 687.78
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            335.06,
+            318.13,
+            316.53
+          ],
+          "wall_median_ms": 318.13
+        },
+        "rust": {
+          "wall_samples_ms": [
+            657.49,
+            642.52,
+            641.73
+          ],
+          "wall_median_ms": 642.52
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            335.24,
+            327.4,
+            326.17
+          ],
+          "wall_median_ms": 327.4
+        }
+      }
+    },
+    {
+      "name": "gopurs-node-event-emitter",
+      "url": "https://github.com/0x000000000000000000001/gopurs-node-event-emitter",
+      "main": "Test.Main",
+      "identical_go_files": 25,
+      "identical_dev_go_files": 27,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            6199.12,
+            6283.15,
+            6227.23
+          ],
+          "wall_median_ms": 6227.23
+        },
+        "go": {
+          "wall_samples_ms": [
+            715.37,
+            738.3,
+            723.2
+          ],
+          "wall_median_ms": 723.2
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            408.08,
+            410.08,
+            419.66
+          ],
+          "wall_median_ms": 410.08
+        },
+        "rust": {
+          "wall_samples_ms": [
+            689.41,
+            704.14,
+            713.25
+          ],
+          "wall_median_ms": 704.14
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            402.31,
+            401.74,
+            419.8
+          ],
+          "wall_median_ms": 402.31
+        }
+      }
+    },
+    {
+      "name": "gopurs-node-fs",
+      "url": "https://github.com/0x000000000000000000001/gopurs-node-fs",
+      "main": "Test.Main",
+      "identical_go_files": 19,
+      "identical_dev_go_files": 19,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            4078.31,
+            4349.67,
+            4356.19
+          ],
+          "wall_median_ms": 4349.67
+        },
+        "go": {
+          "wall_samples_ms": [
+            444.77,
+            446.36,
+            453.76
+          ],
+          "wall_median_ms": 446.36
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            361.83,
+            348.79,
+            363.26
+          ],
+          "wall_median_ms": 361.83
+        },
+        "rust": {
+          "wall_samples_ms": [
+            441.44,
+            430.89,
+            439.4
+          ],
+          "wall_median_ms": 439.4
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            337.91,
+            349.73,
+            351.51
+          ],
+          "wall_median_ms": 349.73
+        }
+      }
+    },
+    {
+      "name": "gopurs-node-http",
+      "url": "https://github.com/0x000000000000000000001/gopurs-node-http",
+      "main": "Test.Main",
+      "identical_go_files": 23,
+      "identical_dev_go_files": 23,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            4165.17,
+            4125.8,
+            4177.81
+          ],
+          "wall_median_ms": 4165.17
+        },
+        "go": {
+          "wall_samples_ms": [
+            413.16,
+            432.0,
+            439.26
+          ],
+          "wall_median_ms": 432.0
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            333.54,
+            361.58,
+            354.66
+          ],
+          "wall_median_ms": 354.66
+        },
+        "rust": {
+          "wall_samples_ms": [
+            399.63,
+            428.64,
+            435.65
+          ],
+          "wall_median_ms": 428.64
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            337.54,
+            356.85,
+            359.01
+          ],
+          "wall_median_ms": 356.85
+        }
+      }
+    },
+    {
+      "name": "gopurs-node-net",
+      "url": "https://github.com/0x000000000000000000001/gopurs-node-net",
+      "main": "Test.Main",
+      "identical_go_files": 17,
+      "identical_dev_go_files": 17,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            3686.17,
+            3890.45,
+            3872.56
+          ],
+          "wall_median_ms": 3872.56
+        },
+        "go": {
+          "wall_samples_ms": [
+            366.48,
+            370.55,
+            365.06
+          ],
+          "wall_median_ms": 366.48
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            294.9,
+            297.4,
+            299.39
+          ],
+          "wall_median_ms": 297.4
+        },
+        "rust": {
+          "wall_samples_ms": [
+            370.36,
+            376.37,
+            373.01
+          ],
+          "wall_median_ms": 373.01
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            300.67,
+            308.21,
+            306.15
+          ],
+          "wall_median_ms": 306.15
+        }
+      }
+    },
+    {
+      "name": "gopurs-node-path",
+      "url": "https://github.com/0x000000000000000000001/gopurs-node-path",
+      "main": "Test.Main",
+      "identical_go_files": 17,
+      "identical_dev_go_files": 17,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1839.99,
+            1859.02,
+            1836.72
+          ],
+          "wall_median_ms": 1839.99
+        },
+        "go": {
+          "wall_samples_ms": [
+            274.21,
+            259.82,
+            260.24
+          ],
+          "wall_median_ms": 260.24
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            135.87,
+            139.21,
+            136.81
+          ],
+          "wall_median_ms": 136.81
+        },
+        "rust": {
+          "wall_samples_ms": [
+            271.29,
+            273.36,
+            268.78
+          ],
+          "wall_median_ms": 271.29
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            138.87,
+            139.55,
+            138.97
+          ],
+          "wall_median_ms": 138.97
+        }
+      }
+    },
+    {
+      "name": "gopurs-node-process",
+      "url": "https://github.com/0x000000000000000000001/gopurs-node-process",
+      "main": "Test.Main",
+      "identical_go_files": 13,
+      "identical_dev_go_files": 21,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            3824.7,
+            3968.9,
+            3673.49
+          ],
+          "wall_median_ms": 3824.7
+        },
+        "go": {
+          "wall_samples_ms": [
+            419.12,
+            429.02,
+            417.6
+          ],
+          "wall_median_ms": 419.12
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            344.94,
+            332.09,
+            325.83
+          ],
+          "wall_median_ms": 332.09
+        },
+        "rust": {
+          "wall_samples_ms": [
+            439.75,
+            437.91,
+            444.49
+          ],
+          "wall_median_ms": 439.75
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            332.72,
+            334.59,
+            337.13
+          ],
+          "wall_median_ms": 334.59
+        }
+      }
+    },
+    {
+      "name": "gopurs-node-streams",
+      "url": "https://github.com/0x000000000000000000001/gopurs-node-streams",
+      "main": "Test.Main",
+      "identical_go_files": 33,
+      "identical_dev_go_files": 15,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            3689.71,
+            3879.27,
+            3655.73
+          ],
+          "wall_median_ms": 3689.71
+        },
+        "go": {
+          "wall_samples_ms": [
+            331.24,
+            326.69,
+            330.9
+          ],
+          "wall_median_ms": 330.9
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            281.65,
+            286.53,
+            290.54
+          ],
+          "wall_median_ms": 286.53
+        },
+        "rust": {
+          "wall_samples_ms": [
+            349.19,
+            336.12,
+            330.95
+          ],
+          "wall_median_ms": 336.12
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            279.27,
+            285.15,
+            281.68
+          ],
+          "wall_median_ms": 281.68
+        }
+      }
+    },
+    {
+      "name": "gopurs-now",
+      "url": "https://github.com/0x000000000000000000001/gopurs-now",
+      "main": "Test.Main",
+      "identical_go_files": 29,
+      "identical_dev_go_files": 23,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            2942.08,
+            3162.9,
+            3175.29
+          ],
+          "wall_median_ms": 3162.9
+        },
+        "go": {
+          "wall_samples_ms": [
+            329.92,
+            353.45,
+            311.03
+          ],
+          "wall_median_ms": 329.92
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            241.75,
+            224.87,
+            231.32
+          ],
+          "wall_median_ms": 231.32
+        },
+        "rust": {
+          "wall_samples_ms": [
+            306.68,
+            293.6,
+            310.2
+          ],
+          "wall_median_ms": 306.68
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            226.01,
+            225.72,
+            240.74
+          ],
+          "wall_median_ms": 226.01
+        }
+      }
+    },
+    {
+      "name": "gopurs-nullable",
+      "url": "https://github.com/0x000000000000000000001/gopurs-nullable",
+      "main": "Test.Main",
+      "identical_go_files": 35,
+      "identical_dev_go_files": 33,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            3790.8,
+            3632.48,
+            3794.66
+          ],
+          "wall_median_ms": 3790.8
+        },
+        "go": {
+          "wall_samples_ms": [
+            462.79,
+            438.68,
+            441.64
+          ],
+          "wall_median_ms": 441.64
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            279.65,
+            270.76,
+            266.71
+          ],
+          "wall_median_ms": 270.76
+        },
+        "rust": {
+          "wall_samples_ms": [
+            452.98,
+            466.11,
+            449.58
+          ],
+          "wall_median_ms": 452.98
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            279.42,
+            280.9,
+            279.68
+          ],
+          "wall_median_ms": 279.68
+        }
+      }
+    },
+    {
+      "name": "gopurs-numbers",
+      "url": "https://github.com/0x000000000000000000001/gopurs-numbers",
+      "main": "Test.Main",
+      "identical_go_files": 21,
+      "identical_dev_go_files": 23,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            2094.53,
+            2021.25,
+            2139.56
+          ],
+          "wall_median_ms": 2094.53
+        },
+        "go": {
+          "wall_samples_ms": [
+            346.3,
+            339.95,
+            339.53
+          ],
+          "wall_median_ms": 339.95
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            231.13,
+            231.32,
+            225.9
+          ],
+          "wall_median_ms": 231.13
+        },
+        "rust": {
+          "wall_samples_ms": [
+            344.47,
+            335.22,
+            335.23
+          ],
+          "wall_median_ms": 335.23
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            214.6,
+            208.33,
+            208.7
+          ],
+          "wall_median_ms": 208.7
+        }
+      }
+    },
+    {
+      "name": "gopurs-ordered-collections",
+      "url": "https://github.com/0x000000000000000000001/gopurs-ordered-collections",
+      "main": "Test.Main",
+      "identical_go_files": 31,
+      "identical_dev_go_files": 33,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            6673.89,
+            7193.37,
+            6711.38
+          ],
+          "wall_median_ms": 6711.38
+        },
+        "go": {
+          "wall_samples_ms": [
+            1284.18,
+            1279.49,
+            1285.74
+          ],
+          "wall_median_ms": 1284.18
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            474.05,
+            479.03,
+            479.53
+          ],
+          "wall_median_ms": 479.03
+        },
+        "rust": {
+          "wall_samples_ms": [
+            1236.3,
+            1230.69,
+            1230.65
+          ],
+          "wall_median_ms": 1230.69
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            497.19,
+            490.17,
+            492.12
+          ],
+          "wall_median_ms": 492.12
+        }
+      }
+    },
+    {
+      "name": "gopurs-partial",
+      "url": "https://github.com/0x000000000000000000001/gopurs-partial",
+      "main": "Test.Main",
+      "identical_go_files": 19,
+      "identical_dev_go_files": 21,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1415.75,
+            1432.43,
+            1442.52
+          ],
+          "wall_median_ms": 1432.43
+        },
+        "go": {
+          "wall_samples_ms": [
+            128.16,
+            127.52,
+            128.13
+          ],
+          "wall_median_ms": 128.13
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            100.61,
+            102.08,
+            101.35
+          ],
+          "wall_median_ms": 101.35
+        },
+        "rust": {
+          "wall_samples_ms": [
+            159.32,
+            142.39,
+            139.96
+          ],
+          "wall_median_ms": 142.39
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            114.29,
+            112.16,
+            113.0
+          ],
+          "wall_median_ms": 113.0
+        }
+      }
+    },
+    {
+      "name": "gopurs-prelude",
+      "url": "https://github.com/0x000000000000000000001/gopurs-prelude",
+      "main": "Test.Main",
+      "identical_go_files": 31,
+      "identical_dev_go_files": 19,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            2719.94,
+            2550.94,
+            2549.68
+          ],
+          "wall_median_ms": 2550.94
+        },
+        "go": {
+          "wall_samples_ms": [
+            398.9,
+            408.42,
+            397.87
+          ],
+          "wall_median_ms": 398.9
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            251.03,
+            252.62,
+            256.89
+          ],
+          "wall_median_ms": 252.62
+        },
+        "rust": {
+          "wall_samples_ms": [
+            369.4,
+            370.15,
+            368.43
+          ],
+          "wall_median_ms": 369.4
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            242.78,
+            242.82,
+            242.01
+          ],
+          "wall_median_ms": 242.78
+        }
+      }
+    },
+    {
+      "name": "gopurs-random",
+      "url": "https://github.com/0x000000000000000000001/gopurs-random",
+      "main": "Test.Main",
+      "identical_go_files": 21,
+      "identical_dev_go_files": 25,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1460.39,
+            1500.83,
+            1486.22
+          ],
+          "wall_median_ms": 1486.22
+        },
+        "go": {
+          "wall_samples_ms": [
+            134.03,
+            133.35,
+            132.65
+          ],
+          "wall_median_ms": 133.35
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            115.76,
+            117.07,
+            115.54
+          ],
+          "wall_median_ms": 115.76
+        },
+        "rust": {
+          "wall_samples_ms": [
+            141.94,
+            143.08,
+            143.42
+          ],
+          "wall_median_ms": 143.08
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            121.36,
+            121.12,
+            121.52
+          ],
+          "wall_median_ms": 121.36
+        }
+      }
+    },
+    {
+      "name": "gopurs-record",
+      "url": "https://github.com/0x000000000000000000001/gopurs-record",
+      "main": "Test.Main",
+      "identical_go_files": 23,
+      "identical_dev_go_files": 35,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1866.74,
+            1845.06,
+            1890.6
+          ],
+          "wall_median_ms": 1866.74
+        },
+        "go": {
+          "wall_samples_ms": [
+            287.06,
+            274.89,
+            276.73
+          ],
+          "wall_median_ms": 276.73
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            171.15,
+            173.76,
+            171.71
+          ],
+          "wall_median_ms": 171.71
+        },
+        "rust": {
+          "wall_samples_ms": [
+            264.66,
+            264.1,
+            265.35
+          ],
+          "wall_median_ms": 264.66
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            175.09,
+            175.96,
+            177.31
+          ],
+          "wall_median_ms": 175.96
+        }
+      }
+    },
+    {
+      "name": "gopurs-refs",
+      "url": "https://github.com/0x000000000000000000001/gopurs-refs",
+      "main": "Test.Main",
+      "identical_go_files": 17,
+      "identical_dev_go_files": 25,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1561.89,
+            1596.82,
+            1616.34
+          ],
+          "wall_median_ms": 1596.82
+        },
+        "go": {
+          "wall_samples_ms": [
+            154.2,
+            154.82,
+            166.36
+          ],
+          "wall_median_ms": 154.82
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            115.6,
+            118.27,
+            117.14
+          ],
+          "wall_median_ms": 117.14
+        },
+        "rust": {
+          "wall_samples_ms": [
+            156.05,
+            154.19,
+            154.75
+          ],
+          "wall_median_ms": 154.75
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            120.56,
+            120.87,
+            121.28
+          ],
+          "wall_median_ms": 120.87
+        }
+      }
+    },
+    {
+      "name": "gopurs-run",
+      "url": "https://github.com/0x000000000000000000001/gopurs-run",
+      "main": "Test.Main",
+      "identical_go_files": 23,
+      "identical_dev_go_files": 23,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            5494.94,
+            7199.31,
+            4018.6
+          ],
+          "wall_median_ms": 5494.94
+        },
+        "go": {
+          "wall_samples_ms": [
+            604.37,
+            605.09,
+            600.21
+          ],
+          "wall_median_ms": 604.37
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            315.48,
+            323.67,
+            316.79
+          ],
+          "wall_median_ms": 316.79
+        },
+        "rust": {
+          "wall_samples_ms": [
+            585.11,
+            592.8,
+            582.68
+          ],
+          "wall_median_ms": 585.11
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            326.55,
+            328.49,
+            325.62
+          ],
+          "wall_median_ms": 326.55
+        }
+      }
+    },
+    {
+      "name": "gopurs-spec",
+      "url": "https://github.com/0x000000000000000000001/gopurs-spec",
+      "main": "Test.Main",
+      "identical_go_files": 75,
+      "identical_dev_go_files": 69,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            15818.15,
+            14841.03,
+            15593.14
+          ],
+          "wall_median_ms": 15593.14
+        },
+        "go": {
+          "wall_samples_ms": [
+            2727.15,
+            2778.26,
+            2745.49
+          ],
+          "wall_median_ms": 2745.49
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            843.98,
+            857.42,
+            846.44
+          ],
+          "wall_median_ms": 846.44
+        },
+        "rust": {
+          "wall_samples_ms": [
+            2501.22,
+            2505.74,
+            2505.01
+          ],
+          "wall_median_ms": 2505.01
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            745.24,
+            738.02,
+            749.21
+          ],
+          "wall_median_ms": 745.24
+        }
+      }
+    },
+    {
+      "name": "gopurs-st",
+      "url": "https://github.com/0x000000000000000000001/gopurs-st",
+      "main": "Test.Main",
+      "identical_go_files": 25,
+      "identical_dev_go_files": 33,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1814.59,
+            1823.74,
+            1849.52
+          ],
+          "wall_median_ms": 1823.74
+        },
+        "go": {
+          "wall_samples_ms": [
+            255.87,
+            240.4,
+            258.75
+          ],
+          "wall_median_ms": 255.87
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            169.46,
+            174.21,
+            171.36
+          ],
+          "wall_median_ms": 171.36
+        },
+        "rust": {
+          "wall_samples_ms": [
+            238.29,
+            238.53,
+            238.6
+          ],
+          "wall_median_ms": 238.53
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            176.53,
+            175.19,
+            176.42
+          ],
+          "wall_median_ms": 176.42
+        }
+      }
+    },
+    {
+      "name": "gopurs-strings",
+      "url": "https://github.com/0x000000000000000000001/gopurs-strings",
+      "main": "Test.Main",
+      "identical_go_files": 29,
+      "identical_dev_go_files": 29,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            5854.68,
+            5591.82,
+            5575.36
+          ],
+          "wall_median_ms": 5591.82
+        },
+        "go": {
+          "wall_samples_ms": [
+            704.06,
+            690.2,
+            683.93
+          ],
+          "wall_median_ms": 690.2
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            422.49,
+            447.41,
+            418.95
+          ],
+          "wall_median_ms": 422.49
+        },
+        "rust": {
+          "wall_samples_ms": [
+            680.09,
+            682.1,
+            676.96
+          ],
+          "wall_median_ms": 680.09
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            498.05,
+            472.3,
+            492.19
+          ],
+          "wall_median_ms": 492.19
+        }
+      }
+    },
+    {
+      "name": "gopurs-strings-extra",
+      "url": "https://github.com/0x000000000000000000001/gopurs-strings-extra",
+      "main": "Test.Main",
+      "identical_go_files": 25,
+      "identical_dev_go_files": 23,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1673.57,
+            1627.64,
+            1611.0
+          ],
+          "wall_median_ms": 1627.64
+        },
+        "go": {
+          "wall_samples_ms": [
+            209.47,
+            201.41,
+            201.65
+          ],
+          "wall_median_ms": 201.65
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            156.54,
+            154.55,
+            154.95
+          ],
+          "wall_median_ms": 154.95
+        },
+        "rust": {
+          "wall_samples_ms": [
+            203.1,
+            199.68,
+            197.94
+          ],
+          "wall_median_ms": 199.68
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            162.77,
+            162.98,
+            162.91
+          ],
+          "wall_median_ms": 162.91
+        }
+      }
+    },
+    {
+      "name": "gopurs-unfoldable",
+      "url": "https://github.com/0x000000000000000000001/gopurs-unfoldable",
+      "main": "Test.Main",
+      "identical_go_files": 27,
+      "identical_dev_go_files": 23,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            3352.42,
+            3349.24,
+            3401.93
+          ],
+          "wall_median_ms": 3352.42
+        },
+        "go": {
+          "wall_samples_ms": [
+            604.57,
+            609.17,
+            602.56
+          ],
+          "wall_median_ms": 604.57
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            272.15,
+            265.04,
+            325.86
+          ],
+          "wall_median_ms": 272.15
+        },
+        "rust": {
+          "wall_samples_ms": [
+            626.29,
+            612.25,
+            614.76
+          ],
+          "wall_median_ms": 614.76
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            271.66,
+            272.35,
+            267.91
+          ],
+          "wall_median_ms": 271.66
+        }
+      }
+    },
+    {
+      "name": "gopurs-unsafe-coerce",
+      "url": "https://github.com/0x000000000000000000001/gopurs-unsafe-coerce",
+      "main": "Test.Main",
+      "identical_go_files": 17,
+      "identical_dev_go_files": 17,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            1543.95,
+            1497.07,
+            1469.96
+          ],
+          "wall_median_ms": 1497.07
+        },
+        "go": {
+          "wall_samples_ms": [
+            157.23,
+            157.05,
+            156.56
+          ],
+          "wall_median_ms": 157.05
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            136.74,
+            120.43,
+            120.29
+          ],
+          "wall_median_ms": 120.43
+        },
+        "rust": {
+          "wall_samples_ms": [
+            169.75,
+            168.4,
+            169.83
+          ],
+          "wall_median_ms": 169.75
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            135.51,
+            133.98,
+            133.44
+          ],
+          "wall_median_ms": 133.98
+        }
+      }
+    },
+    {
+      "name": "gopurs-uuid",
+      "url": "https://github.com/0x000000000000000000001/gopurs-uuid",
+      "main": "Test.Main",
+      "identical_go_files": 33,
+      "identical_dev_go_files": 35,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            5248.69,
+            5158.15,
+            5174.78
+          ],
+          "wall_median_ms": 5174.78
+        },
+        "go": {
+          "wall_samples_ms": [
+            745.83,
+            744.43,
+            745.44
+          ],
+          "wall_median_ms": 745.44
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            445.08,
+            428.41,
+            437.12
+          ],
+          "wall_median_ms": 437.12
+        },
+        "rust": {
+          "wall_samples_ms": [
+            722.0,
+            721.72,
+            723.62
+          ],
+          "wall_median_ms": 722.0
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            420.03,
+            431.28,
+            416.73
+          ],
+          "wall_median_ms": 420.03
+        }
+      }
+    },
+    {
+      "name": "gopurs-variant",
+      "url": "https://github.com/0x000000000000000000001/gopurs-variant",
+      "main": "Test.Main",
+      "identical_go_files": 13,
+      "identical_dev_go_files": 17,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            4560.27,
+            4395.07,
+            4243.17
+          ],
+          "wall_median_ms": 4395.07
+        },
+        "go": {
+          "wall_samples_ms": [
+            868.16,
+            869.15,
+            877.34
+          ],
+          "wall_median_ms": 869.15
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            259.24,
+            265.3,
+            260.79
+          ],
+          "wall_median_ms": 260.79
+        },
+        "rust": {
+          "wall_samples_ms": [
+            830.13,
+            833.71,
+            828.82
+          ],
+          "wall_median_ms": 830.13
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            265.42,
+            265.3,
+            264.38
+          ],
+          "wall_median_ms": 265.3
+        }
+      }
+    },
+    {
+      "name": "gopurs-yoga-json",
+      "url": "https://github.com/0x000000000000000000001/gopurs-yoga-json",
+      "main": "Test.Main",
+      "identical_go_files": 77,
+      "identical_dev_go_files": 73,
+      "hosts": {
+        "js": {
+          "wall_samples_ms": [
+            16540.24,
+            16443.14,
+            16256.41
+          ],
+          "wall_median_ms": 16443.14
+        },
+        "go": {
+          "wall_samples_ms": [
+            2653.09,
+            2665.76,
+            2674.36
+          ],
+          "wall_median_ms": 2665.76
+        },
+        "go_dev": {
+          "wall_samples_ms": [
+            921.71,
+            913.41,
+            906.97
+          ],
+          "wall_median_ms": 913.41
+        },
+        "rust": {
+          "wall_samples_ms": [
+            2468.41,
+            2485.6,
+            2489.91
+          ],
+          "wall_median_ms": 2485.6
+        },
+        "rust_dev": {
+          "wall_samples_ms": [
+            795.39,
+            796.87,
+            814.01
+          ],
+          "wall_median_ms": 796.87
+        }
+      }
+    }
+  ]
+}
