@@ -79,6 +79,8 @@ class RustReadmeTests(unittest.TestCase):
         total = lines[total_idx]
         # Primary Purust column covers all 151/151 benchmarks
         self.assertNotIn('(n=', total.split('|')[2])
+        self.assertIn('<details>', lines)
+        self.assertEqual(lines[-2:], ['', '</details>'])
         self.assertEqual(updated, render(updated, self.result, self.diagnostics, 'measurements.json'))
 
     def test_rejects_unvalidated_or_missing_diagnostics(self):

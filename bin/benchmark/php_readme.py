@@ -142,6 +142,10 @@ def render(original, archive, archive_link=None):
     }
 
     header = next(i for i, line in enumerate(lines) if line.startswith('PHP Benchmark'))
+    table_end = header + 2
+    while table_end < len(lines) and '|' in lines[table_end] and lines[table_end].strip():
+        table_end += 1
+    suffix = list(lines[table_end:])
     prefix = list(lines[:header + 2])
     prefix[header] = prefix[header].replace('[phpurs](https://github.com/0x000000000000000000001/phpurs) (WIP)', '[phpurs](https://github.com/0x000000000000000000001/phpurs)')
     for index in range(len(prefix) - 1, -1, -1):
@@ -211,6 +215,7 @@ def render(original, archive, archive_link=None):
         emit_total('**Total WIP**', wip_labels)
 
     emit_total('**Total**', all_labels, population_size=len(all_labels))
+    output.extend(suffix)
 
     return original[:match.start(2)] + '\n'.join(output) + '\n' + original[match.end(2):]
 

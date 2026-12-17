@@ -51,6 +51,8 @@ class SharpReadmeTests(unittest.TestCase):
         self.assertIn('(n=148/151)', updated)
         library = next(line for line in lines if line.startswith('| [array/map-10000]'))
         self.assertEqual(library.split('|')[3:], [' — ', ' — ', ''])
+        self.assertIn('<details>', lines)
+        self.assertEqual(lines[-2:], ['', '</details>'])
         self.assertEqual(updated, render(updated, self.result, 'measurements.json'))
 
     def test_rejects_unvalidated_or_nonmedian_measurements(self):

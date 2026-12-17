@@ -83,6 +83,9 @@ The benchmark suite runs a **wide variety** of computationally intensive tasks: 
   <img alt="JavaScript core benchmarks ratio vs JS (lower is better)" src="docs/assets/charts/core-javascript-ratio-js-light.svg?v=8aba1add">
 </picture>
 
+<details>
+<summary>Detailed results</summary>
+
 JS Benchmark            | Hand-written PureScript<br>↓<br>[official](https://github.com/purescript/purescript)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[Arista](https://github.com/aristanetworks/purescript-backend-optimizer)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written FP-style JS FFI<br>↓<br>[official](https://github.com/purescript/purescript)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written imperative JS FFI<br>↓<br>[official](https://github.com/purescript/purescript)<br>↓<br>JS<br>↓<br>V8 JIT |
 ----------------------- | ---------------------- | ------------------ | ---------------------- | ---------------------------- |
 | [AST Evaluation](src/Test/AstTree/AstTree.purs) | 0.26 μs | 0.19 μs | 0.20 μs | 0.22 μs |
@@ -550,6 +553,8 @@ JS Benchmark            | Hand-written PureScript<br>↓<br>[official](https://g
 | ↳ Q₄/JS | — | <strong>2.10x</strong> | <strong>2.21x</strong> | <strong>2.00x</strong> |
 | ↳ G/JS | — | <strong>0.77x</strong> | <strong>0.32x</strong> | <strong>0.092x</strong> |
 
+</details>
+
 #### Go
 
 <picture>
@@ -569,6 +574,9 @@ JS Benchmark            | Hand-written PureScript<br>↓<br>[official](https://g
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-go-ratio-js-light.svg?v=65591952">
   <img alt="Go core benchmarks ratio vs JS (lower is better, log scale)" src="docs/assets/charts/core-go-ratio-js-light.svg?v=65591952">
 </picture>
+
+<details>
+<summary>Detailed results</summary>
 
 Go Benchmark            | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs) <br>`--dev`<br>↓<br>Go<br>↓<br>go-build<br>`-N -l` | Hand-written PureScript<br>↓<br>[psgo](https://github.com/i-am-the-slime/purescript-native)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[googoo](https://github.com/i-am-the-slime/iris-go-backend)<br>↓<br>Go<br>↓<br>go-build | Hand-written FP-style Go FFI<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written imperative Go FFI<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build |
 ----------------------- | -------------------------------- | -------------------------------- | ------------------------------------- | ------------------------------------- | ---------------------- | ---------------------------- |
@@ -1038,6 +1046,8 @@ Go Benchmark            | Hand-written PureScript<br>↓<br>[gopurs](https://git
 | ↳ Q₄/JS | <strong>0.86x</strong> | <strong>1073.74x</strong> | <strong>363.34x</strong> | <strong>83.78x</strong> | <strong>359.60x</strong> | <strong>364.22x</strong> |
 | ↳ G/JS | <strong>0.016x</strong> | <strong>0.81x</strong> | <strong>11.30x</strong> | <strong>0.10x</strong> | <strong>0.18x</strong> | <strong>0.047x</strong> |
 
+</details>
+
 #### Scheme
 
 <picture>
@@ -1057,6 +1067,9 @@ Go Benchmark            | Hand-written PureScript<br>↓<br>[gopurs](https://git
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-scheme-ratio-js-light.svg?v=ef14f8f9">
   <img alt="Scheme core benchmarks ratio vs JS (lower is better)" src="docs/assets/charts/core-scheme-ratio-js-light.svg?v=ef14f8f9">
 </picture>
+
+<details>
+<summary>Detailed results</summary>
 
 Scheme Benchmark        | Hand-written PureScript<br>↓<br>[pscm](https://github.com/purescm/purescm)<br>↓<br>Scheme<br>↓<br>Chez-O3 | Hand-written FP-style Scheme FFI<br>↓<br>[pscm](https://github.com/purescm/purescm)<br>↓<br>Scheme<br>↓<br>Chez-O3 | Hand-written Scheme FFI<br>↓<br>[pscm](https://github.com/purescm/purescm)<br>↓<br>Scheme<br>↓<br>Chez-O3 |
 ----------------------- | ----------------| -------------------------- | -------------------------------- |
@@ -1251,6 +1264,8 @@ Scheme Benchmark        | Hand-written PureScript<br>↓<br>[pscm](https://githu
 | ↳ Q₄/JS | <strong>3.07x</strong> | <strong>2.31x</strong> | <strong>1.76x</strong> |
 | ↳ G/JS | <strong>0.38x</strong> | <strong>0.36x</strong> | <strong>0.091x</strong> |
 
+</details>
+
 #### Erlang
 
 <picture>
@@ -1270,6 +1285,9 @@ Scheme Benchmark        | Hand-written PureScript<br>↓<br>[pscm](https://githu
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-erlang-ratio-js-light.svg?v=8b2904a3">
   <img alt="Erlang core benchmarks ratio vs JS (lower is better)" src="docs/assets/charts/core-erlang-ratio-js-light.svg?v=8b2904a3">
 </picture>
+
+<details>
+<summary>Detailed results</summary>
 
 Erlang Benchmark        | Hand-written PureScript<br>↓<br>[purerl](https://github.com/purerl/purerl)<br>↓<br>Erlang<br>↓<br>BEAM JIT | Hand-written FP-style Erlang FFI<br>↓<br>[purerl](https://github.com/purerl/purerl)<br>↓<br>Erlang<br>↓<br>BEAM JIT | Hand-written imperative Erlang FFI<br>↓<br>[purerl](https://github.com/purerl/purerl)<br>↓<br>Erlang<br>↓<br>BEAM JIT |
 ----------------------- | ----------------| -------------------------- | -------------------------------- |
@@ -1464,6 +1482,8 @@ Erlang Benchmark        | Hand-written PureScript<br>↓<br>[purerl](https://git
 | ↳ Q₄/JS | <strong>7.17x</strong> | <strong>17.17x</strong> | <strong>0.80x</strong> |
 | ↳ G/JS | <strong>1.24x</strong> | <strong>0.78x</strong> | <strong>0.021x</strong> |
 
+</details>
+
 #### PHP
 
 <picture>
@@ -1483,6 +1503,9 @@ Erlang Benchmark        | Hand-written PureScript<br>↓<br>[purerl](https://git
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-php-ratio-js-light.svg?v=4a4c083e">
   <img alt="PHP core benchmarks ratio vs JS (lower is better)" src="docs/assets/charts/core-php-ratio-js-light.svg?v=4a4c083e">
 </picture>
+
+<details>
+<summary>Detailed results</summary>
 
 PHP Benchmark           | Hand-written PureScript<br>↓<br>[phpurs](https://github.com/0x000000000000000000001/phpurs)<br>↓<br>PHP<br>↓<br>Zend JIT | Hand-written FP-style PHP FFI<br>↓<br>[phpurs](https://github.com/0x000000000000000000001/phpurs)<br>↓<br>PHP<br>↓<br>Zend JIT | Hand-written imperative PHP FFI<br>↓<br>[phpurs](https://github.com/0x000000000000000000001/phpurs)<br>↓<br>PHP<br>↓<br>Zend JIT |
 ----------------------- | ------------------------- | ----------------------- | ----------------------------- |
@@ -1952,6 +1975,8 @@ PHP Benchmark           | Hand-written PureScript<br>↓<br>[phpurs](https://git
 | ↳ Q₄/JS | <strong>8.56x</strong> | <strong>562.53x</strong> | <strong>564.99x</strong> |
 | ↳ G/JS | <strong>0.37x</strong> | <strong>1.54x</strong> | <strong>0.16x</strong> |
 
+</details>
+
 #### Rust
 
 <picture>
@@ -1971,6 +1996,9 @@ PHP Benchmark           | Hand-written PureScript<br>↓<br>[phpurs](https://git
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-rust-ratio-js-light.svg?v=acecc22a">
   <img alt="Rust core benchmarks ratio vs JS (lower is better, log scale)" src="docs/assets/charts/core-rust-ratio-js-light.svg?v=acecc22a">
 </picture>
+
+<details>
+<summary>Detailed results</summary>
 
 Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust) (WIP)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written PureScript<br>↓<br>[sharpurs](https://github.com/0x000000000000000000001/sharpurs) (WIP)<br>↓<br>F# (adapted)<br>↓<br>[Fable (patched)](https://github.com/fable-compiler/fable)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written F#<br>↓<br>[Fable](https://github.com/fable-compiler/fable)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written FP-style Rust FFI<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust) (WIP)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written imperative Rust FFI<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust) (WIP)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO |
 ----------------------- | ------------------------- | -------------------------- | ------------------------------ | ------------------------ | ------------------------------ |
@@ -2440,6 +2468,8 @@ Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://git
 | ↳ Q₄/JS | <strong>0.93x</strong> | <strong>342.55x</strong> | <strong>192.41x</strong> | <strong>154.79x</strong> | <strong>161.98x</strong> |
 | ↳ G/JS | <strong>0.013x</strong> | <strong>16.54x</strong> | <strong>0.28x</strong> | <strong>0.079x</strong> | <strong>0.024x</strong> |
 
+</details>
+
 #### F#/C#
 
 <picture>
@@ -2459,6 +2489,9 @@ Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://git
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-fsharp-ratio-js-light.svg?v=2528be08">
   <img alt="F#/C# core benchmarks ratio vs JS (lower is better)" src="docs/assets/charts/core-fsharp-ratio-js-light.svg?v=2528be08">
 </picture>
+
+<details>
+<summary>Detailed results</summary>
 
 F#/C# Benchmark         | Hand-written PureScript<br>↓<br>[sharpurs](https://github.com/0x000000000000000000001/sharpurs) (WIP)<br>↓<br>F#/C#<br>↓<br>dotnet -Release | Hand-written FP-style F#/C# FFI<br>↓<br>[sharpurs](https://github.com/0x000000000000000000001/sharpurs) (WIP)<br>↓<br>F#/C#<br>↓<br>dotnet -Release | Hand-written F#/C# FFI<br>↓<br>[sharpurs](https://github.com/0x000000000000000000001/sharpurs) (WIP)<br>↓<br>F#/C#<br>↓<br>dotnet -Release |
 ----------------------- | ------------------------- | ------------------------- | ------------------------------- |
@@ -2833,6 +2866,8 @@ F#/C# Benchmark         | Hand-written PureScript<br>↓<br>[sharpurs](https://g
 | ↳ Q₄/JS | <strong>98.95x</strong> | <strong>4.49x</strong> | <strong>2.24x</strong> |
 | ↳ G/JS | <strong>4.66x</strong> | <strong>1.00x</strong> | <strong>0.20x</strong> |
 
+</details>
+
 #### Java
 
 <picture>
@@ -2852,6 +2887,9 @@ F#/C# Benchmark         | Hand-written PureScript<br>↓<br>[sharpurs](https://g
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-java-ratio-js-light.svg?v=06d8ac1e">
   <img alt="Java core benchmarks ratio vs JS (lower is better)" src="docs/assets/charts/core-java-ratio-js-light.svg?v=06d8ac1e">
 </picture>
+
+<details>
+<summary>Detailed results</summary>
 
 Java Benchmark          | Hand-written PureScript<br>↓<br>[javapurs](https://github.com/0x000000000000000000001/javapurs) (WIP)<br>↓<br>Java<br>↓<br>HotSpot JIT | Hand-written FP-style Java FFI<br>↓<br>[javapurs](https://github.com/0x000000000000000000001/javapurs) (WIP)<br>↓<br>Java<br>↓<br>HotSpot JIT | Hand-written imperative Java FFI<br>↓<br>[javapurs](https://github.com/0x000000000000000000001/javapurs) (WIP)<br>↓<br>Java<br>↓<br>HotSpot JIT |
 ----------------------- | ------------------------- | ------------------------ | ------------------------------ |
@@ -3048,6 +3086,8 @@ Java Benchmark          | Hand-written PureScript<br>↓<br>[javapurs](https://g
 | ↳ Q₄/JS | <strong>0.99x</strong> | <strong>1.23x</strong> | <strong>0.39x</strong> |
 | ↳ G/JS | <strong>0.085x</strong> | <strong>0.33x</strong> | <strong>0.0049x</strong> |
 
+</details>
+
 #### Koka
 
 <picture>
@@ -3067,6 +3107,9 @@ Java Benchmark          | Hand-written PureScript<br>↓<br>[javapurs](https://g
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-koka-ratio-js-light.svg?v=97839c62">
   <img alt="Koka vs C and purs JS across 14 tests — ratio vs JS (lower is better)" src="docs/assets/charts/core-koka-ratio-js-light.svg?v=97839c62">
 </picture>
+
+<details>
+<summary>Detailed results</summary>
 
 Koka Benchmark          | Hand-written Koka<br>↓<br>koka -O3 |
 ----------------------- | ----- |
@@ -3261,6 +3304,8 @@ Koka Benchmark          | Hand-written Koka<br>↓<br>koka -O3 |
 | ↳ Q₄/JS | <strong>3.01x</strong> |
 | ↳ G/JS | <strong>0.41x</strong> |
 
+</details>
+
 #### Haskell
 
 <picture>
@@ -3280,6 +3325,9 @@ Koka Benchmark          | Hand-written Koka<br>↓<br>koka -O3 |
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-haskell-ratio-js-light.svg?v=84161ef5">
   <img alt="Haskell vs C and purs JS across 14 tests — ratio vs JS (lower is better)" src="docs/assets/charts/core-haskell-ratio-js-light.svg?v=84161ef5">
 </picture>
+
+<details>
+<summary>Detailed results</summary>
 
 Haskell Benchmark       | Hand-written Haskell<br>↓<br>GHC -O2 |
 ----------------------- | ------------------------ |
@@ -3474,6 +3522,8 @@ Haskell Benchmark       | Hand-written Haskell<br>↓<br>GHC -O2 |
 | ↳ Q₄/JS | <strong>0.64x</strong> |
 | ↳ G/JS | <strong>0.079x</strong> |
 
+</details>
+
 #### OCaml
 
 <picture>
@@ -3493,6 +3543,9 @@ Haskell Benchmark       | Hand-written Haskell<br>↓<br>GHC -O2 |
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-ocaml-ratio-js-light.svg?v=578c00e8">
   <img alt="OCaml vs C and purs JS across 14 tests — ratio vs JS (lower is better)" src="docs/assets/charts/core-ocaml-ratio-js-light.svg?v=578c00e8">
 </picture>
+
+<details>
+<summary>Detailed results</summary>
 
 OCaml Benchmark         | Hand-written OCaml<br>↓<br>ocamlopt -O3 |
 ----------------------- | --------------------------- |
@@ -3687,6 +3740,8 @@ OCaml Benchmark         | Hand-written OCaml<br>↓<br>ocamlopt -O3 |
 | ↳ Q₄/JS | <strong>1.05x</strong> |
 | ↳ G/JS | <strong>0.27x</strong> |
 
+</details>
+
 #### C++
 
 <picture>
@@ -3706,6 +3761,9 @@ OCaml Benchmark         | Hand-written OCaml<br>↓<br>ocamlopt -O3 |
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-cpp-ratio-js-light.svg?v=267166ac">
   <img alt="C++ pscpp vs C and purs JS across 14 tests — ratio vs JS (lower is better, log scale)" src="docs/assets/charts/core-cpp-ratio-js-light.svg?v=267166ac">
 </picture>
+
+<details>
+<summary>Detailed results</summary>
 
 C++ Benchmark           | Hand-written PureScript<br>↓<br>[pscpp](https://github.com/purescript-native/purescript)<br>↓<br>C++<br>↓<br>clang++ -O3 |
 ----------------------- | ------------------------- |
@@ -3900,6 +3958,8 @@ C++ Benchmark           | Hand-written PureScript<br>↓<br>[pscpp](https://gith
 | ↳ Q₄/JS | <strong>22.41x</strong> |
 | ↳ G/JS | <strong>7.31x</strong> |
 
+</details>
+
 #### C (reference)
 
 <picture>
@@ -3919,6 +3979,9 @@ C++ Benchmark           | Hand-written PureScript<br>↓<br>[pscpp](https://gith
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/core-c-ref-ratio-js-light.svg?v=1ee8260c">
   <img alt="C reference vs full-suite 146-test targets — ratio vs JS (lower is better)" src="docs/assets/charts/core-c-ref-ratio-js-light.svg?v=1ee8260c">
 </picture>
+
+<details>
+<summary>Detailed results</summary>
 
 C Benchmark             | [Hand-written imperative C](tmp/bench_native.c)<br>↓<br>clang -O3 |
 ----------------------- | -------------------- |
@@ -4387,6 +4450,8 @@ C Benchmark             | [Hand-written imperative C](tmp/bench_native.c)<br>↓
 | ↳ Q₄/JS | <strong>5.84x</strong> |
 | ↳ G/JS | <strong>0.014x</strong> |
 
+</details>
+
 ### Extended benchmark results (I/O, mutability, async)
 
 **Extended tests (`srx/`)** cover features shared by a smaller subset of targets (`./bin/run --x`). For example, `Aff` is supported by the JavaScript, Go, Rust and PHP backends, but not the Scheme backend.
@@ -4404,6 +4469,9 @@ C Benchmark             | [Hand-written imperative C](tmp/bench_native.c)<br>↓
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/extended-ratio-js-light.svg?v=674e0a3d">
   <img alt="Extended benchmarks (I/O, mutability, async) ratio vs JS (lower is better)" src="docs/assets/charts/extended-ratio-js-light.svg?v=674e0a3d">
 </picture>
+
+<details>
+<summary>Detailed results</summary>
 
 Benchmark               | Hand-written PureScript<br>↓<br>[official](https://github.com/purescript/purescript)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[Arista](https://github.com/aristanetworks/purescript-backend-optimizer)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust) (WIP)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written PureScript<br>↓<br>[phpurs](https://github.com/0x000000000000000000001/phpurs)<br>↓<br>PHP 8.5<br>↓<br>Zend JIT
 ----------------------- | ------------- | -------------- | --------------- | --------------- | ---------------
@@ -4435,6 +4503,8 @@ Benchmark               | Hand-written PureScript<br>↓<br>[official](https://g
 ↳ Q₄/JS | — | <strong>1.14x</strong> | <strong>1.01x</strong> | <strong>1.61x</strong> | <strong>3.61x</strong> |
 ↳ G/JS | — | <strong>0.91x</strong> | <strong>0.27x</strong> | <strong>0.46x</strong> | <strong>1.07x</strong> |
 
+</details>
+
 > [!NOTE]
 > The extended *Parallelism* row compares JavaScript's and PHP's single-thread schedulers (Node.js V8 / PHP NTS + Revolt) with the Go/Rust multicore runtimes.
 
@@ -4456,6 +4526,9 @@ Benchmark               | Hand-written PureScript<br>↓<br>[official](https://g
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/apps-go-ratio-js-light.svg?v=cb9d064f">
   <img alt="Application runtime benchmarks: PureScript on Go & Rust vs JS, ratio vs JS (lower is better)" src="docs/assets/charts/apps-go-ratio-js-light.svg?v=cb9d064f">
 </picture>
+
+<details>
+<summary>Detailed results</summary>
 
 App scenario | Hand-written PureScript<br>↓<br>[official](https://github.com/purescript/purescript)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO
 --- | --- | --- | --- |
@@ -4481,6 +4554,8 @@ App scenario | Hand-written PureScript<br>↓<br>[official](https://github.com/p
 ↳ Q₄/JS | — | <strong>1.20x</strong> | <strong>1.02x</strong> |
 ↳ G/JS | — | <strong>0.56x</strong> | <strong>0.48x</strong> |
 
+</details>
+
 ### Rewrite benchmark results
 
 #### From PHP
@@ -4497,6 +4572,9 @@ App scenario | Hand-written PureScript<br>↓<br>[official](https://github.com/p
   <img alt="Rewrite benchmarks: PureScript Go & Rust extensions vs PHP — ratio vs PHP (lower is better)" src="docs/assets/charts/rewrites-php-ratio-php-light.svg?v=730766b7">
 </picture>
 
+<details>
+<summary>Detailed results</summary>
+
 Tool | Hand-written PHP<br>↓<br>Zend / FrankenPHP | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go (FrankenPHP ext)<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust (PHP ext)<br>↓<br>cargo
 --- | --- | --- | --- |
 | | | | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |
@@ -4511,6 +4589,8 @@ Tool | Hand-written PHP<br>↓<br>Zend / FrankenPHP | Hand-written PureScript<br
 ↳ Q₂/PHP | — | <strong>0.34x</strong> | <strong>0.24x</strong> |
 ↳ Q₄/PHP | — | <strong>0.39x</strong> | <strong>0.28x</strong> |
 ↳ G/PHP | — | <strong>0.33x</strong> | <strong>0.23x</strong> |
+
+</details>
 
 ### Compilation times...
 
@@ -4529,6 +4609,9 @@ Tool | Hand-written PHP<br>↓<br>Zend / FrankenPHP | Hand-written PureScript<br
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-frontend-ratio-purs-light.svg?v=92ae6a89">
   <img alt="Frontend compilation: mu vs iris TAST fork vs purs TAST fork vs purs official — ratio vs purs (lower is better)" src="docs/assets/charts/compile-frontend-ratio-purs-light.svg?v=92ae6a89">
 </picture>
+
+<details>
+<summary>Detailed results</summary>
 
 Scenario | PS → IR,<br>`purs` official | PS → IR,<br>`purs` TAST fork | PS → IR,<br>[iris](https://github.com/purefunctor/purescript-iris) TAST fork | PS → IR,<br>[mu](https://github.com/0x000000000000000000001/mu) (Go) | PS → IR,<br>[mu](https://github.com/0x000000000000000000001/mu) (Rust)
 --- | --- | --- | --- | --- | ---
@@ -4549,6 +4632,8 @@ Scenario | PS → IR,<br>`purs` official | PS → IR,<br>`purs` TAST fork | PS �
 ↳ Q₄/purs | — | <strong>0.81x</strong> | <strong>0.75x</strong> <sub>(0.15)</sub><br><strong>0.98x</strong> <sub>(0.16)</sub> | <strong>0.09x</strong> <sub>(0.15)</sub><br><strong>0.12x</strong> <sub>(0.16)</sub> | <strong>0.08x</strong> <sub>(0.15)</sub><br><strong>0.10x</strong> <sub>(0.16)</sub>
 ↳ G/purs | — | <strong>0.77x</strong> | <strong>0.15x</strong> <sub>(0.15)</sub><br><strong>0.19x</strong> <sub>(0.16)</sub> | <strong>0.04x</strong> <sub>(0.15)</sub><br><strong>0.06x</strong> <sub>(0.16)</sub> | <strong>0.04x</strong> <sub>(0.15)</sub><br><strong>0.05x</strong> <sub>(0.16)</sub>
 
+</details>
+
 ##### Focus on [b8x](https://github.com/0x000000000000000000001/b8x.pub): JS vs Go vs PHP vs Rust end-to-end compilation (2,711 modules, `Test.Main`)
 
 <picture>
@@ -4562,6 +4647,9 @@ Scenario | PS → IR,<br>`purs` official | PS → IR,<br>`purs` TAST fork | PS �
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-b8x-ratio-js-light.svg?v=ce9d1f92">
   <img alt="b8x end-to-end compilation: JS vs Go vs PHP vs Rust across 2,711 modules, ratio vs JS (lower is better)" src="docs/assets/charts/compile-b8x-ratio-js-light.svg?v=ce9d1f92">
 </picture>
+
+<details>
+<summary>Detailed results</summary>
 
 Scenario (`fe + be [+ go / cargo build]`) | PS → JS,<br>`purs`<br>(unoptimized) | PS → JS,<br>[iris](https://github.com/purefunctor/purescript-iris)<br>(unoptimized) | PS → IR,<br>[mu](https://github.com/0x000000000000000000001/mu)<br>(TAST) | PS → Go,<br>[gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | PS → Go,<br>[gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | PS → PHP,<br>[phpurs](https://github.com/0x000000000000000000001/phpurs) (Release) | PS → PHP,<br>[phpurs](https://github.com/0x000000000000000000001/phpurs) `--dev` | PS → Rust,<br>[purust](https://github.com/0x000000000000000000001/purust) (Release)<br>+ `cargo build --release` | PS → Rust,<br>[purust](https://github.com/0x000000000000000000001/purust) `--dev`<br>+ `cargo build`
 --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
@@ -4580,6 +4668,8 @@ Inc 1-file — shared utility (`Util.Json.String`) | **20.02 s** | **2.35 s** | 
 ↳ Q₄/JS | — | <strong>2.12x</strong> | <strong>0.11x</strong> | <strong>0.88x</strong> | <strong>0.60x</strong> | <strong>0.23x</strong> | <strong>0.18x</strong> | <strong>4.21x</strong> | <strong>1.08x</strong>
 ↳ G/JS | — | <strong>0.48x</strong> | <strong>0.05x</strong> | <strong>0.36x</strong> | <strong>0.19x</strong> | <strong>0.16x</strong> | <strong>0.08x</strong> | <strong>2.20x</strong> | <strong>0.64x</strong>
 
+</details>
+
 #### ... to Go
 
 <picture>
@@ -4593,6 +4683,9 @@ Inc 1-file — shared utility (`Util.Json.String`) | **20.02 s** | **2.35 s** | 
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-go-ratio-js-light.svg?v=51a74de2">
   <img alt="Go backend cold compilation across projects — ratio vs JS host (lower is better)" src="docs/assets/charts/compile-go-ratio-js-light.svg?v=51a74de2">
 </picture>
+
+<details>
+<summary>Detailed results</summary>
 
 Benchmark   | [gopurs](https://github.com/0x000000000000000000001/gopurs) JS binary<br>(compiled by `purs`) | [gopurs](https://github.com/0x000000000000000000001/gopurs) Go binary<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs)) | [gopurs](https://github.com/0x000000000000000000001/gopurs) Go binary<br>with `--dev`<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs)) | [gopurs](https://github.com/0x000000000000000000001/gopurs) Rust binary<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust)) | [gopurs](https://github.com/0x000000000000000000001/gopurs) Rust binary<br>with `--dev`<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust))
 ----------- | --------- | ------------------ | --------------------- | ------------------ | ---------------------
@@ -4711,6 +4804,8 @@ Benchmark   | [gopurs](https://github.com/0x000000000000000000001/gopurs) JS bin
 ↳ Q₄/JS | — | <strong>0.22x</strong> | <strong>0.12x</strong> | <strong>0.19x</strong> | <strong>0.12x</strong>
 ↳ G/JS | — | <strong>0.14x</strong> | <strong>0.09x</strong> | <strong>0.13x</strong> | <strong>0.08x</strong>
 
+</details>
+
 ##### Focus on [gopurs](https://github.com/0x000000000000000000001/gopurs) & [googoo](https://github.com/i-am-the-slime/iris-go-backend) (where compilation works on both sides)
 
 <picture>
@@ -4724,6 +4819,9 @@ Benchmark   | [gopurs](https://github.com/0x000000000000000000001/gopurs) JS bin
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-gopurs-googoo-ratio-googoo-light.svg?v=ca5205fb">
   <img alt="Go compilation focus: googoo vs gopurs — ratio vs googoo (lower is better)" src="docs/assets/charts/compile-gopurs-googoo-ratio-googoo-light.svg?v=ca5205fb">
 </picture>
+
+<details>
+<summary>Detailed results</summary>
 
 Scenario (`fe + be + go build`) | [gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | [gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | [googoo](https://github.com/i-am-the-slime/iris-go-backend) ([iris](https://github.com/purefunctor/purescript-iris) fork)<br>+ `go build`
 --- | --- | --- | ---
@@ -4757,6 +4855,8 @@ Scenario (`fe + be + go build`) | [gopurs](https://github.com/0x0000000000000000
 ↳ Q₄(googoo/gopurs) | — | — | <strong>3.94x</strong> <sub>(Rel)</sub><br><strong>4.79x</strong> <sub>(--dev)</sub>
 ↳ G(googoo/gopurs) | — | — | <strong>1.60x</strong> <sub>(Rel)</sub><br><strong>2.05x</strong> <sub>(--dev)</sub>
 
+</details>
+
 #### ... to Rust
 
 <picture>
@@ -4770,6 +4870,9 @@ Scenario (`fe + be + go build`) | [gopurs](https://github.com/0x0000000000000000
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-rust-ratio-js-light.svg?v=a6ccabd8">
   <img alt="Rust backend cold compilation across projects — ratio vs JS host (lower is better)" src="docs/assets/charts/compile-rust-ratio-js-light.svg?v=a6ccabd8">
 </picture>
+
+<details>
+<summary>Detailed results</summary>
 
 Benchmark   | [purust](https://github.com/0x000000000000000000001/purust) JS binary<br>(compiled by `purs`) | [purust](https://github.com/0x000000000000000000001/purust) Go binary<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs)) | [purust](https://github.com/0x000000000000000000001/purust) Go binary<br>with `--dev`<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs)) | [purust](https://github.com/0x000000000000000000001/purust) Rust binary<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust)) | [purust](https://github.com/0x000000000000000000001/purust) Rust binary<br>with `--dev`<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust))
 ----------- | --------- | ------------------ | --------------------- | ------------------ | ---------------------
@@ -4902,6 +5005,8 @@ Benchmark   | [purust](https://github.com/0x000000000000000000001/purust) JS bin
 ↳ Q₄/JS | — | <strong>0.41x</strong> | <strong>0.52x</strong> | <strong>0.31x</strong> | <strong>0.37x</strong>
 ↳ G/JS | — | <strong>0.22x</strong> | <strong>0.15x</strong> | <strong>0.17x</strong> | <strong>0.12x</strong>
 
+</details>
+
 #### ... to PHP
 
 <picture>
@@ -4915,6 +5020,9 @@ Benchmark   | [purust](https://github.com/0x000000000000000000001/purust) JS bin
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/charts/compile-php-ratio-js-light.svg?v=ea6cf7ec">
   <img alt="PHP backend cold end-to-end compilation across projects — ratio vs JS host (lower is better)" src="docs/assets/charts/compile-php-ratio-js-light.svg?v=ea6cf7ec">
 </picture>
+
+<details>
+<summary>Detailed results</summary>
 
 Benchmark   | [phpurs](https://github.com/0x000000000000000000001/phpurs) JS binary<br>(Node.js V8) | [phpurs](https://github.com/0x000000000000000000001/phpurs) Go binary<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs)) | [phpurs](https://github.com/0x000000000000000000001/phpurs) Go binary<br>with `--dev`<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs)) | [phpurs](https://github.com/0x000000000000000000001/phpurs) Rust binary<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust)) | [phpurs](https://github.com/0x000000000000000000001/phpurs) Rust binary<br>with `--dev`<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust))
 ----------- | --------- | ------------------ | --------------------- | ------------------ | ---------------------
@@ -4970,3 +5078,5 @@ Benchmark   | [phpurs](https://github.com/0x000000000000000000001/phpurs) JS bin
 ↳ Q₂/JS | — | <strong>0.16x</strong> | <strong>0.12x</strong> | <strong>0.11x</strong> | <strong>0.10x</strong>
 ↳ Q₄/JS | — | <strong>0.23x</strong> | <strong>0.21x</strong> | <strong>0.17x</strong> | <strong>0.16x</strong>
 ↳ G/JS | — | <strong>0.16x</strong> | <strong>0.12x</strong> | <strong>0.12x</strong> | <strong>0.10x</strong>
+
+</details>

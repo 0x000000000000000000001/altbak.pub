@@ -82,6 +82,10 @@ class PhpReadmeTests(unittest.TestCase):
             self.assertIn('ms', cell)
             self.assertNotIn('(n=', cell)
 
+        # Preserves foldable details wrapper
+        self.assertIn('<details>', lines)
+        self.assertEqual(lines[-2:], ['', '</details>'])
+
         # Idempotent
         self.assertEqual(updated, render(updated, self.archive, 'measurements.json'))
 

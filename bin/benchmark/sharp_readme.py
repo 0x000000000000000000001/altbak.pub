@@ -122,6 +122,10 @@ def render(original, result, archive_link, ffi=None, fficc=None):
 
     all_total = original_total(lines, '**Total**')
     header = next(i for i, line in enumerate(lines) if line.startswith('F#/C# Benchmark'))
+    table_end = header + 2
+    while table_end < len(lines) and '|' in lines[table_end] and lines[table_end].strip():
+        table_end += 1
+    suffix = list(lines[table_end:])
     prefix = list(lines[:header + 2])
     for index in range(len(prefix) - 1, -1, -1):
         if prefix[index].startswith(NOTE_PREFIX):
@@ -207,6 +211,7 @@ def render(original, result, archive_link, ffi=None, fficc=None):
                     stat_cells.append(old_row[col_idx + 1])
             output.append(row([metric, *stat_cells]))
 
+    output.extend(suffix)
     return original[:match.start(2)] + '\n'.join(output) + '\n' + original[match.end(2):]
 
 
