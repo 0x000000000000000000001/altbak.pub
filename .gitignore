@@ -23,7 +23,7 @@ composer.json
 cachegrind.out*
 .psc-ide-port
 run/bak/*/output*/
-/run/bak/cpp/modes/
+/run/bak/*/modes/
 /java_output/
 /run/bak/java/native-bench/
 run/bak/*/spago/
@@ -31,13 +31,6 @@ run/bak/*/.spago/
 *.gopurs-cache.json
 .purmeta
 run/bak/wasm/
-
-/run/bak/go/modes/
-/run/bak/rust/modes/
-
-/run/bak/java/modes/
-
-/run/bak/php/modes/
 /run/bak/sharp/fable146-build/
 /run/bak/sharp/fable146-target/
 /run/bak/sharp/fable146-work/
