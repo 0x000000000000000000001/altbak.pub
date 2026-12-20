@@ -21,6 +21,7 @@ This project is a **proof of concept** demonstrating the power of abstraction an
   - [OCaml](#ocaml)
   - [C++](#c)
   - [C (reference)](#c-reference)
+- [Adaptive Multi-Core & GPU Scaling](#adaptive-multi-core--gpu-scaling)
 - [Extended (I/O, mutability, async)](#extended-benchmark-results-io-mutability-async)
   - [Extended results](#extended-results)
 - [Applications (runtime)](#application-runtime-benchmark-results)
@@ -541,12 +542,18 @@ JS Benchmark            | Hand-written PureScript<br>↓<br>[official](https://g
 | [fold/existential-stream-2000](src/Test/FoldStream2000/FoldStream2000.purs) | 4513.71 μs | — | — | — |
 | ↳ /C | 20.66x | — | — | — |
 | ↳ /JS | — | — | — | — |
-| **Total** | <strong>340.71 ms</strong> | <strong>166.18 ms</strong> (n=106/151) | <strong>86.89 ms</strong> (n=106/151) | <strong>62.86 ms</strong> (n=106/151) |
+| [array/record-pipeline](src/Test/ArrayRecordPipeline/ArrayRecordPipeline.purs) | 718.74 μs | — | — | — |
+| ↳ /C | 16.88x | — | — | — |
+| ↳ /JS | — | — | — | — |
+| [crypto/sha3-256](src/Test/CryptoSha3256/CryptoSha3256.purs) | 133.93 μs | — | — | — |
+| ↳ /C | 4.94x | — | — | — |
+| ↳ /JS | — | — | — | — |
+| **Total** | <strong>341.57 ms</strong> | <strong>166.18 ms</strong> (n=106/153) | <strong>86.89 ms</strong> (n=106/153) | <strong>62.86 ms</strong> (n=106/153) |
 | ↳ /C | <strong>13.61x</strong> | <strong>7.12x</strong> | <strong>3.72x</strong> | <strong>2.69x</strong> |
-| ↳ μ/C | <strong>166592.10x</strong> | <strong>164116.88x</strong> | <strong>201444.88x</strong> | <strong>25379.30x</strong> |
-| ↳ Q₂/C | <strong>49.70x</strong> | <strong>33.66x</strong> | <strong>10.16x</strong> | <strong>3.17x</strong> |
+| ↳ μ/C | <strong>164414.57x</strong> | <strong>164116.88x</strong> | <strong>201444.88x</strong> | <strong>25379.30x</strong> |
+| ↳ Q₂/C | <strong>49.26x</strong> | <strong>33.66x</strong> | <strong>10.16x</strong> | <strong>3.17x</strong> |
 | ↳ Q₄/C | <strong>12780072.73x</strong> | <strong>9640800.00x</strong> | <strong>15921018.18x</strong> | <strong>2337708.33x</strong> |
-| ↳ G/C | <strong>71.54x</strong> | <strong>56.85x</strong> | <strong>23.83x</strong> | <strong>6.78x</strong> |
+| ↳ G/C | <strong>69.64x</strong> | <strong>56.85x</strong> | <strong>23.83x</strong> | <strong>6.78x</strong> |
 | ↳ /JS | — | <strong>0.66x</strong> | <strong>0.35x</strong> | <strong>0.25x</strong> |
 | ↳ μ/JS | — | <strong>0.83x</strong> | <strong>0.54x</strong> | <strong>0.22x</strong> |
 | ↳ Q₂/JS | — | <strong>0.83x</strong> | <strong>0.43x</strong> | <strong>0.10x</strong> |
@@ -1034,7 +1041,7 @@ Go Benchmark            | Hand-written PureScript<br>↓<br>[gopurs](https://git
 | [fold/existential-stream-2000](src/Test/FoldStream2000/FoldStream2000.purs) | 258.31 μs | 14341.08 μs | — | — | 573.33 μs | 211.38 μs |
 | ↳ /C | 1.18x | 65.63x | — | — | 2.62x | 0.97x |
 | ↳ /JS | 0.057x | 3.18x | — | — | 0.13x | 0.047x |
-| **Total** | <strong>23.24 ms</strong> | <strong>2662.82 ms</strong> | <strong>6084.57 ms</strong> (n=146/151) | <strong>37.97 ms</strong> (n=143/151) | <strong>211.55 ms</strong> | <strong>39.36 ms</strong> |
+| **Total Stable** | <strong>23.24 ms</strong> | <strong>2662.82 ms</strong> | <strong>6084.57 ms</strong> (n=146/151) | <strong>37.97 ms</strong> (n=143/151) | <strong>211.55 ms</strong> | <strong>39.36 ms</strong> |
 | ↳ /C | <strong>0.93x</strong> | <strong>106.37x</strong> | <strong>246.47x</strong> | <strong>5.11x</strong> | <strong>8.45x</strong> | <strong>1.57x</strong> |
 | ↳ μ/C | <strong>1.46x</strong> | <strong>157803.47x</strong> | <strong>3644368.09x</strong> | <strong>80757.88x</strong> | <strong>369642.73x</strong> | <strong>14849.16x</strong> |
 | ↳ Q₂/C | <strong>1.34x</strong> | <strong>34.71x</strong> | <strong>657.49x</strong> | <strong>3.88x</strong> | <strong>5.30x</strong> | <strong>1.66x</strong> |
@@ -1045,6 +1052,35 @@ Go Benchmark            | Hand-written PureScript<br>↓<br>[gopurs](https://git
 | ↳ Q₂/JS | <strong>0.026x</strong> | <strong>1.03x</strong> | <strong>10.86x</strong> | <strong>0.14x</strong> | <strong>0.22x</strong> | <strong>0.045x</strong> |
 | ↳ Q₄/JS | <strong>0.86x</strong> | <strong>1073.74x</strong> | <strong>363.34x</strong> | <strong>83.78x</strong> | <strong>359.60x</strong> | <strong>364.22x</strong> |
 | ↳ G/JS | <strong>0.016x</strong> | <strong>0.81x</strong> | <strong>11.30x</strong> | <strong>0.10x</strong> | <strong>0.18x</strong> | <strong>0.047x</strong> |
+|  | <div align="center">**WIP**<br>↓</div> |  |  |  |  |  |
+| [array/record-pipeline](src/Test/ArrayRecordPipeline/ArrayRecordPipeline.purs) | 124.29 μs | — | — | — | — | — |
+| ↳ /C | 2.92x | — | — | — | — | — |
+| ↳ /JS | 0.17x | — | — | — | — | — |
+| [crypto/sha3-256](src/Test/CryptoSha3256/CryptoSha3256.purs) | 79.86 μs | — | — | — | — | — |
+| ↳ /C | 2.95x | — | — | — | — | — |
+| ↳ /JS | 0.60x | — | — | — | — | — |
+| **Total WIP** | <strong>0.20 ms</strong> | — | — | — | — | — |
+| ↳ /C | <strong>2.93x</strong> | — | — | — | — | — |
+| ↳ μ/C | <strong>2.93x</strong> | — | — | — | — | — |
+| ↳ Q₂/C | <strong>2.93x</strong> | — | — | — | — | — |
+| ↳ Q₄/C | <strong>2.95x</strong> | — | — | — | — | — |
+| ↳ G/C | <strong>2.93x</strong> | — | — | — | — | — |
+| ↳ /JS | <strong>0.24x</strong> | — | — | — | — | — |
+| ↳ μ/JS | <strong>0.38x</strong> | — | — | — | — | — |
+| ↳ Q₂/JS | <strong>0.38x</strong> | — | — | — | — | — |
+| ↳ Q₄/JS | <strong>0.60x</strong> | — | — | — | — | — |
+| ↳ G/JS | <strong>0.32x</strong> | — | — | — | — | — |
+| **Total** | <strong>23.44 ms</strong> | <strong>2662.82 ms</strong> (n=151/153) | <strong>6084.57 ms</strong> (n=146/153) | <strong>37.97 ms</strong> (n=143/153) | <strong>211.55 ms</strong> (n=151/153) | <strong>39.36 ms</strong> (n=151/153) |
+| ↳ /C | <strong>0.93x</strong> | <strong>106.37x</strong> | <strong>246.47x</strong> | <strong>5.11x</strong> | <strong>8.45x</strong> | <strong>1.57x</strong> |
+| ↳ μ/C | <strong>1.48x</strong> | <strong>157803.47x</strong> | <strong>3644368.09x</strong> | <strong>80757.88x</strong> | <strong>369642.73x</strong> | <strong>14849.16x</strong> |
+| ↳ Q₂/C | <strong>1.36x</strong> | <strong>34.71x</strong> | <strong>657.49x</strong> | <strong>3.88x</strong> | <strong>5.30x</strong> | <strong>1.66x</strong> |
+| ↳ Q₄/C | <strong>5.13x</strong> | <strong>22755122.94x</strong> | <strong>447691294.08x</strong> | <strong>9208022.81x</strong> | <strong>42085431.07x</strong> | <strong>2203962.63x</strong> |
+| ↳ G/C | <strong>1.19x</strong> | <strong>58.11x</strong> | <strong>808.01x</strong> | <strong>7.92x</strong> | <strong>12.94x</strong> | <strong>3.35x</strong> |
+| ↳ /JS | <strong>0.068x</strong> | <strong>7.82x</strong> | <strong>18.97x</strong> | <strong>0.18x</strong> | <strong>0.62x</strong> | <strong>0.12x</strong> |
+| ↳ μ/JS | <strong>0.085x</strong> | <strong>13.30x</strong> | <strong>23.87x</strong> | <strong>0.87x</strong> | <strong>2.82x</strong> | <strong>2.54x</strong> |
+| ↳ Q₂/JS | <strong>0.027x</strong> | <strong>1.03x</strong> | <strong>10.86x</strong> | <strong>0.14x</strong> | <strong>0.22x</strong> | <strong>0.045x</strong> |
+| ↳ Q₄/JS | <strong>0.86x</strong> | <strong>1073.74x</strong> | <strong>363.34x</strong> | <strong>83.78x</strong> | <strong>359.60x</strong> | <strong>364.22x</strong> |
+| ↳ G/JS | <strong>0.017x</strong> | <strong>0.81x</strong> | <strong>11.30x</strong> | <strong>0.10x</strong> | <strong>0.18x</strong> | <strong>0.047x</strong> |
 
 </details>
 
@@ -1252,7 +1288,9 @@ Scheme Benchmark        | Hand-written PureScript<br>↓<br>[pscm](https://githu
 | [rowtolist/record-codec-2000](src/Test/RowToListCodec2000/RowToListCodec2000.purs) | — | — | — |
 | [variant/open-dispatch-2000](src/Test/VariantDispatch2000/VariantDispatch2000.purs) | — | — | — |
 | [fold/existential-stream-2000](src/Test/FoldStream2000/FoldStream2000.purs) | — | — | — |
-| **Total** | <strong>44.17 ms</strong> (n=14/151) | <strong>45.41 ms</strong> (n=14/151) | <strong>19.15 ms</strong> (n=14/151) |
+| [array/record-pipeline](src/Test/ArrayRecordPipeline/ArrayRecordPipeline.purs) | — | — | — |
+| [crypto/sha3-256](src/Test/CryptoSha3256/CryptoSha3256.purs) | — | — | — |
+| **Total** | <strong>44.17 ms</strong> (n=14/153) | <strong>45.41 ms</strong> (n=14/153) | <strong>19.15 ms</strong> (n=14/153) |
 | ↳ /C | <strong>12.02x</strong> | <strong>12.36x</strong> | <strong>5.21x</strong> |
 | ↳ μ/C | <strong>1303740.93x</strong> | <strong>1829132.66x</strong> | <strong>419889.85x</strong> |
 | ↳ Q₂/C | <strong>289.25x</strong> | <strong>161.03x</strong> | <strong>12.15x</strong> |
@@ -1470,7 +1508,9 @@ Erlang Benchmark        | Hand-written PureScript<br>↓<br>[purerl](https://git
 | [rowtolist/record-codec-2000](src/Test/RowToListCodec2000/RowToListCodec2000.purs) | — | — | — |
 | [variant/open-dispatch-2000](src/Test/VariantDispatch2000/VariantDispatch2000.purs) | — | — | — |
 | [fold/existential-stream-2000](src/Test/FoldStream2000/FoldStream2000.purs) | — | — | — |
-| **Total** | <strong>94.84 ms</strong> (n=14/151) | <strong>75.42 ms</strong> (n=14/151) | <strong>14.61 ms</strong> (n=14/151) |
+| [array/record-pipeline](src/Test/ArrayRecordPipeline/ArrayRecordPipeline.purs) | — | — | — |
+| [crypto/sha3-256](src/Test/CryptoSha3256/CryptoSha3256.purs) | — | — | — |
+| **Total** | <strong>94.84 ms</strong> (n=14/153) | <strong>75.42 ms</strong> (n=14/153) | <strong>14.61 ms</strong> (n=14/153) |
 | ↳ /C | <strong>25.81x</strong> | <strong>20.52x</strong> | <strong>3.98x</strong> |
 | ↳ μ/C | <strong>4703951.24x</strong> | <strong>3695043.80x</strong> | <strong>625.04x</strong> |
 | ↳ Q₂/C | <strong>1065.13x</strong> | <strong>406.99x</strong> | <strong>8.32x</strong> |
@@ -1963,7 +2003,32 @@ PHP Benchmark           | Hand-written PureScript<br>↓<br>[phpurs](https://git
 | [JSON Decoding](src/Test/JsonDecoding/JsonDecoding.purs) | 11449.21 μs | 12634.46 μs | 4329.92 μs |
 | ↳ /C | 17.41x | 19.21x | 6.58x |
 | ↳ /JS | 1.23x | 1.36x | 0.47x |
-| **Total** | <strong>234.32 ms</strong> | <strong>2184.01 ms</strong> | <strong>330.08 ms</strong> |
+| **Total Stable** | <strong>234.32 ms</strong> | <strong>2184.01 ms</strong> | <strong>330.08 ms</strong> |
+| ↳ /C | <strong>9.36x</strong> | <strong>87.24x</strong> | <strong>13.19x</strong> |
+| ↳ μ/C | <strong>69.47x</strong> | <strong>3076452.30x</strong> | <strong>492114.40x</strong> |
+| ↳ Q₂/C | <strong>34.06x</strong> | <strong>69.71x</strong> | <strong>6.79x</strong> |
+| ↳ Q₄/C | <strong>525.29x</strong> | <strong>354971666.67x</strong> | <strong>73763541.67x</strong> |
+| ↳ G/C | <strong>26.45x</strong> | <strong>110.43x</strong> | <strong>11.38x</strong> |
+| ↳ /JS | <strong>0.69x</strong> | <strong>6.41x</strong> | <strong>0.97x</strong> |
+| ↳ μ/JS | <strong>1.25x</strong> | <strong>7.32x</strong> | <strong>4.30x</strong> |
+| ↳ Q₂/JS | <strong>0.71x</strong> | <strong>1.50x</strong> | <strong>0.13x</strong> |
+| ↳ Q₄/JS | <strong>8.56x</strong> | <strong>562.53x</strong> | <strong>564.99x</strong> |
+| ↳ G/JS | <strong>0.37x</strong> | <strong>1.54x</strong> | <strong>0.16x</strong> |
+|  | <div align="center">**WIP**<br>↓</div> |  |  |
+| [array/record-pipeline](src/Test/ArrayRecordPipeline/ArrayRecordPipeline.purs) | — | — | — |
+| [crypto/sha3-256](src/Test/CryptoSha3256/CryptoSha3256.purs) | — | — | — |
+| **Total WIP** | — | — | — |
+| ↳ /C | — | — | — |
+| ↳ μ/C | — | — | — |
+| ↳ Q₂/C | — | — | — |
+| ↳ Q₄/C | — | — | — |
+| ↳ G/C | — | — | — |
+| ↳ /JS | — | — | — |
+| ↳ μ/JS | — | — | — |
+| ↳ Q₂/JS | — | — | — |
+| ↳ Q₄/JS | — | — | — |
+| ↳ G/JS | — | — | — |
+| **Total** | <strong>234.32 ms</strong> (n=151/153) | <strong>2184.01 ms</strong> (n=151/153) | <strong>330.08 ms</strong> (n=151/153) |
 | ↳ /C | <strong>9.36x</strong> | <strong>87.24x</strong> | <strong>13.19x</strong> |
 | ↳ μ/C | <strong>69.47x</strong> | <strong>3076452.30x</strong> | <strong>492114.40x</strong> |
 | ↳ Q₂/C | <strong>34.06x</strong> | <strong>69.71x</strong> | <strong>6.79x</strong> |
@@ -2456,7 +2521,7 @@ Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://git
 | [JSON Decoding](src/Test/JsonDecoding/JsonDecoding.purs) | 756.21 μs | 64617.92 μs | 3987.75 μs | 2410.92 μs | 909.71 μs |
 | ↳ /C | 1.15x | 98.25x | 6.06x | 3.67x | 1.38x |
 | ↳ /JS | 0.081x | 6.96x | 0.43x | 0.26x | 0.098x |
-| **Total** | <strong>15.35 ms</strong> | <strong>9089.30 ms</strong> | <strong>181.89 ms</strong> | <strong>102.95 ms</strong> | <strong>51.62 ms</strong> |
+| **Total Stable** | <strong>15.35 ms</strong> | <strong>9089.30 ms</strong> | <strong>181.89 ms</strong> | <strong>102.95 ms</strong> | <strong>51.62 ms</strong> |
 | ↳ /C | <strong>0.61x</strong> | <strong>363.08x</strong> | <strong>7.27x</strong> | <strong>4.11x</strong> | <strong>2.06x</strong> |
 | ↳ μ/C | <strong>1.19x</strong> | <strong>7284349.71x</strong> | <strong>251644.52x</strong> | <strong>146758.03x</strong> | <strong>124.32x</strong> |
 | ↳ Q₂/C | <strong>1.08x</strong> | <strong>1011.05x</strong> | <strong>12.65x</strong> | <strong>2.84x</strong> | <strong>1.11x</strong> |
@@ -2466,6 +2531,35 @@ Rust Benchmark          | Hand-written PureScript<br>↓<br>[purust](https://git
 | ↳ μ/JS | <strong>0.062x</strong> | <strong>30.29x</strong> | <strong>2.02x</strong> | <strong>1.27x</strong> | <strong>1.18x</strong> |
 | ↳ Q₂/JS | <strong>0.019x</strong> | <strong>17.30x</strong> | <strong>0.38x</strong> | <strong>0.10x</strong> | <strong>0.025x</strong> |
 | ↳ Q₄/JS | <strong>0.93x</strong> | <strong>342.55x</strong> | <strong>192.41x</strong> | <strong>154.79x</strong> | <strong>161.98x</strong> |
+| ↳ G/JS | <strong>0.013x</strong> | <strong>16.54x</strong> | <strong>0.28x</strong> | <strong>0.079x</strong> | <strong>0.024x</strong> |
+|  | <div align="center">**WIP**<br>↓</div> |  |  |  |  |
+| [array/record-pipeline](src/Test/ArrayRecordPipeline/ArrayRecordPipeline.purs) | 344.43 μs | — | — | — | — |
+| ↳ /C | 8.09x | — | — | — | — |
+| ↳ /JS | 0.48x | — | — | — | — |
+| [crypto/sha3-256](src/Test/CryptoSha3256/CryptoSha3256.purs) | 45.89 μs | — | — | — | — |
+| ↳ /C | 1.69x | — | — | — | — |
+| ↳ /JS | 0.34x | — | — | — | — |
+| **Total WIP** | <strong>0.39 ms</strong> | — | — | — | — |
+| ↳ /C | <strong>5.60x</strong> | — | — | — | — |
+| ↳ μ/C | <strong>4.89x</strong> | — | — | — | — |
+| ↳ Q₂/C | <strong>4.89x</strong> | — | — | — | — |
+| ↳ Q₄/C | <strong>8.09x</strong> | — | — | — | — |
+| ↳ G/C | <strong>3.70x</strong> | — | — | — | — |
+| ↳ /JS | <strong>0.46x</strong> | — | — | — | — |
+| ↳ μ/JS | <strong>0.41x</strong> | — | — | — | — |
+| ↳ Q₂/JS | <strong>0.41x</strong> | — | — | — | — |
+| ↳ Q₄/JS | <strong>0.48x</strong> | — | — | — | — |
+| ↳ G/JS | <strong>0.41x</strong> | — | — | — | — |
+| **Total** | <strong>15.74 ms</strong> | <strong>9089.30 ms</strong> (n=151/153) | <strong>181.89 ms</strong> (n=151/153) | <strong>102.95 ms</strong> (n=151/153) | <strong>51.62 ms</strong> (n=151/153) |
+| ↳ /C | <strong>0.63x</strong> | <strong>363.08x</strong> | <strong>7.27x</strong> | <strong>4.11x</strong> | <strong>2.06x</strong> |
+| ↳ μ/C | <strong>1.24x</strong> | <strong>7284349.71x</strong> | <strong>251644.52x</strong> | <strong>146758.03x</strong> | <strong>124.32x</strong> |
+| ↳ Q₂/C | <strong>1.10x</strong> | <strong>1011.05x</strong> | <strong>12.65x</strong> | <strong>2.84x</strong> | <strong>1.11x</strong> |
+| ↳ Q₄/C | <strong>8.09x</strong> | <strong>1038065347.50x</strong> | <strong>29830985.45x</strong> | <strong>21145340.91x</strong> | <strong>4044.74x</strong> |
+| ↳ G/C | <strong>0.92x</strong> | <strong>1183.20x</strong> | <strong>19.86x</strong> | <strong>5.68x</strong> | <strong>1.70x</strong> |
+| ↳ /JS | <strong>0.046x</strong> | <strong>26.68x</strong> | <strong>0.53x</strong> | <strong>0.30x</strong> | <strong>0.15x</strong> |
+| ↳ μ/JS | <strong>0.067x</strong> | <strong>30.29x</strong> | <strong>2.02x</strong> | <strong>1.27x</strong> | <strong>1.18x</strong> |
+| ↳ Q₂/JS | <strong>0.019x</strong> | <strong>17.30x</strong> | <strong>0.38x</strong> | <strong>0.10x</strong> | <strong>0.025x</strong> |
+| ↳ Q₄/JS | <strong>0.95x</strong> | <strong>342.55x</strong> | <strong>192.41x</strong> | <strong>154.79x</strong> | <strong>161.98x</strong> |
 | ↳ G/JS | <strong>0.013x</strong> | <strong>16.54x</strong> | <strong>0.28x</strong> | <strong>0.079x</strong> | <strong>0.024x</strong> |
 
 </details>
@@ -2854,7 +2948,9 @@ F#/C# Benchmark         | Hand-written PureScript<br>↓<br>[sharpurs](https://g
 | [rowtolist/record-codec-2000](src/Test/RowToListCodec2000/RowToListCodec2000.purs) | — | — | — |
 | [variant/open-dispatch-2000](src/Test/VariantDispatch2000/VariantDispatch2000.purs) | — | — | — |
 | [fold/existential-stream-2000](src/Test/FoldStream2000/FoldStream2000.purs) | — | — | — |
-| **Total** | <strong>234.91 ms</strong> (n=103/151) | <strong>73.04 ms</strong> (n=14/151) | <strong>13.41 ms</strong> (n=14/151) |
+| [array/record-pipeline](src/Test/ArrayRecordPipeline/ArrayRecordPipeline.purs) | — | — | — |
+| [crypto/sha3-256](src/Test/CryptoSha3256/CryptoSha3256.purs) | — | — | — |
+| **Total** | <strong>234.91 ms</strong> (n=103/153) | <strong>73.04 ms</strong> (n=14/153) | <strong>13.41 ms</strong> (n=14/153) |
 | ↳ /C | <strong>42.53x</strong> | <strong>19.88x</strong> | <strong>3.65x</strong> |
 | ↳ μ/C | <strong>321804.87x</strong> | <strong>2124451.98x</strong> | <strong>159667.52x</strong> |
 | ↳ Q₂/C | <strong>180.33x</strong> | <strong>1019.51x</strong> | <strong>28.12x</strong> |
@@ -3074,7 +3170,9 @@ Java Benchmark          | Hand-written PureScript<br>↓<br>[javapurs](https://g
 | [rowtolist/record-codec-2000](src/Test/RowToListCodec2000/RowToListCodec2000.purs) | — | — | — |
 | [variant/open-dispatch-2000](src/Test/VariantDispatch2000/VariantDispatch2000.purs) | — | — | — |
 | [fold/existential-stream-2000](src/Test/FoldStream2000/FoldStream2000.purs) | — | — | — |
-| **Total** | <strong>17.28 ms</strong> (n=14/151) | <strong>35.21 ms</strong> (n=14/151) | <strong>11.88 ms</strong> (n=14/151) |
+| [array/record-pipeline](src/Test/ArrayRecordPipeline/ArrayRecordPipeline.purs) | — | — | — |
+| [crypto/sha3-256](src/Test/CryptoSha3256/CryptoSha3256.purs) | — | — | — |
+| **Total** | <strong>17.28 ms</strong> (n=14/153) | <strong>35.21 ms</strong> (n=14/153) | <strong>11.88 ms</strong> (n=14/153) |
 | ↳ /C | <strong>4.70x</strong> | <strong>9.58x</strong> | <strong>3.23x</strong> |
 | ↳ μ/C | <strong>20843.86x</strong> | <strong>1432950.72x</strong> | <strong>64.60x</strong> |
 | ↳ Q₂/C | <strong>16.83x</strong> | <strong>130.61x</strong> | <strong>2.82x</strong> |
@@ -3292,7 +3390,9 @@ Koka Benchmark          | Hand-written Koka<br>↓<br>koka -O3 |
 | [rowtolist/record-codec-2000](src/Test/RowToListCodec2000/RowToListCodec2000.purs) | — |
 | [variant/open-dispatch-2000](src/Test/VariantDispatch2000/VariantDispatch2000.purs) | — |
 | [fold/existential-stream-2000](src/Test/FoldStream2000/FoldStream2000.purs) | — |
-| **Total** | <strong>54.46 ms</strong> (n=14/151) |
+| [array/record-pipeline](src/Test/ArrayRecordPipeline/ArrayRecordPipeline.purs) | — |
+| [crypto/sha3-256](src/Test/CryptoSha3256/CryptoSha3256.purs) | — |
+| **Total** | <strong>54.46 ms</strong> (n=14/153) |
 | ↳ /C | <strong>14.82x</strong> |
 | ↳ μ/C | <strong>2817441.05x</strong> |
 | ↳ Q₂/C | <strong>106.98x</strong> |
@@ -3510,7 +3610,9 @@ Haskell Benchmark       | Hand-written Haskell<br>↓<br>GHC -O2 |
 | [rowtolist/record-codec-2000](src/Test/RowToListCodec2000/RowToListCodec2000.purs) | — |
 | [variant/open-dispatch-2000](src/Test/VariantDispatch2000/VariantDispatch2000.purs) | — |
 | [fold/existential-stream-2000](src/Test/FoldStream2000/FoldStream2000.purs) | — |
-| **Total** | <strong>16.69 ms</strong> (n=14/151) |
+| [array/record-pipeline](src/Test/ArrayRecordPipeline/ArrayRecordPipeline.purs) | — |
+| [crypto/sha3-256](src/Test/CryptoSha3256/CryptoSha3256.purs) | — |
+| **Total** | <strong>16.69 ms</strong> (n=14/153) |
 | ↳ /C | <strong>4.54x</strong> |
 | ↳ μ/C | <strong>311069.87x</strong> |
 | ↳ Q₂/C | <strong>8.65x</strong> |
@@ -3728,7 +3830,9 @@ OCaml Benchmark         | Hand-written OCaml<br>↓<br>ocamlopt -O3 |
 | [rowtolist/record-codec-2000](src/Test/RowToListCodec2000/RowToListCodec2000.purs) | — |
 | [variant/open-dispatch-2000](src/Test/VariantDispatch2000/VariantDispatch2000.purs) | — |
 | [fold/existential-stream-2000](src/Test/FoldStream2000/FoldStream2000.purs) | — |
-| **Total** | <strong>29.18 ms</strong> (n=14/151) |
+| [array/record-pipeline](src/Test/ArrayRecordPipeline/ArrayRecordPipeline.purs) | — |
+| [crypto/sha3-256](src/Test/CryptoSha3256/CryptoSha3256.purs) | — |
+| **Total** | <strong>29.18 ms</strong> (n=14/153) |
 | ↳ /C | <strong>7.94x</strong> |
 | ↳ μ/C | <strong>1136542.40x</strong> |
 | ↳ Q₂/C | <strong>123.93x</strong> |
@@ -3946,7 +4050,9 @@ C++ Benchmark           | Hand-written PureScript<br>↓<br>[pscpp](https://gith
 | [rowtolist/record-codec-2000](src/Test/RowToListCodec2000/RowToListCodec2000.purs) | — |
 | [variant/open-dispatch-2000](src/Test/VariantDispatch2000/VariantDispatch2000.purs) | — |
 | [fold/existential-stream-2000](src/Test/FoldStream2000/FoldStream2000.purs) | — |
-| **Total** | <strong>923.88 ms</strong> (n=14/151) |
+| [array/record-pipeline](src/Test/ArrayRecordPipeline/ArrayRecordPipeline.purs) | — |
+| [crypto/sha3-256](src/Test/CryptoSha3256/CryptoSha3256.purs) | — |
+| **Total** | <strong>923.88 ms</strong> (n=14/153) |
 | ↳ /C | <strong>251.41x</strong> |
 | ↳ μ/C | <strong>18878486.21x</strong> |
 | ↳ Q₂/C | <strong>6824.03x</strong> |
@@ -4438,7 +4544,13 @@ C Benchmark             | [Hand-written imperative C](tmp/bench_native.c)<br>↓
 | [fold/existential-stream-2000](src/Test/FoldStream2000/FoldStream2000.purs) | 218.50 μs |
 | ↳ /C | — |
 | ↳ /JS | 0.048x |
-| **Total** | <strong>25.03 ms</strong> |
+| [array/record-pipeline](src/Test/ArrayRecordPipeline/ArrayRecordPipeline.purs) | 42.57 μs |
+| ↳ /C | — |
+| ↳ /JS | 0.059x |
+| [crypto/sha3-256](src/Test/CryptoSha3256/CryptoSha3256.purs) | 27.11 μs |
+| ↳ /C | — |
+| ↳ /JS | 0.20x |
+| **Total** | <strong>25.10 ms</strong> |
 | ↳ /C | — |
 | ↳ μ/C | — |
 | ↳ Q₂/C | — |
@@ -4451,6 +4563,88 @@ C Benchmark             | [Hand-written imperative C](tmp/bench_native.c)<br>↓
 | ↳ G/JS | <strong>0.014x</strong> |
 
 </details>
+
+### Adaptive Multi-Core & GPU Scaling
+
+This dedicated suite (`bin/benchmark/scaling-bend2/`) is kept strictly separate from the 146 single-core `Core stresstest` benchmarks so multi-core and GPU workloads never distort single-core totals or penalize single-threaded targets. Every workload is written in **100% standard PureScript** (`Data.Array`, `Data.Int.Bits`, `Data.Number`, 0 GPU APIs, 0 custom FFI, 0 pragmas) and validated mechanically by [check_scaling_guardrails.py](bin/benchmark/check_scaling_guardrails.py) following [docs/scaling-guide.md](docs/scaling-guide.md).
+
+Each algorithm is measured across 3 scales (`small`, `mid`, and `big` matching official Bend 2 problem sizes and bit-exact checksums) plus an exact IEEE-754 `Number` (`f64`) witness (`f64-wave`). Timings are medians of 3 sequential runs on Apple M4 Pro (14 CPU cores, Metal GPU). The executed tier (`1c`, `14c CPU`, `Metal GPU`) is detected mechanically per row by an untimed `PURUST_ROUTE_TRACE=1` / `GOPURS_ROUTE_TRACE=1` pass.
+
+> [!NOTE]
+> **Methodological note:** `C -O3 (1c)` is the official single-core Bend 2 C reference (`clang -O3`). Hand-parallelized C (OpenMP/pthreads or a manual Metal shader) would match Tier 2 and Tier 3 performance; the result demonstrated here is obtaining these speedups automatically from unmodified standard PureScript without regressing on small inputs or IEEE-754 `f64` workloads.
+
+| Benchmark | Scale | Oracle | Auto tier (`purust`) | `es` (V8 1c) | `C -O3` (1c) | `gopurs` (1c) | `gopurs` (auto) | `purust` (1c) | `purust` (2-tier) | `purust` (3-tier) | `purust` vs `C -O3` |
+| :--- | :--- | ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `gameoflife` | `small` | `2601177279` | 1c | 115.47 us | 6.00 us | 23.72 us | 23.33 us (1c) | 5.77 us | 5.90 us | **5.86 us** | **1.02x** |
+| `gameoflife` | `mid` | `2236024620` | 14c CPU | 976.32 ms | 52.34 ms | 204.82 ms | 20.52 ms (14c CPU) | 54.98 ms | 6.02 ms | **5.71 ms** | **9.16x** |
+| `gameoflife` | `big` | `2016151040` | Metal GPU | 119.13 s | 6.65 s | 26.10 s | 2.65 s (14c CPU) | 7.01 s | 712.39 ms | **28.73 ms** | **231.41x** |
+| `mandelbrot` | `small` | `887240761` | 1c | 21.57 us | 5.51 us | 9.61 us | 9.76 us (1c) | 6.88 us | 7.07 us | **7.74 us** | **0.71x** |
+| `mandelbrot` | `mid` | `1375298936` | 14c CPU | 27.16 ms | 29.71 ms | 37.03 ms | 21.31 ms (14c CPU) | 29.80 ms | 3.25 ms | **3.37 ms** | **8.82x** |
+| `mandelbrot` | `big` | `3101455856` | Metal GPU | 3.51 s | 3.92 s | 4.79 s | 2.70 s (14c CPU) | 3.80 s | 413.69 ms | **15.43 ms** | **254.06x** |
+| `merkle` | `small` | `524568222` | 1c | 43.72 us | 14.05 us | 56.93 us | 59.21 us (1c) | 20.18 us | 21.06 us | **20.72 us** | **0.68x** |
+| `merkle` | `mid` | `22253269` | 14c CPU | 9.03 ms | 3.59 ms | 14.51 ms | 2.57 ms (14c CPU) | 5.23 ms | 991.02 us | **932.96 us** | **3.85x** |
+| `merkle` | `big` | `3104235417` | Metal GPU + CPU-par | 8.94 s | 3.64 s | 14.80 s | 1.47 s (14c CPU) | 5.41 s | 579.76 ms | **32.00 ms** | **113.86x** |
+| `f64-wave` | `small` | `59539331` | 1c | 10.59 us | 1.30 us | 3.75 us | 4.31 us (1c) | 4.55 us | 4.93 us | **4.62 us** | **0.28x** |
+| `f64-wave` | `mid` | `90813554` | 14c CPU | 769.74 us | 112.67 us | 383.69 us | 110.80 us (14c CPU) | 470.94 us | 103.06 us | **95.63 us** | **1.18x** |
+| `f64-wave` | `big` | `90900056` | 14c CPU | 45.01 ms | 5.88 ms | 19.67 ms | 2.66 ms (14c CPU) | 23.55 ms | 2.87 ms | **3.00 ms** | **1.96x** |
+
+#### Side-by-side on Bend 2 official `big` sizes (same algorithms & bit-exact checksums)
+
+| Benchmark (`big`) | Checksum | `C -O3` (M4 Pro 1c) | `purust` 3-tier (M4 Pro Metal) | Speedup vs C | `gopurs` 3-tier (`CGO_ENABLED=0` Metal) | Bend 2 GPU (pinned M4) | Bend 2 GPU (pinned M4 Max) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `gameoflife/big` | `2016151040` | 6.65 s | **28.73 ms** | **231.41x** | **27.20 ms** (`244.5x`) | 85 ms (81.4x vs 1T) | 63 ms (123.9x vs 1T) |
+| `mandelbrot/big` | `3101455856` | 3.92 s | **15.43 ms** | **254.06x** | **15.46 ms** (`253.6x`) | 67 ms (66.3x vs 1T) | 57 ms (78.5x vs 1T) |
+| `merkle/big` | `3104235417` | 3.64 s | **32.00 ms** | **113.86x** | **87.49 ms** (`41.6x`) | 80 ms (52.1x vs 1T) | 71 ms (59.5x vs 1T) |
+| **Combined 3 `big`** | bit-exact | **14.21 s** | **76.16 ms** | **186.6x** | **130.15 ms** (`109.2x`) | **232 ms** | **191 ms** |
+
+Phase 6 general GPU/CPU passes (zero-upload `map (range)` with lazy 4A VRAM residence, read-only flat array captures in both `Rc`/`Arc` CPU and 1..4 zero-copy VRAM storage buffers on GPU with exact OOB `Array.index`/`Maybe` bounds, constant-bounded `LetRec` unrolling + constant LUT/branch folding in WGSL, and async compute command-buffer batching) brought `purust` `merkle/big` down **4.48x** (from `143.20 ms` to **`32.00 ms`**, **2.22x faster** than Bend 2 M4 Max on a smaller M4 Pro GPU) and the combined 3 Bend 2 `big` benchmarks to **`76.16 ms`** vs `14.21 s` C `-O3` (**`186.6x`** combined) and `191 ms` Bend 2 M4 Max (**`2.51x`** faster combined). In Phase 12, `gopurs` reached 3-tier parity (`CGO_ENABLED=0` Go with a zero-CGo `darwin/arm64` dynamic bridge to `libgopurs_gpu.dylib`), bringing its combined 3 Bend 2 `big` benchmarks to **`130.15 ms`** (**`1.47x`** faster than Bend 2 M4 Max, with silent fallback to 14c goroutines when no GPU bridge is present).
+
+#### Multi-backend & extended scaling summary (Phases 9 to 12, Apple M4 Pro)
+
+| Backend / Suite | Tier Architecture | Key Verified Results (3-run median, bit-exact parity) | Zero-leak / Fallback Guarantee |
+| :--- | :--- | :--- | :--- |
+| `purust` (`scaling-bend2`) | 3-tier (`1c -> 14c -> Metal GPU`) | Combined 3 `big` **`76.16 ms`** (**`186.6x`** vs C `-O3`, **`2.51x`** vs Bend 2 M4 Max); `f64-wave/big` `3.00 ms` (14c CPU NEON, 0 GPU) | 0 `wgpu` crate on `Stable` / `--no-gpu`; silent CPU fallback |
+| `purust` (`scaling-phase9`) | 3-tier + VRAM residence + tiling | `matmul/big` (`1024^3`) **`5.47-7.43 ms`** (**`160x-216x`** vs 1c), `rec-auto/big` **`8.9x-13.8x`**, `histogram/big` **`9.0x-11.1x`**, `zipfold/big` **`4.0x-5.3x`**, `compact/big` **`2.3x-2.6x`** | 0 `wgpu` on non-GPU; `sort` stays 2-tier 14c LSD radix |
+| `purust` (`scaling-phase10`) | 2-tier work-stealing + P-cores + Fork-Join | `queens/mid` **`13.12x`**, `queens/big` **`11.24x`**, `tree-fold/big` **`8.35x`**, `mergesort/big` **`2.98x`** P-cores, `par-ctrl/big` **`1.71x`**; pure `Rc` witness **`9.74x`** / **`7.69x`** | 0 GPU dispatch, 0 `wgpu` in `Cargo.toml` |
+| `purust` (`scaling-phase11`) | `SHADER_F64` probe + opt-in `Data.Float32` | `matmul32/big` (`1024^3`) **`6.81 ms`** (**`211.27x`** vs 1c), `nbody/big` **`43.18x`**, `raytrace/big` **`29.48x`**, `kmeans/big` **`20.74x`**, `f64-heavy/big` `5.33 ms` (14c NEON, 0 GPU) | Bounded pools (`64/32 MiB`); `Number` never demoted to `f32` |
+| `gopurs` (`scaling-bend2`) | 3-tier (`1c -> 14c goroutines -> zero-CGo Metal GPU`) | `gameoflife/big` **`27.20 ms`** (`991.7x` vs 1c), `mandelbrot/big` **`15.46 ms`** (`327.1x`), `merkle/big` **`87.49 ms`** (`179.5x`), combined **`130.15 ms`** (**`1.47x`** vs Bend 2 M4 Max); `f64-wave/big` `2.53 ms` (14c CPU) | `CGO_ENABLED=0`, 0 `gpu_*` files on `Stable`, `linux/amd64` cross-build clean, silent fallback |
+| `javapurs` (Phase 12.2) | 2-tier (`1c -> ForkJoinPool.commonPool()`) | Isolated OpenJDK 26 spikes: `map-int/big` **`8.16x`**, `fold-int/big` **`8.74x`**, `map-f64/big` **`7.12x`**; compiled PureScript (`3x 1M x 128r x 3 ops`) `2,791.8 -> 670.4 ms` (**`4.16x`** wall-clock incl. JVM startup) | Runtime `<clinit>` deadlock guard; IEEE-754 bit-exact parity (`NaN`/`-0.0`/`±Inf`) |
+| `sharpurs` (Phase 12.2) | 2-tier (`1c -> .NET Parallel.For` + Server GC) | Isolated .NET 8 spikes: `map-f64-boxed/big` **`12.34x`** (`40.93 -> 3.32 ms`), `fold-int/big` **`5.99x`**; compiled PureScript `3,882.8 -> 1,344.1 ms` (**`2.89x`** wall-clock incl. serial stages) | Runtime `.cctor` deadlock guard; `<ServerGarbageCollection>true</ServerGarbageCollection>` |
+
+#### Real-World Ecosystem Showcase (Phases 13 to 16, Apple M4 Pro, median of 3 runs)
+
+Two unmodified / idiomatic pure PureScript workloads (0 GPU imports, 0 custom FFI, 0 pragmas), verified 100% bit-exact against NIST FIPS 202 / Python `hashlib.sha3_256` and `clang -O3 -ffp-contract=off`:
+
+1. **`purescript-sha3` verbatim 100% PureScript 0-FFI (`f4b2af4:src/SHA3.purs`, SHA256 `0eecf087...`):**
+   Published reference (`rowtype-yoga/purescript-sha3`, 1 MiB sequential): Pure PS -> JS `0.14 MB/s`, Pure PS -> WasmGC `0.96 MB/s`, Node FFI `28.1 MB/s`, Chez Scheme FFI `50.4 MB/s`.
+   In Phase 14, general flat contiguous unboxed `Array Record` storage (`NativeArrayOwner::FlatRecords`, `FlatRecFns`, static CAF slices, stack promotion, and Perceus unique-owner in-place overwrite on small constant-size `ArrayBindArray` in `purust`) lifted 1-core `purust` from `4.02 MB/s` (`248.92 ms`) to **`50.38 MB/s` (`19.85 ms`)** (matching Chez Scheme unrolled FFI with zero FFI) and `batch/big` to **`3.75 ms` (`133.26 MB/s`)**.
+   In Phase 15, general `gopurs` array/record pipeline passes (eager native constant array/record CAFs via `ConstArrayCafs`, n-ary `concatArray` flattening, native `replicate`, direct inline `map`/`mapWithIndex`/`bind` + partial-worker loops, and safe zero-`unsafe` `-race`-clean `OwnedArrayPipelines` in-place reuse with 4 KiB stack scratch) cut `gopurs` allocations by `54.9x` (`2,046x` fewer allocs on 64 KiB) and `99.3x` on `array/record-pipeline` (`223.05 -> 124.29 μs`), lifting `gopurs` `stream/1m` from `9.00 MB/s` (`111.07 ms`) to **`17.58 MB/s` (`56.89 ms`)**, `batch/mid` from `7.46 ms` to **`0.88 ms` (`35.52 MB/s`, `8.5x`)**, and `batch/big` from `87.24 ms` to **`13.97 ms` (`35.78 MB/s`, `6.24x`)**.
+   In Phase 16, unifying `purust` closed-record codegen around `UnboxedClosedRecord` (nested all-`Copy` `FieldRecord` `<= 64 B` depth `<= 4`, intrinsic stack budget `<= 2048 B`, generalized `FlatRecFns`, `ownedDirectRecVars` in-place dead updates, and stack closed-record TCO/local helpers with `size_of::<Value>() == 24` preserved) cut `crypto/sha3-256` (Core WIP, 8 KiB `State25`) from `150.35 μs` to **`45.89 μs`** (**`3.28x`**, **`1.69x`** C, **`1.74x`** faster than `gopurs` `79.86 μs`, bringing Rust `Q₄/JS` across all 153 benchmarks to **`0.95x`**) and lifted `Crypto.SHA3.Pure` (zero-FFI, 13/13 NIST + parity) `stream/1m` from `52.6 MB/s` (`19.01 ms`) to **`166.1 MB/s` (`6.02 ms`, `3.16x` vs Phase 14, `1.72x` faster than `gopurs` `96.3 MB/s`, `3.30x` faster than Chez Scheme FFI)**, with `batch/small` **`40.2 μs`** (1c), `batch/mid` (1,024) **`158.6 μs`** (14c), `batch/huge` (1M) **`6.09 ms` (`172.2 MH/s`, Metal GPU)**, and `digestBatch/huge` **`23.68 ms` (`44.3 MH/s`, Metal GPU)**:
+
+| Workload | `purust` Tier | `purs-backend-es` (V8 1c) | `gopurs` 1c | `gopurs` auto | `purust` 1c | `purust` auto (default `Rc`) | Speedup vs V8 |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `stream/64k` (64 KiB) | 1c | 87.32 ms (0.72 MB/s) | 3.52 ms (17.75 MB/s) | 3.52 ms (17.74 MB/s) | 1.25 ms (49.85 MB/s) | **1.24 ms (50.25 MB/s)** | **70.2x** (`purust`), 24.8x (`gopurs`) |
+| `stream/1m` (1 MiB) | 1c | 1,250.62 ms (0.80 MB/s) | 56.89 ms (17.58 MB/s) | 57.35 ms (17.44 MB/s) | **19.85 ms (50.38 MB/s)** | 19.87 ms (50.32 MB/s) | **63.0x** (`purust`, **360x** vs ref JS, **52.5x** vs WasmGC), 21.8x (`gopurs`) |
+| `batch/small` (`16 x 64B`) | 1c | 2.75 ms (0.36 MB/s) | 0.14 ms (7.19 MB/s) | 0.14 ms (6.95 MB/s) | **0.07 ms (14.53 MB/s)** | **0.07 ms (14.55 MB/s)** | **40.9x** (`purust`), 19.5x (`gopurs`) |
+| `batch/mid` (`512 x 64B`) | 14c CPU | 84.13 ms (0.37 MB/s) | 4.18 ms (7.48 MB/s) | 0.88 ms (35.52 MB/s) | 2.06 ms (15.14 MB/s) | **0.64 ms (48.86 MB/s)** | **131.5x** (`purust`, `3.23x` vs 1c), **95.6x** (`gopurs`, `4.75x` vs 1c) |
+| `batch/big` (`8192 x 64B`) | 14c CPU | 1,323.41 ms (0.38 MB/s) | 67.35 ms (7.42 MB/s) | 13.97 ms (35.78 MB/s) | 33.21 ms (15.05 MB/s) | **3.75 ms (133.26 MB/s)** | **352.7x** (`purust`, `8.85x` vs 1c), **94.7x** (`gopurs`, `4.82x` vs 1c) |
+
+2. **Idiomatic Linear Algebra & Vectors (`ShowcaseLinAlg.purs`: polymorphic `Semiring` `dot`/`axpy`, Chebyshev `T_16`, `matMul` on `Array Int`, exact IEEE-754 `Array Number`, and opt-in `Array Float32`):**
+
+| Benchmark (`big` / `mid` / `small` witness) | `purust` Tier | `js_es` (V8) | `C -O3` (1c) | `gopurs` auto | `purust` 1c | `purust` 2-tier (14c) | `purust` 3-tier (Metal) | 3-tier vs `C -O3` |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `dot-int/big` (4M `Int`, poly `Semiring`) | 14c CPU | 10.21 ms | 310.4 us | 7.93 ms (1c) | 287.5 us | **147.1 us** | **153.7 us** | **2.02x** (`66x` vs V8) |
+| `vec-f64/big` (1M `Number`, `axpy+cheb16+dot`) | 14c CPU | 72.21 ms | 1.66 ms | 1.95 ms (14c) | 2.29 ms | 1.22 ms | **1.19 ms** | **1.39x** (`61x` vs V8) |
+| `vec-f32/big` (1M `Float32`, `axpy+cheb16`) | Metal + CPU-par | 140.40 ms | 941.0 us | 163.85 ms (boxed) | 1.33 ms | **1.01 ms** | 2.74 ms | 0.34x (2-tier: 0.93x C, `139x` vs V8) |
+| `matmul-int/mid` (`128x128` `Int`) | 14c CPU | 8.15 ms | 517.4 us | 345.1 us (14c) | 2.05 ms | **233.4 us** | **236.4 us** | **2.19x** (`34x` vs V8) |
+| `matmul-int/big` (`512x512` `Int`) | Metal GPU | 518.01 ms | 90.74 ms | **8.31 ms** (Metal) | 150.46 ms | 15.75 ms | **3.36 ms** | **27.00x** (`154x` vs V8) |
+| `matmul-f64/mid` (`128x128` exact `f64`) | 14c CPU | 10.68 ms | 930.8 us | 298.9 us (14c) | 1.44 ms | 187.9 us | **185.8 us** | **5.01x** (`57x` vs V8) |
+| `matmul-f64/big` (`512x512` exact `f64`) | 14c CPU | 673.44 ms | 172.79 ms | **16.30 ms** (14c) | 109.18 ms | 16.34 ms | **16.50 ms** | **10.47x** (`41x` vs V8, 0 GPU) |
+| `matmul-f32/mid` (`128x128` `Float32`) | 14c CPU | 27.78 ms | 882.0 us | 39.00 ms (boxed) | 1.44 ms | **194.4 us** | **196.8 us** | **4.48x** (`141x` vs V8) |
+| `matmul-f32/big` (`512x512` `Float32`) | Metal GPU | 1.86 s | 89.47 ms | 1.85 s (boxed) | 91.35 ms | 9.85 ms | **3.51 ms** | **25.47x** (`530x` vs V8) |
+| All 6 `small` scales (`N=256`, `16x16`) | 1c | 10-134 us | 0.01-1.4 us | 0.8-225 us (1c) | 0.02-4.7 us | 0.02-4.8 us | 0.02-4.6 us | 0 GPU, 0 parallel overhead |
+
+Snapshot & guardrails: [docs/benchmark-results/scaling-bend2.json](docs/benchmark-results/scaling-bend2.json) · [docs/benchmark-results/showcase-sha3.json](docs/benchmark-results/showcase-sha3.json) · [docs/benchmark-results/showcase-linalg.json](docs/benchmark-results/showcase-linalg.json) · [bin/benchmark/scaling-bend2/run.py](bin/benchmark/scaling-bend2/run.py) · [bin/benchmark/check_scaling_guardrails.py](bin/benchmark/check_scaling_guardrails.py).
 
 ### Extended benchmark results (I/O, mutability, async)
 

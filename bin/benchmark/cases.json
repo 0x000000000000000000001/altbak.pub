@@ -886,5 +886,17 @@
     "prepare": "prepare",
     "label": "fold/existential-stream-2000",
     "expected": 491675
+  },
+  {
+    "module": "Test.ArrayRecordPipeline",
+    "prepare": "prepare",
+    "label": "array/record-pipeline",
+    "expected": -1421946177
+  },
+  {
+    "module": "Test.CryptoSha3256",
+    "prepare": "prepare",
+    "label": "crypto/sha3-256",
+    "expected": -1577802728
   }
 ]

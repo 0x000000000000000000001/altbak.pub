@@ -62,21 +62,21 @@ class PhpReadmeTests(unittest.TestCase):
         self.assertEqual(self.original[:before.start(2)], updated[:after.start(2)])
         self.assertEqual(self.original[before.end(2):], updated[after.end(2):])
 
-        self.assertEqual(WIP_BENCHMARKS, ())
+        self.assertEqual(WIP_BENCHMARKS, ('array/record-pipeline', 'crypto/sha3-256'))
         self.assertTrue(any('**Stable**' in line for line in lines))
-        self.assertFalse(any('**WIP**' in line for line in lines))
-        self.assertFalse(any(line.startswith('| **Total Stable** |') for line in lines))
-        self.assertFalse(any(line.startswith('| **Total WIP** |') for line in lines))
+        self.assertTrue(any('**WIP**' in line for line in lines))
+        self.assertTrue(any(line.startswith('| **Total Stable** |') for line in lines))
+        self.assertTrue(any(line.startswith('| **Total WIP** |') for line in lines))
         total_line = next(line for line in lines if line.startswith('| **Total** |'))
 
         bench_rows = [line for line in lines if line.startswith('| [')]
-        self.assertEqual(len(bench_rows), 151)
+        self.assertEqual(len(bench_rows), 153)
         for line in bench_rows:
             cells = [c.strip() for c in line.split('|')[1:-1]]
             for cell in cells[1:]:
                 self.assertTrue(cell.endswith('μs'), f'Missing measurement in row: {line}')
 
-        # Full 151/151 coverage across all 3 columns (no partial n=... suffix)
+        # Full 153/153 coverage across all 3 columns (no partial n=... suffix)
         total_cells = [c.strip() for c in total_line.split('|')[1:-1]]
         for cell in total_cells[1:]:
             self.assertIn('ms', cell)
@@ -96,8 +96,8 @@ class PhpReadmeTests(unittest.TestCase):
         total_line = next(line for line in lines if line.startswith('| **Total** |'))
         total_cells = [c.strip() for c in total_line.split('|')[1:-1]]
         self.assertNotIn('(n=', total_cells[1])
-        self.assertIn('(n=106/151)', total_cells[2])
-        self.assertIn('(n=106/151)', total_cells[3])
+        self.assertIn('(n=106/153)', total_cells[2])
+        self.assertIn('(n=106/153)', total_cells[3])
 
     def test_rejects_unvalidated_or_invalid_diagnostics(self):
         bad = copy.deepcopy(self.archive)

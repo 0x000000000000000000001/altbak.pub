@@ -1,0 +1,1194 @@
+{
+  "tiers": {
+    "purust": {
+      "dot-int/small": "1c",
+      "dot-int/mid": "1c",
+      "dot-int/big": "14c CPU",
+      "vec-f64/small": "1c",
+      "vec-f64/mid": "14c CPU",
+      "vec-f64/big": "14c CPU",
+      "vec-f32/small": "1c",
+      "vec-f32/mid": "14c CPU",
+      "vec-f32/big": "Metal GPU + CPU-par",
+      "matmul-int/small": "1c",
+      "matmul-int/mid": "14c CPU",
+      "matmul-int/big": "Metal GPU",
+      "matmul-f64/small": "1c",
+      "matmul-f64/mid": "14c CPU",
+      "matmul-f64/big": "14c CPU",
+      "matmul-f32/small": "1c",
+      "matmul-f32/mid": "14c CPU",
+      "matmul-f32/big": "Metal GPU"
+    },
+    "gopurs": {
+      "dot-int/small": "1c",
+      "dot-int/mid": "1c",
+      "dot-int/big": "1c",
+      "vec-f64/small": "1c",
+      "vec-f64/mid": "14c CPU",
+      "vec-f64/big": "14c CPU",
+      "vec-f32/small": "1c",
+      "vec-f32/mid": "14c CPU",
+      "vec-f32/big": "14c CPU",
+      "matmul-int/small": "1c",
+      "matmul-int/mid": "14c CPU",
+      "matmul-int/big": "Metal GPU",
+      "matmul-f64/small": "1c",
+      "matmul-f64/mid": "14c CPU",
+      "matmul-f64/big": "14c CPU",
+      "matmul-f32/small": "1c",
+      "matmul-f32/mid": "14c CPU",
+      "matmul-f32/big": "14c CPU"
+    }
+  },
+  "columns": {
+    "c_o3": {
+      "dot-int/small": {
+        "oracle": -2372,
+        "median_us": 0.0112,
+        "runs_us": [
+          0.0216,
+          0.011,
+          0.0112
+        ]
+      },
+      "dot-int/mid": {
+        "oracle": -611652,
+        "median_us": 4.34,
+        "runs_us": [
+          8.38,
+          4.32,
+          4.34
+        ]
+      },
+      "dot-int/big": {
+        "oracle": -39146796,
+        "median_us": 296.8,
+        "runs_us": [
+          537.8,
+          296.8,
+          295.4
+        ]
+      },
+      "vec-f64/small": {
+        "oracle": -8809,
+        "median_us": 0.412,
+        "runs_us": [
+          0.67,
+          0.412,
+          0.386
+        ]
+      },
+      "vec-f64/mid": {
+        "oracle": -1153759,
+        "median_us": 50.0,
+        "runs_us": [
+          84.8,
+          50.0,
+          49.3
+        ]
+      },
+      "vec-f64/big": {
+        "oracle": -36916418,
+        "median_us": 1662.0,
+        "runs_us": [
+          2574.0,
+          1662.0,
+          1587.0
+        ]
+      },
+      "vec-f32/small": {
+        "oracle": 3546,
+        "median_us": 0.22,
+        "runs_us": [
+          0.344,
+          0.208,
+          0.22
+        ]
+      },
+      "vec-f32/mid": {
+        "oracle": 38034,
+        "median_us": 28.3,
+        "runs_us": [
+          43.4,
+          28.3,
+          28.1
+        ]
+      },
+      "vec-f32/big": {
+        "oracle": 1176203,
+        "median_us": 903.0,
+        "runs_us": [
+          1389.0,
+          898.0,
+          903.0
+        ]
+      },
+      "matmul-int/small": {
+        "oracle": 76,
+        "median_us": 0.75,
+        "runs_us": [
+          1.174,
+          0.746,
+          0.75
+        ]
+      },
+      "matmul-int/mid": {
+        "oracle": -498,
+        "median_us": 503.6,
+        "runs_us": [
+          723.4,
+          503.6,
+          494.6
+        ]
+      },
+      "matmul-int/big": {
+        "oracle": 2535,
+        "median_us": 116183.0,
+        "runs_us": [
+          116183.0,
+          116012.0,
+          117162.0
+        ]
+      },
+      "matmul-f64/small": {
+        "oracle": 76,
+        "median_us": 1.304,
+        "runs_us": [
+          1.304,
+          1.386,
+          1.258
+        ]
+      },
+      "matmul-f64/mid": {
+        "oracle": -498,
+        "median_us": 900.4,
+        "runs_us": [
+          905.8,
+          900.4,
+          891.4
+        ]
+      },
+      "matmul-f64/big": {
+        "oracle": 2535,
+        "median_us": 110819.0,
+        "runs_us": [
+          110819.0,
+          110976.0,
+          109318.0
+        ]
+      },
+      "matmul-f32/small": {
+        "oracle": 76,
+        "median_us": 1.29,
+        "runs_us": [
+          1.3,
+          1.29,
+          1.286
+        ]
+      },
+      "matmul-f32/mid": {
+        "oracle": -498,
+        "median_us": 847.0,
+        "runs_us": [
+          847.0,
+          851.0,
+          843.6
+        ]
+      },
+      "matmul-f32/big": {
+        "oracle": 2535,
+        "median_us": 76752.0,
+        "runs_us": [
+          77063.0,
+          76752.0,
+          76433.0
+        ]
+      }
+    },
+    "js_es": {
+      "dot-int/small": {
+        "oracle": -2372,
+        "median_us": 9.8525,
+        "runs_us": [
+          11.11834,
+          9.8525,
+          9.4525
+        ]
+      },
+      "dot-int/mid": {
+        "oracle": -611652,
+        "median_us": 213.7417,
+        "runs_us": [
+          227.875,
+          211.4167,
+          213.7417
+        ]
+      },
+      "dot-int/big": {
+        "oracle": -39146796,
+        "median_us": 10680.75,
+        "runs_us": [
+          10600.25,
+          10680.75,
+          10925.125
+        ]
+      },
+      "vec-f64/small": {
+        "oracle": -8809,
+        "median_us": 35.58166,
+        "runs_us": [
+          35.58166,
+          35.06,
+          37.34916
+        ]
+      },
+      "vec-f64/mid": {
+        "oracle": -1153759,
+        "median_us": 2451.7834,
+        "runs_us": [
+          2490.35,
+          2438.625,
+          2451.7834
+        ]
+      },
+      "vec-f64/big": {
+        "oracle": -36916418,
+        "median_us": 69698.292,
+        "runs_us": [
+          70591.292,
+          69570.125,
+          69698.292
+        ]
+      },
+      "vec-f32/small": {
+        "oracle": 3546,
+        "median_us": 61.28666,
+        "runs_us": [
+          58.9625,
+          61.28666,
+          63.79
+        ]
+      },
+      "vec-f32/mid": {
+        "oracle": 38034,
+        "median_us": 4245.65,
+        "runs_us": [
+          4333.1918,
+          4244.2,
+          4245.65
+        ]
+      },
+      "vec-f32/big": {
+        "oracle": 1176203,
+        "median_us": 134250.083,
+        "runs_us": [
+          143688.125,
+          133719.0,
+          134250.083
+        ]
+      },
+      "matmul-int/small": {
+        "oracle": 76,
+        "median_us": 63.9917,
+        "runs_us": [
+          65.84165,
+          63.9917,
+          63.95625
+        ]
+      },
+      "matmul-int/mid": {
+        "oracle": -498,
+        "median_us": 8118.1875,
+        "runs_us": [
+          8118.1875,
+          8169.792,
+          7870.8335
+        ]
+      },
+      "matmul-int/big": {
+        "oracle": 2535,
+        "median_us": 489028.667,
+        "runs_us": [
+          491728.333,
+          489028.667,
+          478997.709
+        ]
+      },
+      "matmul-f64/small": {
+        "oracle": 76,
+        "median_us": 71.69165,
+        "runs_us": [
+          71.69165,
+          73.94375,
+          70.4771
+        ]
+      },
+      "matmul-f64/mid": {
+        "oracle": -498,
+        "median_us": 10029.542,
+        "runs_us": [
+          10029.542,
+          10183.958,
+          9885.729
+        ]
+      },
+      "matmul-f64/big": {
+        "oracle": 2535,
+        "median_us": 638800.417,
+        "runs_us": [
+          651797.125,
+          638800.417,
+          635799.833
+        ]
+      },
+      "matmul-f32/small": {
+        "oracle": 76,
+        "median_us": 129.2479,
+        "runs_us": [
+          128.4854,
+          129.31875,
+          129.2479
+        ]
+      },
+      "matmul-f32/mid": {
+        "oracle": -498,
+        "median_us": 26303.3125,
+        "runs_us": [
+          28142.1875,
+          26017.4165,
+          26303.3125
+        ]
+      },
+      "matmul-f32/big": {
+        "oracle": 2535,
+        "median_us": 1655958.542,
+        "runs_us": [
+          1655735.708,
+          1655958.542,
+          1740370.542
+        ]
+      }
+    },
+    "gopurs_1c": {
+      "dot-int/small": {
+        "oracle": -2372,
+        "median_us": 0.90834,
+        "runs_us": [
+          1.14084,
+          0.90834,
+          0.88666
+        ]
+      },
+      "dot-int/mid": {
+        "oracle": -611652,
+        "median_us": 144.6875,
+        "runs_us": [
+          143.2583,
+          145.0375,
+          144.6875
+        ]
+      },
+      "dot-int/big": {
+        "oracle": -39146796,
+        "median_us": 9225.021,
+        "runs_us": [
+          9251.8125,
+          8494.5415,
+          9225.021
+        ]
+      },
+      "vec-f64/small": {
+        "oracle": -8809,
+        "median_us": 2.29666,
+        "runs_us": [
+          2.29666,
+          2.37582,
+          2.03916
+        ]
+      },
+      "vec-f64/mid": {
+        "oracle": -1153759,
+        "median_us": 218.925,
+        "runs_us": [
+          218.925,
+          225.075,
+          217.9834
+        ]
+      },
+      "vec-f64/big": {
+        "oracle": -36916418,
+        "median_us": 7577.75,
+        "runs_us": [
+          7786.042,
+          6807.25,
+          7577.75
+        ]
+      },
+      "vec-f32/small": {
+        "oracle": 3546,
+        "median_us": 134.625,
+        "runs_us": [
+          134.595,
+          134.625,
+          148.98416
+        ]
+      },
+      "vec-f32/mid": {
+        "oracle": 38034,
+        "median_us": 17749.4168,
+        "runs_us": [
+          17749.4168,
+          18071.5668,
+          17625.2666
+        ]
+      },
+      "vec-f32/big": {
+        "oracle": 1176203,
+        "median_us": 581691.458,
+        "runs_us": [
+          581691.458,
+          573588.583,
+          586677.917
+        ]
+      },
+      "matmul-int/small": {
+        "oracle": 76,
+        "median_us": 4.72085,
+        "runs_us": [
+          4.6146,
+          4.72085,
+          7.225
+        ]
+      },
+      "matmul-int/mid": {
+        "oracle": -498,
+        "median_us": 2472.625,
+        "runs_us": [
+          2511.4375,
+          2472.625,
+          2467.229
+        ]
+      },
+      "matmul-int/big": {
+        "oracle": 2535,
+        "median_us": 189597.375,
+        "runs_us": [
+          187537.0,
+          189597.375,
+          189733.0
+        ]
+      },
+      "matmul-f64/small": {
+        "oracle": 76,
+        "median_us": 5.7771,
+        "runs_us": [
+          5.74375,
+          5.8375,
+          5.7771
+        ]
+      },
+      "matmul-f64/mid": {
+        "oracle": -498,
+        "median_us": 2296.3125,
+        "runs_us": [
+          2991.2915,
+          2296.3125,
+          2204.021
+        ]
+      },
+      "matmul-f64/big": {
+        "oracle": 2535,
+        "median_us": 144516.25,
+        "runs_us": [
+          144516.25,
+          138626.083,
+          150206.542
+        ]
+      },
+      "matmul-f32/small": {
+        "oracle": 76,
+        "median_us": 223.3229,
+        "runs_us": [
+          223.43955,
+          216.00625,
+          223.3229
+        ]
+      },
+      "matmul-f32/mid": {
+        "oracle": -498,
+        "median_us": 119922.521,
+        "runs_us": [
+          116271.8125,
+          119922.521,
+          119995.8335
+        ]
+      },
+      "matmul-f32/big": {
+        "oracle": 2535,
+        "median_us": 9200476.625,
+        "runs_us": [
+          9627017.667,
+          9200476.625,
+          9149805.291
+        ]
+      }
+    },
+    "gopurs_auto": {
+      "dot-int/small": {
+        "oracle": -2372,
+        "median_us": 0.87584,
+        "runs_us": [
+          0.765,
+          0.90918,
+          0.87584
+        ]
+      },
+      "dot-int/mid": {
+        "oracle": -611652,
+        "median_us": 137.6584,
+        "runs_us": [
+          136.3708,
+          139.325,
+          137.6584
+        ]
+      },
+      "dot-int/big": {
+        "oracle": -39146796,
+        "median_us": 8616.8955,
+        "runs_us": [
+          8393.771,
+          8616.8955,
+          8779.833
+        ]
+      },
+      "vec-f64/small": {
+        "oracle": -8809,
+        "median_us": 2.14668,
+        "runs_us": [
+          1.91418,
+          2.15334,
+          2.14668
+        ]
+      },
+      "vec-f64/mid": {
+        "oracle": -1153759,
+        "median_us": 204.1416,
+        "runs_us": [
+          130.5832,
+          204.1416,
+          221.8166
+        ]
+      },
+      "vec-f64/big": {
+        "oracle": -36916418,
+        "median_us": 2056.875,
+        "runs_us": [
+          4744.792,
+          2056.875,
+          1974.584
+        ]
+      },
+      "vec-f32/small": {
+        "oracle": 3546,
+        "median_us": 128.7075,
+        "runs_us": [
+          128.7075,
+          128.18,
+          130.91668
+        ]
+      },
+      "vec-f32/mid": {
+        "oracle": 38034,
+        "median_us": 3352.2166,
+        "runs_us": [
+          4343.325,
+          3272.6834,
+          3352.2166
+        ]
+      },
+      "vec-f32/big": {
+        "oracle": 1176203,
+        "median_us": 177032.875,
+        "runs_us": [
+          159077.333,
+          177032.875,
+          188060.125
+        ]
+      },
+      "matmul-int/small": {
+        "oracle": 76,
+        "median_us": 5.25625,
+        "runs_us": [
+          5.5625,
+          5.2271,
+          5.25625
+        ]
+      },
+      "matmul-int/mid": {
+        "oracle": -498,
+        "median_us": 336.5,
+        "runs_us": [
+          361.021,
+          336.5,
+          334.8125
+        ]
+      },
+      "matmul-int/big": {
+        "oracle": 2535,
+        "median_us": 7272.0,
+        "runs_us": [
+          7240.083,
+          7272.0,
+          8465.667
+        ]
+      },
+      "matmul-f64/small": {
+        "oracle": 76,
+        "median_us": 5.25,
+        "runs_us": [
+          5.25,
+          5.1625,
+          6.18955
+        ]
+      },
+      "matmul-f64/mid": {
+        "oracle": -498,
+        "median_us": 304.5625,
+        "runs_us": [
+          304.5625,
+          306.125,
+          298.4375
+        ]
+      },
+      "matmul-f64/big": {
+        "oracle": 2535,
+        "median_us": 16381.667,
+        "runs_us": [
+          16450.667,
+          16381.667,
+          16242.291
+        ]
+      },
+      "matmul-f32/small": {
+        "oracle": 76,
+        "median_us": 226.0396,
+        "runs_us": [
+          218.60415,
+          257.12085,
+          226.0396
+        ]
+      },
+      "matmul-f32/mid": {
+        "oracle": -498,
+        "median_us": 32519.896,
+        "runs_us": [
+          32519.896,
+          25793.4375,
+          41662.3545
+        ]
+      },
+      "matmul-f32/big": {
+        "oracle": 2535,
+        "median_us": 1879663.792,
+        "runs_us": [
+          1835908.75,
+          1879663.792,
+          2111793.083
+        ]
+      }
+    },
+    "purust_1c": {
+      "dot-int/small": {
+        "oracle": -2372,
+        "median_us": 0.02668,
+        "runs_us": [
+          0.02832,
+          0.02332,
+          0.02668
+        ]
+      },
+      "dot-int/mid": {
+        "oracle": -611652,
+        "median_us": 4.5375,
+        "runs_us": [
+          4.3791,
+          4.5375,
+          4.6041
+        ]
+      },
+      "dot-int/big": {
+        "oracle": -39146796,
+        "median_us": 293.5,
+        "runs_us": [
+          314.5625,
+          288.5,
+          293.5
+        ]
+      },
+      "vec-f64/small": {
+        "oracle": -8809,
+        "median_us": 1.00832,
+        "runs_us": [
+          1.0025,
+          1.00832,
+          1.14334
+        ]
+      },
+      "vec-f64/mid": {
+        "oracle": -1153759,
+        "median_us": 114.5,
+        "runs_us": [
+          133.0084,
+          114.5,
+          114.15
+        ]
+      },
+      "vec-f64/big": {
+        "oracle": -36916418,
+        "median_us": 2301.5,
+        "runs_us": [
+          2289.458,
+          2301.5,
+          2355.917
+        ]
+      },
+      "vec-f32/small": {
+        "oracle": 3546,
+        "median_us": 0.88918,
+        "runs_us": [
+          0.87416,
+          0.88918,
+          0.9125
+        ]
+      },
+      "vec-f32/mid": {
+        "oracle": 38034,
+        "median_us": 51.2834,
+        "runs_us": [
+          50.975,
+          54.6666,
+          51.2834
+        ]
+      },
+      "vec-f32/big": {
+        "oracle": 1176203,
+        "median_us": 1325.125,
+        "runs_us": [
+          1313.167,
+          1325.125,
+          1347.834
+        ]
+      },
+      "matmul-int/small": {
+        "oracle": 76,
+        "median_us": 4.63955,
+        "runs_us": [
+          4.60835,
+          4.70415,
+          4.63955
+        ]
+      },
+      "matmul-int/mid": {
+        "oracle": -498,
+        "median_us": 2066.3125,
+        "runs_us": [
+          2066.3125,
+          2172.5,
+          2044.1455
+        ]
+      },
+      "matmul-int/big": {
+        "oracle": 2535,
+        "median_us": 156153.625,
+        "runs_us": [
+          158926.25,
+          156153.625,
+          153145.459
+        ]
+      },
+      "matmul-f64/small": {
+        "oracle": 76,
+        "median_us": 3.70625,
+        "runs_us": [
+          3.70625,
+          3.925,
+          3.38125
+        ]
+      },
+      "matmul-f64/mid": {
+        "oracle": -498,
+        "median_us": 1485.25,
+        "runs_us": [
+          1474.3955,
+          1527.4375,
+          1485.25
+        ]
+      },
+      "matmul-f64/big": {
+        "oracle": 2535,
+        "median_us": 118765.292,
+        "runs_us": [
+          122155.75,
+          118765.292,
+          114193.417
+        ]
+      },
+      "matmul-f32/small": {
+        "oracle": 76,
+        "median_us": 3.48125,
+        "runs_us": [
+          3.48125,
+          3.59165,
+          3.38125
+        ]
+      },
+      "matmul-f32/mid": {
+        "oracle": -498,
+        "median_us": 1476.979,
+        "runs_us": [
+          1476.979,
+          1450.104,
+          1496.5835
+        ]
+      },
+      "matmul-f32/big": {
+        "oracle": 2535,
+        "median_us": 92852.167,
+        "runs_us": [
+          92852.167,
+          94718.75,
+          92124.417
+        ]
+      }
+    },
+    "purust_2tier": {
+      "dot-int/small": {
+        "oracle": -2372,
+        "median_us": 0.02416,
+        "runs_us": [
+          0.02416,
+          0.02332,
+          0.025
+        ]
+      },
+      "dot-int/mid": {
+        "oracle": -611652,
+        "median_us": 4.5708,
+        "runs_us": [
+          4.3,
+          4.6708,
+          4.5708
+        ]
+      },
+      "dot-int/big": {
+        "oracle": -39146796,
+        "median_us": 154.75,
+        "runs_us": [
+          154.75,
+          152.4795,
+          154.9375
+        ]
+      },
+      "vec-f64/small": {
+        "oracle": -8809,
+        "median_us": 0.99582,
+        "runs_us": [
+          0.99582,
+          0.98666,
+          1.0175
+        ]
+      },
+      "vec-f64/mid": {
+        "oracle": -1153759,
+        "median_us": 143.3,
+        "runs_us": [
+          143.3,
+          145.2166,
+          127.7666
+        ]
+      },
+      "vec-f64/big": {
+        "oracle": -36916418,
+        "median_us": 1145.125,
+        "runs_us": [
+          1141.416,
+          1167.125,
+          1145.125
+        ]
+      },
+      "vec-f32/small": {
+        "oracle": 3546,
+        "median_us": 0.91084,
+        "runs_us": [
+          0.91084,
+          0.90166,
+          0.9125
+        ]
+      },
+      "vec-f32/mid": {
+        "oracle": 38034,
+        "median_us": 93.025,
+        "runs_us": [
+          93.025,
+          96.9,
+          91.3332
+        ]
+      },
+      "vec-f32/big": {
+        "oracle": 1176203,
+        "median_us": 1023.208,
+        "runs_us": [
+          991.417,
+          1036.042,
+          1023.208
+        ]
+      },
+      "matmul-int/small": {
+        "oracle": 76,
+        "median_us": 4.67705,
+        "runs_us": [
+          4.67705,
+          4.8292,
+          4.55835
+        ]
+      },
+      "matmul-int/mid": {
+        "oracle": -498,
+        "median_us": 246.729,
+        "runs_us": [
+          246.729,
+          230.0625,
+          246.875
+        ]
+      },
+      "matmul-int/big": {
+        "oracle": 2535,
+        "median_us": 16302.5,
+        "runs_us": [
+          17292.917,
+          16124.291,
+          16302.5
+        ]
+      },
+      "matmul-f64/small": {
+        "oracle": 76,
+        "median_us": 3.54585,
+        "runs_us": [
+          3.54585,
+          3.5479,
+          3.325
+        ]
+      },
+      "matmul-f64/mid": {
+        "oracle": -498,
+        "median_us": 192.6875,
+        "runs_us": [
+          213.7915,
+          190.729,
+          192.6875
+        ]
+      },
+      "matmul-f64/big": {
+        "oracle": 2535,
+        "median_us": 16732.209,
+        "runs_us": [
+          16732.209,
+          15494.792,
+          16865.75
+        ]
+      },
+      "matmul-f32/small": {
+        "oracle": 76,
+        "median_us": 3.42915,
+        "runs_us": [
+          3.5375,
+          3.4,
+          3.42915
+        ]
+      },
+      "matmul-f32/mid": {
+        "oracle": -498,
+        "median_us": 203.6875,
+        "runs_us": [
+          220.25,
+          203.6875,
+          198.75
+        ]
+      },
+      "matmul-f32/big": {
+        "oracle": 2535,
+        "median_us": 9908.0,
+        "runs_us": [
+          9835.167,
+          9908.0,
+          9918.542
+        ]
+      }
+    },
+    "purust_3tier": {
+      "dot-int/small": {
+        "oracle": -2372,
+        "median_us": 0.02334,
+        "runs_us": [
+          0.02332,
+          0.02416,
+          0.02334
+        ]
+      },
+      "dot-int/mid": {
+        "oracle": -611652,
+        "median_us": 4.525,
+        "runs_us": [
+          4.525,
+          5.2209,
+          4.4209
+        ]
+      },
+      "dot-int/big": {
+        "oracle": -39146796,
+        "median_us": 151.6665,
+        "runs_us": [
+          150.4795,
+          158.875,
+          151.6665
+        ]
+      },
+      "vec-f64/small": {
+        "oracle": -8809,
+        "median_us": 0.99584,
+        "runs_us": [
+          0.99584,
+          0.99,
+          1.0975
+        ]
+      },
+      "vec-f64/mid": {
+        "oracle": -1153759,
+        "median_us": 142.0334,
+        "runs_us": [
+          142.0334,
+          144.7,
+          131.725
+        ]
+      },
+      "vec-f64/big": {
+        "oracle": -36916418,
+        "median_us": 1150.583,
+        "runs_us": [
+          1116.917,
+          1165.167,
+          1150.583
+        ]
+      },
+      "vec-f32/small": {
+        "oracle": 3546,
+        "median_us": 0.8975,
+        "runs_us": [
+          0.90084,
+          0.89584,
+          0.8975
+        ]
+      },
+      "vec-f32/mid": {
+        "oracle": 38034,
+        "median_us": 83.2,
+        "runs_us": [
+          83.2,
+          85.6166,
+          81.2166
+        ]
+      },
+      "vec-f32/big": {
+        "oracle": 1176222,
+        "median_us": 2607.042,
+        "runs_us": [
+          2607.042,
+          2703.041,
+          2535.334
+        ]
+      },
+      "matmul-int/small": {
+        "oracle": 76,
+        "median_us": 4.9125,
+        "runs_us": [
+          5.3354,
+          4.6479,
+          4.9125
+        ]
+      },
+      "matmul-int/mid": {
+        "oracle": -498,
+        "median_us": 273.6045,
+        "runs_us": [
+          290.9585,
+          273.6045,
+          265.8335
+        ]
+      },
+      "matmul-int/big": {
+        "oracle": 2535,
+        "median_us": 2899.666,
+        "runs_us": [
+          2867.917,
+          2930.083,
+          2899.666
+        ]
+      },
+      "matmul-f64/small": {
+        "oracle": 76,
+        "median_us": 3.46045,
+        "runs_us": [
+          4.0396,
+          3.3625,
+          3.46045
+        ]
+      },
+      "matmul-f64/mid": {
+        "oracle": -498,
+        "median_us": 205.6665,
+        "runs_us": [
+          222.396,
+          205.6665,
+          189.7085
+        ]
+      },
+      "matmul-f64/big": {
+        "oracle": 2535,
+        "median_us": 16800.375,
+        "runs_us": [
+          18197.625,
+          16800.375,
+          15732.042
+        ]
+      },
+      "matmul-f32/small": {
+        "oracle": 76,
+        "median_us": 3.47915,
+        "runs_us": [
+          3.35835,
+          3.47915,
+          3.68335
+        ]
+      },
+      "matmul-f32/mid": {
+        "oracle": -498,
+        "median_us": 206.6875,
+        "runs_us": [
+          245.354,
+          206.6875,
+          204.521
+        ]
+      },
+      "matmul-f32/big": {
+        "oracle": 2535,
+        "median_us": 3049.458,
+        "runs_us": [
+          2981.916,
+          3049.458,
+          3079.166
+        ]
+      }
+    }
+  }
+}
