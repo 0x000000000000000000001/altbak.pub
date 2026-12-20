@@ -21,6 +21,7 @@ This project is a **proof of concept** demonstrating the power of abstraction an
   - [OCaml](#ocaml)
   - [C++](#c)
   - [C (reference)](#c-reference)
+- [Adaptive Multi-Core & GPU Scaling](#adaptive-multi-core--gpu-scaling)
 - [Extended (I/O, mutability, async)](#extended-benchmark-results-io-mutability-async)
   - [Extended results](#extended-results)
 - [Applications (runtime)](#application-runtime-benchmark-results)
@@ -4295,6 +4296,42 @@ C Benchmark             | [Hand-written imperative C](tmp/bench_native.c)<br>↓
 | ↳ G/JS | <strong>0.014x</strong> |
 
 </details>
+
+### Adaptive Multi-Core & GPU Scaling
+
+This dedicated suite (`bin/benchmark/scaling-bend2/`) is kept strictly separate from the 146 single-core `Core stresstest` benchmarks so multi-core and GPU workloads never distort single-core totals or penalize single-threaded targets. Every workload is written in **100% standard PureScript** (`Data.Array`, `Data.Int.Bits`, `Data.Number`, 0 GPU APIs, 0 custom FFI, 0 pragmas) and validated mechanically by [check_scaling_guardrails.py](bin/benchmark/check_scaling_guardrails.py) following [docs/scaling-guide.md](docs/scaling-guide.md).
+
+Each algorithm is measured across 3 scales (`small`, `mid`, and `big` matching official Bend 2 problem sizes and bit-exact checksums) plus an exact IEEE-754 `Number` (`f64`) witness (`f64-wave`). Timings are medians of 3 sequential runs on Apple M4 Pro (14 CPU cores, Metal GPU). The executed tier (`1c`, `14c CPU`, `Metal GPU`) is detected mechanically per row by an untimed `PURUST_ROUTE_TRACE=1` / `GOPURS_ROUTE_TRACE=1` pass.
+
+> [!NOTE]
+> **Methodological note:** `C -O3 (1c)` is the official single-core Bend 2 C reference (`clang -O3`). Hand-parallelized C (OpenMP/pthreads or a manual Metal shader) would match Tier 2 and Tier 3 performance; the result demonstrated here is obtaining these speedups automatically from unmodified standard PureScript without regressing on small inputs or IEEE-754 `f64` workloads.
+
+| Benchmark | Scale | Oracle | Auto tier (`purust`) | `es` (V8 1c) | `C -O3` (1c) | `gopurs` (1c) | `gopurs` (auto) | `purust` (1c) | `purust` (2-tier) | `purust` (3-tier) | `purust` vs `C -O3` |
+| :--- | :--- | ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `gameoflife` | `small` | `2601177279` | 1c | 115.47 us | 6.00 us | 23.72 us | 23.33 us (1c) | 5.77 us | 5.90 us | **5.86 us** | **1.02x** |
+| `gameoflife` | `mid` | `2236024620` | 14c CPU | 976.32 ms | 52.34 ms | 204.82 ms | 20.52 ms (14c CPU) | 54.98 ms | 6.02 ms | **5.71 ms** | **9.16x** |
+| `gameoflife` | `big` | `2016151040` | Metal GPU | 119.13 s | 6.65 s | 26.10 s | 2.65 s (14c CPU) | 7.01 s | 712.39 ms | **28.73 ms** | **231.41x** |
+| `mandelbrot` | `small` | `887240761` | 1c | 21.57 us | 5.51 us | 9.61 us | 9.76 us (1c) | 6.88 us | 7.07 us | **7.74 us** | **0.71x** |
+| `mandelbrot` | `mid` | `1375298936` | 14c CPU | 27.16 ms | 29.71 ms | 37.03 ms | 21.31 ms (14c CPU) | 29.80 ms | 3.25 ms | **3.37 ms** | **8.82x** |
+| `mandelbrot` | `big` | `3101455856` | Metal GPU | 3.51 s | 3.92 s | 4.79 s | 2.70 s (14c CPU) | 3.80 s | 413.69 ms | **15.43 ms** | **254.06x** |
+| `merkle` | `small` | `524568222` | 1c | 43.72 us | 14.05 us | 56.93 us | 59.21 us (1c) | 20.18 us | 21.06 us | **20.72 us** | **0.68x** |
+| `merkle` | `mid` | `22253269` | 14c CPU | 9.03 ms | 3.59 ms | 14.51 ms | 2.57 ms (14c CPU) | 5.23 ms | 991.02 us | **932.96 us** | **3.85x** |
+| `merkle` | `big` | `3104235417` | Metal GPU + CPU-par | 8.94 s | 3.64 s | 14.80 s | 1.47 s (14c CPU) | 5.41 s | 579.76 ms | **32.00 ms** | **113.86x** |
+| `f64-wave` | `small` | `59539331` | 1c | 10.59 us | 1.30 us | 3.75 us | 4.31 us (1c) | 4.55 us | 4.93 us | **4.62 us** | **0.28x** |
+| `f64-wave` | `mid` | `90813554` | 14c CPU | 769.74 us | 112.67 us | 383.69 us | 110.80 us (14c CPU) | 470.94 us | 103.06 us | **95.63 us** | **1.18x** |
+| `f64-wave` | `big` | `90900056` | 14c CPU | 45.01 ms | 5.88 ms | 19.67 ms | 2.66 ms (14c CPU) | 23.55 ms | 2.87 ms | **3.00 ms** | **1.96x** |
+
+#### Side-by-side on Bend 2 official `big` sizes (same algorithms & bit-exact checksums)
+
+| Benchmark (`big`) | Checksum | `C -O3` (M4 Pro 1c) | `purust` 3-tier (M4 Pro Metal) | Speedup vs C | Bend 2 GPU (pinned M4) | Bend 2 GPU (pinned M4 Max) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `gameoflife/big` | `2016151040` | 6.65 s | **28.73 ms** | **231.41x** | 85 ms (81.4x vs 1T) | 63 ms (123.9x vs 1T) |
+| `mandelbrot/big` | `3101455856` | 3.92 s | **15.43 ms** | **254.06x** | 67 ms (66.3x vs 1T) | 57 ms (78.5x vs 1T) |
+| `merkle/big` | `3104235417` | 3.64 s | **32.00 ms** | **113.86x** | 80 ms (52.1x vs 1T) | 71 ms (59.5x vs 1T) |
+
+Phase 6 general GPU/CPU passes (zero-upload `map (range)` with lazy 4A VRAM residence, read-only flat array captures in both `Rc`/`Arc` CPU and 1..4 zero-copy VRAM storage buffers on GPU with exact OOB `Array.index`/`Maybe` bounds, constant-bounded `LetRec` unrolling + constant LUT/branch folding in WGSL, and async compute command-buffer batching) brought `merkle/big` down **4.48x** (from `143.20 ms` to **`32.00 ms`**, **2.22x faster** than Bend 2 M4 Max on a smaller M4 Pro GPU) and the combined 3 Bend 2 `big` benchmarks to **`76.16 ms`** vs `14.21 s` C `-O3` (**`186.6x`** combined) and `191 ms` Bend 2 M4 Max (**`2.51x`** faster combined).
+
+Snapshot & guardrails: [docs/benchmark-results/scaling-bend2.json](docs/benchmark-results/scaling-bend2.json) · [bin/benchmark/scaling-bend2/run.py](bin/benchmark/scaling-bend2/run.py) · [bin/benchmark/check_scaling_guardrails.py](bin/benchmark/check_scaling_guardrails.py).
 
 ### Extended benchmark results (I/O, mutability, async)
 
