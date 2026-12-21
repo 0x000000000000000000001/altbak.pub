@@ -4301,7 +4301,7 @@ C Benchmark             | [Hand-written imperative C](tmp/bench_native.c)<br>↓
 
 ### Adaptive Multi-Core & GPU Scaling
 
-**Adaptive scaling tests** measure how **100% standard, pure PureScript** (`Data.Array`, zero annotations, zero GPU APIs, zero custom FFI) compiled to a single native binary automatically scales across execution tiers at runtime based on input size and compute density:
+**Adaptive scaling tests** measure how **100% standard, pure PureScript** (e.g. `Data.Array`, zero annotations, zero GPU APIs, zero custom FFI) compiled to a single native binary automatically scales across execution tiers at runtime based on input size and compute density:
 
 - **Tier 1 (1 CPU core):** small inputs stay single-threaded with zero dispatch overhead (on par with single-core `clang -O3`).
 - **Tier 2 (multi-core CPU):** medium inputs scale automatically across all CPU cores in both [gopurs](https://github.com/0x000000000000000000001/gopurs) and [purust](https://github.com/0x000000000000000000001/purust).
