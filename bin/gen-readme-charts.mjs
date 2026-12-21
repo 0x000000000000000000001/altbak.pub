@@ -192,6 +192,8 @@ function buildChartSpecs(tables) {
   const mlT = findTable(tables, "#### OCaml");
   const cppT = findTable(tables, "#### C++");
   const cT = findTable(tables, "#### C (reference)");
+  const scalingT = findTable(tables, "#### Scaling Results");
+  const scalingBend2T = findTable(tables, "#### Bend 2 GPU Comparison");
   const extT = findTable(tables, "#### Extended Results");
   const appGoT = findTable(tables, "#### Application Results");
   const rwPhpT = findTable(tables, "#### From PHP");
@@ -394,6 +396,21 @@ function buildChartSpecs(tables) {
     [2, "Java FFI (FP)"],
     [3, "Java FFI (imp.)"],
   ];
+  const scalingCols = [
+    [2, "backend-es (JS 1c)"],
+    [3, "C -O3 (1c ref)"],
+    [4, "gopurs (1c)"],
+    [5, "gopurs (auto)"],
+    [6, "purust (1c)"],
+    [7, "purust (2-tier)"],
+    [8, "purust (3-tier)"],
+  ];
+  const scalingBend2Cols = [
+    [2, "C -O3 (M4 Pro 1c)"],
+    [3, "purust 3-tier (M4 Pro)"],
+    [4, "Bend 2 (M4, pinned)"],
+    [5, "Bend 2 (M4 Max, pinned)"],
+  ];
   const extCols = [
     [1, "purs JS"],
     [2, "backend-es"],
@@ -575,6 +592,22 @@ function buildChartSpecs(tables) {
       ],
     },
     {
+      id: "scaling",
+      ariaLabel: "Adaptive scaling benchmarks total execution time (lower is better, log scale)",
+      unit: "s",
+      caption: `${countDataRows(scalingT)} tests`,
+      rows: fromTotals(scalingT, "s", scalingCols),
+    },
+    ...makeTableRatios("scaling", "Adaptive scaling benchmarks", scalingT, `${countDataRows(scalingT)} tests`, scalingCols, ["/C", "/JS"]),
+    {
+      id: "scaling-bend2",
+      ariaLabel: "Adaptive scaling vs Bend 2 on official big sizes total execution time (lower is better, log scale)",
+      unit: "ms",
+      caption: `${countDataRows(scalingBend2T)} big tests`,
+      rows: fromTotals(scalingBend2T, "ms", scalingBend2Cols),
+    },
+    ...makeTableRatios("scaling-bend2", "Adaptive scaling vs Bend 2 (big)", scalingBend2T, `${countDataRows(scalingBend2T)} big tests`, scalingBend2Cols, ["/C"]),
+    {
       id: "extended",
       ariaLabel: "Extended benchmarks (I/O, mutability, async) total execution time (lower is better)",
       unit: "ms",
@@ -697,7 +730,7 @@ function fitLinearAxis(maxVal, plotWidth, labelReservePx, minFloorAxisMax = 0) {
 function fitLogAxis(minVal, maxVal, plotWidth, labelReservePx) {
   // Choose a clean 1x or 3x 10^k floor strictly below minVal with visible head start
   const niceLogPoints = [];
-  for (let exp = -3; exp <= 6; exp++) {
+  for (let exp = -5; exp <= 7; exp++) {
     niceLogPoints.push(10 ** exp);
     niceLogPoints.push(3 * 10 ** exp);
   }
@@ -766,6 +799,7 @@ function assignColor(v, minVal, maxVal, isLog = false) {
 function formatRowValue(row, unit) {
   if (row.display) return row.display;
   if (unit === "x") return fmtRatio(row.value);
+  if (unit === "s" && row.value < 1) return `${(row.value * 1000).toFixed(2)} ms`;
   return `${row.value.toFixed(2)} ${unit}`;
 }
 

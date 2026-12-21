@@ -22,6 +22,8 @@ This project is a **proof of concept** demonstrating the power of abstraction an
   - [C++](#c)
   - [C (reference)](#c-reference)
 - [Adaptive Multi-Core & GPU Scaling](#adaptive-multi-core--gpu-scaling)
+  - [Scaling results](#scaling-results)
+  - [Bend 2 GPU comparison](#bend-2-gpu-comparison)
 - [Extended (I/O, mutability, async)](#extended-benchmark-results-io-mutability-async)
   - [Extended results](#extended-results)
 - [Applications (runtime)](#application-runtime-benchmark-results)
@@ -4299,39 +4301,108 @@ C Benchmark             | [Hand-written imperative C](tmp/bench_native.c)<br>↓
 
 ### Adaptive Multi-Core & GPU Scaling
 
-This dedicated suite (`bin/benchmark/scaling-bend2/`) is kept strictly separate from the 146 single-core `Core stresstest` benchmarks so multi-core and GPU workloads never distort single-core totals or penalize single-threaded targets. Every workload is written in **100% standard PureScript** (`Data.Array`, `Data.Int.Bits`, `Data.Number`, 0 GPU APIs, 0 custom FFI, 0 pragmas) and validated mechanically by [check_scaling_guardrails.py](bin/benchmark/check_scaling_guardrails.py) following [docs/scaling-guide.md](docs/scaling-guide.md).
+**Adaptive scaling tests** measure how **100% standard, pure PureScript** (`Data.Array`, zero annotations, zero GPU APIs, zero custom FFI) compiled to a single native binary automatically scales across execution tiers at runtime based on input size and compute density:
 
-Each algorithm is measured across 3 scales (`small`, `mid`, and `big` matching official Bend 2 problem sizes and bit-exact checksums) plus an exact IEEE-754 `Number` (`f64`) witness (`f64-wave`). Timings are medians of 3 sequential runs on Apple M4 Pro (14 CPU cores, Metal GPU). The executed tier (`1c`, `14c CPU`, `Metal GPU`) is detected mechanically per row by an untimed `PURUST_ROUTE_TRACE=1` / `GOPURS_ROUTE_TRACE=1` pass.
+- **Tier 1 (1 CPU core):** small inputs stay single-threaded with zero dispatch overhead (on par with single-core `clang -O3`).
+- **Tier 2 (multi-core CPU):** medium inputs scale automatically across all CPU cores in both [gopurs](https://github.com/0x000000000000000000001/gopurs) and [purust](https://github.com/0x000000000000000000001/purust).
+- **Tier 3 (GPU):** large dense inputs offload to the GPU via WGSL shaders embedded at compile time ([purust](https://github.com/0x000000000000000000001/purust) imports [purwgsl](https://github.com/0x000000000000000000001/purwgsl) in memory and runs them through `wgpu` on Metal, Vulkan, or DX12).
+
+Purity and immutability are what unlock this routing: effectful code stays on 1 core, and programs without eligible GPU kernels incur zero `wgpu` dependency. The suite ports [Bend 2](https://github.com/bendlang/bend)'s three 32-bit integer benchmarks (`gameoflife`, `mandelbrot`, `merkle`) across three scales (`small`, `mid`, and official `big` sizes with bit-exact checksums), plus `f64-wave` (an exact IEEE-754 `Number` workload).
+
+#### Scaling Results
+
+![Adaptive scaling benchmarks total execution time (lower is better, log scale)](docs/assets/charts/scaling.svg)
+
+![Adaptive scaling benchmarks ratio vs C (lower is better, log scale)](docs/assets/charts/scaling-ratio-c.svg)
+
+![Adaptive scaling benchmarks ratio vs JS (lower is better, log scale)](docs/assets/charts/scaling-ratio-js.svg)
+
+<details>
+<summary>Detailed results</summary>
+
+Benchmark | Tier (`purust`) | Hand-written PureScript<br>↓<br>[Arista](https://github.com/aristanetworks/purescript-backend-optimizer)<br>↓<br>JS (V8 1c) | Hand-written C<br>↓<br>clang -O3 (1c) | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go (1c) | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go (auto) | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust (1c) | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust (2-tier) | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust) + [purwgsl](https://github.com/0x000000000000000000001/purwgsl)<br>↓<br>Rust + WGSL (3-tier)
+--- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---:
+| `gameoflife/small` | 1c | 115.47 μs | 6.00 μs | 23.72 μs | 23.33 μs (1c) | 5.77 μs | 5.90 μs | **5.86 μs** |
+| ↳ /C | - | 19.25x | - | 3.95x | 3.89x | 0.96x | 0.98x | 0.98x |
+| ↳ /JS | - | - | 0.052x | 0.21x | 0.20x | 0.050x | 0.051x | 0.051x |
+| `gameoflife/mid` | 14c CPU | 976.32 ms | 52.34 ms | 204.82 ms | 20.52 ms (14c CPU) | 54.98 ms | 6.02 ms | **5.71 ms** |
+| ↳ /C | - | 18.65x | - | 3.91x | 0.39x | 1.05x | 0.12x | 0.11x |
+| ↳ /JS | - | - | 0.054x | 0.21x | 0.021x | 0.056x | 0.0062x | 0.0059x |
+| `gameoflife/big` | Metal GPU | 119.13 s | 6.65 s | 26.10 s | 2.65 s (14c CPU) | 7.01 s | 712.39 ms | **28.73 ms** |
+| ↳ /C | - | 17.92x | - | 3.93x | 0.40x | 1.05x | 0.11x | 0.0043x |
+| ↳ /JS | - | - | 0.056x | 0.22x | 0.022x | 0.059x | 0.0060x | 0.00024x |
+| `mandelbrot/small` | 1c | 21.57 μs | 5.51 μs | 9.61 μs | 9.76 μs (1c) | 6.88 μs | 7.07 μs | **7.74 μs** |
+| ↳ /C | - | 3.91x | - | 1.74x | 1.77x | 1.25x | 1.28x | 1.40x |
+| ↳ /JS | - | - | 0.26x | 0.45x | 0.45x | 0.32x | 0.33x | 0.36x |
+| `mandelbrot/mid` | 14c CPU | 27.16 ms | 29.71 ms | 37.03 ms | 21.31 ms (14c CPU) | 29.80 ms | 3.25 ms | **3.37 ms** |
+| ↳ /C | - | 0.91x | - | 1.25x | 0.72x | 1.00x | 0.11x | 0.11x |
+| ↳ /JS | - | - | 1.09x | 1.36x | 0.78x | 1.10x | 0.12x | 0.12x |
+| `mandelbrot/big` | Metal GPU | 3.51 s | 3.92 s | 4.79 s | 2.70 s (14c CPU) | 3.80 s | 413.69 ms | **15.43 ms** |
+| ↳ /C | - | 0.90x | - | 1.22x | 0.69x | 0.97x | 0.11x | 0.0039x |
+| ↳ /JS | - | - | 1.12x | 1.37x | 0.77x | 1.08x | 0.12x | 0.0044x |
+| `merkle/small` | 1c | 43.72 μs | 14.05 μs | 56.93 μs | 59.21 μs (1c) | 20.18 μs | 21.06 μs | **20.72 μs** |
+| ↳ /C | - | 3.11x | - | 4.05x | 4.21x | 1.44x | 1.50x | 1.48x |
+| ↳ /JS | - | - | 0.32x | 1.30x | 1.35x | 0.46x | 0.48x | 0.47x |
+| `merkle/mid` | 14c CPU | 9.03 ms | 3.59 ms | 14.51 ms | 2.57 ms (14c CPU) | 5.23 ms | 991.02 μs | **932.96 μs** |
+| ↳ /C | - | 2.51x | - | 4.03x | 0.71x | 1.45x | 0.28x | 0.26x |
+| ↳ /JS | - | - | 0.40x | 1.61x | 0.28x | 0.58x | 0.11x | 0.10x |
+| `merkle/big` | Metal GPU + CPU | 8.94 s | 3.64 s | 14.80 s | 1.47 s (14c CPU) | 5.41 s | 579.76 ms | **32.00 ms** |
+| ↳ /C | - | 2.45x | - | 4.06x | 0.40x | 1.48x | 0.16x | 0.0088x |
+| ↳ /JS | - | - | 0.41x | 1.66x | 0.16x | 0.61x | 0.065x | 0.0036x |
+| `f64-wave/small` | 1c | 10.59 μs | 1.30 μs | 3.75 μs | 4.31 μs (1c) | 4.55 μs | 4.93 μs | **4.62 μs** |
+| ↳ /C | - | 8.16x | - | 2.89x | 3.32x | 3.51x | 3.80x | 3.56x |
+| ↳ /JS | - | - | 0.12x | 0.35x | 0.41x | 0.43x | 0.47x | 0.44x |
+| `f64-wave/mid` | 14c CPU | 769.74 μs | 112.67 μs | 383.69 μs | 110.80 μs (14c CPU) | 470.94 μs | 103.06 μs | **95.63 μs** |
+| ↳ /C | - | 6.83x | - | 3.41x | 0.98x | 4.18x | 0.91x | 0.85x |
+| ↳ /JS | - | - | 0.15x | 0.50x | 0.14x | 0.61x | 0.13x | 0.12x |
+| `f64-wave/big` | 14c CPU | 45.01 ms | 5.88 ms | 19.67 ms | 2.66 ms (14c CPU) | 23.55 ms | 2.87 ms | **3.00 ms** |
+| ↳ /C | - | 7.66x | - | 3.35x | 0.45x | 4.01x | 0.49x | 0.51x |
+| ↳ /JS | - | - | 0.13x | 0.44x | 0.059x | 0.52x | 0.064x | 0.067x |
+| **Total** | - | <strong>132.64 s</strong> | <strong>14.30 s</strong> | <strong>45.97 s</strong> | <strong>6.87 s</strong> | <strong>16.33 s</strong> | <strong>1.72 s</strong> | <strong>89.31 ms</strong> |
+| ↳ /C | - | <strong>9.27x</strong> | - | <strong>3.21x</strong> | <strong>0.48x</strong> | <strong>1.14x</strong> | <strong>0.12x</strong> | <strong>0.0062x</strong> |
+| ↳ μ/C | - | <strong>7.69x</strong> | - | <strong>3.15x</strong> | <strong>1.50x</strong> | <strong>1.86x</strong> | <strong>0.82x</strong> | <strong>0.77x</strong> |
+| ↳ Q₂/C | - | <strong>5.37x</strong> | - | <strong>3.66x</strong> | <strong>0.72x</strong> | <strong>1.34x</strong> | <strong>0.38x</strong> | <strong>0.38x</strong> |
+| ↳ Q₄/C | - | <strong>19.25x</strong> | - | <strong>4.06x</strong> | <strong>4.21x</strong> | <strong>4.18x</strong> | <strong>3.80x</strong> | <strong>3.56x</strong> |
+| ↳ G/C | - | <strong>4.85x</strong> | - | <strong>2.90x</strong> | <strong>1.00x</strong> | <strong>1.58x</strong> | <strong>0.41x</strong> | <strong>0.18x</strong> |
+| ↳ /JS | - | - | <strong>0.11x</strong> | <strong>0.35x</strong> | <strong>0.052x</strong> | <strong>0.12x</strong> | <strong>0.013x</strong> | <strong>0.00067x</strong> |
+| ↳ μ/JS | - | - | <strong>0.35x</strong> | <strong>0.81x</strong> | <strong>0.39x</strong> | <strong>0.49x</strong> | <strong>0.16x</strong> | <strong>0.15x</strong> |
+| ↳ Q₂/JS | - | - | <strong>0.20x</strong> | <strong>0.47x</strong> | <strong>0.24x</strong> | <strong>0.49x</strong> | <strong>0.11x</strong> | <strong>0.085x</strong> |
+| ↳ Q₄/JS | - | - | <strong>1.12x</strong> | <strong>1.66x</strong> | <strong>1.35x</strong> | <strong>1.10x</strong> | <strong>0.48x</strong> | <strong>0.47x</strong> |
+| ↳ G/JS | - | - | <strong>0.21x</strong> | <strong>0.60x</strong> | <strong>0.21x</strong> | <strong>0.33x</strong> | <strong>0.084x</strong> | <strong>0.038x</strong> |
+
+</details>
+
+#### Bend 2 GPU Comparison
+
+![Adaptive scaling vs Bend 2 on official big sizes total execution time (lower is better, log scale)](docs/assets/charts/scaling-bend2.svg)
+
+![Adaptive scaling vs Bend 2 on official big sizes ratio vs C (lower is better, log scale)](docs/assets/charts/scaling-bend2-ratio-c.svg)
+
+<details>
+<summary>Detailed results</summary>
+
+Benchmark (`big`) | Checksum | Hand-written C<br>↓<br>clang -O3 (1c) | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust) + [purwgsl](https://github.com/0x000000000000000000001/purwgsl)<br>↓<br>M4 Pro Metal | [Bend 2](https://github.com/bendlang/bend)<br>↓<br>GPU (pinned M4) | [Bend 2](https://github.com/bendlang/bend)<br>↓<br>GPU (pinned M4 Max)
+--- | ---: | ---: | ---: | ---: | ---:
+| `gameoflife/big` | `2016151040` | 6.65 s | **28.73 ms** | 85 ms | 63 ms |
+| ↳ /C | - | - | 0.0043x | 0.013x | 0.0095x |
+| `mandelbrot/big` | `3101455856` | 3.92 s | **15.43 ms** | 67 ms | 57 ms |
+| ↳ /C | - | - | 0.0039x | 0.017x | 0.015x |
+| `merkle/big` | `3104235417` | 3.64 s | **32.00 ms** | 80 ms | 71 ms |
+| ↳ /C | - | - | 0.0088x | 0.022x | 0.019x |
+| **Total** | - | <strong>14211.78 ms</strong> | <strong>76.16 ms</strong> | <strong>232 ms</strong> | <strong>191 ms</strong> |
+| ↳ /C | - | - | <strong>0.0054x</strong> | <strong>0.016x</strong> | <strong>0.013x</strong> |
+| ↳ μ/C | - | - | <strong>0.0057x</strong> | <strong>0.017x</strong> | <strong>0.015x</strong> |
+| ↳ Q₂/C | - | - | <strong>0.0043x</strong> | <strong>0.017x</strong> | <strong>0.015x</strong> |
+| ↳ Q₄/C | - | - | <strong>0.0088x</strong> | <strong>0.022x</strong> | <strong>0.019x</strong> |
+| ↳ G/C | - | - | <strong>0.0053x</strong> | <strong>0.017x</strong> | <strong>0.014x</strong> |
+
+</details>
 
 > [!NOTE]
-> **Methodological note:** `C -O3 (1c)` is the official single-core Bend 2 C reference (`clang -O3`). Hand-parallelized C (OpenMP/pthreads or a manual Metal shader) would match Tier 2 and Tier 3 performance; the result demonstrated here is obtaining these speedups automatically from unmodified standard PureScript without regressing on small inputs or IEEE-754 `f64` workloads.
-
-| Benchmark | Scale | Oracle | Auto tier (`purust`) | `es` (V8 1c) | `C -O3` (1c) | `gopurs` (1c) | `gopurs` (auto) | `purust` (1c) | `purust` (2-tier) | `purust` (3-tier) | `purust` vs `C -O3` |
-| :--- | :--- | ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `gameoflife` | `small` | `2601177279` | 1c | 115.47 us | 6.00 us | 23.72 us | 23.33 us (1c) | 5.77 us | 5.90 us | **5.86 us** | **1.02x** |
-| `gameoflife` | `mid` | `2236024620` | 14c CPU | 976.32 ms | 52.34 ms | 204.82 ms | 20.52 ms (14c CPU) | 54.98 ms | 6.02 ms | **5.71 ms** | **9.16x** |
-| `gameoflife` | `big` | `2016151040` | Metal GPU | 119.13 s | 6.65 s | 26.10 s | 2.65 s (14c CPU) | 7.01 s | 712.39 ms | **28.73 ms** | **231.41x** |
-| `mandelbrot` | `small` | `887240761` | 1c | 21.57 us | 5.51 us | 9.61 us | 9.76 us (1c) | 6.88 us | 7.07 us | **7.74 us** | **0.71x** |
-| `mandelbrot` | `mid` | `1375298936` | 14c CPU | 27.16 ms | 29.71 ms | 37.03 ms | 21.31 ms (14c CPU) | 29.80 ms | 3.25 ms | **3.37 ms** | **8.82x** |
-| `mandelbrot` | `big` | `3101455856` | Metal GPU | 3.51 s | 3.92 s | 4.79 s | 2.70 s (14c CPU) | 3.80 s | 413.69 ms | **15.43 ms** | **254.06x** |
-| `merkle` | `small` | `524568222` | 1c | 43.72 us | 14.05 us | 56.93 us | 59.21 us (1c) | 20.18 us | 21.06 us | **20.72 us** | **0.68x** |
-| `merkle` | `mid` | `22253269` | 14c CPU | 9.03 ms | 3.59 ms | 14.51 ms | 2.57 ms (14c CPU) | 5.23 ms | 991.02 us | **932.96 us** | **3.85x** |
-| `merkle` | `big` | `3104235417` | Metal GPU + CPU-par | 8.94 s | 3.64 s | 14.80 s | 1.47 s (14c CPU) | 5.41 s | 579.76 ms | **32.00 ms** | **113.86x** |
-| `f64-wave` | `small` | `59539331` | 1c | 10.59 us | 1.30 us | 3.75 us | 4.31 us (1c) | 4.55 us | 4.93 us | **4.62 us** | **0.28x** |
-| `f64-wave` | `mid` | `90813554` | 14c CPU | 769.74 us | 112.67 us | 383.69 us | 110.80 us (14c CPU) | 470.94 us | 103.06 us | **95.63 us** | **1.18x** |
-| `f64-wave` | `big` | `90900056` | 14c CPU | 45.01 ms | 5.88 ms | 19.67 ms | 2.66 ms (14c CPU) | 23.55 ms | 2.87 ms | **3.00 ms** | **1.96x** |
-
-#### Side-by-side on Bend 2 official `big` sizes (same algorithms & bit-exact checksums)
-
-| Benchmark (`big`) | Checksum | `C -O3` (M4 Pro 1c) | `purust` 3-tier (M4 Pro Metal) | Speedup vs C | Bend 2 GPU (pinned M4) | Bend 2 GPU (pinned M4 Max) |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `gameoflife/big` | `2016151040` | 6.65 s | **28.73 ms** | **231.41x** | 85 ms (81.4x vs 1T) | 63 ms (123.9x vs 1T) |
-| `mandelbrot/big` | `3101455856` | 3.92 s | **15.43 ms** | **254.06x** | 67 ms (66.3x vs 1T) | 57 ms (78.5x vs 1T) |
-| `merkle/big` | `3104235417` | 3.64 s | **32.00 ms** | **113.86x** | 80 ms (52.1x vs 1T) | 71 ms (59.5x vs 1T) |
-
-Phase 6 general GPU/CPU passes (zero-upload `map (range)` with lazy 4A VRAM residence, read-only flat array captures in both `Rc`/`Arc` CPU and 1..4 zero-copy VRAM storage buffers on GPU with exact OOB `Array.index`/`Maybe` bounds, constant-bounded `LetRec` unrolling + constant LUT/branch folding in WGSL, and async compute command-buffer batching) brought `merkle/big` down **4.48x** (from `143.20 ms` to **`32.00 ms`**, **2.22x faster** than Bend 2 M4 Max on a smaller M4 Pro GPU) and the combined 3 Bend 2 `big` benchmarks to **`76.16 ms`** vs `14.21 s` C `-O3` (**`186.6x`** combined) and `191 ms` Bend 2 M4 Max (**`2.51x`** faster combined).
-
-Snapshot & guardrails: [docs/benchmark-results/scaling-bend2.json](docs/benchmark-results/scaling-bend2.json) · [bin/benchmark/scaling-bend2/run.py](bin/benchmark/scaling-bend2/run.py) · [bin/benchmark/check_scaling_guardrails.py](bin/benchmark/check_scaling_guardrails.py).
+> - **`C -O3 (1c)` is single-core:** hand-parallelized C (OpenMP, pthreads, or a manual Metal shader) would match Tier 2 and Tier 3 performance; the goal here is reaching those speedups automatically from plain PureScript without regressing on small inputs.
+> - **IEEE-754 `Number` (`f64`):** WGSL and Apple Metal run natively in `f32`, so rather than silently losing precision, `Number` accelerates on multi-core CPU instead (`f64-wave`).
+> - **Zero cost when unused:** `wgpu` is only linked when GPU kernels are emitted (with silent CPU fallback when no GPU is available).
+> - **Bend 2 reference figures:** Bend 2 GPU timings are pinned reference numbers on M4 and M4 Max (vs Apple M4 Pro here).
 
 ### Extended benchmark results (I/O, mutability, async)
 
