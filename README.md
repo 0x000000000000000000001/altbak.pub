@@ -4599,31 +4599,31 @@ Each algorithm is measured across 3 scales (`small`, `mid`, and `big` matching o
 
 Phase 6 general GPU/CPU passes (zero-upload `map (range)` with lazy 4A VRAM residence, read-only flat array captures in both `Rc`/`Arc` CPU and 1..4 zero-copy VRAM storage buffers on GPU with exact OOB `Array.index`/`Maybe` bounds, constant-bounded `LetRec` unrolling + constant LUT/branch folding in WGSL, and async compute command-buffer batching) brought `purust` `merkle/big` down **4.48x** (from `143.20 ms` to **`32.00 ms`**, **2.22x faster** than Bend 2 M4 Max on a smaller M4 Pro GPU) and the combined 3 Bend 2 `big` benchmarks to **`76.16 ms`** vs `14.21 s` C `-O3` (**`186.6x`** combined) and `191 ms` Bend 2 M4 Max (**`2.51x`** faster combined). In Phase 12, `gopurs` reached 3-tier parity (`CGO_ENABLED=0` Go with a zero-CGo `darwin/arm64` dynamic bridge to `libgopurs_gpu.dylib`), bringing its combined 3 Bend 2 `big` benchmarks to **`130.15 ms`** (**`1.47x`** faster than Bend 2 M4 Max, with silent fallback to 14c goroutines when no GPU bridge is present).
 
-#### Full 16/16 official Bend 2 runtime suite (`src/scaling/bend2-16/`, Phase 17)
+#### Full 16/16 official Bend 2 runtime suite (`src/scaling/bend2-16/`, Phases 17 and 18)
 
-All 16 official pinned Bend 2 runtime benchmarks ([src/scaling/bend2-16/](src/scaling/bend2-16/), runner [bin/benchmark/scaling-bend2-16/run.py](bin/benchmark/scaling-bend2-16/run.py), 0 FFI, 0 GPU/thread annotations) verified 100% bit-exact against Bend 2 official checksums across both `small` (16/16 x 7 columns, `purust 3-tier` total `0.9 ms` vs `C -O3` `0.6 ms`) and `big` (Apple M4 Pro, median of 3 calm runs for `C -O3`, `purust 2-tier`, and `purust 3-tier`; `/C` follows the global README convention where `< 1x` is faster than `C -O3`). `gopurs` shows its pre-Phase 18 baseline (`editdist`, `nbody`, and `raytrace` are slated for Phase 18 `gopurs` lowering of `ST.for` and `Float32`).
+All 16 official pinned Bend 2 runtime benchmarks ([src/scaling/bend2-16/](src/scaling/bend2-16/), runner [bin/benchmark/scaling-bend2-16/run.py](bin/benchmark/scaling-bend2-16/run.py), 0 FFI, 0 GPU/thread annotations) verified 100% bit-exact against Bend 2 official checksums across both `small` (16/16 x 7 columns, `purust 3-tier` total `0.9 ms`, `gopurs auto` total `2.8 ms` vs `C -O3` `0.6 ms`) and `big` (Apple M4 Pro, median of 3 calm runs for `C -O3`, `gopurs auto`, `purust 2-tier`, and `purust 3-tier`; `/C` follows the global README convention where `< 1x` is faster than `C -O3`).
 
 | Benchmark (`big`) | Checksum | `es` (V8 1c) | `C -O3` (1c) | `gopurs` (1c) | `gopurs` (auto) | `purust` (1c) | `purust` (2-tier) | `purust` (3-tier) | `purust /C` | Tier (`purust`) | Bend 2 M4 Max (best) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- | ---: |
-| `bfs` | `651176970` | 40.86 s | 3.57 s | 18.73 s | 18.34 s (1c) | 5.27 s | 488.16 ms | **497.35 ms** | **0.14x** | 14c CPU | 207 ms (GPU) |
-| `editdist` | `2229810577` | 61.81 s | 2.00 s | Phase 18 | Phase 18 | 3.20 s | 313.52 ms | **317.69 ms** | **0.16x** | 14c CPU | 144 ms (GPU) |
-| `gameoflife` | `2016151040` | > 75 s (cap) | 6.84 s | 25.52 s | 26.83 ms (Metal GPU) | 6.96 s | 680.15 ms | **29.50 ms** | **0.0043x** | Metal GPU | 63 ms (GPU) |
-| `hashmap` | `1307803744` | 7.03 s | 623.80 ms | 3.39 s | 3.28 s (1c) | 837.76 ms | 83.16 ms | **84.51 ms** | **0.14x** | 14c CPU | 238 ms (CPU) |
-| `kmeans` | `1616398086` | > 75 s (cap) | 3.13 s | 18.29 s | 18.34 s (1c) | 3.99 s | 437.23 ms | **435.52 ms** | **0.14x** | 14c CPU | 191 ms (GPU) |
-| `lexer` | `2401049475` | 21.62 s | 1.01 s | 15.64 s | 15.33 s (1c) | 2.29 s | 221.28 ms | **216.71 ms** | **0.21x** | 14c CPU | 198 ms (CPU) |
-| `mandelbrot` | `3101455856` | 3.88 s | 3.75 s | 4.87 s | 16.46 ms (Metal GPU) | 3.70 s | 382.59 ms | **16.66 ms** | **0.0044x** | Metal GPU | 57 ms (GPU) |
-| `merkle` | `3104235417` | 8.46 s | 4.96 s | 14.85 s | 80.51 ms (Metal GPU + CPU-par) | 5.34 s | 532.72 ms | **31.98 ms** | **0.0065x** | Metal GPU + CPU-par | 71 ms (GPU) |
-| `nbody` | `3516450380` | > 75 s (cap) | 5.88 s | Phase 18 | Phase 18 | 5.06 s | 498.16 ms | **14.14 ms** | **0.0024x** | Metal GPU | 59 ms (GPU) |
-| `queens` | `2063750025` | 17.44 s | 3.62 s | 4.31 s | 392.33 ms (14c CPU) | 3.73 s | 357.39 ms | **365.62 ms** | **0.10x** | 14c CPU | 455 ms (CPU) |
-| `raytrace` | `1924309504` | > 75 s (cap) | 4.54 s | Phase 18 | Phase 18 | 3.94 s | 439.70 ms | **78.64 ms** | **0.017x** | Metal GPU | 151 ms (GPU) |
-| `symreg` | `2383953211` | 14.19 s | 2.18 s | 3.35 s | 3.37 s (1c) | 2.45 s | 240.98 ms | **241.49 ms** | **0.11x** | 14c CPU | 266 ms (CPU) |
-| `terrain` | `2572468224` | 67.74 s | 3.95 s | 19.63 s | 19.30 s (1c) | 4.60 s | 440.75 ms | **447.53 ms** | **0.11x** | 14c CPU | 106 ms (GPU) |
-| `tree-bitonic` | `3787129428` | 69.76 s | 5.86 s | 40.50 s | 42.38 s (1c) | 29.21 s | 6.17 s | **6.07 s** | **1.04x** | 14c CPU | 450 ms (GPU) |
-| `tree-matmul` | `3797651056` | 21.13 s | 2.89 s | 7.85 s | 1.62 s (14c CPU) | 4.64 s | 589.86 ms | **567.28 ms** | **0.20x** | 14c CPU | 226 ms (CPU) |
-| `tree-radix` | `1998173798` | 7.95 s | 3.69 s | 4.24 s | 4.03 s (1c) | 2.29 s | 2.54 s | **2.52 s** | **0.68x** | 1c | 314 ms (GPU) |
-| **Combined 16/16** | bit-exact | > 600 s | **58.48 s** | - | - | 87.51 s | 14.42 s | **11.94 s** | **0.20x** | 5 GPU / 10 14c / 1 1c | **3.20 s** |
+| `bfs` | `651176970` | 40.86 s | 3.57 s | 14.24 s | 2.25 s (14c CPU) | 5.27 s | 488.16 ms | **497.35 ms** | **0.14x** | 14c CPU | 207 ms (GPU) |
+| `editdist` | `2229810577` | 61.81 s | 2.00 s | 15.13 s | 1.89 s (14c CPU) | 3.20 s | 313.52 ms | **317.69 ms** | **0.16x** | 14c CPU | 144 ms (GPU) |
+| `gameoflife` | `2016151040` | > 75 s (cap) | 6.84 s | 26.60 s | **27.25 ms** (Metal GPU + CPU-par) | 6.96 s | 680.15 ms | **29.50 ms** | **0.0043x** | Metal GPU | 63 ms (GPU) |
+| `hashmap` | `1307803744` | 7.03 s | 623.80 ms | 3.10 s | 1.61 s (14c CPU) | 837.76 ms | 83.16 ms | **84.51 ms** | **0.14x** | 14c CPU | 238 ms (CPU) |
+| `kmeans` | `1616398086` | > 75 s (cap) | 3.13 s | 19.20 s | 1.99 s (14c CPU) | 3.99 s | 437.23 ms | **435.52 ms** | **0.14x** | 14c CPU | 191 ms (GPU) |
+| `lexer` | `2401049475` | 21.62 s | 1.01 s | 7.73 s | 2.03 s (14c CPU) | 2.29 s | 221.28 ms | **216.71 ms** | **0.21x** | 14c CPU | 198 ms (CPU) |
+| `mandelbrot` | `3101455856` | 3.88 s | 3.75 s | 4.98 s | 16.92 ms (Metal GPU) | 3.70 s | 382.59 ms | **16.66 ms** | **0.0044x** | Metal GPU | 57 ms (GPU) |
+| `merkle` | `3104235417` | 8.46 s | 4.96 s | 15.32 s | 83.17 ms (Metal GPU + CPU-par) | 5.34 s | 532.72 ms | **31.98 ms** | **0.0065x** | Metal GPU + CPU-par | 71 ms (GPU) |
+| `nbody` | `3516450380` | > 75 s (cap) | 5.88 s | 4.90 s | 638.72 ms (14c CPU) | 5.06 s | 498.16 ms | **14.14 ms** | **0.0024x** | Metal GPU | 59 ms (GPU) |
+| `queens` | `2063750025` | 17.44 s | 3.62 s | 4.41 s | 533.53 ms (14c CPU) | 3.73 s | 357.39 ms | **365.62 ms** | **0.10x** | 14c CPU | 455 ms (CPU) |
+| `raytrace` | `1924309504` | > 75 s (cap) | 4.54 s | 11.27 s | 1.28 s (14c CPU) | 3.94 s | 439.70 ms | **78.64 ms** | **0.017x** | Metal GPU | 151 ms (GPU) |
+| `symreg` | `2383953211` | 14.19 s | 2.18 s | 3.33 s | 376.51 ms (14c CPU) | 2.45 s | 240.98 ms | **241.49 ms** | **0.11x** | 14c CPU | 266 ms (CPU) |
+| `terrain` | `2572468224` | 67.74 s | 3.95 s | 6.27 s | 978.30 ms (14c CPU) | 4.60 s | 440.75 ms | **447.53 ms** | **0.11x** | 14c CPU | 106 ms (GPU) |
+| `tree-bitonic` | `3787129428` | 69.76 s | 5.86 s | 38.88 s | 12.88 s (14c CPU) | 29.21 s | 6.17 s | **6.07 s** | **1.04x** | 14c CPU | 450 ms (GPU) |
+| `tree-matmul` | `3797651056` | 21.13 s | 2.89 s | 8.95 s | 1.81 s (14c CPU) | 4.64 s | 589.86 ms | **567.28 ms** | **0.20x** | 14c CPU | 226 ms (CPU) |
+| `tree-radix` | `1998173798` | 7.95 s | 3.69 s | 5.22 s | **1.48 s** (14c CPU) | 2.29 s | 2.54 s | **2.52 s** | **0.68x** | 1c | 314 ms (GPU) |
+| **Combined 16/16** | bit-exact | > 600 s | **58.48 s** | 189.51 s | **29.89 s** (`0.51x` C, 3 GPU / 13 14c) | 87.51 s | 14.42 s | **11.94 s** | **0.20x** | 5 GPU / 10 14c / 1 1c | **3.20 s** |
 
-Across all 16 official Bend 2 workloads, `purust` 3-tier finishes in **`11.94 s`** combined vs **`58.48 s`** for single-core `C -O3` (**`4.90x`** faster than C, **`7.33x`** faster than `purust 1c`), beats `C -O3` on **15/16** benchmarks (and matches C at `1.04x` on immutable functional `tree-bitonic`, **`4.81x`** over 1c), and beats pinned **Bend 2 M4 Max** on **8/16** workloads (`nbody` `4.17x`, `mandelbrot` `3.42x`, `hashmap` `2.82x`, `merkle` `2.22x`, `gameoflife` `2.14x`, `raytrace` `1.92x`, `queens` `1.24x`, `symreg` `1.10x`) on a smaller M4 Pro GPU/CPU.
+Across all 16 official Bend 2 workloads, `purust` 3-tier finishes in **`11.94 s`** combined vs **`58.48 s`** for single-core `C -O3` (**`4.90x`** faster than C, **`7.33x`** faster than `purust 1c`), beats `C -O3` on **15/16** benchmarks (and matches C at `1.04x` on immutable functional `tree-bitonic`, **`4.81x`** over 1c), and beats pinned **Bend 2 M4 Max** on **8/16** workloads (`nbody` `4.17x`, `mandelbrot` `3.42x`, `hashmap` `2.82x`, `merkle` `2.22x`, `gameoflife` `2.14x`, `raytrace` `1.92x`, `queens` `1.24x`, `symreg` `1.10x`) on a smaller M4 Pro GPU/CPU. Following Phase 18 general `gopurs` passes (unified native Go `ST.for`/`while`/`until`/`foreach` lowering, self-contained `ST.run` purity in `AutoPar` with strict `unsafeThaw` rejection, native unboxed `Data.Float32` with explicit non-FMA IEEE-754 rounding, and lock-free `ForkJoinRec` goroutine recursion with root depth/spine guards), `gopurs` (auto, `CGO_ENABLED=0`, 100% `-race` safe) scales all **16/16** benchmarks beyond 1 core (3 Metal GPU, 13 `14c CPU`), finishes in **`29.89 s`** combined (**`0.51x`** vs C `-O3` = **`1.96x`** faster than C, **`6.34x`** faster than `gopurs 1c`), beats `C -O3` on **13/16** benchmarks (including **`tree-radix` at `1.48 s`**, `2.48x` faster than C and `1.70x` faster than `purust`), and beats pinned Bend 2 M4 Max on `mandelbrot` (`3.37x`) and `gameoflife` (`2.31x`).
 
 #### Multi-backend & extended scaling summary (Phases 9 to 12, Apple M4 Pro)
 

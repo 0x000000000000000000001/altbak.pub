@@ -1,5 +1,5 @@
 {
-  "phase": "Phase 17 (purust-router + purwgsl-router final; gopurs pre-Phase 18 baseline)",
+  "phase": "Phase 17 + Phase 18 (purust-router + purwgsl-router + gopurs final 16/16)",
   "host": "Apple M4 Pro (14 CPU cores, Metal GPU)",
   "scale": "big",
   "benches": [
@@ -42,22 +42,22 @@
       "tree-radix/big": "1c"
     },
     "gopurs_auto": {
-      "bfs/big": "1c",
-      "editdist/big": "pending (Phase 18)",
-      "gameoflife/big": "Metal GPU",
-      "hashmap/big": "1c",
-      "kmeans/big": "1c",
-      "lexer/big": "1c",
+      "bfs/big": "14c CPU",
+      "editdist/big": "14c CPU",
+      "gameoflife/big": "Metal GPU + CPU-par",
+      "hashmap/big": "14c CPU",
+      "kmeans/big": "14c CPU",
+      "lexer/big": "14c CPU",
       "mandelbrot/big": "Metal GPU",
       "merkle/big": "Metal GPU + CPU-par",
-      "nbody/big": "pending (Phase 18)",
+      "nbody/big": "14c CPU",
       "queens/big": "14c CPU",
-      "raytrace/big": "pending (Phase 18)",
-      "symreg/big": "1c",
-      "terrain/big": "1c",
-      "tree-bitonic/big": "1c",
+      "raytrace/big": "14c CPU",
+      "symreg/big": "14c CPU",
+      "terrain/big": "14c CPU",
+      "tree-bitonic/big": "14c CPU",
       "tree-matmul/big": "14c CPU",
-      "tree-radix/big": "1c"
+      "tree-radix/big": "14c CPU"
     }
   },
   "columns": {
@@ -316,216 +316,260 @@
     "gopurs_1c": {
       "bfs/big": {
         "oracle": "651176970",
-        "median_us": 18733760.083,
+        "median_us": 14235694.708,
         "runs_us": [
-          18733760.083
+          14235694.708
         ]
       },
       "editdist/big": {
         "oracle": "2229810577",
-        "median_us": null,
-        "status": "pending_phase18"
+        "median_us": 15131082.333000004,
+        "runs_us": [
+          15131082.333000004
+        ]
       },
       "gameoflife/big": {
         "oracle": "2016151040",
-        "median_us": 25518282.917000003,
+        "median_us": 26604846.875,
         "runs_us": [
-          25518282.917000003
+          26604846.875
         ]
       },
       "hashmap/big": {
         "oracle": "1307803744",
-        "median_us": 3391448.2919999957,
+        "median_us": 3097832.5409999937,
         "runs_us": [
-          3391448.2919999957
+          3097832.5409999937
         ]
       },
       "kmeans/big": {
         "oracle": "1616398086",
-        "median_us": 18285514.5,
+        "median_us": 19196640.58399999,
         "runs_us": [
-          18285514.5
+          19196640.58399999
         ]
       },
       "lexer/big": {
         "oracle": "2401049475",
-        "median_us": 15636476.916999996,
+        "median_us": 7726677.416000009,
         "runs_us": [
-          15636476.916999996
+          7726677.416000009
         ]
       },
       "mandelbrot/big": {
         "oracle": "3101455856",
-        "median_us": 4868592.75,
+        "median_us": 4983196.958999991,
         "runs_us": [
-          4868592.75
+          4983196.958999991
         ]
       },
       "merkle/big": {
         "oracle": "3104235417",
-        "median_us": 14845875.208000004,
+        "median_us": 15318891.5,
         "runs_us": [
-          14845875.208000004
+          15318891.5
         ]
       },
       "nbody/big": {
         "oracle": "3516450380",
-        "median_us": null,
-        "status": "pending_phase18"
+        "median_us": 4903674.041999996,
+        "runs_us": [
+          4903674.041999996
+        ]
       },
       "queens/big": {
         "oracle": "2063750025",
-        "median_us": 4308599.541000009,
+        "median_us": 4405341.041999996,
         "runs_us": [
-          4308599.541000009
+          4405341.041999996
         ]
       },
       "raytrace/big": {
         "oracle": "1924309504",
-        "median_us": null,
-        "status": "pending_phase18"
+        "median_us": 11269000.416999996,
+        "runs_us": [
+          11269000.416999996
+        ]
       },
       "symreg/big": {
         "oracle": "2383953211",
-        "median_us": 3346592.9580000043,
+        "median_us": 3328156.875,
         "runs_us": [
-          3346592.9580000043
+          3328156.875
         ]
       },
       "terrain/big": {
         "oracle": "2572468224",
-        "median_us": 19625446.75,
+        "median_us": 6269167.833999991,
         "runs_us": [
-          19625446.75
+          6269167.833999991
         ]
       },
       "tree-bitonic/big": {
         "oracle": "3787129428",
-        "median_us": 40503238.125,
+        "median_us": 38875927.375,
         "runs_us": [
-          40503238.125
+          38875927.375
         ]
       },
       "tree-matmul/big": {
         "oracle": "3797651056",
-        "median_us": 7853506.166000009,
+        "median_us": 8950730.708000004,
         "runs_us": [
-          7853506.166000009
+          8950730.708000004
         ]
       },
       "tree-radix/big": {
         "oracle": "1998173798",
-        "median_us": 4243092.625,
+        "median_us": 5215746.583000004,
         "runs_us": [
-          4243092.625
+          5215746.583000004
         ]
       }
     },
     "gopurs_auto": {
       "bfs/big": {
         "oracle": "651176970",
-        "median_us": 18342729.625,
+        "median_us": 2246499.5409999997,
         "runs_us": [
-          18342729.625
+          2180521.375,
+          2264069.333,
+          2246499.5409999997
         ]
       },
       "editdist/big": {
         "oracle": "2229810577",
-        "median_us": null,
-        "status": "pending_phase18"
+        "median_us": 1894412.249999999,
+        "runs_us": [
+          1868791.125,
+          2528242.124999999,
+          1894412.249999999
+        ]
       },
       "gameoflife/big": {
         "oracle": "2016151040",
-        "median_us": 26833.167,
+        "median_us": 27255.0,
         "runs_us": [
-          26833.167
+          26516.958000000566,
+          27255.0,
+          27459.375
         ]
       },
       "hashmap/big": {
         "oracle": "1307803744",
-        "median_us": 3278854.208999999,
+        "median_us": 1614733.0420000013,
         "runs_us": [
-          3278854.208999999
+          1614733.0420000013,
+          1668083.5,
+          1613540.1660000011
         ]
       },
       "kmeans/big": {
         "oracle": "1616398086",
-        "median_us": 18344315.999999996,
+        "median_us": 1991805.25,
         "runs_us": [
-          18344315.999999996
+          1945923.1669999994,
+          2516847.5,
+          1991805.25
         ]
       },
       "lexer/big": {
         "oracle": "2401049475",
-        "median_us": 15334411.084000006,
+        "median_us": 2028904.5419999994,
         "runs_us": [
-          15334411.084000006
+          2107003.583999999,
+          2028904.5419999994,
+          1690131.2919999994
         ]
       },
       "mandelbrot/big": {
         "oracle": "3101455856",
-        "median_us": 16461.75,
+        "median_us": 16922.166999999434,
         "runs_us": [
-          16461.75
+          15684.708999998868,
+          17787.041999999434,
+          16922.166999999434
         ]
       },
       "merkle/big": {
         "oracle": "3104235417",
-        "median_us": 80513.41600000113,
+        "median_us": 83165.75,
         "runs_us": [
-          80513.41600000113
+          84382.33300000057,
+          83165.75,
+          82279.33300000057
         ]
       },
       "nbody/big": {
         "oracle": "3516450380",
-        "median_us": null,
-        "status": "pending_phase18"
+        "median_us": 638723.0,
+        "runs_us": [
+          638723.0,
+          656497.875,
+          605819.0
+        ]
       },
       "queens/big": {
         "oracle": "2063750025",
-        "median_us": 392327.66700000316,
+        "median_us": 533529.875,
         "runs_us": [
-          392327.66700000316
+          489535.25,
+          533529.875,
+          589683.75
         ]
       },
       "raytrace/big": {
         "oracle": "1924309504",
-        "median_us": null,
-        "status": "pending_phase18"
+        "median_us": 1283609.625,
+        "runs_us": [
+          1283609.625,
+          1592658.6660000011,
+          1239740.25
+        ]
       },
       "symreg/big": {
         "oracle": "2383953211",
-        "median_us": 3373698.875,
+        "median_us": 376510.0,
         "runs_us": [
-          3373698.875
+          376510.0,
+          470306.29199999943,
+          367091.25
         ]
       },
       "terrain/big": {
         "oracle": "2572468224",
-        "median_us": 19298572.458000004,
+        "median_us": 978300.3330000006,
         "runs_us": [
-          19298572.458000004
+          969018.0830000006,
+          1120879.75,
+          978300.3330000006
         ]
       },
       "tree-bitonic/big": {
         "oracle": "3787129428",
-        "median_us": 42379665.208000004,
+        "median_us": 12877723.332999997,
         "runs_us": [
-          42379665.208000004
+          17232370.916999996,
+          10027972.125,
+          12877723.332999997
         ]
       },
       "tree-matmul/big": {
         "oracle": "3797651056",
-        "median_us": 1624300.2080000043,
+        "median_us": 1814749.125,
         "runs_us": [
-          1624300.2080000043
+          2169651.0,
+          1739235.4580000043,
+          1814749.125
         ]
       },
       "tree-radix/big": {
         "oracle": "1998173798",
-        "median_us": 4027230.3339999914,
+        "median_us": 1483880.7080000043,
         "runs_us": [
-          4027230.3339999914
+          1715190.875,
+          1483880.7080000043,
+          1309364.9579999968
         ]
       }
     },
@@ -1177,228 +1221,260 @@
       "gopurs_1c": {
         "bfs/small": {
           "oracle": "14600210",
-          "median_us": 235.838335,
+          "median_us": 137.764585,
           "runs_us": [
-            235.838335
+            137.764585
           ]
         },
         "editdist/small": {
           "oracle": "2065873279",
-          "median_us": 9272.745,
+          "median_us": 1830.63584,
           "runs_us": [
-            9272.745
+            1830.63584
           ]
         },
         "gameoflife/small": {
           "oracle": "2601177279",
-          "median_us": 23.3235,
+          "median_us": 23.370084000000002,
           "runs_us": [
-            23.3235
+            23.370084000000002
           ]
         },
         "hashmap/small": {
           "oracle": "2131256960",
-          "median_us": 57.48416499999992,
+          "median_us": 53.46,
           "runs_us": [
-            57.48416499999992
+            53.46
           ]
         },
         "kmeans/small": {
           "oracle": "4021637735",
-          "median_us": 16.47353999999992,
+          "median_us": 16.658125,
           "runs_us": [
-            16.47353999999992
+            16.658125
           ]
         },
         "lexer/small": {
           "oracle": "575312375",
-          "median_us": 59.64641599999997,
+          "median_us": 23.399583999999972,
           "runs_us": [
-            59.64641599999997
+            23.399583999999972
           ]
         },
         "mandelbrot/small": {
           "oracle": "887240761",
-          "median_us": 9.518,
+          "median_us": 9.45825,
           "runs_us": [
-            9.518
+            9.45825
           ]
         },
         "merkle/small": {
           "oracle": "524568222",
-          "median_us": 59.328,
+          "median_us": 57.79,
           "runs_us": [
-            59.328
+            57.79
           ]
         },
         "nbody/small": {
           "oracle": "53437610",
-          "median_us": 311.2495,
+          "median_us": 2.8856660000000267,
           "runs_us": [
-            311.2495
+            2.8856660000000267
           ]
         },
         "queens/small": {
           "oracle": "3689922158",
-          "median_us": 57.25834000000032,
+          "median_us": 60.07666000000027,
           "runs_us": [
-            57.25834000000032
+            60.07666000000027
           ]
         },
         "raytrace/small": {
           "oracle": "38950",
-          "median_us": 26624.5,
+          "median_us": 281.4483300000001,
           "runs_us": [
-            26624.5
+            281.4483300000001
           ]
         },
         "symreg/small": {
           "oracle": "1329786389",
-          "median_us": 49.570625,
+          "median_us": 46.92479500000001,
           "runs_us": [
-            49.570625
+            46.92479500000001
           ]
         },
         "terrain/small": {
           "oracle": "996862201",
-          "median_us": 571.3664600000018,
+          "median_us": 235.86,
           "runs_us": [
-            571.3664600000018
+            235.86
           ]
         },
         "tree-bitonic/small": {
           "oracle": "2456042130",
-          "median_us": 13.01491599999927,
+          "median_us": 12.92708400000003,
           "runs_us": [
-            13.01491599999927
+            12.92708400000003
           ]
         },
         "tree-matmul/small": {
           "oracle": "4292995302",
-          "median_us": 28.468125,
+          "median_us": 28.88875,
           "runs_us": [
-            28.468125
+            28.88875
           ]
         },
         "tree-radix/small": {
           "oracle": "708564684",
-          "median_us": 46.03383199999854,
+          "median_us": 41.11516599999997,
           "runs_us": [
-            46.03383199999854
+            41.11516599999997
           ]
         }
       },
       "gopurs_auto": {
         "bfs/small": {
           "oracle": "14600210",
-          "median_us": 228.633125,
+          "median_us": 142.524375,
           "runs_us": [
-            228.633125
+            142.524375,
+            141.83,
+            143.879585
           ]
         },
         "editdist/small": {
           "oracle": "2065873279",
-          "median_us": 8992.77832,
+          "median_us": 1801.125,
           "runs_us": [
-            8992.77832
+            1801.125,
+            1821.9725,
+            1793.78916
           ]
         },
         "gameoflife/small": {
           "oracle": "2601177279",
-          "median_us": 23.694084000000032,
+          "median_us": 23.532666,
           "runs_us": [
-            23.694084000000032
+            23.46774999999997,
+            23.846834,
+            23.532666
           ]
         },
         "hashmap/small": {
           "oracle": "2131256960",
-          "median_us": 58.09458500000008,
+          "median_us": 53.27416500000007,
           "runs_us": [
-            58.09458500000008
+            52.53666499999992,
+            56.86583500000008,
+            53.27416500000007
           ]
         },
         "kmeans/small": {
           "oracle": "4021637735",
-          "median_us": 17.06332999999984,
+          "median_us": 16.951875,
           "runs_us": [
-            17.06332999999984
+            16.308125,
+            16.951875,
+            17.315
           ]
         },
         "lexer/small": {
           "oracle": "575312375",
-          "median_us": 58.57783400000003,
+          "median_us": 23.899,
           "runs_us": [
-            58.57783400000003
+            22.465084000000033,
+            23.899,
+            25.5335
           ]
         },
         "mandelbrot/small": {
           "oracle": "887240761",
-          "median_us": 9.564165999999968,
+          "median_us": 10.035581999999994,
           "runs_us": [
-            9.564165999999968
+            10.035581999999994,
+            10.193331999999995,
+            9.940418000000005
           ]
         },
         "merkle/small": {
           "oracle": "524568222",
-          "median_us": 59.07266599999997,
+          "median_us": 58.643,
           "runs_us": [
-            59.07266599999997
+            57.94225,
+            60.019082,
+            58.643
           ]
         },
         "nbody/small": {
           "oracle": "53437610",
-          "median_us": 308.06783199999995,
+          "median_us": 2.85525,
           "runs_us": [
-            308.06783199999995
+            2.88975,
+            2.8458339999999733,
+            2.85525
           ]
         },
         "queens/small": {
           "oracle": "3689922158",
-          "median_us": 34.783340000000315,
+          "median_us": 33.3125,
           "runs_us": [
-            34.783340000000315
+            33.3125,
+            33.0,
+            35.93831999999995
           ]
         },
         "raytrace/small": {
           "oracle": "38950",
-          "median_us": 26910.51729,
+          "median_us": 287.25875,
           "runs_us": [
-            26910.51729
+            296.37458,
+            287.25875,
+            280.323125
           ]
         },
         "symreg/small": {
           "oracle": "1329786389",
-          "median_us": 48.92728999999817,
+          "median_us": 49.64208500000008,
           "runs_us": [
-            48.92728999999817
+            49.01833499999994,
+            49.71229499999987,
+            49.64208500000008
           ]
         },
         "terrain/small": {
           "oracle": "996862201",
-          "median_us": 587.2514549999963,
+          "median_us": 239.43625,
           "runs_us": [
-            587.2514549999963
+            239.43625,
+            241.56478999999993,
+            237.5295849999998
           ]
         },
         "tree-bitonic/small": {
           "oracle": "2456042130",
-          "median_us": 12.9425,
+          "median_us": 14.289334000000032,
           "runs_us": [
-            12.9425
+            14.289334000000032,
+            13.84425,
+            14.55275
           ]
         },
         "tree-matmul/small": {
           "oracle": "4292995302",
-          "median_us": 31.247079999996348,
+          "median_us": 29.906664999999922,
           "runs_us": [
-            31.247079999996348
+            30.028544999999866,
+            29.906664999999922,
+            29.18895500000013
           ]
         },
         "tree-radix/small": {
           "oracle": "708564684",
-          "median_us": 45.95641800000146,
+          "median_us": 43.04416799999995,
           "runs_us": [
-            45.95641800000146
+            43.291916000000086,
+            42.0125,
+            43.04416799999995
           ]
         }
       },
