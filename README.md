@@ -42,7 +42,7 @@ This project is a **proof of concept** demonstrating the power of abstraction an
 ## Comprehensive benchmarks
 The benchmark suite runs a **wide variety** of computationally intensive tasks: AST evaluation, massive list processing, tail call optimization, deep record updates... These tests apply massive **pressure** on the call stack, garbage collector, disk I/O, event loops, and runtime execution engines to measure the raw ability of the compiler and the underlying virtual machine.
 
-![altbak.pub four empirical benchmark layers: Core CPU, Extended, Applications, and Compilation](docs/assets/altbak-layers.png)
+![altbak.pub five empirical benchmark layers: Core CPU, Adaptive Scaling, Extended, Applications, and Compilation](docs/assets/altbak-layers.png)
 
 **Methodology (generality & empiricism):** Across every target language in this suite, benchmarks serve strictly as empirical diagnostic probes—paired with generated-code inspection and CPU/allocation profiling—to uncover structural bottlenecks (boxing, closures, monadic overhead, ownership, loop lowering, data-structure dispatch). Every optimization added to a backend, `purescript-backend-optimizer`, or `mu` must remain a **general, semantics-preserving pass**, never a narrow pattern match tailored to an individual benchmark.
 
