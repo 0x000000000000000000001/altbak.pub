@@ -4311,11 +4311,11 @@ Purity and immutability are what unlock this routing: effectful code stays on 1 
 
 #### Scaling Results
 
-![Adaptive scaling benchmarks total execution time (lower is better, log scale)](docs/assets/charts/scaling.svg)
+![Adaptive scaling benchmarks total execution time (lower is better, log scale)](docs/assets/charts/scaling.svg?v=031ab81a)
 
-![Adaptive scaling benchmarks ratio vs C (lower is better, log scale)](docs/assets/charts/scaling-ratio-c.svg)
+![Adaptive scaling benchmarks ratio vs C (lower is better, log scale)](docs/assets/charts/scaling-ratio-c.svg?v=98434f3b)
 
-![Adaptive scaling benchmarks ratio vs JS (lower is better, log scale)](docs/assets/charts/scaling-ratio-js.svg)
+![Adaptive scaling benchmarks ratio vs JS (lower is better, log scale)](docs/assets/charts/scaling-ratio-js.svg?v=66ce8c17)
 
 <details>
 <summary>Detailed results</summary>
@@ -4374,9 +4374,9 @@ Benchmark | Tier (`purust`) | Hand-written PureScript<br>↓<br>[Arista](https:/
 
 #### Bend 2 GPU Comparison
 
-![Adaptive scaling vs Bend 2 on official big sizes total execution time (lower is better, log scale)](docs/assets/charts/scaling-bend2.svg)
+![Adaptive scaling vs Bend 2 on official big sizes total execution time (lower is better, log scale)](docs/assets/charts/scaling-bend2.svg?v=d8e35543)
 
-![Adaptive scaling vs Bend 2 on official big sizes ratio vs C (lower is better, log scale)](docs/assets/charts/scaling-bend2-ratio-c.svg)
+![Adaptive scaling vs Bend 2 on official big sizes ratio vs C (lower is better, log scale)](docs/assets/charts/scaling-bend2-ratio-c.svg?v=2b5f90da)
 
 <details>
 <summary>Detailed results</summary>
