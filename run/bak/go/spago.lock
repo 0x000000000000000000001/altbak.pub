@@ -11,6 +11,7 @@
             "datetime",
             "effect",
             "either",
+            "float32",
             "lazy",
             "maybe",
             "now",
@@ -697,6 +698,9 @@
       "exceptions": {
         "path": "../gopurs/gopurs-exceptions"
       },
+      "float32": {
+        "path": "../purust-router/purust-float32"
+      },
       "foldable-traversable": {
         "path": "../gopurs/gopurs-foldable-traversable"
       },
@@ -761,11 +765,13 @@
         "exceptions",
         "foldable-traversable",
         "functions",
+        "lazy",
         "maybe",
         "newtype",
         "parallel",
         "prelude",
         "refs",
+        "st",
         "tailrec",
         "transformers",
         "unsafe-coerce"
@@ -928,6 +934,13 @@
         "unsafe-coerce"
       ]
     },
+    "float32": {
+      "type": "local",
+      "path": "../purust-router/purust-float32",
+      "dependencies": [
+        "prelude"
+      ]
+    },
     "foldable-traversable": {
       "type": "local",
       "path": "../gopurs/gopurs-foldable-traversable",
@@ -1024,6 +1037,7 @@
       "dependencies": [
         "control",
         "foldable-traversable",
+        "invariant",
         "prelude"
       ]
     },
@@ -1084,7 +1098,8 @@
       "path": "../gopurs/gopurs-now",
       "dependencies": [
         "datetime",
-        "effect"
+        "effect",
+        "prelude"
       ]
     },
     "numbers": {
@@ -1092,7 +1107,8 @@
       "path": "../gopurs/gopurs-numbers",
       "dependencies": [
         "functions",
-        "maybe"
+        "maybe",
+        "prelude"
       ]
     },
     "ordered-collections": {
@@ -1100,13 +1116,15 @@
       "path": "../gopurs/gopurs-ordered-collections",
       "dependencies": [
         "arrays",
+        "control",
         "foldable-traversable",
         "gen",
         "lists",
         "maybe",
+        "newtype",
         "partial",
         "prelude",
-        "st",
+        "safe-coerce",
         "tailrec",
         "tuples",
         "unfoldable"
@@ -1184,6 +1202,7 @@
       "type": "local",
       "path": "../gopurs/gopurs-st",
       "dependencies": [
+        "effect",
         "partial",
         "prelude",
         "tailrec",
