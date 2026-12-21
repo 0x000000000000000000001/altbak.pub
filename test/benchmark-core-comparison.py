@@ -93,9 +93,9 @@ class CoreComparison(unittest.TestCase):
                     snapshot = C['source_snapshot'](ROOT / source, kind)
                     self.assertIn(source, snapshot)
                     self.assertIn(contract, snapshot)
-                    self.assertIn('src/Bench.purs', snapshot)
-                    self.assertIn('src/Bench.go', snapshot)
-                    self.assertIn('src/Bench.js', snapshot)
+                    self.assertIn('src/common/Bench.purs', snapshot)
+                    self.assertIn('src/common/Bench.go', snapshot)
+                    self.assertIn('src/common/Bench.js', snapshot)
                     other = ('tmp/fp_reference_contract.md' if kind == 'imperative'
                              else 'tmp/imperative_reference_contract.md')
                     self.assertNotIn(other, snapshot)

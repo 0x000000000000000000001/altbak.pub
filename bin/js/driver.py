@@ -124,9 +124,9 @@ def snapshot_sources(work, args, plan=None):
         # Only the isolated copy is replaced; a user's src/AppX.purs is untouched.
         (work / "src/AppX.purs").write_text(generate_single_test_module(case, module_name="AppX"))
     elif args.mode == "x":
-        for source in (ROOT / "srx").rglob("*"):
+        for source in (ROOT / "src/extended").rglob("*"):
             if source.is_file() and source.suffix in suffixes:
-                target = work / "src" / source.relative_to(ROOT / "srx")
+                target = work / "src" / source.relative_to(ROOT / "src/extended")
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source, target)
     else:

@@ -93,7 +93,6 @@ def main():
             [
                 "node", "--stack-size=65536", str(args.purust_js),
                 "--spago",
-                "--sources", str(HERE / "ScalingPhase10.purs"),
                 "--sources", ".spago/p/parallel-7.0.0/src/**/*.purs",
                 "--sources", ".spago/p/lists-7.0.0/src/**/*.purs",
                 "--sources", ".spago/p/ordered-collections-3.2.0/src/**/*.purs",

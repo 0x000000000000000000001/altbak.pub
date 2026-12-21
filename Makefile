@@ -62,7 +62,7 @@ release: codegen
 
 .PHONY: corefn
 corefn: PURESCRIPT_PKG_SRCS=$(foreach d,$(PACKAGE_SOURCES),$(call rwildcard,$(firstword $(subst *, ,$(d))),*.purs))
-corefn: PURESCRIPT_SRCS=$(call rwildcard,$(SRC)/,*.purs)
+corefn: PURESCRIPT_SRCS=$(call rwildcard,$(SRC)/common/,*.purs) $(call rwildcard,$(SRC)/core/,*.purs)
 corefn: $(PURESCRIPT_PKGS)
 	@$(PURS) $(PURSFLAGS) --output $(OUTPUT) $(PURESCRIPT_PKG_SRCS) $(PURESCRIPT_SRCS)
 

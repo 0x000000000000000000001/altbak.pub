@@ -53,7 +53,7 @@ def inputs(language):
     result = suite_source_hashes(
         suffixes={'.purs', '.' + ('go' if language == 'go' else 'rs')},
         root=ROOT,
-        include_srx=True,
+        include_extended=True,
     )
     backend = ROOT.parent / ('gopurs/gopurs/bin' if language == 'go' else 'purust/purust/bin')
     backend_name = 'gopurs' if language == 'go' else 'purust'
@@ -286,9 +286,9 @@ def prepare(directory, language, args, selected_cases=None):
         (directory / 'src/AppX.purs').write_text(generate_single_test_module(case, module_name='AppX'))
     elif args.mode == 'x':
         entry = 'AppX'
-        for path in sorted((ROOT / 'srx').rglob('*')):
+        for path in sorted((ROOT / 'src/extended').rglob('*')):
             if path.is_file():
-                target = directory / 'src' / path.relative_to(ROOT / 'srx')
+                target = directory / 'src' / path.relative_to(ROOT / 'src/extended')
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(path, target)
         (directory / 'var').mkdir(exist_ok=True)

@@ -71,7 +71,7 @@ def expectation(module, override=None):
     info = case_for(module, override)
     short = info['short']
     name = info['module'].removeprefix('Test.')
-    source = ROOT / 'src/Test' / short.replace('.', '/') / (name.rsplit('.', 1)[-1] + '.purs')
+    source = ROOT / 'src/core/Test' / short.replace('.', '/') / (name.rsplit('.', 1)[-1] + '.purs')
     if not source.is_file():
         fail(f'No source module: {source}')
     return {'module': info['module'], 'short': short, 'prepare': info['prepare'],
@@ -87,8 +87,8 @@ def select(args):
             fail('--test accepts exactly one --expected value')
         return 'test-' + module.replace('.', '-'), None, [expectation(module, args.expected[0] if args.expected else None)]
     if args.x:
-        if not (ROOT / 'src/AppX.purs').is_file():
-            fail('--x requires an existing src/AppX.purs; it is never overwritten')
+        if not (ROOT / 'src/extended/AppX.purs').is_file():
+            fail('--x requires an existing src/extended/AppX.purs; it is never overwritten')
         if not args.expected:
             fail('--x requires one --expected VALUE per displayed benchmark result')
         if args.smoke:
@@ -171,7 +171,7 @@ def install_ffi(directory, selected, ffi_root, entry):
     namespaces = {name.replace('.', '_') for name in selected}
     providers = {}
     candidates = sorted(p for p in ffi_root.rglob('*') if p.suffix in {'.cpp', '.cc', '.c', '.mm'})
-    candidates += sorted((ROOT / 'src/Test').rglob('*.cc'))
+    candidates += sorted((ROOT / 'src/core/Test').rglob('*.cc'))
     candidates += [HERE / 'bench_ffi.cc']
     if entry != 'AppX':
         candidates += [HERE / 'main_ffi.cc']
@@ -186,7 +186,7 @@ def install_ffi(directory, selected, ffi_root, entry):
             providers[name] = str(source)
         if ffi_root in source.parents:
             target = directory / 'ffi/standard' / source.relative_to(ffi_root)
-        elif ROOT / 'src/Test' in source.parents:
+        elif ROOT / 'src/core/Test' in source.parents:
             target = directory / 'ffi/Test' / source.name
         else:
             target = directory / 'ffi/BenchRunner' / source.name
@@ -227,14 +227,14 @@ def build(args, mode, entry, cases, directory):
     project = directory / 'sources/project'
     project.mkdir(parents=True)
     # Copy Bench.purs and only the selected benchmark modules (pscpp uses a minimal 0.14.4 package set).
-    bench_purs = ROOT / 'src/Bench.purs'
+    bench_purs = ROOT / 'src/common/Bench.purs'
     if bench_purs.is_file():
         shutil.copy2(bench_purs, project / 'Bench.purs')
     if entry == 'AppX':
-        shutil.copy2(ROOT / 'src/AppX.purs', project / 'AppX.purs')
+        shutil.copy2(ROOT / 'src/extended/AppX.purs', project / 'AppX.purs')
         for case in cpp_cases('pure'):
             short = case['short']
-            src_file = ROOT / 'src/Test' / short / f'{short}.purs'
+            src_file = ROOT / 'src/core/Test' / short / f'{short}.purs'
             if src_file.is_file():
                 target = project / 'Test' / short / f'{short}.purs'
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -244,7 +244,7 @@ def build(args, mode, entry, cases, directory):
             mod_name = case['module'].removeprefix('Test.')
             short = case.get('short') or mod_name.removesuffix('FFICheatcode').removesuffix('FFI')
             rel = Path('Test') / short.replace('.', '/') / (mod_name.rsplit('.', 1)[-1] + '.purs')
-            src_file = ROOT / 'src' / rel
+            src_file = ROOT / 'src/core' / rel
             if src_file.is_file():
                 target = project / rel
                 target.parent.mkdir(parents=True, exist_ok=True)

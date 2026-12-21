@@ -20,7 +20,7 @@ import sys
 sys.dont_write_bytecode = True
 from measure import aggregate, check
 from publish import format_number, verify
-from status_suite import all_cases
+from status_suite import all_cases, workspace_source_path
 
 ROOT = Path(__file__).resolve().parents[2]
 CORE14_CASES = all_cases()[:14]
@@ -51,8 +51,8 @@ C_REFERENCES = {
                    'contract': 'tmp/imperative_reference_contract.md'},
 }
 BACKENDS = ('go', 'js', 'c-functional')
-CORE_SOURCES = ['src/Bench.purs'] + [
-    f'src/Test/{module}/{module}.purs' for module in CORE14_MODULES]
+CORE_SOURCES = ['src/common/Bench.purs'] + [
+    f'src/core/Test/{module}/{module}.purs' for module in CORE14_MODULES]
 PROTOCOL = {
     'processes_per_backend': 3, 'timed_batches_per_case': 10,
     'global_warmups': 3, 'local_warmups': 3,
@@ -108,12 +108,14 @@ def verify_hashes(hashes, base=None):
             raise ValueError(f'Frozen input changed or is missing: {path}')
 
 
-def verify_sources(directory, stored, names):
+def verify_sources(directory, stored, names, stored_uses_workspace_paths=False):
     for name in names:
-        if name not in stored:
-            raise ValueError(f'Build manifest omits source: {name}')
-        verify_hashes({name: stored[name]}, ROOT)
-        verify_hashes({name: stored[name]}, directory)
+        ws_name = workspace_source_path(name)
+        key = ws_name if stored_uses_workspace_paths else name
+        if key not in stored:
+            raise ValueError(f'Build manifest omits source: {key}')
+        verify_hashes({name: stored[key]}, ROOT)
+        verify_hashes({ws_name: stored[key]}, directory)
 
 
 def inspect_go(directory):
@@ -128,7 +130,7 @@ def inspect_go(directory):
     if (profile.get('backend_profile') != 'release' or profile.get('pgo') is not False
             or str(profile.get('GOGC')) != '800'):
         raise ValueError('Go must be Release, GOGC=800, without PGO')
-    names = CORE_SOURCES + ['src/Bench.go']
+    names = CORE_SOURCES + ['src/common/Bench.go']
     verify_sources(directory, manifest['inputs'], names)
     binary = directory / 'benchmark'
     verify_hashes({str(binary): manifest['binary_sha256']})
@@ -155,8 +157,8 @@ def inspect_js(directory):
             or manifest.get('test') is not None
             or entry not in {'AppStable', 'AppWip'}):
         raise ValueError('Expected an official JavaScript AppStable/AppWip build')
-    names = CORE_SOURCES + ['src/Bench.js']
-    verify_sources(directory, manifest['source_sha256'], names)
+    names = CORE_SOURCES + ['src/common/Bench.js']
+    verify_sources(directory, manifest['source_sha256'], names, stored_uses_workspace_paths=True)
     run = manifest['run']
     expected_run = ['node', '--input-type=module', '-e',
                     f"import {{ main }} from './output/{entry}/index.js'; main();"]
@@ -184,7 +186,7 @@ def inspect_js(directory):
             'toolchain': {'node': node_version, 'purescript': compiler_version,
                           'purescript_sha256': sha(compiler)},
             'payload_sha256': payload,
-            'source_sha256': {name: manifest['source_sha256'][name] for name in names}}
+            'source_sha256': {name: manifest['source_sha256'][workspace_source_path(name)] for name in names}}
 
 
 def inspect_c(binary, manifest_path, source):
@@ -206,7 +208,7 @@ def inspect_c(binary, manifest_path, source):
 
 
 def source_snapshot(c_source, c_kind='functional'):
-    names = CORE_SOURCES + ['src/Bench.go', 'src/Bench.js',
+    names = CORE_SOURCES + ['src/common/Bench.go', 'src/common/Bench.js',
                            str(Path(c_source).resolve().relative_to(ROOT)),
                            c_reference(c_kind)['contract'],
                            'bin/benchmark/compare-core.py', 'bin/benchmark/measure.py',

@@ -56,7 +56,7 @@ class SharpRunner(unittest.TestCase):
     def test_snapshot_generates_app_wip_and_resolves_local_packages(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            source = root / "src"
+            source = root / "src/core"
             for name in ["AstTree", "ArrayMap10000"]:
                 for suffix in ["", "FFI", "FFICheatcode"]:
                     for extension in [".purs", ".fs", ".cs"]:

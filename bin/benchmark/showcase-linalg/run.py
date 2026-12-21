@@ -26,6 +26,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 HTDOCS = ROOT.parent
+SRC_DIR = ROOT / "src/scaling/showcase-linalg"
 
 ROWS = [
     "dot-int/small", "dot-int/mid", "dot-int/big",
@@ -115,9 +116,9 @@ def collect_purs_sources():
                 m = re.search(r"(?m)^module\s+([A-Z][\w.]*)\b", text)
                 if m and m.group(1) not in modules:
                     modules[m.group(1)] = f
-    modules["Bench"] = ROOT / "src/Bench.purs"
+    modules["Bench"] = ROOT / "src/common/Bench.purs"
     modules["Data.Float32"] = HTDOCS / "purust-router/purust-float32/src/Data/Float32.purs"
-    modules["ShowcaseLinAlg"] = HERE / "ShowcaseLinAlg.purs"
+    modules["ShowcaseLinAlg"] = SRC_DIR / "ShowcaseLinAlg.purs"
     selected = {}
     pending = ["ShowcaseLinAlg"]
     while pending:
@@ -158,7 +159,7 @@ def build_js_es(work):
 def build_c(work):
     c_bin = work / "c_linalg_ref"
     subprocess.run(
-        ["clang", "-O3", "-ffp-contract=off", "-std=c11", str(HERE / "ref.c"), "-lm", "-o", str(c_bin)],
+        ["clang", "-O3", "-ffp-contract=off", "-std=c11", str(SRC_DIR / "ref.c"), "-lm", "-o", str(c_bin)],
         check=True,
         capture_output=True,
         text=True,
@@ -173,7 +174,6 @@ def build_purust(work, purust_js, cargo_target_dir):
         [
             "node", str(purust_js),
             "--spago",
-            "--sources", str(HERE / "ShowcaseLinAlg.purs"),
             "--main", "ShowcaseLinAlg",
             "--output", str(out_dir),
             "--out", str(rust_dir),
@@ -212,7 +212,7 @@ def build_gopurs(work, gopurs_js):
         [
             "node", str(gopurs_js),
             "--spago",
-            "--sources", str(HERE / "ShowcaseLinAlg.purs"),
+            "--sources", str(SRC_DIR / "ShowcaseLinAlg.purs"),
             "--main", "ShowcaseLinAlg",
             "--output", str(go_out),
             "-o", str(go_bin),

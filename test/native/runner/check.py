@@ -23,8 +23,8 @@ class RunnerContracts(unittest.TestCase):
         self.root = Path(self.temporary.name) / 'project'
         self.root.mkdir()
         for path, contents in {
-            'src/AppX.purs': 'user-owned AppX', 'src/Test/Fib/Fib.purs': 'source',
-            'srx/AppX.purs': 'extended entry', 'srx/Test/Extended.purs': 'extended source',
+            'src/common/AppX.purs': 'user-owned AppX', 'src/core/Test/Fib/Fib.purs': 'source',
+            'src/extended/AppX.purs': 'extended entry', 'src/extended/Test/Extended.purs': 'extended source',
             'run/bak/go/spago.go.yaml': 'package:\n  dependencies:\n    - prelude\npath: "../gopurs/gopurs-prelude"\n',
             'run/bak/rust/spago.rust.yaml': 'package:\n  dependencies:\n    - prelude\npath: "../purust/purust-prelude"\n',
         }.items():
@@ -42,13 +42,13 @@ class RunnerContracts(unittest.TestCase):
 
     def test_workspace_preserves_appx_and_absolutizes_package_paths(self):
         driver.prepare(self.directory, 'go', self.args())
-        self.assertEqual((self.root / 'src/AppX.purs').read_text(), 'user-owned AppX')
+        self.assertEqual((self.root / 'src/common/AppX.purs').read_text(), 'user-owned AppX')
         self.assertIn('import Test.Fib as Case', (self.directory / 'src/AppX.purs').read_text())
         self.assertIn(str(self.root.parent / 'gopurs/gopurs-prelude'), (self.directory / 'spago.yaml').read_text())
         args = self.args(); args.mode='x'
         driver.prepare(self.directory, 'go', args)
         self.assertEqual((self.directory / 'src/AppX.purs').read_text(), 'extended entry')
-        self.assertEqual((self.root / 'src/AppX.purs').read_text(), 'user-owned AppX')
+        self.assertEqual((self.root / 'src/common/AppX.purs').read_text(), 'user-owned AppX')
 
     def test_unowned_directory_rejected_and_manifest_invalidated(self):
         self.directory.mkdir(); (self.directory / 'user.txt').write_text('keep')

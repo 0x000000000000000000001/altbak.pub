@@ -18,7 +18,7 @@ import sys
 
 sys.dont_write_bytecode = True
 from measure import check
-from status_suite import all_cases, validate_cases_output
+from status_suite import all_cases, validate_cases_output, workspace_source_path
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -47,19 +47,20 @@ def inspect(directory):
     if sha(directory / 'benchmark') != manifest['binary_sha256']:
         raise ValueError(f'Executable differs from its manifest: {directory}')
     for name, digest in manifest['inputs'].items():
-        if not name.startswith(('src/', 'srx/')):
+        if not name.startswith('src/'):
             continue
         if sha(ROOT / name) != digest:
             raise ValueError(f'Benchmark source changed since build: {name}')
-        copied = directory / name
+        copied = directory / workspace_source_path(name)
         if copied.is_file() and sha(copied) != digest:
             raise ValueError(f'Workspace source differs from manifest: {copied}')
-    required = ['src/Bench.purs', 'src/Bench.go']
-    required += [f'src/Test/{case["short"]}/{case["short"]}.purs' for case in all_cases()]
+    required = ['src/common/Bench.purs', 'src/common/Bench.go']
+    required += [f'src/core/Test/{case["short"]}/{case["short"]}.purs' for case in all_cases()]
     for name in required:
-        if not (directory / name).is_file():
-            raise ValueError(f'Missing suite input: {directory / name}')
-        if sha(directory / name) != manifest['inputs'][name]:
+        copied = directory / workspace_source_path(name)
+        if not copied.is_file():
+            raise ValueError(f'Missing suite input: {copied}')
+        if sha(copied) != manifest['inputs'][name]:
             raise ValueError(f'Suite input differs from manifest: {name}')
     oracle = 'bin/benchmark/cases.json'
     if sha(ROOT / oracle) != manifest['inputs'][oracle]:
@@ -92,7 +93,7 @@ def main():
             if manifests['before'][key] != manifests['after'][key]:
                 raise ValueError(f'Build configurations differ: {key}')
         sources = {name: {key: value for key, value in manifest['inputs'].items()
-                          if key.startswith(('src/', 'srx/'))}
+                          if key.startswith('src/')}
                    for name, manifest in manifests.items()}
         if sources['before'] != sources['after']:
             raise ValueError('The benchmark sources differ between builds')

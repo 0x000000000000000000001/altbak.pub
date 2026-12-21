@@ -25,6 +25,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 HTDOCS = ROOT.parent
+SRC_DIR = ROOT / "src/scaling/showcase-sha3"
 
 EXPECTED_SHA3_PURS_SHA256 = "0eecf087c5e7dafd38ee4bdb9f174bf8886c6c1fbbd742eacc4094bbd12e9ecc"
 
@@ -46,7 +47,7 @@ ROW_BYTES = {
 
 
 def verify_verbatim_sha3():
-    sha3_path = HERE / "SHA3.purs"
+    sha3_path = SRC_DIR / "SHA3.purs"
     digest = hashlib.sha256(sha3_path.read_bytes()).hexdigest()
     if digest != EXPECTED_SHA3_PURS_SHA256:
         raise RuntimeError(
@@ -134,9 +135,9 @@ def collect_purs_sources():
                 m = re.search(r"(?m)^module\s+([A-Z][\w.]*)\b", text)
                 if m and m.group(1) not in modules:
                     modules[m.group(1)] = f
-    modules["Bench"] = ROOT / "src/Bench.purs"
-    modules["Crypto.SHA3"] = HERE / "SHA3.purs"
-    modules["ShowcaseSha3"] = HERE / "ShowcaseSha3.purs"
+    modules["Bench"] = ROOT / "src/common/Bench.purs"
+    modules["Crypto.SHA3"] = SRC_DIR / "SHA3.purs"
+    modules["ShowcaseSha3"] = SRC_DIR / "ShowcaseSha3.purs"
     selected = {}
     pending = ["ShowcaseSha3"]
     while pending:
@@ -184,7 +185,6 @@ def build_purust(work, purust_cmd, cargo_target_dir, keep_rust=None):
         [
             *purust_cmd,
             "--spago",
-            "--sources", str(HERE / "*.purs"),
             "--main", "ShowcaseSha3",
             "--output", str(out_dir),
             "--out", str(rust_dir),
@@ -226,7 +226,7 @@ def build_gopurs(work, gopurs_cmd, keep_go=None):
         [
             *gopurs_cmd,
             "--spago",
-            "--sources", str(HERE / "*.purs"),
+            "--sources", str(SRC_DIR / "*.purs"),
             "--main", "ShowcaseSha3",
             "--output", str(go_out),
             "-o", str(go_bin),

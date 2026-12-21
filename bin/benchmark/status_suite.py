@@ -11,6 +11,10 @@ import sys
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE_ROOT = ROOT / "src"
+COMMON_ROOT = SOURCE_ROOT / "common"
+CORE_ROOT = SOURCE_ROOT / "core"
+EXTENDED_ROOT = SOURCE_ROOT / "extended"
+SCALING_ROOT = SOURCE_ROOT / "scaling"
 MANIFEST = ROOT / "bin/benchmark/cases.json"
 
 SECTION_TITLES = {
@@ -144,7 +148,7 @@ def case_for(module, expected=None, manifest_path=None):
         }
     if expected is None:
         raise ValueError(f"No oracle for {module}; supply --expected VALUE for a custom --test")
-    source = SOURCE_ROOT / "Test" / base.replace(".", "/") / (name.rsplit(".", 1)[-1] + ".purs")
+    source = CORE_ROOT / "Test" / base.replace(".", "/") / (name.rsplit(".", 1)[-1] + ".purs")
     if not source.is_file():
         raise ValueError(f"Missing source for {module}: {source}")
     return {
@@ -157,12 +161,21 @@ def case_for(module, expected=None, manifest_path=None):
     }
 
 
+def workspace_source_path(relative_path):
+    """Map a repo-relative src/{common,core,extended}/... path to an isolated workspace src/... path."""
+    rel = Path(relative_path)
+    if len(rel.parts) >= 2 and rel.parts[0] == "src" and rel.parts[1] in ("common", "core", "extended"):
+        return str(Path("src", *rel.parts[2:]))
+    return str(rel)
+
+
 def is_separate_diagnostic_source(relative_path):
     """Return True for standalone diagnostic modules managed in dedicated workspaces."""
     rel = Path(relative_path)
-    if len(rel.parts) >= 2 and rel.parts[0] == "Test" and rel.parts[1] in SEPARATE_DIAGNOSTICS:
+    parts = rel.parts[1:] if rel.parts[:1] == ("core",) else rel.parts
+    if len(parts) >= 2 and parts[0] == "Test" and parts[1] in SEPARATE_DIAGNOSTICS:
         return True
-    return any(rel.stem == name and rel.parts[:1] == ("Test",) for name in SEPARATE_DIAGNOSTICS)
+    return any(rel.stem == name and parts[:1] == ("Test",) for name in SEPARATE_DIAGNOSTICS)
 
 
 def has_foreign_source(short, runtime, mode, source_root=None):
@@ -174,7 +187,9 @@ def has_foreign_source(short, runtime, mode, source_root=None):
     ext = FOREIGN_EXTENSIONS.get(runtime)
     if ext is None:
         raise ValueError(f"No foreign extension configured for runtime: {runtime!r}")
-    root = Path(source_root) if source_root is not None else SOURCE_ROOT
+    root = Path(source_root) if source_root is not None else CORE_ROOT
+    if (root / "core" / "Test").is_dir():
+        root = root / "core"
     suffix = MODE_SUFFIXES[mode]
     return (root / "Test" / short / f"{short}{suffix}{ext}").is_file()
 
@@ -341,20 +356,27 @@ def generate_single_test_module(case, module_name="AppX"):
 
 
 def copy_suite_sources(destination, source_root=None, suffixes=None):
-    """Copy benchmark sources into destination, excluding only separate JSON diagnostics."""
+    """Copy common + core benchmark sources into destination, excluding separate JSON diagnostics."""
     src = Path(source_root) if source_root is not None else SOURCE_ROOT
     dest = Path(destination)
-    for path in sorted(src.rglob("*")):
-        if not path.is_file():
+    if (src / "common").is_dir() or (src / "core").is_dir():
+        roots = [(src / "common", False), (src / "core", True)]
+    else:
+        roots = [(src, True)]
+    for subroot, filter_diag in roots:
+        if not subroot.is_dir():
             continue
-        if suffixes is not None and path.suffix not in suffixes:
-            continue
-        relative = path.relative_to(src)
-        if is_separate_diagnostic_source(relative):
-            continue
-        target = dest / relative
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(path, target)
+        for path in sorted(subroot.rglob("*")):
+            if not path.is_file():
+                continue
+            if suffixes is not None and path.suffix not in suffixes:
+                continue
+            relative = path.relative_to(subroot)
+            if filter_diag and is_separate_diagnostic_source(relative):
+                continue
+            target = dest / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, target)
 
 
 def suite_config(config):
@@ -367,19 +389,28 @@ def suite_config(config):
     return config[:match.end()] + additions + config[match.end():]
 
 
-def suite_source_hashes(suffixes=(".purs",), root=None, include_srx=True):
-    """Return sha256 digests for all non-diagnostic benchmark sources matching suffixes."""
+def suite_source_hashes(suffixes=(".purs",), root=None, include_extended=True, include_srx=None):
+    """Return sha256 digests for all non-diagnostic Core + Extended benchmark sources matching suffixes."""
+    if include_srx is not None:
+        include_extended = include_srx
     base_root = Path(root) if root is not None else ROOT
     result = {}
-    folders = ["src", "srx"] if include_srx else ["src"]
-    for folder in folders:
+    if (base_root / "src/common").is_dir() or (base_root / "src/core").is_dir():
+        folders = [("src/common", False), ("src/core", True)]
+        if include_extended:
+            folders.append(("src/extended", False))
+    else:
+        folders = [("src", True)]
+        if include_extended:
+            folders.append(("srx", False))
+    for folder, filter_diag in folders:
         folder_path = base_root / folder
         if not folder_path.is_dir():
             continue
         for path in sorted(folder_path.rglob("*")):
             if not path.is_file() or path.suffix not in suffixes:
                 continue
-            if folder == "src" and is_separate_diagnostic_source(path.relative_to(folder_path)):
+            if filter_diag and is_separate_diagnostic_source(path.relative_to(folder_path)):
                 continue
             result[str(path.relative_to(base_root))] = hashlib.sha256(path.read_bytes()).hexdigest()
     return result

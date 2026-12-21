@@ -32,10 +32,7 @@ touch run/bak/go/spago.lock && ln -s run/bak/go/spago.lock spago.lock
 
 mkdir -p test/snapshots/go
 
-for source in srx/Test/*; do
-  cp -r "$source" src/Test/
-done
-trap "rm -rf src/Test/STArray.purs src/Test/AffOperations.purs src/Test/StringOps.purs src/Test/FileOps src/Test/Parallelism.purs src/AppTest.purs" EXIT
+trap "rm -rf src/AppTest.purs" EXIT
 
 export PATH="$PWD/run/bak/js/node_modules/.bin:$PATH"
 
@@ -52,9 +49,12 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path("bin/benchmark").resolve()))
 from status_suite import is_separate_diagnostic_source
 
-for source in sorted(Path("src").rglob("*.purs")):
-    relative = source.relative_to("src")
+for source in sorted(Path("src/core").rglob("*.purs")):
+    relative = source.relative_to("src/core")
     if is_separate_diagnostic_source(relative):
+        print(source.as_posix())
+if Path("src/scaling").is_dir():
+    for source in sorted(Path("src/scaling").rglob("*.purs")):
         print(source.as_posix())
 PY
 )
@@ -74,7 +74,7 @@ is_excluded_source() {
 }
 
 TEST_MODULES=()
-for f in $(find src/Test -name "*.purs"); do
+for f in $(find src/core/Test src/extended/Test -name "*.purs" 2>/dev/null); do
   is_excluded_source "$f" && continue
   mod=$(grep -E '^module ' "$f" | awk '{print $2}')
   case "$mod" in
@@ -93,7 +93,7 @@ passed=0
 for mod in "${TEST_MODULES[@]}"; do
   echo "=== Testing $mod ==="
 
-  f=$(grep -l "^module $mod " $(find src/Test -name "*.purs"))
+  f=$(grep -l "^module $mod " $(find src/core/Test src/extended/Test -name "*.purs" 2>/dev/null))
 
   prepare_line=""
   if grep -q '^prepare ::' "$f"; then

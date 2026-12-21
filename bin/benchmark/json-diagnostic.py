@@ -21,7 +21,7 @@ import sys
 from go_profile import go_build_flags
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCES = ROOT / 'src/Test'
+SOURCES = ROOT / 'src/core/Test'
 FIXTURES = ROOT / 'test/fixtures/json-typed-ast'
 SOURCE_FILES = [SOURCES / 'JsonTypedAst' / ('JsonTypedAst.' + ext) for ext in ['purs', 'go', 'js', 'rs']]
 COMPILER = ROOT.parent / 'gopurs/gopurs'

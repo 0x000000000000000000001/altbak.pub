@@ -75,14 +75,14 @@ with tempfile.TemporaryDirectory(prefix='altbak-native-go-') as temporary:
     (folder / 'go.mod').write_text('module nativecontracts\n\ngo 1.22\n')
     bench = folder / 'Bench'
     bench.mkdir()
-    shutil.copy2(ROOT / 'src/Bench.go', bench / 'bench.go')
+    shutil.copy2(ROOT / 'src/common/Bench.go', bench / 'bench.go')
     lines = ['package nativecontracts', 'import ("testing"; Bench "nativecontracts/Bench"']
     for name in NOMINAL:
         for suffix in ['FFI', 'FFICheatcode']:
             module = name + suffix
             target = folder / module
             target.mkdir()
-            shutil.copy2(ROOT / f'src/Test/{name}/{module}.go', target / 'kernel.go')
+            shutil.copy2(ROOT / f'src/core/Test/{name}/{module}.go', target / 'kernel.go')
             if suffix == 'FFI' and name in PROBES:
                 (target / 'generic_test.go').write_text(
                     f'package Test_{module}\nimport "testing"\n' + PROBES[name] + '\n')

@@ -100,7 +100,6 @@ def main():
             [
                 "node", "--stack-size=65536", str(args.purust_js),
                 "--spago",
-                "--sources", str(HERE / "ScalingPhase11.purs"),
                 "--main", "ScalingPhase11",
                 "--output", str(p_out),
                 "--out", str(p_rust),

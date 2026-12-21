@@ -2,7 +2,7 @@
  * Idiomatic portable scalar C11 reference implementation (-O3) for crypto/sha3-256.
  * Standard uint64_t Keccak-f[1600] (no FEAT_SHA3 asm, no OpenSSL).
  *
- * Timing protocol matches src/Bench.purs and bin/benchmark/c-reference/foldstream.c.
+ * Timing protocol matches src/common/Bench.purs and bin/benchmark/c-reference/foldstream.c.
  */
 #include <stdint.h>
 #include <stdio.h>

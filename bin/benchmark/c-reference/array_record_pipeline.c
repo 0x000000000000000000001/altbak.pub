@@ -1,7 +1,7 @@
 /*
  * Idiomatic C11 reference implementation (-O3) for array/record-pipeline.
  *
- * Timing protocol matches src/Bench.purs and bin/benchmark/c-reference/foldstream.c.
+ * Timing protocol matches src/common/Bench.purs and bin/benchmark/c-reference/foldstream.c.
  */
 #include <math.h>
 #include <stdbool.h>

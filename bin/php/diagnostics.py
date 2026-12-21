@@ -602,7 +602,7 @@ def build_array_indexing_pure(work, env):
     if work.exists():
         shutil.rmtree(work)
     (work / 'src/Test/ArrayIndexing').mkdir(parents=True)
-    shutil.copy2(ROOT / 'src/Test/ArrayIndexing/ArrayIndexing.purs',
+    shutil.copy2(ROOT / 'src/core/Test/ArrayIndexing/ArrayIndexing.purs',
                  work / 'src/Test/ArrayIndexing/ArrayIndexing.purs')
     (work / 'src/ArrayIndexingMain.purs').write_text('''module ArrayIndexingMain (main) where
 import Prelude (pure)
@@ -707,8 +707,8 @@ def build_json_pure(work, suite, env):
     if work.exists():
         shutil.rmtree(work)
     (work / 'src/Test' / suite).mkdir(parents=True)
-    shutil.copy2(ROOT / f'src/Test/{suite}/{suite}.purs', work / f'src/Test/{suite}/{suite}.purs')
-    shutil.copy2(ROOT / f'src/Test/{suite}/{suite}.php', work / f'src/Test/{suite}/{suite}.php')
+    shutil.copy2(ROOT / f'src/core/Test/{suite}/{suite}.purs', work / f'src/Test/{suite}/{suite}.purs')
+    shutil.copy2(ROOT / f'src/core/Test/{suite}/{suite}.php', work / f'src/Test/{suite}/{suite}.php')
     entry = f'Test.{suite}'
     if suite == 'JsonTypedAst':
         # Ensure CoreFn.TypeTable is compiled alongside JsonTypedAst so Json.php can delegate to it.

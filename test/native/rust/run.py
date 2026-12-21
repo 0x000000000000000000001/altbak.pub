@@ -17,7 +17,7 @@ with tempfile.TemporaryDirectory(prefix='altbak-native-rust-') as temporary:
     for name in NOMINAL:
         for suffix in ['FFI', 'FFICheatcode']:
             module = name + suffix
-            original = (ROOT / 'src' / 'Test' / name / (module + '.rs')).read_text()
+            original = (ROOT / 'src/core/Test' / name / (module + '.rs')).read_text()
             extra = Path(__file__).with_name(module + '.checks.rs')
             if extra.exists():
                 original += '\n' + extra.read_text()
@@ -44,6 +44,6 @@ with tempfile.TemporaryDirectory(prefix='altbak-native-rust-') as temporary:
     subprocess.run([str(folder / 'contracts')], check=True)
 
     clock = folder / 'clock.rs'
-    clock.write_text(Path(__file__).with_name('clock.rs').read_text().replace('BENCH_PATH', str(ROOT / 'src/Bench.rs')))
+    clock.write_text(Path(__file__).with_name('clock.rs').read_text().replace('BENCH_PATH', str(ROOT / 'src/common/Bench.rs')))
     subprocess.run(['rustc', '--edition=2021', str(clock), '-o', str(folder / 'clock')], check=True)
     subprocess.run([str(folder / 'clock')], check=True)
