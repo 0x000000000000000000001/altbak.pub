@@ -1,6 +1,6 @@
 # Gopurs compilation refresh — 2 December 2026 (post-Chantier 14: non-blocking cache, stat-cache, PruneRuntime, balanced packages & parallel prepare)
 
-All 51 existing project rows (`b8x` + 50 `gopurs-*` libraries) have fresh, fully interleaved cold JS Release, Go Release and Go Dev measurements on the frozen 25 October TAST corpus. **The Rust Release column is estimated from historical per-project Rust/Go ratios.** A dedicated end-to-end (`frontend + backend + go build`, one-shot disk without daemon) comparison between `iris + gopurs` (Release / `--dev`) and `googoo` on the common `altbak.pub` (`App` and `AppAll`) corpora is included below.
+All 51 existing project rows (`b8x` + 50 `gopurs-*` libraries) have fresh, fully interleaved cold JS Release, Go Release and Go Dev measurements on the frozen 25 October TAST corpus. **The Rust Release column is estimated from historical per-project Rust/Go ratios.** A dedicated end-to-end (`frontend + backend + go build`, one-shot disk without daemon) comparison between `iris + gopurs` (Release / `--dev`) and `googoo` on the common `polypurs` (`App` and `AppAll`) corpora is included below.
 
 ## Summary vs 25 October 2026 baseline
 
@@ -19,7 +19,7 @@ All 51 existing project rows (`b8x` + 50 `gopurs-*` libraries) have fresh, fully
 | **Total** (all 51) | Go `--dev` | 265.63 s | 33.97 s | -87.2% |
 | **Total** (all 51) | Rust Release (est.) | 256.92 s | 61.15 s | -76.2% |
 
-## Focus on `gopurs` & `googoo` (end-to-end on common `altbak.pub` corpus, one-shot disk)
+## Focus on `gopurs` & `googoo` (end-to-end on common `polypurs` corpus, one-shot disk)
 
 Scenario (`fe + be + go build`) | [iris](https://github.com/purefunctor/purescript-iris)<br>+ [gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | [iris](https://github.com/purefunctor/purescript-iris)<br>+ [gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | [googoo](https://github.com/i-am-the-slime/iris-go-backend) ([iris](https://github.com/purefunctor/purescript-iris) fork)<br>+ `go build`
 --- | --- | --- | ---
@@ -117,7 +117,7 @@ Scenario (`fe + be + go build`) | [iris](https://github.com/purefunctor/purescri
 ## Measurement protocol
 
 - **51-project backend campaign:** 51 corpora, 612 successful fresh-process compilations (153 warmups + 459 measured samples). Every project ran 4 interleaved rounds in rotating order (`go/js/dev`, `go/dev/js`, `dev/js/go`, `js/go/dev`); round 0 is warmup and rounds 1–3 are measured (median reported). Metric: internal `[gopurs] backend total: <N> ms`.
-- **End-to-end `altbak.pub` campaign (`App` & `AppAll`):** 4 interleaved rounds (1 warmup + 3 measured, median wall-clock reported) with `GOPURS_DAEMON=0` (one-shot disk, no daemon), fresh `GOCACHE` on cold builds, warm `GOCACHE` on 1-file incremental edits, shared pure `.purs` sources, Rust `iris` frontend (`iris tcorefn compile` for `gopurs`, built-in `iris` for `googoo`), and `go build -buildvcs=false -pgo=off` (`-gcflags=all=-N -l` for `gopurs --dev`, `-mod=mod` for `googoo`).
+- **End-to-end `polypurs` campaign (`App` & `AppAll`):** 4 interleaved rounds (1 warmup + 3 measured, median wall-clock reported) with `GOPURS_DAEMON=0` (one-shot disk, no daemon), fresh `GOCACHE` on cold builds, warm `GOCACHE` on 1-file incremental edits, shared pure `.purs` sources, Rust `iris` frontend (`iris tcorefn compile` for `gopurs`, built-in `iris` for `googoo`), and `go build -buildvcs=false -pgo=off` (`-gcflags=all=-N -l` for `gopurs --dev`, `-mod=mod` for `googoo`).
 - **Workers & flags:** `GOPURS_GO_PACKAGES=1`, `GOPURS_GO_PACKAGE_OVERLAY=1`, `GOPURS_BUILD_MANIFEST=1`, `GOPURS_DAEMON=0`, `GOPURS_PIPELINE=1`, `GOPURS_JOBS=8`, `GOPURS_PREPARE_JOBS=8`, `GOPURS_PBO_JOBS=8`, `GOPURS_EMIT_JOBS=8`. Native Go Release and Go `--dev` explicitly set `GOGC=off` and `GOMEMLIMIT=16GiB`; `GOMAXPROCS` remains unset.
 - **Byte-exactness oracle:** On all 51/51 projects, generated Go file manifests match byte-for-byte across all JS Release and Go Release repetitions (8 runs/project), and independently across all Go `--dev` repetitions (4 runs/project).
 - **Machine:** Apple M4 Pro (14 logical CPUs, 48 GiB RAM), Node v24.8.0, `go version go1.27.0 darwin/arm64`.

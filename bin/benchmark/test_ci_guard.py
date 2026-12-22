@@ -76,13 +76,13 @@ class CiGuardTests(unittest.TestCase):
         self.assertEqual(p["backend_total_ms"], 120)
 
     def test_parse_memstats_stderr(self):
-        err = "some log\nALTBAK_MEMSTATS 0 0 0\nALTBAK_MEMSTATS 1 4096 12\n"
+        err = "some log\nPOLYPURS_MEMSTATS 0 0 0\nPOLYPURS_MEMSTATS 1 4096 12\n"
         parsed = ci_guard.parse_memstats_stderr(err, 2)
         self.assertEqual(parsed, [{"bytes_per_op": 0, "allocs_per_op": 0}, {"bytes_per_op": 4096, "allocs_per_op": 12}])
         with self.assertRaises(ValueError):
-            ci_guard.parse_memstats_stderr("ALTBAK_MEMSTATS 0 0 0\n", 2)
+            ci_guard.parse_memstats_stderr("POLYPURS_MEMSTATS 0 0 0\n", 2)
         with self.assertRaises(ValueError):
-            ci_guard.parse_memstats_stderr("ALTBAK_MEMSTATS 1 0 0\n", 1)
+            ci_guard.parse_memstats_stderr("POLYPURS_MEMSTATS 1 0 0\n", 1)
 
     def test_clean_pass(self):
         res = ci_guard.evaluate_guards(make_sample_report(), make_sample_baseline())

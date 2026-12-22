@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 
 const directory = dirname(fileURLToPath(import.meta.url));
-const scratch = mkdtempSync(join(tmpdir(), "altbak-c-strings-"));
+const scratch = mkdtempSync(join(tmpdir(), "polypurs-c-strings-"));
 const checksum = text => Array.from(text).reduce((sum, cp) => (sum + cp.codePointAt(0)) | 0, 0);
 const units = text => Array.from({ length: text.length }, (_, i) => text.charCodeAt(i));
 const declaration = (name, text) => `static const uint16_t ${name}[] = {${units(text).join(",") || "0"}};`;

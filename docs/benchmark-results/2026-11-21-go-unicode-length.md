@@ -117,7 +117,7 @@ hashes, and remeasured here. The README keeps its historical multi-column table
 and links this newer result separately.
 
 ```sh
-# From altbak.pub, with the rebuilt native compiler installed:
+# From polypurs, with the rebuilt native compiler installed:
 GOPURS_GO_PACKAGES=0 GOPURS_GO_PACKAGE_OVERLAY=0 \
   python3 bin/native/driver.py go --wip-included --build-only \
   --build-dir path/to/new-build

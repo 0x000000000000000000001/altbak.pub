@@ -194,12 +194,12 @@ def perform_build(args: argparse.Namespace, assets: Path, build: Build) -> None:
     allocator = "#[global_allocator]\nstatic FABLE_BENCH_ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;\n"
     (rust / "main.rs").write_text(generated.rstrip() + "\n\n" + allocator + "\n" + harness)
     (root / "Cargo.toml").write_text('''[package]
-name = "altbak-fable"
+name = "polypurs-fable"
 version = "0.1.0"
 edition = "2024"
 
 [[bin]]
-name = "altbak-fable"
+name = "polypurs-fable"
 path = "rust/main.rs"
 
 [dependencies]
@@ -212,7 +212,7 @@ debug = false
 lto = "thin"
 ''')
     build.run("06-cargo-release", ["cargo", "build", "--offline", "--release", "--manifest-path", root / "Cargo.toml"], root, 600)
-    executable = root / "target" / "release" / ("altbak-fable.exe" if os.name == "nt" else "altbak-fable")
+    executable = root / "target" / "release" / ("polypurs-fable.exe" if os.name == "nt" else "polypurs-fable")
     build.manifest.update({
         "status": "built", "benchmark_executed": False,
         "executable": str(executable), "executable_sha256": sha256(executable),

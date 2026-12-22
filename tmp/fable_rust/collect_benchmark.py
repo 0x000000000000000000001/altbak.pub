@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Measure an already-built Fable Rust binary in three validated processes.
 
-No compilation occurs. The binary must implement altbak's numeric-kernel
+No compilation occurs. The binary must implement polypurs's numeric-kernel
 protocol: 14 outputs, calibrated power-of-two batches, and best-of-ten timings.
 """
 from __future__ import annotations
@@ -48,12 +48,12 @@ def sha256(path: Path) -> str:
 
 
 def discover_project_root() -> Path:
-    # Works when installed in altbak.pub/tmp/fable_rust and from scratch tools.
-    candidates = [*Path(__file__).resolve().parents, Path.cwd(), Path.cwd()/'altbak.pub']
+    # Works when installed in polypurs/tmp/fable_rust and from scratch tools.
+    candidates = [*Path(__file__).resolve().parents, Path.cwd(), Path.cwd()/'polypurs']
     for candidate in candidates:
         if (candidate/'bin/benchmark/validate.py').is_file() and (candidate/'tmp/run_purust_benchmark.py').is_file():
             return candidate.resolve()
-    raise ValueError('Cannot locate altbak.pub; provide --project-root PATH')
+    raise ValueError('Cannot locate polypurs; provide --project-root PATH')
 
 
 def write_json(path: Path, value) -> None:
@@ -204,7 +204,7 @@ def main() -> int:
             raise RuntimeError('README changed while reading its initial snapshot')
         table_coordinates(readme_bytes.decode('utf-8'), args.variant)  # Fail before measuring malformed tables.
     validator_path = root / 'bin/benchmark/validate.py'
-    spec = importlib.util.spec_from_file_location('altbak_fable_validator', validator_path)
+    spec = importlib.util.spec_from_file_location('polypurs_fable_validator', validator_path)
     validator = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(validator)
     oracle_files = [root/'src/Test'/name/f'{name}.purs' for name in validator.CASES]

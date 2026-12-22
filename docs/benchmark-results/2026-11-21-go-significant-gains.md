@@ -136,7 +136,7 @@ cd ../gopurs/gopurs
 GOPURS_PBO_DIR="$PWD/../../purescript-backend-optimizer" \
 GOPURS_LIBRARY_ROOT="$PWD/.." \
 GOGC=100 GOMEMLIMIT=8GiB GOMAXPROCS=4 npm run build:native
-cd ../../altbak.pub
+cd ../../polypurs
 GOPURS_GO_PACKAGES=0 GOPURS_GO_PACKAGE_OVERLAY=0 ./bin/go/run --wip-included
 ```
 

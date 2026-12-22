@@ -1,6 +1,6 @@
 /*
  * Idiomatic C11 reference implementations (-O3) for the 40 algorithmic/macro
- * benchmarks added to altbak.pub (cases 107..146).
+ * benchmarks added to polypurs (cases 107..146).
  *
  * Timing protocol matches src/Bench.purs exactly:
  *   - 3 warm-up runs validating the exact int32 oracle

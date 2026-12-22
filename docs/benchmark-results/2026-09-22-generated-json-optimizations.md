@@ -1,7 +1,7 @@
 # Generated JSON decoder optimizations
 
 The changes are integrated into gopurs and measured on **fresh native-compiler
-output**, using altbak's real PureScript diagnostics. There is no handwritten
+output**, using polypurs's real PureScript diagnostics. There is no handwritten
 replacement decoder, generated-Go patch, schema shortcut or result cache in the
 published measurements. Both diagnostics validate complete decoded values.
 
@@ -120,7 +120,7 @@ Raw samples, build fingerprints, validation and measurement scripts are in
 [2026-09-22-generated-json-optimizations.json](2026-09-22-generated-json-optimizations.json). Local frozen workspaces:
 `/Users/0x1/Documents/htdocs/scratch/json-native-abi-20260922`.
 
-To build and measure a fresh final diagnostic from altbak:
+To build and measure a fresh final diagnostic from polypurs:
 
 ```sh
 python3 bin/benchmark/json-diagnostic.py build --suite JsonDecoding --workspace /tmp/json-final-build

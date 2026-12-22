@@ -1,6 +1,6 @@
 // Array Indexing diagnostic harness appended after Fable's generated DiagArrayIndexing.rs.
 // Calls sharpurs's generated Test_ArrayIndexing_boxedReads (and nativeReads) compiled through Fable -> Rust.
-mod altbak_fable_array_indexing {
+mod polypurs_fable_array_indexing {
     use super::DiagArrayIndexing;
     use std::hint::black_box;
     use std::time::Instant;
@@ -168,7 +168,7 @@ fn main() {
     std::thread::Builder::new()
         .name("diag-array-indexing".into())
         .stack_size(1024 * 1024 * 1024)
-        .spawn(altbak_fable_array_indexing::main)
+        .spawn(polypurs_fable_array_indexing::main)
         .expect("diag thread")
         .join()
         .expect("diag completed");

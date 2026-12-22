@@ -8,7 +8,7 @@ Les [données brutes](2026-11-23-go-list-processing.json) contiennent les
 
 | Mesure | Avant | Après |
 | --- | ---: | ---: |
-| Médiane de trois processus, harness altbak | 8,329569 µs | 0,429392 µs |
+| Médiane de trois processus, harness polypurs | 8,329569 µs | 0,429392 µs |
 | Allocations du calcul `sumEvens(900)` | 1 352 | 0 |
 | Octets alloués par calcul | 32 432 | 0 |
 | Résultat vérifié | 202 950 | 202 950 |
@@ -96,7 +96,7 @@ Node 24.8.0. Profil Release, PGO désactivé, `GOGC=800`, `GOMAXPROCS` par défa
 compilateur pour les deux générations.
 
 Révisions initiales : gopurs `a355e98d05831b95eb9b5c59d7d4b542af575133`,
-altbak `8733d0a6124028649e64fa7dd8eabc4dcb213d49`, compilateur PureScript typé
+polypurs `8733d0a6124028649e64fa7dd8eabc4dcb213d49`, compilateur PureScript typé
 `41fb570fa58e3698646ea6e6179571348e4acd12`.
 
 Construire un workspace avant la modification, puis un autre après :

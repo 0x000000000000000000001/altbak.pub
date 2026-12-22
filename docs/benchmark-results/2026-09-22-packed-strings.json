@@ -1739,7 +1739,7 @@
     "oracles": "17 JSON cases and 12 TAST modules matched in every measured process (fingerprints compared before aggregation).",
     "gopurs_node_tests": "170 tests, 168 pass, 0 fail, 2 skipped (tools/*.test.mjs).",
     "modtest": "argonaut-core, foreign, foreign-object, node-buffer, prelude, strings-extra pass; gopurs-strings fails on isolated surrogates, reproduced identically with the baseline bundle (pre-existing, matching the StringEdgeCases/StringEscapes exclusions).",
-    "altbak_core": "bin/go/run -c: 14 reference outputs, total 13.138 ms, exit 0.",
+    "polypurs_core": "bin/go/run -c: 14 reference outputs, total 13.138 ms, exit 0.",
     "js_bundles_identical_between_versions": true
   }
 }

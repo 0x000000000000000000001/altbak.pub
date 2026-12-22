@@ -14,7 +14,7 @@ archive.mkdir(parents=True, exist_ok=True)
 report = archive / 'purust-reclamation.json'
 assert not report.exists(), 'Keep previous reclamation evidence'
 purust = htdocs / 'purust'
-old = htdocs / 'altbak.pub/var/benchmark/purust-packages-20261004'
+old = htdocs / 'polypurs/var/benchmark/purust-packages-20261004'
 builds = [
     old / 'finish2-bootstrap/purust-native-build-8ffnVb',
     old / 'primed-bootstrap2/purust-native-build-Sv70Rv',

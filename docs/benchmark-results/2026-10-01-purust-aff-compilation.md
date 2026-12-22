@@ -103,7 +103,7 @@ entries for the 244 `corefn.json` files. The complete per-file manifest is in
 the JSON archive.
 
 Run the same protocol on the currently installed compilers and existing
-`purust-aff/output` from the `altbak.pub` directory:
+`purust-aff/output` from the `polypurs` directory:
 
 ```sh
 node bin/benchmark/compilation-purust-aff.mjs \

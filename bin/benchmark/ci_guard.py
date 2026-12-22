@@ -5,7 +5,7 @@ Designed to be noise-resistant on shared CI runners (GitHub Actions) while catch
 real compiler and runtime regressions immediately:
   1. Hard correctness & cache gates (143/143 AppWip oracles in release + --dev,
      and 100% warm-cache reuse on an unchanged incremental rebuild).
-  2. Deterministic allocation gates (bytes/op & allocs/op via ALTBAK_MEMSTATS=1:
+  2. Deterministic allocation gates (bytes/op & allocs/op via POLYPURS_MEMSTATS=1:
      0% CPU variance) and emitted Go source code-size gates.
   3. Compile-time phase & wall-clock circuit breakers (release cold, release warm,
      and --dev cold).
@@ -117,18 +117,18 @@ def parse_gopurs_phases(text):
 
 
 def parse_memstats_stderr(stderr_text, expected_count):
-    """Parse ALTBAK_MEMSTATS lines emitted by Bench.go when ALTBAK_MEMSTATS=1."""
+    """Parse POLYPURS_MEMSTATS lines emitted by Bench.go when POLYPURS_MEMSTATS=1."""
     rows = []
     for line in stderr_text.splitlines():
-        m = re.match(r"^ALTBAK_MEMSTATS (\d+) (\d+) (\d+)$", line.strip())
+        m = re.match(r"^POLYPURS_MEMSTATS (\d+) (\d+) (\d+)$", line.strip())
         if m:
             rows.append((int(m.group(1)), int(m.group(2)), int(m.group(3))))
     if len(rows) != expected_count:
-        raise ValueError(f"Expected {expected_count} ALTBAK_MEMSTATS entries, found {len(rows)}")
+        raise ValueError(f"Expected {expected_count} POLYPURS_MEMSTATS entries, found {len(rows)}")
     result = []
     for expected_idx, (idx, b_op, a_op) in enumerate(rows):
         if idx != expected_idx:
-            raise ValueError(f"Out-of-order ALTBAK_MEMSTATS index {idx}, expected {expected_idx}")
+            raise ValueError(f"Out-of-order POLYPURS_MEMSTATS index {idx}, expected {expected_idx}")
         result.append({"bytes_per_op": b_op, "allocs_per_op": a_op})
     return result
 
@@ -253,12 +253,12 @@ def build_gopurs_suite(work_dir, compiler, out_dir, binary_path, dev=False, clea
 
 
 def run_suite_once(binary_path, cwd, memstats=True, env=None):
-    """Run AppWip once, validating all 143 oracles and optionally parsing ALTBAK_MEMSTATS."""
+    """Run AppWip once, validating all 143 oracles and optionally parsing POLYPURS_MEMSTATS."""
     run_env = dict(os.environ if env is None else env, GOGC="800", GOMAXPROCS="1", GOWORK="off")
     if memstats:
-        run_env["ALTBAK_MEMSTATS"] = "1"
+        run_env["POLYPURS_MEMSTATS"] = "1"
     else:
-        run_env.pop("ALTBAK_MEMSTATS", None)
+        run_env.pop("POLYPURS_MEMSTATS", None)
     wall_s, stdout, stderr = _run_cmd([str(binary_path)], cwd, run_env, timeout=300)
     checked = validate_cases_output(stdout, all_cases(), mode="pure", selection="wip-included")
     all_labels = checked["labels"]
@@ -662,7 +662,7 @@ def evaluate_guards(report, baseline=None, thresholds=None):
 def render_markdown_summary(report, evaluation, baseline=None):
     """Render a concise GitHub Actions summary table for compile, runtime, and allocations."""
     badge = {"pass": "PASS", "warn": "WARN", "fail": "FAIL"}[evaluation["status"]]
-    lines = [f"## altbak.pub Benchmark & Compile Guard — **{badge}**", ""]
+    lines = [f"## polypurs Benchmark & Compile Guard — **{badge}**", ""]
 
     comp = report.get("compile", {})
     rel = comp.get("release", {})
@@ -705,7 +705,7 @@ def render_markdown_summary(report, evaluation, baseline=None):
         tot_a = sum(v["allocs_per_op"] for v in rt["allocations"].values())
         zero_cnt = sum(1 for v in rt["allocations"].values() if v["bytes_per_op"] == 0)
         summary_parts.append(
-            f"- **Heap Allocations (`ALTBAK_MEMSTATS=1`):** `{tot_b:,} B/op` total, `{tot_a:,} allocs/op`, `{zero_cnt}/{len(rt['allocations'])}` zero-alloc cases"
+            f"- **Heap Allocations (`POLYPURS_MEMSTATS=1`):** `{tot_b:,} B/op` total, `{tot_a:,} allocs/op`, `{zero_cnt}/{len(rt['allocations'])}` zero-alloc cases"
         )
     ab = report.get("ab")
     if ab and ab.get("runtime"):
@@ -743,7 +743,7 @@ def build_baseline_payload(report):
     return {
         "schema": 1,
         "generated_at_utc": report["created_at_utc"],
-        "altbak_rev": report.get("altbak_rev", ""),
+        "polypurs_rev": report.get("polypurs_rev", ""),
         "compiler_version": report.get("compiler_version", ""),
         "code_size": report["compile"]["release"]["code_size"],
         "allocations": report["runtime"]["allocations"],
@@ -781,13 +781,13 @@ def main():
     baseline = json.loads(args.baseline.read_text()) if args.baseline and args.baseline.is_file() else None
 
     compiler_ver = subprocess.check_output([str(compiler), "--version"], text=True).strip()
-    altbak_rev = ""
+    polypurs_rev = ""
     try:
-        altbak_rev = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
+        polypurs_rev = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
     except Exception:
         pass
 
-    work = Path(tempfile.mkdtemp(prefix="altbak-ci-guard-"))
+    work = Path(tempfile.mkdtemp(prefix="polypurs-ci-guard-"))
     try:
         print(f"[ci-guard] workspace: {work}", flush=True)
         head_ws = prepare_go_workspace(work / "head", lib_root, spago_cache_dir=args.spago_cache)
@@ -867,7 +867,7 @@ def main():
             "backend": args.backend,
             "compiler": str(compiler),
             "compiler_version": compiler_ver,
-            "altbak_rev": altbak_rev,
+            "polypurs_rev": polypurs_rev,
             "host": {
                 "system": platform.platform(),
                 "machine": platform.machine(),

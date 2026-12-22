@@ -112,7 +112,7 @@ def check_stable_core_trace(purust_js, gopurs_bin, cargo_target_dir):
         print("[guardrail] Core Stable purust check OK (5 Stable Array benchmarks: 0 wgpu deps, 0 PURUST_ROUTE_TRACE lines)")
 
         # 2) gopurs check (optional if gopurs-native exists)
-        if gopurs_bin and Path(gopurs_bin).is_file() and (HTDOCS / "altbak.pub-gopurs").is_dir():
+        if gopurs_bin and Path(gopurs_bin).is_file() and (HTDOCS / "polypurs-gopurs").is_dir():
             g_out = work / "gopurs_out"
             g_bin = work / "gopurs_stable"
             subprocess.run(
@@ -125,7 +125,7 @@ def check_stable_core_trace(purust_js, gopurs_bin, cargo_target_dir):
                     "-o", str(g_bin),
                     "--force",
                 ],
-                cwd=HTDOCS / "altbak.pub-gopurs",
+                cwd=HTDOCS / "polypurs-gopurs",
                 check=True,
                 capture_output=True,
                 text=True,

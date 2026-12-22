@@ -60,7 +60,7 @@ GOPURS_TEST_MODES=native-parallel node --test --test-concurrency=1 \
   tools/constructor-fold.test.mjs tools/record-affine-loops-e2e.test.mjs \
   tools/tail-add-loop-e2e.test.mjs
 
-cd /Users/0x1/Documents/htdocs/altbak.pub
+cd /Users/0x1/Documents/htdocs/polypurs
 GOPURS_JS=0 GOPURS_DAEMON=0 GOPURS_RESIDENT=0 GOGC=800 \
   python3 bin/native/driver.py go --wip-included --build-only \
   --build-dir /tmp/gopurs-c-ratios-20261124-after

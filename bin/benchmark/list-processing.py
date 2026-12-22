@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare two frozen Go benchmark executables with the ordinary altbak harness."""
+"""Compare two frozen Go benchmark executables with the ordinary polypurs harness."""
 import argparse
 from datetime import datetime, timezone
 import hashlib

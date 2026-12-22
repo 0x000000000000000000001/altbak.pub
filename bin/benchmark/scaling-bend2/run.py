@@ -279,7 +279,7 @@ def build_purust(work, purust_cmd, cargo_target_dir):
 
 
 def build_gopurs(work, gopurs_bin):
-    gopurs_altbak = HTDOCS / "altbak.pub-gopurs"
+    gopurs_polypurs = HTDOCS / "polypurs-gopurs"
     go_out = work / "gopurs_out"
     go_bin = work / "gopurs_bend2"
     subprocess.run(
@@ -292,7 +292,7 @@ def build_gopurs(work, gopurs_bin):
             "-o", str(go_bin),
             "--force",
         ],
-        cwd=gopurs_altbak,
+        cwd=gopurs_polypurs,
         check=True,
         capture_output=True,
         text=True,

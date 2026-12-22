@@ -100,7 +100,7 @@ if [ "$CLEAN" == "1" ]; then
     trap - EXIT
   else
     BUILD_ENV=()
-    if [ "$(basename "$PWD")" = "altbak.pub-phpurs" ]; then
+    if [ "$(basename "$PWD")" = "polypurs-phpurs" ]; then
       if [ -z "${PHPURS_PBO_DIR:-}" ] && [ -d "$PWD/../purescript-backend-optimizer-phpurs" ]; then
         BUILD_ENV+=(PHPURS_PBO_DIR="$PWD/../purescript-backend-optimizer-phpurs")
       fi

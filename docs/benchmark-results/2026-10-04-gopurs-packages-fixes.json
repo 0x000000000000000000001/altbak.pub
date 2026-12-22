@@ -2,7 +2,7 @@
   "schema": "gopurs-packages-fixes-1",
   "status": "passed",
   "verified_at": "2026-10-04T11:01:40.521Z",
-  "archive": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2",
+  "archive": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2",
   "causes": {
     "prelude": "Purust lowered OpIntNum OpDivide to truncating, partial Rust division. Checked Euclidean division now matches Prelude, including zero divisors.",
     "output_mismatches": "Filesystem-dependent module enumeration changed topological ranks and therefore predecessor visibility/inlining. PBO now visits root modules in module-name order.",
@@ -107,9 +107,9 @@
             "entry points": 0,
             "backend total": 1038
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/go.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/go.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/generated/go",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/go.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/go.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/generated/go",
           "identical_files": 219
         },
         {
@@ -128,9 +128,9 @@
             "entry points": 0,
             "backend total": 4979
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/js.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/js.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/generated/js",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/js.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/js.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/generated/js",
           "identical_files": 219
         },
         {
@@ -149,9 +149,9 @@
             "entry points": 7,
             "backend total": 1949
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-sequential.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-sequential.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/generated/rust-sequential",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-sequential.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-sequential.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/generated/rust-sequential",
           "identical_files": 219
         },
         {
@@ -170,9 +170,9 @@
             "entry points": 7,
             "backend total": 798
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-warmup.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-warmup.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/generated/rust-warmup",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-warmup.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-warmup.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/generated/rust-warmup",
           "identical_files": 219
         },
         {
@@ -191,9 +191,9 @@
             "entry points": 7,
             "backend total": 825
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-1.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-1.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/generated/rust-1",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-1.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-1.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/generated/rust-1",
           "identical_files": 219
         },
         {
@@ -212,9 +212,9 @@
             "entry points": 7,
             "backend total": 811
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-2.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-2.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/generated/rust-2",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-2.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-2.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/generated/rust-2",
           "identical_files": 219
         },
         {
@@ -233,9 +233,9 @@
             "entry points": 7,
             "backend total": 804
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-3.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-3.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/generated/rust-3",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-3.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-3.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/generated/rust-3",
           "identical_files": 219
         },
         {
@@ -254,9 +254,9 @@
             "entry points": 7,
             "backend total": 814
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-4.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-4.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/generated/rust-4",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-4.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-4.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/generated/rust-4",
           "identical_files": 219
         },
         {
@@ -275,9 +275,9 @@
             "entry points": 7,
             "backend total": 826
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-5.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-5.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/generated/rust-5",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-5.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/rust-5.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/generated/rust-5",
           "identical_files": 219
         }
       ],
@@ -288,10 +288,10 @@
             "go",
             "build",
             "-o",
-            "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/application/tests",
+            "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/application/tests",
             "./main"
           ],
-          "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/input/output",
+          "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/input/output",
           "exit_code": 0,
           "signal": null,
           "wall_ms": 2368.4437909999997,
@@ -308,15 +308,15 @@
             "GOPURS_PIPELINE": "1",
             "GOGC": "1000"
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/go-build.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/go-build.stderr"
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/go-build.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/go-build.stderr"
         },
         {
           "label": "go-execute",
           "command": [
-            "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/application/tests"
+            "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/application/tests"
           ],
-          "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/input",
+          "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/input",
           "exit_code": 0,
           "signal": null,
           "wall_ms": 332.21429200000057,
@@ -333,8 +333,8 @@
             "GOPURS_PIPELINE": "1",
             "GOGC": "1000"
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/go-execute.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/go-execute.stderr"
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/go-execute.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-enums/logs/go-execute.stderr"
         }
       ]
     },
@@ -368,9 +368,9 @@
             "entry points": 0,
             "backend total": 593
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/go.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/go.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/generated/go",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/go.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/go.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/generated/go",
           "identical_files": 177
         },
         {
@@ -389,9 +389,9 @@
             "entry points": 0,
             "backend total": 3628
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/js.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/js.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/generated/js",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/js.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/js.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/generated/js",
           "identical_files": 177
         },
         {
@@ -410,9 +410,9 @@
             "entry points": 3,
             "backend total": 1153
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-sequential.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-sequential.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/generated/rust-sequential",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-sequential.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-sequential.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/generated/rust-sequential",
           "identical_files": 177
         },
         {
@@ -431,9 +431,9 @@
             "entry points": 5,
             "backend total": 466
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-warmup.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-warmup.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/generated/rust-warmup",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-warmup.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-warmup.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/generated/rust-warmup",
           "identical_files": 177
         },
         {
@@ -452,9 +452,9 @@
             "entry points": 4,
             "backend total": 454
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-1.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-1.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/generated/rust-1",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-1.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-1.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/generated/rust-1",
           "identical_files": 177
         },
         {
@@ -473,9 +473,9 @@
             "entry points": 4,
             "backend total": 457
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-2.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-2.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/generated/rust-2",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-2.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-2.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/generated/rust-2",
           "identical_files": 177
         },
         {
@@ -494,9 +494,9 @@
             "entry points": 5,
             "backend total": 456
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-3.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-3.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/generated/rust-3",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-3.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-3.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/generated/rust-3",
           "identical_files": 177
         },
         {
@@ -515,9 +515,9 @@
             "entry points": 4,
             "backend total": 453
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-4.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-4.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/generated/rust-4",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-4.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-4.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/generated/rust-4",
           "identical_files": 177
         },
         {
@@ -536,9 +536,9 @@
             "entry points": 4,
             "backend total": 453
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-5.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-5.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/generated/rust-5",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-5.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/rust-5.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/generated/rust-5",
           "identical_files": 177
         }
       ],
@@ -549,10 +549,10 @@
             "go",
             "build",
             "-o",
-            "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/application/tests",
+            "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/application/tests",
             "./main"
           ],
-          "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/input/output",
+          "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/input/output",
           "exit_code": 0,
           "signal": null,
           "wall_ms": 1523.8216250000005,
@@ -569,15 +569,15 @@
             "GOPURS_PIPELINE": "1",
             "GOGC": "1000"
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/go-build.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/go-build.stderr"
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/go-build.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/go-build.stderr"
         },
         {
           "label": "go-execute",
           "command": [
-            "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/application/tests"
+            "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/application/tests"
           ],
-          "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/input",
+          "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/input",
           "exit_code": 0,
           "signal": null,
           "wall_ms": 300.1807090000002,
@@ -594,8 +594,8 @@
             "GOPURS_PIPELINE": "1",
             "GOGC": "1000"
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/go-execute.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/go-execute.stderr"
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/go-execute.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-js-promise/logs/go-execute.stderr"
         }
       ]
     },
@@ -629,9 +629,9 @@
             "entry points": 0,
             "backend total": 967
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/go.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/go.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/generated/go",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/go.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/go.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/generated/go",
           "identical_files": 214
         },
         {
@@ -650,9 +650,9 @@
             "entry points": 0,
             "backend total": 4945
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/js.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/js.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/generated/js",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/js.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/js.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/generated/js",
           "identical_files": 214
         },
         {
@@ -671,9 +671,9 @@
             "entry points": 8,
             "backend total": 1743
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-sequential.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-sequential.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/generated/rust-sequential",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-sequential.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-sequential.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/generated/rust-sequential",
           "identical_files": 214
         },
         {
@@ -692,9 +692,9 @@
             "entry points": 6,
             "backend total": 757
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-warmup.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-warmup.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/generated/rust-warmup",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-warmup.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-warmup.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/generated/rust-warmup",
           "identical_files": 214
         },
         {
@@ -713,9 +713,9 @@
             "entry points": 6,
             "backend total": 768
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-1.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-1.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/generated/rust-1",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-1.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-1.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/generated/rust-1",
           "identical_files": 214
         },
         {
@@ -734,9 +734,9 @@
             "entry points": 6,
             "backend total": 775
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-2.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-2.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/generated/rust-2",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-2.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-2.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/generated/rust-2",
           "identical_files": 214
         },
         {
@@ -755,9 +755,9 @@
             "entry points": 6,
             "backend total": 768
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-3.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-3.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/generated/rust-3",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-3.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-3.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/generated/rust-3",
           "identical_files": 214
         },
         {
@@ -776,9 +776,9 @@
             "entry points": 7,
             "backend total": 775
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-4.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-4.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/generated/rust-4",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-4.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-4.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/generated/rust-4",
           "identical_files": 214
         },
         {
@@ -797,9 +797,9 @@
             "entry points": 6,
             "backend total": 782
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-5.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-5.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/generated/rust-5",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-5.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/rust-5.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/generated/rust-5",
           "identical_files": 214
         }
       ],
@@ -810,10 +810,10 @@
             "go",
             "build",
             "-o",
-            "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/application/tests",
+            "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/application/tests",
             "./main"
           ],
-          "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/input/output",
+          "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/input/output",
           "exit_code": 0,
           "signal": null,
           "wall_ms": 2196.5833339999954,
@@ -830,15 +830,15 @@
             "GOPURS_PIPELINE": "1",
             "GOGC": "1000"
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/go-build.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/go-build.stderr"
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/go-build.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/go-build.stderr"
         },
         {
           "label": "go-execute",
           "command": [
-            "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/application/tests"
+            "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/application/tests"
           ],
-          "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/input",
+          "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/input",
           "exit_code": 0,
           "signal": null,
           "wall_ms": 323.19008299999405,
@@ -855,8 +855,8 @@
             "GOPURS_PIPELINE": "1",
             "GOGC": "1000"
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/go-execute.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/go-execute.stderr"
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/go-execute.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-prelude/logs/go-execute.stderr"
         }
       ]
     },
@@ -890,9 +890,9 @@
             "entry points": 0,
             "backend total": 1487
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/go.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/go.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/generated/go",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/go.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/go.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/generated/go",
           "identical_files": 248
         },
         {
@@ -911,9 +911,9 @@
             "entry points": 0,
             "backend total": 6123
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/js.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/js.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/generated/js",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/js.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/js.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/generated/js",
           "identical_files": 248
         },
         {
@@ -932,9 +932,9 @@
             "entry points": 9,
             "backend total": 2921
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-sequential.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-sequential.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/generated/rust-sequential",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-sequential.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-sequential.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/generated/rust-sequential",
           "identical_files": 248
         },
         {
@@ -953,9 +953,9 @@
             "entry points": 10,
             "backend total": 1267
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-warmup.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-warmup.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/generated/rust-warmup",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-warmup.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-warmup.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/generated/rust-warmup",
           "identical_files": 248
         },
         {
@@ -974,9 +974,9 @@
             "entry points": 9,
             "backend total": 1286
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-1.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-1.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/generated/rust-1",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-1.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-1.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/generated/rust-1",
           "identical_files": 248
         },
         {
@@ -995,9 +995,9 @@
             "entry points": 10,
             "backend total": 1299
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-2.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-2.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/generated/rust-2",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-2.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-2.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/generated/rust-2",
           "identical_files": 248
         },
         {
@@ -1016,9 +1016,9 @@
             "entry points": 9,
             "backend total": 1275
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-3.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-3.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/generated/rust-3",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-3.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-3.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/generated/rust-3",
           "identical_files": 248
         },
         {
@@ -1037,9 +1037,9 @@
             "entry points": 10,
             "backend total": 1277
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-4.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-4.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/generated/rust-4",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-4.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-4.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/generated/rust-4",
           "identical_files": 248
         },
         {
@@ -1058,9 +1058,9 @@
             "entry points": 9,
             "backend total": 1295
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-5.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-5.stderr",
-          "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/generated/rust-5",
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-5.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/rust-5.stderr",
+          "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/generated/rust-5",
           "identical_files": 248
         }
       ],
@@ -1071,10 +1071,10 @@
             "go",
             "build",
             "-o",
-            "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/application/tests",
+            "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/application/tests",
             "./main"
           ],
-          "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/input/output",
+          "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/input/output",
           "exit_code": 0,
           "signal": null,
           "wall_ms": 3757.394665999993,
@@ -1091,15 +1091,15 @@
             "GOPURS_PIPELINE": "1",
             "GOGC": "1000"
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/go-build.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/go-build.stderr"
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/go-build.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/go-build.stderr"
         },
         {
           "label": "go-execute",
           "command": [
-            "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/application/tests"
+            "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/application/tests"
           ],
-          "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/input",
+          "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/input",
           "exit_code": 0,
           "signal": null,
           "wall_ms": 345.1169169999921,
@@ -1116,8 +1116,8 @@
             "GOPURS_PIPELINE": "1",
             "GOGC": "1000"
           },
-          "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/go-execute.stdout",
-          "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/go-execute.stderr"
+          "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/go-execute.stdout",
+          "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/gopurs-strings/logs/go-execute.stderr"
         }
       ]
     }
@@ -1140,23 +1140,23 @@
   },
   "qualification": {
     "build": {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/build-results.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/build-results.json",
       "sha256": "2bd8f4ba5b8a8d57a0d3fbcb3a9d667deecd71bb5da5591dec62ad0b2e0f310e"
     },
     "verification": {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/verification-final.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/verification-final.json",
       "sha256": "33c596acc6797f1c64a1e3bbe475a07ecd3c1d135cc2be60b4a07d56c8dddf5d"
     },
     "hosts": {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/hosts/results.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/hosts/results.json",
       "sha256": "b188620673ee5a185e9765152563da9373ded547d42e23524005057ab7797620"
     },
     "recheck": {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/final-results.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/recheck/final-results.json",
       "sha256": "98fc6aac7ddf17852601180486f7efa74690f2b7d16fd1476a057c0b51114e41"
     },
     "pgo": {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/gopurs-rust-build-yJznhT/pgo-profile.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/gopurs-rust-build-yJznhT/pgo-profile.json",
       "sha256": "0dd6f520735e29ddf94082a35acf1a659cde6ade172e4dc139cd5ade89ff4bed"
     }
   },
@@ -1208,11 +1208,11 @@
       "previous_oracle": {
         "label": "0-go",
         "command": [
-          "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/compiler/bin/gopurs",
+          "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/compiler/bin/gopurs",
           "--main",
           "Test.Main"
         ],
-        "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/followups/gopurs-prelude/input",
+        "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/followups/gopurs-prelude/input",
         "exit_code": 0,
         "signal": null,
         "wall_ms": 1055.6343340000003,
@@ -1231,8 +1231,8 @@
           "GOPURS_JS": "0",
           "RUST_BACKTRACE": "1"
         },
-        "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/followups/gopurs-prelude/logs/0-go.stdout",
-        "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/followups/gopurs-prelude/logs/0-go.stderr",
+        "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/followups/gopurs-prelude/logs/0-go.stdout",
+        "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/followups/gopurs-prelude/logs/0-go.stderr",
         "host": "go",
         "warmup": true,
         "phases_ms": {
@@ -2319,16 +2319,16 @@
             "sha256": "14eaac1bc03afdc000bfa14ac1505841f9eb88097eccc9f0eb0b8fef519f1a37"
           }
         ],
-        "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/followups/gopurs-prelude/generated/0-go"
+        "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/followups/gopurs-prelude/generated/0-go"
       },
       "oracle": {
         "label": "js",
         "command": [
-          "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/recheck/compiler/bin/gopurs",
+          "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/recheck/compiler/bin/gopurs",
           "--main",
           "Test.Main"
         ],
-        "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/recheck/gopurs-prelude/input",
+        "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/recheck/gopurs-prelude/input",
         "exit_code": 0,
         "signal": null,
         "wall_ms": 5282.837959000004,
@@ -2346,8 +2346,8 @@
           "GOPURS_RUST": "0",
           "GOPURS_JS": "1"
         },
-        "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/recheck/gopurs-prelude/logs/js.stdout",
-        "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/recheck/gopurs-prelude/logs/js.stderr",
+        "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/recheck/gopurs-prelude/logs/js.stdout",
+        "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/recheck/gopurs-prelude/logs/js.stderr",
         "phases_ms": {
           "load TAST + sort": 360,
           "transitive specializations": 108,
@@ -3434,7 +3434,7 @@
             "sha256": "14eaac1bc03afdc000bfa14ac1505841f9eb88097eccc9f0eb0b8fef519f1a37"
           }
         ],
-        "output": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/recheck/gopurs-prelude/generated/js",
+        "output": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/recheck/gopurs-prelude/generated/js",
         "different_files": [
           "purescript/Test_Main.go"
         ]
@@ -3444,7 +3444,7 @@
   ],
   "aff_performance": {
     "evidence": {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-fixes-20261004/revision2/aff-performance/results.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-fixes-20261004/revision2/aff-performance/results.json",
       "sha256": "c9d7a683780594a35a9c6444a72590a64591a9977e5eefe1c8fd00a51dfb8bcd"
     },
     "protocol": "One warmup per host, then ten alternating-order Go/Rust pairs; backend total with 8/8/8/8 workers on the frozen Aff corpus, exact original Go output.",
@@ -3484,7 +3484,7 @@
     "note": "Sum of displayed medians from their respective campaigns, including these four corrected rows; not a timed multi-package invocation."
   },
   "previous_report": {
-    "path": "/Users/0x1/Documents/htdocs/altbak.pub/docs/benchmark-results/2026-10-04-gopurs-packages-rust.json",
+    "path": "/Users/0x1/Documents/htdocs/polypurs/docs/benchmark-results/2026-10-04-gopurs-packages-rust.json",
     "sha256": "03a2f9ab05ad3d3695b80e6b09a4214dcdf1a247c123c3ec810bb536444ecb16"
   },
   "readme": {

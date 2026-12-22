@@ -31,7 +31,7 @@ def run(command, cwd):
 def check(language):
     failures = []
     count = 0
-    with tempfile.TemporaryDirectory(prefix="altbak-native-") as directory:
+    with tempfile.TemporaryDirectory(prefix="polypurs-native-") as directory:
         tmp = Path(directory)
         for name, cases in CASES.items():
             for suffix in ["FFI", "FFICheatcode"]:

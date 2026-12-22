@@ -134,7 +134,7 @@ The [structure validation](2026-09-22-diagnostic-structure.json) records success
 execution through all four Go/JS entry points (three processes each), unchanged
 JSON/AST reference hashes, and nineteen passing runner/publication checks.
 
-The published September 20 altbak.pub baselines remain unchanged. In particular,
+The published September 20 polypurs baselines remain unchanged. In particular,
 its Go Array Processing cell is 19.262085 μs for the complete original kernel;
 its core total is 13.278496 ms. Neither is an earlier measurement of these new
 operations, and no historical speedup is inferred from the new cells.

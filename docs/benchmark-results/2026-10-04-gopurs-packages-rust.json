@@ -2,7 +2,7 @@
   "schema": "gopurs-packages-rust-1",
   "status": "completed_with_failures",
   "verified_at": "2026-10-04T09:43:39.344Z",
-  "archive": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004",
+  "archive": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004",
   "source_sha256": "ec54cfd5bdb4d18c1b521c85582084e8a80f30ae9df783bc82faf76609f597ab",
   "protocol": {
     "metric": "[gopurs] backend total",
@@ -93,7 +93,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-argonaut-core/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-argonaut-core/results.json",
       "evidence_sha256": "5b8402e2202484135a50e009b21b581a82315eef69c5453530602040ba45e667"
     },
     {
@@ -116,7 +116,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-arrays/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-arrays/results.json",
       "evidence_sha256": "37f402b06a74e8ba38bdb27e62efbf1c8db97a9a9b5b4607ef5cb32dfd24eed7"
     },
     {
@@ -138,8 +138,8 @@
       "oracle_host": "go",
       "readme_cell": null,
       "different_files": [],
-      "original_failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(modules.some(module => module.name === 'Test.Main'))\n\n    at freeze (file:///Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/gopurs-packages/measure.mjs:81:3)\n    at file:///Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/gopurs-packages/measure.mjs:117:21\n    at ModuleJob.run (node:internal/modules/esm/module_job:371:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:702:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)",
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/followups/results.json",
+      "original_failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(modules.some(module => module.name === 'Test.Main'))\n\n    at freeze (file:///Users/0x1/Documents/htdocs/polypurs/bin/benchmark/gopurs-packages/measure.mjs:81:3)\n    at file:///Users/0x1/Documents/htdocs/polypurs/bin/benchmark/gopurs-packages/measure.mjs:117:21\n    at ModuleJob.run (node:internal/modules/esm/module_job:371:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:702:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/followups/results.json",
       "evidence_sha256": "382d4afc0dd4b9e061c62aa111c7cb22e1c7dbb87cfb1208881cd5a65bb1b238"
     },
     {
@@ -162,7 +162,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-avar/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-avar/results.json",
       "evidence_sha256": "31f57601486e5ff8b674b814f2d08f2e328f84fc6a158b5aea373e5b4425d4ec"
     },
     {
@@ -185,7 +185,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-catenable-lists/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-catenable-lists/results.json",
       "evidence_sha256": "b1d25089dd7829d06b7e24980eaf21185bbc9edce9486df0715dec8efc961818"
     },
     {
@@ -208,7 +208,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-console/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-console/results.json",
       "evidence_sha256": "d0b9e34ddae5e1d3649a7793fe8575d774e471c1ef201e6c28f30a19038ef62a"
     },
     {
@@ -231,7 +231,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-datetime/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-datetime/results.json",
       "evidence_sha256": "0ebb07d81684af786995f3aa29e913dcb9e0f70b242f6b73638d7f90054a4b29"
     },
     {
@@ -254,7 +254,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-effect/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-effect/results.json",
       "evidence_sha256": "8b439e7c92324717ac3a2be16ad347b70fd511c3717904ec20a644a600919f74"
     },
     {
@@ -272,8 +272,8 @@
       "different_files": [
         "purescript/Control_Bind.go"
       ],
-      "original_failure": "AssertionError [ERR_ASSERTION]: gopurs-enums: rust generated different Go\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      bytes: 540,\n      path: 'Test.Main/main/main.go',\n      sha256: 'a54040cfb1ac96958e17b5551d6f8dec367b256d491779b99bbe732463ca2642'\n...\n    {\n+     bytes: 85873,\n-     bytes: 89431,\n      path: 'purescript/Control_Bind.go',\n+     sha256: 'c91b1b24d1f1ec68f14aa3e98341e10a1fba6ef8ce3fe6cc6f46acdcb6a328a8'\n-     sha256: 'a9d19273bbc58fd3ca90bf5a3d6ddf65f6d0f311d91f4009b4b187151defeea3'\n    },\n    {\n      bytes: 1121,\n      path: 'purescript/Control_Bind_ffi.go',\n      sha256: 'a438171e73a2d7a9ff32559e5f92d4772da42c6037514e80e4d38761ec4d554f'\n\n    at generate (file:///Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/gopurs-packages/measure.mjs:107:31)\n    at file:///Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/gopurs-packages/measure.mjs:121:5\n    at ModuleJob.run (node:internal/modules/esm/module_job:371:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:702:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)",
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/followups/results.json",
+      "original_failure": "AssertionError [ERR_ASSERTION]: gopurs-enums: rust generated different Go\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      bytes: 540,\n      path: 'Test.Main/main/main.go',\n      sha256: 'a54040cfb1ac96958e17b5551d6f8dec367b256d491779b99bbe732463ca2642'\n...\n    {\n+     bytes: 85873,\n-     bytes: 89431,\n      path: 'purescript/Control_Bind.go',\n+     sha256: 'c91b1b24d1f1ec68f14aa3e98341e10a1fba6ef8ce3fe6cc6f46acdcb6a328a8'\n-     sha256: 'a9d19273bbc58fd3ca90bf5a3d6ddf65f6d0f311d91f4009b4b187151defeea3'\n    },\n    {\n      bytes: 1121,\n      path: 'purescript/Control_Bind_ffi.go',\n      sha256: 'a438171e73a2d7a9ff32559e5f92d4772da42c6037514e80e4d38761ec4d554f'\n\n    at generate (file:///Users/0x1/Documents/htdocs/polypurs/bin/benchmark/gopurs-packages/measure.mjs:107:31)\n    at file:///Users/0x1/Documents/htdocs/polypurs/bin/benchmark/gopurs-packages/measure.mjs:121:5\n    at ModuleJob.run (node:internal/modules/esm/module_job:371:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:702:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/followups/results.json",
       "evidence_sha256": "382d4afc0dd4b9e061c62aa111c7cb22e1c7dbb87cfb1208881cd5a65bb1b238"
     },
     {
@@ -296,7 +296,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-exceptions/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-exceptions/results.json",
       "evidence_sha256": "96948935b0f21519abe787c31452faee8bdc9ab70dd445bdf2b11070585b5ddc"
     },
     {
@@ -319,7 +319,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-foldable-traversable/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-foldable-traversable/results.json",
       "evidence_sha256": "1922fd9f19324582b8eda02b1c3927b053c56257962937d6609eef0edd507199"
     },
     {
@@ -342,7 +342,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-foreign/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-foreign/results.json",
       "evidence_sha256": "18cc1d434d4417c3e71744e0a39139e657ed5929db7f02ad0cf98463f98164a5"
     },
     {
@@ -365,7 +365,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-foreign-object/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-foreign-object/results.json",
       "evidence_sha256": "ae39f2cb23994308b5de3785d00a81b705baf31ee3c5e2d4d1b54b98ec064d80"
     },
     {
@@ -388,7 +388,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-free/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-free/results.json",
       "evidence_sha256": "094c93a0dfbfd0100d05256a6b7a6fb64f9f64344f73632c63c60701887cb8c8"
     },
     {
@@ -411,7 +411,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-functions/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-functions/results.json",
       "evidence_sha256": "8b12f95a0602104b7d9029ef7933e74120cf64fc57bd5cde1965f4405a24fe1f"
     },
     {
@@ -434,7 +434,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-integers/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-integers/results.json",
       "evidence_sha256": "0855d46509e0d701401056972d60ce6f8c75af1c4888c5474b5b35f7bbf81f28"
     },
     {
@@ -457,7 +457,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-js-bigints/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-js-bigints/results.json",
       "evidence_sha256": "8d9683ed77f080addcbcb34eba851a46cad13dd7a2a762faeae8dfcb77cf3e48"
     },
     {
@@ -480,7 +480,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-js-date/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-js-date/results.json",
       "evidence_sha256": "76727b0f5169d01451886fd886be96b48a4e40bcb5df4ad7050d6af03ddb8e8d"
     },
     {
@@ -500,8 +500,8 @@
         "purescript/Promise_Lazy.go",
         "purescript/Test_Main.go"
       ],
-      "original_failure": "AssertionError [ERR_ASSERTION]: gopurs-js-promise: rust generated different Go\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      bytes: 540,\n      path: 'Test.Main/main/main.go',\n      sha256: 'a54040cfb1ac96958e17b5551d6f8dec367b256d491779b99bbe732463ca2642'\n...\n    {\n+     bytes: 88443,\n-     bytes: 88878,\n      path: 'purescript/Data_Traversable.go',\n+     sha256: '635fe8cc2d562e8eab755e2d3a143274f657519a49c4d09ec9f11e4f00b79671'\n-     sha256: '869b1476a1e3ad96ea8558de684d3f39eafd4002beb5c0896ce74137982c28ca'\n    },\n    {\n      bytes: 113785,\n      path: 'purescript/Data_TraversableWithIndex.go',\n      sha256: '9aafa0f8b33f142744eace142bf8bb45382dc3427f257c800cc5304e15b2b76f'\n...\n    {\n+     bytes: 43127,\n-     bytes: 42891,\n      path: 'purescript/Promise_Lazy.go',\n+     sha256: '0fc107be4e23f6720d634ef04f57b1b986438959943c30be21a0dd965c17dd49'\n-     sha256: '87fc3f91a00cfc35f41a95e76339efa0ab292e2bb4652ed0a5f2f79bba3d4e81'\n    },\n    {\n      bytes: 2250,\n      path: 'purescript/Promise_Rejection.go',\n      sha256: '18e6998b67a312508f984a909ee70f54d6569080646146e41a2311d3e82a9f2a'\n...\n    {\n+     bytes: 34864,\n-     bytes: 34401,\n      path: 'purescript/Test_Main.go',\n+     sha256: '4050ee52fd9018d2f8f7347d7c0f1ae5d685a0c0ace102c0ebab5b20c34902ca'\n-     sha256: 'b042a41005b0907fb8519834d78941cfe2801d04dbd8097b849aabacd720f05a'\n    },\n    {\n      bytes: 1257,\n      path: 'purescript/Test_Main_ffi.go',\n      sha256: '997e1e3ab1802653f3bd40c6ea2cc0ff65284f930958439a9d2ac80933a820c7'\n\n    at generate (file:///Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/gopurs-packages/measure.mjs:107:31)\n    at file:///Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/gopurs-packages/measure.mjs:121:5\n    at ModuleJob.run (node:internal/modules/esm/module_job:371:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:702:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)",
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/followups/results.json",
+      "original_failure": "AssertionError [ERR_ASSERTION]: gopurs-js-promise: rust generated different Go\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      bytes: 540,\n      path: 'Test.Main/main/main.go',\n      sha256: 'a54040cfb1ac96958e17b5551d6f8dec367b256d491779b99bbe732463ca2642'\n...\n    {\n+     bytes: 88443,\n-     bytes: 88878,\n      path: 'purescript/Data_Traversable.go',\n+     sha256: '635fe8cc2d562e8eab755e2d3a143274f657519a49c4d09ec9f11e4f00b79671'\n-     sha256: '869b1476a1e3ad96ea8558de684d3f39eafd4002beb5c0896ce74137982c28ca'\n    },\n    {\n      bytes: 113785,\n      path: 'purescript/Data_TraversableWithIndex.go',\n      sha256: '9aafa0f8b33f142744eace142bf8bb45382dc3427f257c800cc5304e15b2b76f'\n...\n    {\n+     bytes: 43127,\n-     bytes: 42891,\n      path: 'purescript/Promise_Lazy.go',\n+     sha256: '0fc107be4e23f6720d634ef04f57b1b986438959943c30be21a0dd965c17dd49'\n-     sha256: '87fc3f91a00cfc35f41a95e76339efa0ab292e2bb4652ed0a5f2f79bba3d4e81'\n    },\n    {\n      bytes: 2250,\n      path: 'purescript/Promise_Rejection.go',\n      sha256: '18e6998b67a312508f984a909ee70f54d6569080646146e41a2311d3e82a9f2a'\n...\n    {\n+     bytes: 34864,\n-     bytes: 34401,\n      path: 'purescript/Test_Main.go',\n+     sha256: '4050ee52fd9018d2f8f7347d7c0f1ae5d685a0c0ace102c0ebab5b20c34902ca'\n-     sha256: 'b042a41005b0907fb8519834d78941cfe2801d04dbd8097b849aabacd720f05a'\n    },\n    {\n      bytes: 1257,\n      path: 'purescript/Test_Main_ffi.go',\n      sha256: '997e1e3ab1802653f3bd40c6ea2cc0ff65284f930958439a9d2ac80933a820c7'\n\n    at generate (file:///Users/0x1/Documents/htdocs/polypurs/bin/benchmark/gopurs-packages/measure.mjs:107:31)\n    at file:///Users/0x1/Documents/htdocs/polypurs/bin/benchmark/gopurs-packages/measure.mjs:121:5\n    at ModuleJob.run (node:internal/modules/esm/module_job:371:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:702:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/followups/results.json",
       "evidence_sha256": "382d4afc0dd4b9e061c62aa111c7cb22e1c7dbb87cfb1208881cd5a65bb1b238"
     },
     {
@@ -524,7 +524,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-js-promise-aff/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-js-promise-aff/results.json",
       "evidence_sha256": "882f8182136179ca8efc6cb26ccf7e4d7928726cfc66f726a3eba26dda2a2a29"
     },
     {
@@ -547,7 +547,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-js-uri/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-js-uri/results.json",
       "evidence_sha256": "d70d309e4decc8313d0f1b330d944158567c72603fe49a5ff8e3a12ab9b1ef0b"
     },
     {
@@ -570,7 +570,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-lazy/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-lazy/results.json",
       "evidence_sha256": "fbb1a1bf1d442701b61e4ff370360e252559919733e032bda0438c27513e7a6f"
     },
     {
@@ -593,7 +593,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-node-buffer/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-node-buffer/results.json",
       "evidence_sha256": "2e66813030f166efbaa73b10fc9931d4c502a056ad37dbce9fcbd894d676c60e"
     },
     {
@@ -616,7 +616,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-node-event-emitter/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-node-event-emitter/results.json",
       "evidence_sha256": "1a3e031300979508320bd61192202d4b7c46533acc82054f80b8eef8ba58bd94"
     },
     {
@@ -639,7 +639,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-node-fs/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-node-fs/results.json",
       "evidence_sha256": "d4548d4a58e8bdad7eb040cbb4c68545cc9a02b415a5145305a5f02d1fda3fa5"
     },
     {
@@ -662,7 +662,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-node-http/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-node-http/results.json",
       "evidence_sha256": "d8fb427ee457186595e06fd8babac8f107edd0a75d86b4d63a7fdb5523947a38"
     },
     {
@@ -685,7 +685,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-node-net/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-node-net/results.json",
       "evidence_sha256": "a0a6fb5fd7209ce1f5455eeae28ad2da9c48ecc422724d7aa5a28cf23f2821f4"
     },
     {
@@ -708,7 +708,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-node-path/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-node-path/results.json",
       "evidence_sha256": "7a40022bffc88ba897eda9a38edc11799b070f182007f5e4cf715f3edbc7c64c"
     },
     {
@@ -731,7 +731,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-node-process/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-node-process/results.json",
       "evidence_sha256": "03c734e7d1c19cf5ed1976a2bc48c7e82a8af88c11a98c47e46d6d566cc8c4a8"
     },
     {
@@ -754,7 +754,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-node-streams/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-node-streams/results.json",
       "evidence_sha256": "3c456fcced003150cf797e3eb4c7b4b2f0d555e90ba9046ff756ce04c9df672c"
     },
     {
@@ -777,7 +777,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-now/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-now/results.json",
       "evidence_sha256": "31235ec88e790eea9b1150f4b2b7b07bfbf0da391beb388bb1d8bfc617e8dcd5"
     },
     {
@@ -800,7 +800,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-nullable/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-nullable/results.json",
       "evidence_sha256": "b8b7a2a64d35e4129f6f6fd34982a69d9eace0811de33f069e4c52e201c74f8a"
     },
     {
@@ -823,7 +823,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-numbers/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-numbers/results.json",
       "evidence_sha256": "e0a3a4ab45805e87f0b04a0e2391fb298c1d4149b9052dc25309b55135328ef3"
     },
     {
@@ -846,7 +846,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-ordered-collections/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-ordered-collections/results.json",
       "evidence_sha256": "6420f679ecb62181baed893f84f7aecd522af26b39144a8039db712185a4698b"
     },
     {
@@ -869,7 +869,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-partial/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-partial/results.json",
       "evidence_sha256": "7904f09114fa08456b1ea67f58c1c5425d5d8522c1d12eb82313ab9f93dcc88e"
     },
     {
@@ -885,8 +885,8 @@
       "oracle_host": "go",
       "readme_cell": "failed (division by zero)",
       "different_files": [],
-      "original_failure": "AssertionError [ERR_ASSERTION]: Failed warmup-rust; see /Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-prelude/logs/warmup-rust.stderr\n[gopurs] workers: prepare=8, pbo=8, emit=8, pipeline=true\n[gopurs] load TAST + sort: 34 ms\n[gopurs] transitive specializations: 105 ms\n[gopurs] prepare + monomorphize: 241 ms\n[gopurs] runtime: 1 ms\n[gopurs] optimize + emit: module 1/163 (Data.Unit)\n[gopurs] optimize + emit: module 101/163 (Data.Either.Nested)\n\nthread 'purust-aff-6' (18936728) panicked at Purs_PureScript_Backend_Optimizer_Semantics/src/lib.rs:3320:280:\nattempt to divide by zero\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\n101 !== 0\n\n    at run (file:///Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/gopurs-aff/common.mjs:35:10)\n    at execute (file:///Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/gopurs-packages/measure.mjs:91:20)\n    at generate (file:///Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/gopurs-packages/measure.mjs:96:20)\n    at file:///Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/gopurs-packages/measure.mjs:121:5\n    at ModuleJob.run (node:internal/modules/esm/module_job:371:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:702:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)",
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/followups/results.json",
+      "original_failure": "AssertionError [ERR_ASSERTION]: Failed warmup-rust; see /Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-prelude/logs/warmup-rust.stderr\n[gopurs] workers: prepare=8, pbo=8, emit=8, pipeline=true\n[gopurs] load TAST + sort: 34 ms\n[gopurs] transitive specializations: 105 ms\n[gopurs] prepare + monomorphize: 241 ms\n[gopurs] runtime: 1 ms\n[gopurs] optimize + emit: module 1/163 (Data.Unit)\n[gopurs] optimize + emit: module 101/163 (Data.Either.Nested)\n\nthread 'purust-aff-6' (18936728) panicked at Purs_PureScript_Backend_Optimizer_Semantics/src/lib.rs:3320:280:\nattempt to divide by zero\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\n101 !== 0\n\n    at run (file:///Users/0x1/Documents/htdocs/polypurs/bin/benchmark/gopurs-aff/common.mjs:35:10)\n    at execute (file:///Users/0x1/Documents/htdocs/polypurs/bin/benchmark/gopurs-packages/measure.mjs:91:20)\n    at generate (file:///Users/0x1/Documents/htdocs/polypurs/bin/benchmark/gopurs-packages/measure.mjs:96:20)\n    at file:///Users/0x1/Documents/htdocs/polypurs/bin/benchmark/gopurs-packages/measure.mjs:121:5\n    at ModuleJob.run (node:internal/modules/esm/module_job:371:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:702:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/followups/results.json",
       "evidence_sha256": "382d4afc0dd4b9e061c62aa111c7cb22e1c7dbb87cfb1208881cd5a65bb1b238"
     },
     {
@@ -909,7 +909,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-random/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-random/results.json",
       "evidence_sha256": "dfa0ab5b0757c07fc92d893490f285562f9c6ef83d49e963f4afb1325b051fa2"
     },
     {
@@ -932,7 +932,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-record/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-record/results.json",
       "evidence_sha256": "e87617452068837c47e55e379539781cb6ca1d9d589566b4f7fed8f7d5bd10ea"
     },
     {
@@ -955,7 +955,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-refs/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-refs/results.json",
       "evidence_sha256": "34194b3edff90d51b176745e96c0ce19c987c183b194a68eba1a7fc0cbf6029a"
     },
     {
@@ -978,7 +978,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-run/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-run/results.json",
       "evidence_sha256": "c2459aea1dd23041ec51a29765ad97604d2baac46d81d24c0a0f55334d46e7ff"
     },
     {
@@ -1001,7 +1001,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-spec/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-spec/results.json",
       "evidence_sha256": "2fcac800cb32028867c2029e5585eefbaad3415cfebf4308035289a4101eb671"
     },
     {
@@ -1024,7 +1024,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-st/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-st/results.json",
       "evidence_sha256": "79949dabf66b2adfcc34f4576c0bb20035213f3e2b1fd5583745fd22deed7596"
     },
     {
@@ -1042,8 +1042,8 @@
       "different_files": [
         "purescript/Test_Assert.go"
       ],
-      "original_failure": "AssertionError [ERR_ASSERTION]: gopurs-strings: rust generated different Go\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      bytes: 540,\n      path: 'Test.Main/main/main.go',\n      sha256: 'a54040cfb1ac96958e17b5551d6f8dec367b256d491779b99bbe732463ca2642'\n...\n    {\n+     bytes: 207972,\n-     bytes: 206415,\n      path: 'purescript/Test_Assert.go',\n+     sha256: 'b8306e4110420932e0fd78403b1b6a82dbd5a3ec4a71492b4fd0b0118d2b85c6'\n-     sha256: '541d9830946ac68dcf7cb6981da87b8ecaaa59b55413f9259f15fc2b9974e21b'\n    },\n    {\n      bytes: 1367,\n      path: 'purescript/Test_Assert_ffi.go',\n      sha256: '05b7d7e6db42084f4dc012aa738482d4cd1c6963e15911cebaeba671e6f4503e'\n\n    at generate (file:///Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/gopurs-packages/measure.mjs:107:31)\n    at file:///Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/gopurs-packages/measure.mjs:121:5\n    at ModuleJob.run (node:internal/modules/esm/module_job:371:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:702:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)",
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/followups/results.json",
+      "original_failure": "AssertionError [ERR_ASSERTION]: gopurs-strings: rust generated different Go\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      bytes: 540,\n      path: 'Test.Main/main/main.go',\n      sha256: 'a54040cfb1ac96958e17b5551d6f8dec367b256d491779b99bbe732463ca2642'\n...\n    {\n+     bytes: 207972,\n-     bytes: 206415,\n      path: 'purescript/Test_Assert.go',\n+     sha256: 'b8306e4110420932e0fd78403b1b6a82dbd5a3ec4a71492b4fd0b0118d2b85c6'\n-     sha256: '541d9830946ac68dcf7cb6981da87b8ecaaa59b55413f9259f15fc2b9974e21b'\n    },\n    {\n      bytes: 1367,\n      path: 'purescript/Test_Assert_ffi.go',\n      sha256: '05b7d7e6db42084f4dc012aa738482d4cd1c6963e15911cebaeba671e6f4503e'\n\n    at generate (file:///Users/0x1/Documents/htdocs/polypurs/bin/benchmark/gopurs-packages/measure.mjs:107:31)\n    at file:///Users/0x1/Documents/htdocs/polypurs/bin/benchmark/gopurs-packages/measure.mjs:121:5\n    at ModuleJob.run (node:internal/modules/esm/module_job:371:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:702:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/followups/results.json",
       "evidence_sha256": "382d4afc0dd4b9e061c62aa111c7cb22e1c7dbb87cfb1208881cd5a65bb1b238"
     },
     {
@@ -1066,7 +1066,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-strings-extra/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-strings-extra/results.json",
       "evidence_sha256": "5fb6f38f9e813ad54bcf120d595a7459b2d99fd6781fd4c3ff85ae9a84e45322"
     },
     {
@@ -1089,7 +1089,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-unfoldable/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-unfoldable/results.json",
       "evidence_sha256": "a769f1051ab4e3a62ac361373bddc04a764ce42e8a469d38a47a1fb9292d134e"
     },
     {
@@ -1112,7 +1112,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-unsafe-coerce/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-unsafe-coerce/results.json",
       "evidence_sha256": "94735c7c2f94f4e46a39d9af3600e334345f9ad7e5a37fc952c1e9e5f3908316"
     },
     {
@@ -1135,7 +1135,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-uuid/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-uuid/results.json",
       "evidence_sha256": "f6031c1b6628886bb07fbda523a00b9ad888a45686ef5fffbacb2971cfc78cfa"
     },
     {
@@ -1158,7 +1158,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-variant/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-variant/results.json",
       "evidence_sha256": "54bd391a93fa8b1b647f1f300325b9ebfa6a07bcb2b4049ce101903d94d152bf"
     },
     {
@@ -1181,7 +1181,7 @@
       "readme_cell": null,
       "different_files": [],
       "original_failure": null,
-      "evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-yoga-json/results.json",
+      "evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004/packages/gopurs-yoga-json/results.json",
       "evidence_sha256": "e33938a043167bdd96ac1cd3372842b03f393c400dd9d18365b25a5bf7b04ca7"
     }
   ],

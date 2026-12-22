@@ -1,16 +1,16 @@
 # Compilation times to anything: Frontend (`purs` vs `iris`) & `b8x` JS vs Go end-to-end (2 December 2026)
 
 Two fully interleaved benchmark campaigns (4 rounds each: 1 warmup + 3 measured, median reported) measuring:
-1. **Target-agnostic frontend compilation** (`PureScript → CoreFn / TAST`) comparing official `purs` (`0.15.15`, GHC 9.2.5), our TAST fork `purs` (`0.15.16`, GHC 9.8.4), and Rust `iris` (`tcorefn`) across `altbak.pub` (`App`: 300 modules, `AppAll`: 414 modules) and `b8x` (2,711 modules).
+1. **Target-agnostic frontend compilation** (`PureScript → CoreFn / TAST`) comparing official `purs` (`0.15.15`, GHC 9.2.5), our TAST fork `purs` (`0.15.16`, GHC 9.8.4), and Rust `iris` (`tcorefn`) across `polypurs` (`App`: 300 modules, `AppAll`: 414 modules) and `b8x` (2,711 modules).
 2. **End-to-end `b8x` compilation** (2,711 modules, entrypoint `Test.Main`, 287-test suite) comparing `purs → JS` against `purs + gopurs` (Release / `--dev`) and `iris + gopurs` (Release / `--dev`), all one-shot disk (`GOPURS_DAEMON=0`).
 
 ## 1. Frontend (`PureScript → CoreFn / TAST`, target-agnostic)
 
 Scenario | `purs` official<br>(`0.15.15`, GHC 9.2.5) | `purs` TAST fork<br>(`0.15.16`, GHC 9.8.4) | [iris](https://github.com/purefunctor/purescript-iris)<br>(Rust, `tcorefn`)
 --- | --- | --- | ---
-`altbak.pub` `App` (300 modules) — Cold | **2.52 s** | **1.85 s** | **0.16 s**
+`polypurs` `App` (300 modules) — Cold | **2.52 s** | **1.85 s** | **0.16 s**
 ↳ /purs | — | 0.73x | 0.06x <sub>(0.15)</sub><br>0.08x <sub>(0.16)</sub>
-`altbak.pub` `AppAll` (414 modules) — Cold | **2.68 s** | **2.00 s** | **0.18 s**
+`polypurs` `AppAll` (414 modules) — Cold | **2.68 s** | **2.00 s** | **0.18 s**
 ↳ /purs | — | 0.75x | 0.07x <sub>(0.15)</sub><br>0.09x <sub>(0.16)</sub>
 [b8x](https://github.com/0x000000000000000000001/b8x.pub) (2,711 modules) — Cold | **36.26 s** | **29.20 s** | **4.64 s**
 ↳ /purs | — | 0.81x | 0.13x <sub>(0.15)</sub><br>0.16x <sub>(0.16)</sub>

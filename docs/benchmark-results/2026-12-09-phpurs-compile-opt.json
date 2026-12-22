@@ -6,8 +6,8 @@
   "node_version": "v24.8.0",
   "results": [
     {
-      "name": "altbak.pub App (core)",
-      "url": "https://github.com/0x000000000000000000001/altbak.pub",
+      "name": "polypurs App (core)",
+      "url": "https://github.com/0x000000000000000000001/polypurs",
       "main": "App",
       "modules": 108,
       "identical_files": 112,
@@ -84,8 +84,8 @@
       }
     },
     {
-      "name": "altbak.pub AppAll (143)",
-      "url": "https://github.com/0x000000000000000000001/altbak.pub",
+      "name": "polypurs AppAll (143)",
+      "url": "https://github.com/0x000000000000000000001/polypurs",
       "main": "AppAll",
       "modules": 295,
       "identical_files": 299,

@@ -25,7 +25,7 @@ Build both application workspaces as documented in the adjacent checkout's
 `GOPURS.md`, selecting official `purs` for `bench/` and the typed compiler for
 `bench-go/`. Prepare the Go module dependencies with
 `library-go-dependencies.mjs` before invoking gopurs, including on a fresh
-output directory. Once all builds have finished, run from the `altbak.pub` checkout:
+output directory. Once all builds have finished, run from the `polypurs` checkout:
 
 ```sh
 cd ../gopurs-tidy

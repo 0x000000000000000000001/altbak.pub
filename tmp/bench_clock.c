@@ -5,7 +5,7 @@
 #include <caml/fail.h>
 #include <caml/mlvalues.h>
 
-CAMLprim value altbak_monotonic_ns(value unit)
+CAMLprim value polypurs_monotonic_ns(value unit)
 {
     struct timespec now;
     (void)unit;

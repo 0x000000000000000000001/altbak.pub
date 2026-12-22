@@ -105,7 +105,7 @@ class PublicationTests(unittest.TestCase):
                 PUBLISH['verify']('js-pure', result)
 
     def test_different_source_campaigns_cannot_be_combined(self):
-        with tempfile.TemporaryDirectory(prefix='altbak-publication-') as temporary:
+        with tempfile.TemporaryDirectory(prefix='polypurs-publication-') as temporary:
             root = Path(temporary)
             paths = []
             for index, key in enumerate(['js-pure', 'js-ffi']):
@@ -159,7 +159,7 @@ class PublicationTests(unittest.TestCase):
 
     def test_cli_does_not_restore_deleted_ratio_catalogue(self):
         results = {key: fixture(key) for keys in PUBLISH['GROUPS'].values() for key in keys}
-        with tempfile.TemporaryDirectory(prefix='altbak-publication-catalogue-') as temporary:
+        with tempfile.TemporaryDirectory(prefix='polypurs-publication-catalogue-') as temporary:
             root = Path(temporary)
             readme = root / 'README.md'
             readme.write_text((ROOT / 'README.md').read_text())

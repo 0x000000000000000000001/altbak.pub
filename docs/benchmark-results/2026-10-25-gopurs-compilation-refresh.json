@@ -2005,7 +2005,7 @@
     "assumption": "The historical Rust/Go relative compilation speed remains applicable to the current compiler.",
     "historical_source": {
       "captured_at": "2026-10-25T09:29:15.223573+00:00",
-      "source_readme": "/Users/0x1/Documents/htdocs/altbak.pub/README.md",
+      "source_readme": "/Users/0x1/Documents/htdocs/polypurs/README.md",
       "source_readme_sha256": "c5c818bfcd0272f7cd30bbb5145cf050ac5e38c92d94a17592e8fcfe3337e258",
       "source_git_commit": "5ad44df49ff6e7f49420286a4aa91075217f9bac",
       "table_sha256": "9360cae8a516d50cbf881e692c99357963d14912aa8b1f4d170fdd365158d258"

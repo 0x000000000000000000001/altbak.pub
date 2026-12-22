@@ -3,7 +3,7 @@
 // All benchmark computation (array loops, JSON parsing, typed decoding,
 // CoreFn+TAST type-table resolution + usage validation, canonical JSON
 // fingerprint serialization) executes in F#-compiled Rust from NativeDiagnostics.
-mod altbak_fable_diagnostics {
+mod polypurs_fable_diagnostics {
     use super::NativeDiagnostics;
     use fable_library_rust::String_::{fromSlice, string as FableString};
     use std::fs;
@@ -992,7 +992,7 @@ fn main() {
     std::thread::Builder::new()
         .name("fable-diagnostics".into())
         .stack_size(1024 * 1024 * 1024)
-        .spawn(altbak_fable_diagnostics::main)
+        .spawn(polypurs_fable_diagnostics::main)
         .expect("diagnostics thread")
         .join()
         .expect("diagnostics completed");

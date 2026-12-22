@@ -10,7 +10,7 @@ import (
 
 var (
 	benchmarkEpoch = time.Now()
-	benchMemstats  = os.Getenv("ALTBAK_MEMSTATS") == "1"
+	benchMemstats  = os.Getenv("POLYPURS_MEMSTATS") == "1"
 	lastMemAct     func() int
 	lastMemIters   int
 	memstatsIndex  int
@@ -40,7 +40,7 @@ func FormatNumber(n float64) string {
 		runtime.ReadMemStats(&m2)
 		bytesPerOp := (m2.TotalAlloc - m1.TotalAlloc) / uint64(probe)
 		allocsPerOp := (m2.Mallocs - m1.Mallocs) / uint64(probe)
-		fmt.Fprintf(os.Stderr, "ALTBAK_MEMSTATS %d %d %d\n", memstatsIndex, bytesPerOp, allocsPerOp)
+		fmt.Fprintf(os.Stderr, "POLYPURS_MEMSTATS %d %d %d\n", memstatsIndex, bytesPerOp, allocsPerOp)
 		memstatsIndex++
 	}
 	return fmt.Sprintf("%.6f", n)

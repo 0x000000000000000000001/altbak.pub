@@ -2209,7 +2209,7 @@
     }
   },
   "historical_reference": {
-    "source": "Previous altbak.pub application table, retained in gopurs-tidy/bench/results/typeapp-go-2026-11-22.json",
+    "source": "Previous polypurs application table, retained in gopurs-tidy/bench/results/typeapp-go-2026-11-22.json",
     "runtime_median_seconds": {
       "JS": 0.289062271,
       "Go": 0.6217768965,

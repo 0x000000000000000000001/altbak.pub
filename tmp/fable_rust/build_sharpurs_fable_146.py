@@ -2403,7 +2403,7 @@ def build_bench143(
     cases_mod = (
         "mod generated_cases {\n"
         "    use super::BenchFable146;\n"
-        "    use super::altbak_fable_146_benchmark::{CoreCase, LibCase};\n"
+        "    use super::polypurs_fable_146_benchmark::{CoreCase, LibCase};\n"
         f"    pub const CORE_CASES: &[CoreCase] = &[\n"
         + "\n".join(core_entries)
         + "\n    ];\n"
@@ -2423,12 +2423,12 @@ def build_bench143(
         shutil.rmtree(fable_modules_dir)
 
     (proj_dir / "Cargo.toml").write_text(f"""[package]
-name = "altbak-fable-143"
+name = "polypurs-fable-143"
 version = "0.1.0"
 edition = "2024"
 
 [[bin]]
-name = "altbak-fable-143"
+name = "polypurs-fable-143"
 path = "rust/main.rs"
 
 [dependencies]
@@ -2450,7 +2450,7 @@ lto = "thin"
         timeout=900,
     )
 
-    binary = Path(env["CARGO_TARGET_DIR"]) / "release" / "altbak-fable-143"
+    binary = Path(env["CARGO_TARGET_DIR"]) / "release" / "polypurs-fable-143"
     if not binary.is_file():
         raise RuntimeError(f"Expected binary not found: {binary}")
     return binary
@@ -2520,12 +2520,12 @@ let runNativeReads (boxed: obj) (size: int) (count: int) (start: int) : int =
     (rust_dir / "main.rs").write_text(generated_root.rstrip() + "\n\n" + harness)
 
     (proj_dir / "Cargo.toml").write_text(f"""[package]
-name = "altbak-fable-array-indexing"
+name = "polypurs-fable-array-indexing"
 version = "0.1.0"
 edition = "2024"
 
 [[bin]]
-name = "altbak-fable-array-indexing"
+name = "polypurs-fable-array-indexing"
 path = "rust/main.rs"
 
 [dependencies]
@@ -2547,7 +2547,7 @@ lto = "thin"
         timeout=600,
     )
 
-    binary = Path(env["CARGO_TARGET_DIR"]) / "release" / "altbak-fable-array-indexing"
+    binary = Path(env["CARGO_TARGET_DIR"]) / "release" / "polypurs-fable-array-indexing"
     if not binary.is_file():
         raise RuntimeError(f"Expected binary not found: {binary}")
     return binary
@@ -3213,12 +3213,12 @@ let fingerprint (res: obj) : string =
     (rust_dir / "main.rs").write_text(generated_root.rstrip() + "\n\n" + harness)
 
     (proj_dir / "Cargo.toml").write_text(f"""[package]
-name = "altbak-fable-json-decoding"
+name = "polypurs-fable-json-decoding"
 version = "0.1.0"
 edition = "2024"
 
 [[bin]]
-name = "altbak-fable-json-decoding"
+name = "polypurs-fable-json-decoding"
 path = "rust/main.rs"
 
 [dependencies]
@@ -3242,7 +3242,7 @@ lto = "thin"
         timeout=600,
     )
 
-    binary = Path(env["CARGO_TARGET_DIR"]) / "release" / "altbak-fable-json-decoding"
+    binary = Path(env["CARGO_TARGET_DIR"]) / "release" / "polypurs-fable-json-decoding"
     if not binary.is_file():
         raise RuntimeError(f"Expected binary not found: {binary}")
     return binary
@@ -3426,12 +3426,12 @@ let fingerprint (res: obj) : string =
     (rust_dir / "main.rs").write_text(generated_root.rstrip() + "\n\n" + harness)
 
     (proj_dir / "Cargo.toml").write_text(f"""[package]
-name = "altbak-fable-json-typed-ast"
+name = "polypurs-fable-json-typed-ast"
 version = "0.1.0"
 edition = "2024"
 
 [[bin]]
-name = "altbak-fable-json-typed-ast"
+name = "polypurs-fable-json-typed-ast"
 path = "rust/main.rs"
 
 [dependencies]
@@ -3456,7 +3456,7 @@ lto = "thin"
         timeout=600,
     )
 
-    binary = Path(env["CARGO_TARGET_DIR"]) / "release" / "altbak-fable-json-typed-ast"
+    binary = Path(env["CARGO_TARGET_DIR"]) / "release" / "polypurs-fable-json-typed-ast"
     if not binary.is_file():
         raise RuntimeError(f"Expected binary not found: {binary}")
     return binary

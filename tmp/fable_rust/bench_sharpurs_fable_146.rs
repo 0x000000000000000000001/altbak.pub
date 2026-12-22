@@ -1,6 +1,6 @@
 // Harness appended after Fable's generated BenchFable146.rs and generated_cases.
 // Uses mimalloc global allocator and 1 GiB stack thread, matching bench_fable.rs.
-mod altbak_fable_146_benchmark {
+mod polypurs_fable_146_benchmark {
     use super::generated_cases::{CORE_CASES, LIB_CASES};
     use fable_library_rust::Native_::Func1;
     use std::hint::black_box;
@@ -252,7 +252,7 @@ fn main() {
     std::thread::Builder::new()
         .name("benchmark-146".into())
         .stack_size(1024 * 1024 * 1024)
-        .spawn(altbak_fable_146_benchmark::main)
+        .spawn(polypurs_fable_146_benchmark::main)
         .expect("benchmark thread")
         .join()
         .expect("benchmark completed");

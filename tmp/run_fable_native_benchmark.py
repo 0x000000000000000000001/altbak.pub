@@ -94,12 +94,12 @@ def build_native(args, directory):
     allocator = '#[global_allocator]\nstatic FABLE_BENCH_ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;\n'
     (rust / 'main.rs').write_text(generated.rstrip() + '\n\n' + allocator + '\n' + harness)
     (root / 'Cargo.toml').write_text('''[package]
-name = "altbak-fable-native"
+name = "polypurs-fable-native"
 version = "0.1.0"
 edition = "2024"
 
 [[bin]]
-name = "altbak-fable-native"
+name = "polypurs-fable-native"
 path = "rust/main.rs"
 
 [dependencies]
@@ -113,7 +113,7 @@ lto = "thin"
 ''')
     build.run('02-cargo-release', ['cargo', 'build', '--offline', '--release',
               '--manifest-path', root / 'Cargo.toml'], root, 600)
-    binary = root / 'target/release/altbak-fable-native'
+    binary = root / 'target/release/polypurs-fable-native'
     manifest.update({
         'status': 'built', 'executable': str(binary),
         'executable_sha256': sha256(binary),

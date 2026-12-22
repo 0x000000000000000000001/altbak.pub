@@ -17,23 +17,23 @@ for (const output of process.argv.slice(2)) {
     })(action)();
   });
 
-  globalThis.altbakExtendedResult = "initial";
+  globalThis.polypursExtendedResult = "initial";
   const deferredMismatch = foreign.consumeResult("expected")("incorrect");
-  assert.equal(globalThis.altbakExtendedResult, "initial");
+  assert.equal(globalThis.polypursExtendedResult, "initial");
   assert.throws(deferredMismatch, /Unstable extended benchmark result/);
-  assert.equal(globalThis.altbakExtendedResult, "incorrect");
+  assert.equal(globalThis.polypursExtendedResult, "incorrect");
 
   for (const kind of ["sync", "aff"]) {
     for (const mismatch of [false, true]) {
       const events = [];
       let calls = 0, ticks = 0, sink = "initial";
       const clockDescriptor = Object.getOwnPropertyDescriptor(performance, "now");
-      const sinkDescriptor = Object.getOwnPropertyDescriptor(globalThis, "altbakExtendedResult");
+      const sinkDescriptor = Object.getOwnPropertyDescriptor(globalThis, "polypursExtendedResult");
       const log = console.log;
       Object.defineProperty(performance, "now", { configurable: true, value: () => {
         events.push("clock"); return ticks++;
       } });
-      Object.defineProperty(globalThis, "altbakExtendedResult", { configurable: true,
+      Object.defineProperty(globalThis, "polypursExtendedResult", { configurable: true,
         get: () => sink, set: value => { events.push("sink"); sink = value; } });
       console.log = () => {};
       try {
@@ -62,7 +62,7 @@ for (const output of process.argv.slice(2)) {
         console.log = log;
         if (clockDescriptor) Object.defineProperty(performance, "now", clockDescriptor);
         else delete performance.now;
-        Object.defineProperty(globalThis, "altbakExtendedResult", sinkDescriptor);
+        Object.defineProperty(globalThis, "polypursExtendedResult", sinkDescriptor);
       }
     }
   }

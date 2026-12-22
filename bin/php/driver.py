@@ -165,7 +165,7 @@ def prepare_composer(directory, php, env, log):
 
 def prepare(directory, args, selected_cases=None):
     include_wip = bool(getattr(args, 'wip_included', False))
-    marker = directory / '.altbak-php-workspace'
+    marker = directory / '.polypurs-php-workspace'
     identity = str(ROOT) + '\n'
     if directory == ROOT or directory in ROOT.parents:
         raise ValueError(f'Unsafe workspace: {directory}')

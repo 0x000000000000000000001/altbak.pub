@@ -120,20 +120,20 @@ assert 'fail 0' in (cycle/'compiler-tests-final.log').read_text()
 assert 'ok ' in (cycle/'record-plans.log').read_text() or 'ok\t' in (cycle/'record-plans.log').read_text()
 for phase in ['javascript','go-race']:
     assert phase+': passed' in (cycle/'typed-plans-final.log').read_text()
-for repo in [root,compiler,workspace/'altbak.pub',workspace/'gopurs/gopurs-argonaut-core',workspace/'purescript-backend-optimizer-gopurs']:
+for repo in [root,compiler,workspace/'polypurs',workspace/'gopurs/gopurs-argonaut-core',workspace/'purescript-backend-optimizer-gopurs']:
     subprocess.run(['git','diff','--check'],cwd=repo,check=True)
 
 if not (cycle/'after.json').exists():
     paths={Path(p) for p in manifest['sources']}
     paths.update(workspace/Path(p).relative_to('sources-before') for p in before['sources'])
     paths.update(workspace/Path(p).relative_to('sources-before') for p in extra['sources'])
-    paths.update([compiler/'src/Gopurs/DecoderSchemas.purs',compiler/'bin/gopurs.js',compiler/'tools/decoder-schemas.test.mjs',root/'README.md',workspace/'altbak.pub/README.md',root/'docs/benchmark-results/2026-09-25-json-text-schema.md'])
+    paths.update([compiler/'src/Gopurs/DecoderSchemas.purs',compiler/'bin/gopurs.js',compiler/'tools/decoder-schemas.test.mjs',root/'README.md',workspace/'polypurs/README.md',root/'docs/benchmark-results/2026-09-25-json-text-schema.md'])
     paths.update(p for p in Path(__file__).resolve().parent.glob('*') if p.is_file())
     paths.update(p for p in (workspace/'gopurs/gopurs-argonaut-codecs/test').glob('*') if p.is_file())
     sources={}
     for path in sorted(paths):
         target=cycle/'sources-after'/path.relative_to(workspace);target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(path,target);sources[str(target.relative_to(cycle))]=sha(target)
-    repos=[root,compiler,workspace/'altbak.pub']
+    repos=[root,compiler,workspace/'polypurs']
     (cycle/'after.json').write_text(json.dumps({'sources':sources,'heads':{str(p):subprocess.check_output(['git','rev-parse','HEAD'],cwd=p,text=True).strip() for p in repos},'status':{str(p):subprocess.check_output(['git','status','--short'],cwd=p,text=True) for p in repos}},indent=2)+'\n')
 after=load(cycle/'after.json')
 for relative,expected in after['sources'].items():

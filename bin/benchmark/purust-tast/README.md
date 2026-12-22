@@ -5,7 +5,7 @@ The isolated decoder diagnostic is built and measured with
 the same frozen **238-module gopurs-aff** corpus. Run it only after building and
 freezing the candidate compiler, with no concurrent build or benchmark.
 
-From `altbak.pub`:
+From `polypurs`:
 
 ```sh
 python3 bin/benchmark/purust-tast/diagnostic.py build \

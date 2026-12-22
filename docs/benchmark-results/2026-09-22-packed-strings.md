@@ -82,7 +82,7 @@ archived paired campaign (`Go packed` column above).
 - `gopurs-strings` fails on a literal with isolated surrogates. The same
   failure reproduces with the baseline bundle at the same assertion; it is the
   pre-existing `StringEdgeCases`/`StringEscapes` limitation, not a regression.
-- `bin/go/run -c` from altbak: 14 reference outputs, exit 0, total 13.138 ms.
+- `bin/go/run -c` from polypurs: 14 reference outputs, exit 0, total 13.138 ms.
 - A standalone GC stress probe of 4 M packed values (including substrings)
   survives repeated collections; the packed workspaces pass the CGo-free
   `-race`/checkptr oracle test.

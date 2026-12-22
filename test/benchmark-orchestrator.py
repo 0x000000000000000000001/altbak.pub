@@ -14,7 +14,7 @@ BACKENDS = ['js', 'es', 'php', 'go', 'rust', 'sharp', 'java', 'wasm', 'scm', 'er
 
 class Orchestrator(unittest.TestCase):
     def setUp(self):
-        self.scratch = tempfile.TemporaryDirectory(prefix='altbak-orchestrator-')
+        self.scratch = tempfile.TemporaryDirectory(prefix='polypurs-orchestrator-')
         self.root = Path(self.scratch.name)
         (self.root / 'bin').mkdir()
         shutil.copyfile(ROOT / 'bin/run', self.root / 'bin/run')

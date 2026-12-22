@@ -1,7 +1,7 @@
 // JSON Decoding diagnostic harness appended after Fable's generated DiagJsonDecoding.rs.
 // Drives sharpurs-compiled Test.JsonDecoding + Argonaut through Fable -> Rust,
 // validates all 17/17 cases bit-for-bit against expected.json, and measures parse/decode/combined.
-mod altbak_fable_json_decoding {
+mod polypurs_fable_json_decoding {
     use super::DiagJsonDecoding;
     use fable_library_rust::Native_::{Any, LrcPtr};
     use fable_library_rust::String_::{fromSlice, string as FableStr};
@@ -138,10 +138,10 @@ mod altbak_fable_json_decoding {
 
     pub fn main() {
         let mut corpus_path = String::from(
-            "/Users/0x1/Documents/htdocs/altbak.pub-purust/test/fixtures/json-decoding/corpus.json",
+            "/Users/0x1/Documents/htdocs/polypurs-purust/test/fixtures/json-decoding/corpus.json",
         );
         let mut expected_path = String::from(
-            "/Users/0x1/Documents/htdocs/altbak.pub-purust/test/fixtures/json-decoding/expected.json",
+            "/Users/0x1/Documents/htdocs/polypurs-purust/test/fixtures/json-decoding/expected.json",
         );
         let mut check_only = false;
         let mut json_output = false;
@@ -338,7 +338,7 @@ fn main() {
     std::thread::Builder::new()
         .name("diag-json-decoding".into())
         .stack_size(1024 * 1024 * 1024)
-        .spawn(altbak_fable_json_decoding::main)
+        .spawn(polypurs_fable_json_decoding::main)
         .expect("diag thread")
         .join()
         .expect("diag completed");

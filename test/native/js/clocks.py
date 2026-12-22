@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[3]
 driver = runpy.run_path(str(ROOT / "bin/js/driver.py"))
 environment = driver["environment"]
 
-with tempfile.TemporaryDirectory(prefix="altbak-clock-") as directory:
+with tempfile.TemporaryDirectory(prefix="polypurs-clock-") as directory:
     work = Path(directory)
     shutil.copyfile(ROOT / "src/Bench.js", work / "Bench.mjs")
     (work / "clock.mjs").write_text('''import assert from 'node:assert/strict';

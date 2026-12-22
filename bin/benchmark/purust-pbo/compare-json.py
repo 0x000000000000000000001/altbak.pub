@@ -43,7 +43,7 @@ def main():
             candidate_source = path / 'sources' / diag.ROOT.name / f'src/Test/JsonTypedAst/JsonTypedAst.{suffix}'
             if not candidate_source.is_file():
                 # Existing frozen campaigns keep their original flat layout.
-                candidate_source = path / f'sources/altbak.pub/src/Test/JsonTypedAst.{suffix}'
+                candidate_source = path / f'sources/polypurs/src/Test/JsonTypedAst.{suffix}'
             assert (reference / f'artifacts/sources/JsonTypedAst.{suffix}').read_bytes() == (
                 candidate_source).read_bytes()
     sources = {'go': reference / go['copied'], **{k: Path(b['timed']['path']) for k, b in builds.items()}}

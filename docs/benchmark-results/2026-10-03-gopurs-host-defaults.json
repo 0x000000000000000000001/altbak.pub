@@ -1,7 +1,7 @@
 {
   "status": "passed",
   "verified_at": "2026-10-03T19:51:26.451Z",
-  "archive": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-host-defaults-20261003",
+  "archive": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-host-defaults-20261003",
   "scope": "Go-target gopurs, public launcher defaults; frozen Aff and separate live Aff execution",
   "protocol": {
     "metric": "[gopurs] backend total",
@@ -202,7 +202,7 @@
     "aff_checks": 45,
     "avar_stress_items": 1000,
     "bootstrap": {
-      "compiler": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-optimization-20261003/frontend/purs",
+      "compiler": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-optimization-20261003/frontend/purs",
       "modules": 500,
       "types": 290702
     },
@@ -212,7 +212,7 @@
       "verified_at": "2026-10-03T19:50:19.817Z",
       "campaigns": [
         {
-          "directory": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-host-defaults-20261003/default-runs",
+          "directory": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-host-defaults-20261003/default-runs",
           "results_sha256": "9df375c4672fa25d638f0bd2c1c887f79b08522b8c31d35658246c5c06bf4a4f",
           "generations": 30,
           "identical_files": 8820
@@ -224,23 +224,23 @@
   },
   "source_records": [
     {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-host-defaults-20261003/baseline.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-host-defaults-20261003/baseline.json",
       "sha256": "50df8e4a473c189d1cb90444a4d7cc0566b18c8d3f902f2d10b675d3ccf38c6d"
     },
     {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-host-defaults-20261003/qualification.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-host-defaults-20261003/qualification.json",
       "sha256": "e547aa2b371154a43c21b20c5d8847fb37f895ff099906919fccdeb970ba4a4e"
     },
     {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-host-defaults-20261003/hosts/results.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-host-defaults-20261003/hosts/results.json",
       "sha256": "e358ce960eff78fe59e57372c10ce7003b113d460bc49f3e09acc07173af8e1a"
     },
     {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-host-defaults-20261003/default-runs/results.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-host-defaults-20261003/default-runs/results.json",
       "sha256": "9df375c4672fa25d638f0bd2c1c887f79b08522b8c31d35658246c5c06bf4a4f"
     },
     {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-host-defaults-20261003/verification.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-host-defaults-20261003/verification.json",
       "sha256": "de62d8dd3fac57b675bdc51cc22c39820a9cc365a9fd8b9418b685691631c954"
     }
   ]

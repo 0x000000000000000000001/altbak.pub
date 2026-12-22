@@ -2,7 +2,7 @@
   "schema": 1,
   "status": "passed",
   "date": "2026-10-05",
-  "archive": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004",
+  "archive": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004",
   "protocol": {
     "metric": "backend total",
     "jobs": {
@@ -22,7 +22,7 @@
     "stop": "After all priority mechanisms and a final profile review, three distinct mechanisms without a retained gain"
   },
   "compilers": {
-    "directory": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/compiler",
+    "directory": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/compiler",
     "origin": "/Users/0x1/Documents/htdocs/gopurs/gopurs",
     "files": [
       {
@@ -67,35 +67,35 @@
       }
     ],
     "qualification": {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/results.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/results.json",
       "sha256": "913f7b13fa1ecb9ab9fd0f1dbce9cc3dcddbca11bcf0641d415f1c5204709c74"
     }
   },
   "qualification": {
-    "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/results.json",
+    "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/results.json",
     "sha256": "913f7b13fa1ecb9ab9fd0f1dbce9cc3dcddbca11bcf0641d415f1c5204709c74"
   },
   "production_contracts": {
-    "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/contracts/results.json",
+    "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/contracts/results.json",
     "sha256": "32ac1bf6c1a654bb52dfc8a200dc0e89166a74278603c951fb5da7fc2852b226"
   },
   "applications": {
-    "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/results.json",
+    "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/results.json",
     "sha256": "a9bd2dd6af30958a5b727650b242b9ffa8331b0da25b2654620692151503c003",
     "harness": [
       {
-        "source": "/Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/gopurs-rust-saturation/validate.mjs",
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/harness/0.mjs",
+        "source": "/Users/0x1/Documents/htdocs/polypurs/bin/benchmark/gopurs-rust-saturation/validate.mjs",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/harness/0.mjs",
         "sha256": "e8843901702ce0154d41955190fd9e8e32235fe12e3b63037695eccb8a286e8c"
       },
       {
-        "source": "/Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/gopurs-rust-saturation/common.mjs",
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/harness/1.mjs",
+        "source": "/Users/0x1/Documents/htdocs/polypurs/bin/benchmark/gopurs-rust-saturation/common.mjs",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/harness/1.mjs",
         "sha256": "2d2fdb9381fa1b172aaf54f2b8931598004c0e51dcb10e0a4dad9135fdd63468"
       },
       {
-        "source": "/Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/gopurs-aff/common.mjs",
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/harness/2.mjs",
+        "source": "/Users/0x1/Documents/htdocs/polypurs/bin/benchmark/gopurs-aff/common.mjs",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/harness/2.mjs",
         "sha256": "f57cb8c3a61d9737edd73e1762a6c3aa7211ced81dee3c33f6e7f63274cfc26f"
       }
     ],
@@ -110,10 +110,10 @@
               "go",
               "build",
               "-o",
-              "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-aff/tests",
+              "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-aff/tests",
               "./main"
             ],
-            "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-aff/generated",
+            "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-aff/generated",
             "exit_code": 0,
             "signal": null,
             "wall_ms": 3804.09725,
@@ -125,15 +125,15 @@
             "explicit_environment": {
               "GOGC": "1000"
             },
-            "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-aff/logs/go-build.stdout",
-            "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-aff/logs/go-build.stderr"
+            "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-aff/logs/go-build.stdout",
+            "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-aff/logs/go-build.stderr"
           },
           {
             "label": "go-execute",
             "command": [
-              "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-aff/tests"
+              "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-aff/tests"
             ],
-            "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-aff/runtime/input",
+            "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-aff/runtime/input",
             "exit_code": 0,
             "signal": null,
             "wall_ms": 2677.638917,
@@ -145,13 +145,13 @@
             "explicit_environment": {
               "GOGC": "1000"
             },
-            "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-aff/logs/go-execute.stdout",
-            "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-aff/logs/go-execute.stderr"
+            "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-aff/logs/go-execute.stdout",
+            "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-aff/logs/go-execute.stderr"
           }
         ],
         "generated_sha256": "b363013477126779f86b6206b3c74a09cfe500965c9d7fd3209453cda7568e51",
         "execution": {
-          "directory": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-aff/runtime/input",
+          "directory": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-aff/runtime/input",
           "input_sha256": "ad73e19adc287e31b6ad374959a54e53d2b129ea0b177c00d47bf27ebd1534b1",
           "created": [],
           "changed": [],
@@ -179,10 +179,10 @@
               "go",
               "build",
               "-o",
-              "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-arrays/tests",
+              "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-arrays/tests",
               "./main"
             ],
-            "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-arrays/generated",
+            "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-arrays/generated",
             "exit_code": 0,
             "signal": null,
             "wall_ms": 5531.807208000001,
@@ -194,15 +194,15 @@
             "explicit_environment": {
               "GOGC": "1000"
             },
-            "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-arrays/logs/go-build.stdout",
-            "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-arrays/logs/go-build.stderr"
+            "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-arrays/logs/go-build.stdout",
+            "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-arrays/logs/go-build.stderr"
           },
           {
             "label": "go-execute",
             "command": [
-              "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-arrays/tests"
+              "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-arrays/tests"
             ],
-            "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-arrays/runtime/input",
+            "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-arrays/runtime/input",
             "exit_code": 0,
             "signal": null,
             "wall_ms": 771.3073329999988,
@@ -214,13 +214,13 @@
             "explicit_environment": {
               "GOGC": "1000"
             },
-            "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-arrays/logs/go-execute.stdout",
-            "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-arrays/logs/go-execute.stderr"
+            "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-arrays/logs/go-execute.stdout",
+            "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-arrays/logs/go-execute.stderr"
           }
         ],
         "generated_sha256": "e5c90a805f1bade11a4c3af1d269b2eb4304fee2f416927d74a9cf5ddceee7ef",
         "execution": {
-          "directory": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-arrays/runtime/input",
+          "directory": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-arrays/runtime/input",
           "input_sha256": "6827008c4ea89c4497f191690cbc2350f7f281a5c8f08858c7cbf2af82ac467c",
           "created": [],
           "changed": [],
@@ -246,10 +246,10 @@
               "go",
               "build",
               "-o",
-              "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-spec/tests",
+              "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-spec/tests",
               "./main"
             ],
-            "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-spec/generated",
+            "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-spec/generated",
             "exit_code": 0,
             "signal": null,
             "wall_ms": 7074.759250000001,
@@ -261,15 +261,15 @@
             "explicit_environment": {
               "GOGC": "1000"
             },
-            "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-spec/logs/go-build.stdout",
-            "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-spec/logs/go-build.stderr"
+            "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-spec/logs/go-build.stdout",
+            "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-spec/logs/go-build.stderr"
           },
           {
             "label": "go-execute",
             "command": [
-              "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-spec/tests"
+              "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-spec/tests"
             ],
-            "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-spec/runtime/input",
+            "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-spec/runtime/input",
             "exit_code": 0,
             "signal": null,
             "wall_ms": 381.1320000000014,
@@ -281,13 +281,13 @@
             "explicit_environment": {
               "GOGC": "1000"
             },
-            "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-spec/logs/go-execute.stdout",
-            "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-spec/logs/go-execute.stderr"
+            "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-spec/logs/go-execute.stdout",
+            "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-spec/logs/go-execute.stderr"
           }
         ],
         "generated_sha256": "7e05279636841b77fde77ffd49f999875123d34610b4e56eb0ea966cf9d70dd7",
         "execution": {
-          "directory": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-spec/runtime/input",
+          "directory": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-spec/runtime/input",
           "input_sha256": "934de895eef85c94cd0a134f7359c8e0ee83e9fd54894d2cd5446705279a1216",
           "created": [],
           "changed": [],
@@ -313,10 +313,10 @@
               "go",
               "build",
               "-o",
-              "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-yoga-json/tests",
+              "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-yoga-json/tests",
               "./main"
             ],
-            "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-yoga-json/generated",
+            "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-yoga-json/generated",
             "exit_code": 0,
             "signal": null,
             "wall_ms": 9464.677208000001,
@@ -328,15 +328,15 @@
             "explicit_environment": {
               "GOGC": "1000"
             },
-            "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-yoga-json/logs/go-build.stdout",
-            "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-yoga-json/logs/go-build.stderr"
+            "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-yoga-json/logs/go-build.stdout",
+            "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-yoga-json/logs/go-build.stderr"
           },
           {
             "label": "go-execute",
             "command": [
-              "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-yoga-json/tests"
+              "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-yoga-json/tests"
             ],
-            "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-yoga-json/runtime/input",
+            "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-yoga-json/runtime/input",
             "exit_code": 0,
             "signal": null,
             "wall_ms": 390.6965829999972,
@@ -348,13 +348,13 @@
             "explicit_environment": {
               "GOGC": "1000"
             },
-            "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-yoga-json/logs/go-execute.stdout",
-            "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-yoga-json/logs/go-execute.stderr"
+            "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-yoga-json/logs/go-execute.stdout",
+            "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-yoga-json/logs/go-execute.stderr"
           }
         ],
         "generated_sha256": "7f9a528bff226b55162c3c342d8a18d3da7435399daf60d07ad0016bc483f4b2",
         "execution": {
-          "directory": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-yoga-json/runtime/input",
+          "directory": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-yoga-json/runtime/input",
           "input_sha256": "871e15850ec1866e51250ca31127b5e2e73702974725704c32b88243f3837fe7",
           "created": [
             {
@@ -368,7 +368,7 @@
         },
         "binary_sha256": "80b2eb2e6e9b1750863f4e7ec8531ed169553407682ed6e68ca9f30ce2590dba",
         "spec_results": {
-          "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-yoga-json/runtime/input/.spec-results",
+          "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-yoga-json/runtime/input/.spec-results",
           "sha256": "5ad713afb18ccd369185497ae17236c18fbe10e42f65389529dbb07ce9b00127",
           "passed": 50
         },
@@ -391,10 +391,10 @@
               "go",
               "build",
               "-o",
-              "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-enums/tests",
+              "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-enums/tests",
               "./main"
             ],
-            "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-enums/generated",
+            "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-enums/generated",
             "exit_code": 0,
             "signal": null,
             "wall_ms": 2450.304417000003,
@@ -406,15 +406,15 @@
             "explicit_environment": {
               "GOGC": "1000"
             },
-            "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-enums/logs/go-build.stdout",
-            "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-enums/logs/go-build.stderr"
+            "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-enums/logs/go-build.stdout",
+            "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-enums/logs/go-build.stderr"
           },
           {
             "label": "go-execute",
             "command": [
-              "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-enums/tests"
+              "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-enums/tests"
             ],
-            "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-enums/runtime/input",
+            "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-enums/runtime/input",
             "exit_code": 0,
             "signal": null,
             "wall_ms": 337.9746659999946,
@@ -426,13 +426,13 @@
             "explicit_environment": {
               "GOGC": "1000"
             },
-            "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-enums/logs/go-execute.stdout",
-            "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-enums/logs/go-execute.stderr"
+            "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-enums/logs/go-execute.stdout",
+            "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-enums/logs/go-execute.stderr"
           }
         ],
         "generated_sha256": "8bbaa5fced4b758b2e60f5ee01f555bda44ae04269b055652cf5bd515c389717",
         "execution": {
-          "directory": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-enums/runtime/input",
+          "directory": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-enums/runtime/input",
           "input_sha256": "b844eae0f2f426470352a2cc09b014b019671d30df726ea1b0f7ef4ccef10afd",
           "created": [],
           "changed": [],
@@ -458,10 +458,10 @@
               "go",
               "build",
               "-o",
-              "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-js-promise/tests",
+              "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-js-promise/tests",
               "./main"
             ],
-            "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-js-promise/generated",
+            "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-js-promise/generated",
             "exit_code": 0,
             "signal": null,
             "wall_ms": 1673.7385829999985,
@@ -473,15 +473,15 @@
             "explicit_environment": {
               "GOGC": "1000"
             },
-            "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-js-promise/logs/go-build.stdout",
-            "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-js-promise/logs/go-build.stderr"
+            "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-js-promise/logs/go-build.stdout",
+            "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-js-promise/logs/go-build.stderr"
           },
           {
             "label": "go-execute",
             "command": [
-              "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-js-promise/tests"
+              "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-js-promise/tests"
             ],
-            "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-js-promise/runtime/input",
+            "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-js-promise/runtime/input",
             "exit_code": 0,
             "signal": null,
             "wall_ms": 290.3049170000013,
@@ -493,13 +493,13 @@
             "explicit_environment": {
               "GOGC": "1000"
             },
-            "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-js-promise/logs/go-execute.stdout",
-            "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-js-promise/logs/go-execute.stderr"
+            "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-js-promise/logs/go-execute.stdout",
+            "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-js-promise/logs/go-execute.stderr"
           }
         ],
         "generated_sha256": "47f5258fd15dd81173fb97d34ecf71daaa4aaf065b1653c445218bf26c074b09",
         "execution": {
-          "directory": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-js-promise/runtime/input",
+          "directory": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-js-promise/runtime/input",
           "input_sha256": "b890b057e61f0214f76e2457a5d365adb6fc4edb96d6fc91d1ebc45948079828",
           "created": [],
           "changed": [],
@@ -525,10 +525,10 @@
               "go",
               "build",
               "-o",
-              "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-prelude/tests",
+              "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-prelude/tests",
               "./main"
             ],
-            "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-prelude/generated",
+            "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-prelude/generated",
             "exit_code": 0,
             "signal": null,
             "wall_ms": 2271.033540999997,
@@ -540,15 +540,15 @@
             "explicit_environment": {
               "GOGC": "1000"
             },
-            "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-prelude/logs/go-build.stdout",
-            "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-prelude/logs/go-build.stderr"
+            "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-prelude/logs/go-build.stdout",
+            "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-prelude/logs/go-build.stderr"
           },
           {
             "label": "go-execute",
             "command": [
-              "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-prelude/tests"
+              "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-prelude/tests"
             ],
-            "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-prelude/runtime/input",
+            "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-prelude/runtime/input",
             "exit_code": 0,
             "signal": null,
             "wall_ms": 319.557541999995,
@@ -560,13 +560,13 @@
             "explicit_environment": {
               "GOGC": "1000"
             },
-            "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-prelude/logs/go-execute.stdout",
-            "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-prelude/logs/go-execute.stderr"
+            "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-prelude/logs/go-execute.stdout",
+            "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-prelude/logs/go-execute.stderr"
           }
         ],
         "generated_sha256": "8d60df1bd845c309962d3963a5a305da3dbc30bae3c6e3140bdd373b7ddebd58",
         "execution": {
-          "directory": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-prelude/runtime/input",
+          "directory": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-prelude/runtime/input",
           "input_sha256": "cbdb6841efd9656f578ae384dbb3e7a36340f0b2e6ce7509e0c7b56c3325df03",
           "created": [],
           "changed": [],
@@ -592,10 +592,10 @@
               "go",
               "build",
               "-o",
-              "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-strings/tests",
+              "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-strings/tests",
               "./main"
             ],
-            "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-strings/generated",
+            "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-strings/generated",
             "exit_code": 0,
             "signal": null,
             "wall_ms": 4105.180375000004,
@@ -607,15 +607,15 @@
             "explicit_environment": {
               "GOGC": "1000"
             },
-            "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-strings/logs/go-build.stdout",
-            "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-strings/logs/go-build.stderr"
+            "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-strings/logs/go-build.stdout",
+            "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-strings/logs/go-build.stderr"
           },
           {
             "label": "go-execute",
             "command": [
-              "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-strings/tests"
+              "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-strings/tests"
             ],
-            "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-strings/runtime/input",
+            "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-strings/runtime/input",
             "exit_code": 0,
             "signal": null,
             "wall_ms": 346.41229100000055,
@@ -627,13 +627,13 @@
             "explicit_environment": {
               "GOGC": "1000"
             },
-            "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-strings/logs/go-execute.stdout",
-            "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-strings/logs/go-execute.stderr"
+            "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-strings/logs/go-execute.stdout",
+            "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-strings/logs/go-execute.stderr"
           }
         ],
         "generated_sha256": "0f657d7cbf8df98131dc649e39b3b22514a51e3f0654b90ffe707c6100d40aca",
         "execution": {
-          "directory": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-strings/runtime/input",
+          "directory": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/gopurs-strings/runtime/input",
           "input_sha256": "37824e6da7f39f41f444b81fe31038e4670f963c9bfee8e4c7037bd8a03eb18e",
           "created": [],
           "changed": [],
@@ -660,7 +660,7 @@
               "mod",
               "tidy"
             ],
-            "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/b8x/generated",
+            "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/b8x/generated",
             "exit_code": 0,
             "signal": null,
             "wall_ms": 1141.9671250000029,
@@ -672,8 +672,8 @@
             "explicit_environment": {
               "GOGC": "1000"
             },
-            "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/b8x/logs/go-mod-tidy.stdout",
-            "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/b8x/logs/go-mod-tidy.stderr"
+            "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/b8x/logs/go-mod-tidy.stdout",
+            "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/b8x/logs/go-mod-tidy.stderr"
           },
           {
             "label": "go-build",
@@ -682,7 +682,7 @@
               "build",
               "./..."
             ],
-            "cwd": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/b8x/generated",
+            "cwd": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/b8x/generated",
             "exit_code": 0,
             "signal": null,
             "wall_ms": 61204.627499999995,
@@ -694,8 +694,8 @@
             "explicit_environment": {
               "GOGC": "1000"
             },
-            "stdout": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/b8x/logs/go-build.stdout",
-            "stderr": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/b8x/logs/go-build.stderr"
+            "stdout": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/b8x/logs/go-build.stdout",
+            "stderr": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/b8x/logs/go-build.stderr"
           }
         ],
         "generated_sha256": "b4df8c3e6c9345cab33deedd3428ad602dc2c881eb6c0b3ecca3405275498f27",
@@ -1727,36 +1727,36 @@
     },
     "evidence": [
       {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/selection-audits.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/selection-audits.json",
         "sha256": "a90963ca6794e7ff68c06452e39d38f6d6652dc15ff0862e71e61c9001e03b82"
       },
       {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/pre-selection/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/pre-selection/results.json",
         "sha256": "3ac7c59bd385ee641d7c9249c46655caea5d2988bc50a801adb9706021edf64a"
       },
       {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/candidates/composition-v3/build.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/candidates/composition-v3/build.json",
         "sha256": "4ba24c4cdc33086bd05f9c5a76333e80d588f72982b8000691ccbb8b3ddb0b50"
       },
       {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/composition-v3/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/composition-v3/results.json",
         "sha256": "1663ed179c5b63a1b6cc787067c56c629b43bc1006de29d5bff51ab1d55b6fa3"
       },
       {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/composition-v2-full-table/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/composition-v2-full-table/results.json",
         "sha256": "a0866cfccf4143832646d8ec15e25e4bd913f771f52849d03b956aeb85193767"
       },
       {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/composition-v3-full-table/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/composition-v3-full-table/results.json",
         "sha256": "9c27a86fee9e62be81ddf4700027501457f53a10b87f8feef2613f406fd4189a"
       },
       {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/screening-profile-provenance.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/screening-profile-provenance.json",
         "sha256": "a201700ee4e53c695c9543aa957b2282bf13d690be4a12464d22cbf55f3216bc"
       }
     ],
     "evidence_file": {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/selection.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/selection.json",
       "sha256": "7ebb9f6c61fdd05931a0a6336a2ce45c46671f3ab7ece9ff79ebcd0610267b89"
     }
   },
@@ -1785,7 +1785,7 @@
     "profiles": [
       {
         "name": "gopurs-arrays",
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-arrays/summary.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-arrays/summary.json",
         "sha256": "4a0578d8bad834e78fdb37ce868b05211c577ad00022261cac6a5a7f0e0c7a49",
         "samples": 1305,
         "capture_window": "From the requested start marker until process exit; later phases are included",
@@ -1888,7 +1888,7 @@
       },
       {
         "name": "b8x",
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-b8x/summary.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-b8x/summary.json",
         "sha256": "6667e98acf189625a41e2f0eb194fcf8a92d37ae74ef94f1a6ec2b4f4c5a6ed6",
         "samples": 85486,
         "capture_window": "From the requested start marker until process exit; later phases are included",
@@ -1991,7 +1991,7 @@
       },
       {
         "name": "gopurs-aff",
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-aff/summary.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-aff/summary.json",
         "sha256": "b2207fdd59cf94a5bb520ed4967c7959528ff50b70364271a9fe51e463d581b1",
         "samples": 3844,
         "capture_window": "From the requested start marker until process exit; later phases are included",
@@ -2096,59 +2096,59 @@
     "rationale": "The priority emission/allocation and preparation/monomorphization mechanisms have been investigated. After the last newly winning mechanism, three successive distinct mechanism experiments failed the practical thresholds; subsequent composition confirmation is not a new mechanism. Final profiles show the already-tested directive filtering/removal and type-name/eligibility costs on b8x, and distributed syntax traversal, analysis, scope and code generation on Arrays/Aff. No new isolated mechanism with a convincing threshold-sized benefit emerged from this review. This is practical saturation for this campaign and corpus, not a proof that further optimization is impossible.",
     "evidence": [
       {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profile-followups-sequence.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profile-followups-sequence.json",
         "sha256": "435f77879512ff725e3be0c89eb26cf293c8bbb33b025dfeae14330d707e6a86"
       },
       {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/composition-v3-reprofile.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/composition-v3-reprofile.json",
         "sha256": "a3bfd555324d5cfab0bd8a4e3dddfbae16100c1240df0011a46b666fcd8bc8c3"
       },
       {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/composition-v3-full-table/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/composition-v3-full-table/results.json",
         "sha256": "9c27a86fee9e62be81ddf4700027501457f53a10b87f8feef2613f406fd4189a"
       },
       {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/cached-eligibility/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/cached-eligibility/results.json",
         "sha256": "aa5af36ede49f3f575418506d282b4e7617eb329cf04ff93ac0890588cf4e21a"
       },
       {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/suffix-contributions/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/suffix-contributions/results.json",
         "sha256": "54c7508de338de552891672330f5aa22cf3201aa2bd32b36786297d78fa9ea78"
       },
       {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/mangle-chunks/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/mangle-chunks/results.json",
         "sha256": "c2a12c96fffafa9c90dcf2950a7026325dc60e173cc2accfff566ade02468df2"
       },
       {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-arrays/summary.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-arrays/summary.json",
         "sha256": "4a0578d8bad834e78fdb37ce868b05211c577ad00022261cac6a5a7f0e0c7a49"
       },
       {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-b8x/summary.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-b8x/summary.json",
         "sha256": "6667e98acf189625a41e2f0eb194fcf8a92d37ae74ef94f1a6ec2b4f4c5a6ed6"
       },
       {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-aff/summary.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-aff/summary.json",
         "sha256": "b2207fdd59cf94a5bb520ed4967c7959528ff50b70364271a9fe51e463d581b1"
       }
     ],
     "evidence_file": {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/closure.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/closure.json",
       "sha256": "8453572ca035f7a761e2852b2ad06689de5169480d81f17d359fcab4d620d625"
     }
   },
   "cleanup": {
-    "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/purust-reclamation.json",
+    "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/purust-reclamation.json",
     "sha256": "030652818b865e95088ee79f37dd2010a132de0048b9beb48d76aecf7cefb9cc",
     "logical_bytes_removed": 28837597998
   },
   "historical": {
-    "publication": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/compilation-refresh-20261004/publication.json",
+    "publication": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/compilation-refresh-20261004/publication.json",
     "sha256": "296f2e146c307237ddc2c05526f1a60cef7e23103617ce35adb8670201a1f7f0"
   },
   "audits": [
     {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/production-full-table/results.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/production-full-table/results.json",
       "sha256": "9ab21779b68cdff99e4dee74c93517982bad4d021374f9254f01378b897667b3",
       "status": "passed",
       "projects": 51,
@@ -2163,7 +2163,7 @@
       }
     },
     {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/production-published-paired/results.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/production-published-paired/results.json",
       "sha256": "d160aecdab3caad6c9927af9554b0f5271b88a3917f46462c5c7f11bdcb972e0",
       "status": "passed",
       "projects": 51,
@@ -2220,11 +2220,11 @@
     "detected_at": "2026-10-05T06:04:16.987Z",
     "reason": "No campaign process remains; the persisted measurement stopped during a project without a final notification. Cause not established.",
     "previous": {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/recovery-1/production-before.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/recovery-1/production-before.json",
       "sha256": "3a9e55ed47b7e3d91f7265e5c1ca9f3e2a59765c83f62bc96edcb73570610591"
     },
     "interrupted_measurement": {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/recovery-1/full-table-before.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/recovery-1/full-table-before.json",
       "sha256": "376fac8eeed42e7e6274724bfc93cc5597562cc2c6e1400982f226adf822245b"
     },
     "retained_projects": [
@@ -3616,7 +3616,7 @@
       }
     ],
     "table_audit": {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/production-full-table/results.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/production-full-table/results.json",
       "sha256": "9ab21779b68cdff99e4dee74c93517982bad4d021374f9254f01378b897667b3",
       "status": "passed",
       "projects": 51,
@@ -3636,29 +3636,29 @@
     "started_at": "2026-10-05T06:36:27.645Z",
     "reason": "The Yoga JSON application succeeded but created .spec-results in its frozen-input working directory. No existing frozen file changed. Retry application execution in private copies.",
     "preflight": {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/application-recovery-1/preflight.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/application-recovery-1/preflight.json",
       "sha256": "be9ac95f4f792b2840bd205ee2a837db2524789a58e9a00991456708300aa787"
     },
     "failed_applications": {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications/results.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications/results.json",
       "sha256": "e37d86c3f8653dd1c3cd4ac3fa4c738ef43b1d00afc1ab31ced7b40613086e36"
     },
     "previous": {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/application-recovery-1/production-before.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/application-recovery-1/production-before.json",
       "sha256": "fa3411848c9cb1ca54f97ac4ab9db1b6d7eabdb2854e2db664a483b651251ab9"
     },
     "preserved_measurements": [
       {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/production-full-table/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/production-full-table/results.json",
         "sha256": "9ab21779b68cdff99e4dee74c93517982bad4d021374f9254f01378b897667b3"
       },
       {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/production-published-paired/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/production-published-paired/results.json",
         "sha256": "d160aecdab3caad6c9927af9554b0f5271b88a3917f46462c5c7f11bdcb972e0"
       }
     ],
     "result": {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/results.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/production/applications-retry-1/results.json",
       "sha256": "a9bd2dd6af30958a5b727650b242b9ffa8331b0da25b2654620692151503c003"
     },
     "finished_at": "2026-10-05T06:38:29.028Z"
@@ -3683,7 +3683,7 @@
       "status": "passed",
       "reference": "direct-folds",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/bulk-directives/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/bulk-directives/results.json",
         "sha256": "c8217ff1c7a33ce41e76cf248ddf63b35ca0c77601291eaaed113a4ee4301f05"
       },
       "source_sha256": "d513cae64333c5b8d0ef1908cf7fa246edd429c522821053411d4f27803ffe6d",
@@ -3691,7 +3691,7 @@
       "generated_sha256": "3d60035b6fcd09ee826cc3be88edf7ab11c12a474d8005f04e7e6439b5decec6",
       "measured": {
         "evidence": {
-          "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/bulk-directives/results.json",
+          "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/bulk-directives/results.json",
           "sha256": "4254f6d77ef6257dc834cff4ae888484f0e16b66fd25876a3750d1bf8a314d9e"
         },
         "total_ms": {
@@ -4042,7 +4042,7 @@
       "status": "passed",
       "reference": "import-accumulator",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/cached-eligibility/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/cached-eligibility/results.json",
         "sha256": "dbc1732dc7219fd652b5a386c1f8ba9409fede860bf9196bc59a5a04b4102410"
       },
       "source_sha256": "806907ea38a3ab4966d96da93f4e9defd2bb02985612a1760aa5e38e51d914c6",
@@ -4050,7 +4050,7 @@
       "generated_sha256": "98682229310fc65abc8788704183cb1dfec89fda64f6fe04f785a7099231db75",
       "measured": {
         "evidence": {
-          "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/cached-eligibility/results.json",
+          "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/cached-eligibility/results.json",
           "sha256": "aa5af36ede49f3f575418506d282b4e7617eb329cf04ff93ac0890588cf4e21a"
         },
         "total_ms": {
@@ -4401,7 +4401,7 @@
       "status": "passed",
       "reference": "module-range-v2",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/closed-scope/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/closed-scope/results.json",
         "sha256": "567dd329046afbdd492c6cba61ba3fc3fbdc10568a3bc944f6586afd04dece53"
       },
       "source_sha256": "4a81a6c638f8542c4f8772ab172b8e633bdff549f32ab7ae281b5992c1b9049a",
@@ -4409,7 +4409,7 @@
       "generated_sha256": "b223de124b40885d538aa4c74c591ec36507fcce0796c9d17d26b38f8881b7c8",
       "measured": {
         "evidence": {
-          "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/closed-scope/results.json",
+          "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/closed-scope/results.json",
           "sha256": "4e1dc6410f4597fab29257c2efc8e12befda2c5115545a82f32c4cc509d4d568"
         },
         "total_ms": {
@@ -4760,7 +4760,7 @@
       "status": "passed",
       "reference": "import-accumulator",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/composition-no-range-v2/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/composition-no-range-v2/results.json",
         "sha256": "452f042ce39418cf877068b4fe1288eb385d370a0eb67a3493c4ff8bbe0b14f9"
       },
       "source_sha256": "19d9144564f0ddf0e8a01430a39c642ebeef3e58966cee6f246fb9fa6a32e59e",
@@ -4768,7 +4768,7 @@
       "generated_sha256": "cee0eaf3a674af3a5439746e192276a73dbe593fcd11126c07e525117a4ac983",
       "measured": {
         "evidence": {
-          "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/composition-no-range-v2/results.json",
+          "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/composition-no-range-v2/results.json",
           "sha256": "2323858bc39c5ccf099b680ebfd4b438d8133fb77df8a08e77d3d8ee55d03683"
         },
         "total_ms": {
@@ -5119,7 +5119,7 @@
       "status": "passed",
       "reference": "dynamic-preparation",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/composition-v1/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/composition-v1/results.json",
         "sha256": "63d59014242003601563f4cd350cd98cb5d33fc295dceba512c11f193c8cec73"
       },
       "source_sha256": "2402d9cbdacc2f213adfa591f43e82903ea37f0ab9de81acef7afc2720673170",
@@ -5127,7 +5127,7 @@
       "generated_sha256": "3682408bf5c8ae20112cd75277e5542c3cde092604765ed3110b52b0e3993f9c",
       "measured": {
         "evidence": {
-          "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/composition-v1/results.json",
+          "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/composition-v1/results.json",
           "sha256": "1f742018d92894c45a3596e93864e012d69b166e589eac91f1f3899bae3da6ba"
         },
         "total_ms": {
@@ -5478,7 +5478,7 @@
       "status": "passed",
       "reference": "composition-no-range-v2",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/composition-v3/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/composition-v3/results.json",
         "sha256": "1663ed179c5b63a1b6cc787067c56c629b43bc1006de29d5bff51ab1d55b6fa3"
       },
       "source_sha256": "c923c073cfb7c04e5dd4f56e7e05685d2d68c263810372481952779bc1ef10d7",
@@ -5486,7 +5486,7 @@
       "generated_sha256": "3e99fd0d53a67d491114e8f0819333627ddbc0b37179df29cbc92902b0ba6ec6",
       "measured": {
         "evidence": {
-          "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/composition-v3/results.json",
+          "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/composition-v3/results.json",
           "sha256": "0fa3e82dd661c9e6d0318f564769ce05e28aa26d81c3c159c1154a14635f224d"
         },
         "total_ms": {
@@ -5837,7 +5837,7 @@
       "status": "passed",
       "reference": "control",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/direct-folds/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/direct-folds/results.json",
         "sha256": "039bf84c458fce3f031a1491d0abd58546f56e359cec5ddc67c6a9853eb2f89d"
       },
       "source_sha256": "f0c3a8a22759d220c74165d203bda4aaf3b6a7817060a224b7c4ff6c1cedf5f3",
@@ -5845,7 +5845,7 @@
       "generated_sha256": "dfdd591c3b78a5277d9548728f7dfa3a2c8152942b1815dec424216c6e2a9778",
       "measured": {
         "evidence": {
-          "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/direct-folds/results.json",
+          "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/direct-folds/results.json",
           "sha256": "cdbda735db2415dc33ce0d5d731612c260a6a64ac07100b1d5e0751774f3e320"
         },
         "total_ms": {
@@ -6196,7 +6196,7 @@
       "status": "passed",
       "reference": "module-range-v2",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/dynamic-preparation/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/dynamic-preparation/results.json",
         "sha256": "299a3032a62b67e4f4619d59fdc82dfca929dbf99113c8fd1a68d19c18e45748"
       },
       "source_sha256": "eb18ae2275cc4436f0f77de8b411b8f4ad997f10e86b93bf5aab4244bd13e02a",
@@ -6204,7 +6204,7 @@
       "generated_sha256": "9fb70eb044513de2145c3ba5c8c2cb72377bfb00de24cf6b043d65f34a13557d",
       "measured": {
         "evidence": {
-          "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/dynamic-preparation/results.json",
+          "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/dynamic-preparation/results.json",
           "sha256": "34a83f4d06e953d7eab27eead0d5a100f638c5736499a8c24c57084723a3de79"
         },
         "total_ms": {
@@ -6555,7 +6555,7 @@
       "status": "passed",
       "reference": "composition-v1",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/import-accumulator/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/import-accumulator/results.json",
         "sha256": "a2ad5f3a27deff6e3ebe9d121eac97f7a85050283d95caa6ec3cf19bfc62c9da"
       },
       "source_sha256": "1bd3d05d95cf8b1847717dc817ea683bcb6552f9917ae154ee66085c4cb0e647",
@@ -6563,7 +6563,7 @@
       "generated_sha256": "94014d95c8f8ef5ba6210df52bd365d0174363659059f7bd931de2a8ba38b10b",
       "measured": {
         "evidence": {
-          "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/import-accumulator/results.json",
+          "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/import-accumulator/results.json",
           "sha256": "b14a3504a27dda0b9d50bffd438848400beff9c8c0550219b35f75d4b947f5a6"
         },
         "total_ms": {
@@ -6914,11 +6914,11 @@
       "status": "failed",
       "reference": "module-range-v2",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/lookup-first/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/lookup-first/results.json",
         "sha256": "a110ce08e8b4128dcce072ba1e053a90f7186767b1014b10a08294425632508c"
       },
       "source_sha256": "277c4e994b3213cf39d3d36b4aa2e4d9b4169f0bd1e070ff9fa67a2f0f06a1ce",
-      "failure": "AssertionError [ERR_ASSERTION]: Failed build; see /Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/lookup-first/logs/build.stderr",
+      "failure": "AssertionError [ERR_ASSERTION]: Failed build; see /Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/lookup-first/logs/build.stderr",
       "measured": null
     },
     {
@@ -6926,13 +6926,13 @@
       "status": "failed",
       "reference": "module-range-v2",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/lookup-first-v2/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/lookup-first-v2/results.json",
         "sha256": "a6f6852c17cce278bb16d25a922509601ddfa42fb81b5539269a0c0aefeb9faf"
       },
       "source_sha256": "d56b9a8a3a431225b4fbe5bc0b64962ba942785ca614857134148577941dafdc",
       "binary_sha256": "21568f280fed349eed178b7c5a067f297ec23522813f557def428980c6baca1f",
       "generated_sha256": "96a16c7e326ba108eb576596c264ccc4d2cb05097f05eb38cde7211def95f1ab",
-      "failure": "AssertionError [ERR_ASSERTION]: Failed monomorphize-cache; see /Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/lookup-first-v2/logs/monomorphize-cache.stderr",
+      "failure": "AssertionError [ERR_ASSERTION]: Failed monomorphize-cache; see /Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/lookup-first-v2/logs/monomorphize-cache.stderr",
       "measured": null
     },
     {
@@ -6940,7 +6940,7 @@
       "status": "passed",
       "reference": "module-range-v2",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/lookup-first-v3/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/lookup-first-v3/results.json",
         "sha256": "fd798092fca045ecdf98269c1a57ad9507ad788dd3b05bc9b7c61ad0da8f8db0"
       },
       "source_sha256": "d56b9a8a3a431225b4fbe5bc0b64962ba942785ca614857134148577941dafdc",
@@ -6948,7 +6948,7 @@
       "generated_sha256": "96a16c7e326ba108eb576596c264ccc4d2cb05097f05eb38cde7211def95f1ab",
       "measured": {
         "evidence": {
-          "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/lookup-first-v3/results.json",
+          "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/lookup-first-v3/results.json",
           "sha256": "e04dbce2d3d18dccf775ede9cdf576b89f0b2f195f1f9ff3a41a77f3baf99c44"
         },
         "total_ms": {
@@ -7299,7 +7299,7 @@
       "status": "passed",
       "reference": "import-accumulator",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/mangle-chunks/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/mangle-chunks/results.json",
         "sha256": "fe1d873bcfaf1a722ec0867d1164f2ab72f33ba91d43e79b741c64401c9eacbb"
       },
       "source_sha256": "d53635eadff62a0451a27d5961fe6e0e8f2b8400c581a595d7402d607bdae08a",
@@ -7307,7 +7307,7 @@
       "generated_sha256": "c82c88eda0113dd7acf627facd16a0ecbcf24800e426d8ffb19fb0290dfbc906",
       "measured": {
         "evidence": {
-          "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/mangle-chunks/results.json",
+          "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/mangle-chunks/results.json",
           "sha256": "c2a12c96fffafa9c90dcf2950a7026325dc60e173cc2accfff566ade02468df2"
         },
         "total_ms": {
@@ -7658,12 +7658,12 @@
       "status": "failed",
       "reference": "bulk-directives",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/module-range/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/module-range/results.json",
         "sha256": "7c1cfe563311685b2e4526f44cb04ac4256d7cb21ee4bb9ea391fb41277216b6"
       },
       "source_sha256": "306869ad363272fa45d2c4f78499676cff9064ce33f4cbccc7f97d71be13bd42",
       "generated_sha256": "d712d840245a43b944856657c864cb464a9b41c2244a954d19a730a4049c11b9",
-      "failure": "AssertionError [ERR_ASSERTION]: Failed build; see /Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/module-range/logs/build.stderr",
+      "failure": "AssertionError [ERR_ASSERTION]: Failed build; see /Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/module-range/logs/build.stderr",
       "measured": null
     },
     {
@@ -7671,7 +7671,7 @@
       "status": "passed",
       "reference": "bulk-directives",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/module-range-v2/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/module-range-v2/results.json",
         "sha256": "e93d8bb4a0b5345692eb8f1ba5c035f31cb6e6f4a17e3df126418c66a66f0a3c"
       },
       "source_sha256": "7d87361468d8b1d507732d998a9ff2061bd669c28fe84fb865f856e458a8fdb6",
@@ -7679,7 +7679,7 @@
       "generated_sha256": "4fab8c548bfa4c20cef7ce9629f0aae8906f742197177bb4e271fe3f558bb45c",
       "measured": {
         "evidence": {
-          "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/module-range-v2/results.json",
+          "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/module-range-v2/results.json",
           "sha256": "d5789723df02c31cab691113ad804adffda6150812e84d51533712be83fd7054"
         },
         "total_ms": {
@@ -8030,11 +8030,11 @@
       "status": "failed",
       "reference": "lookup-first-v3",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/precise-dependencies/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/precise-dependencies/results.json",
         "sha256": "8a8a68dd7ecf090b97437ce0ad7ee33c239909e8f70891c47601d93bb36fcb43"
       },
       "source_sha256": "d476ff49d27346a7b9721ac15c9e56327c3922ff3288e6ea1bd4d3ee29aeef7b",
-      "failure": "AssertionError [ERR_ASSERTION]: Failed build; see /Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/precise-dependencies/logs/build.stderr",
+      "failure": "AssertionError [ERR_ASSERTION]: Failed build; see /Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/precise-dependencies/logs/build.stderr",
       "measured": null
     },
     {
@@ -8042,13 +8042,13 @@
       "status": "failed",
       "reference": "lookup-first-v3",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/precise-dependencies-v2/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/precise-dependencies-v2/results.json",
         "sha256": "731953767a4f5a6663e9aa8a86360ed4fd0908efd721b7fd41780230197e5f7a"
       },
       "source_sha256": "cbbb0420c63559a65c8f595957dfcae80a2761687e277849537f091778825b1c",
       "binary_sha256": "34b48612aa29575f0c06821355608557dc8c83391c4bd977df04dcacd4786ca7",
       "generated_sha256": "0786aa18fc80b4ea9b4a13eef326a000ca7d9885b332ac6ec0f9d8edf89da9f8",
-      "failure": "AssertionError [ERR_ASSERTION]: Failed monomorphize-cache; see /Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/precise-dependencies-v2/logs/monomorphize-cache.stderr",
+      "failure": "AssertionError [ERR_ASSERTION]: Failed monomorphize-cache; see /Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/precise-dependencies-v2/logs/monomorphize-cache.stderr",
       "measured": null
     },
     {
@@ -8056,7 +8056,7 @@
       "status": "passed",
       "reference": "lookup-first-v3",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/precise-dependencies-v3/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/precise-dependencies-v3/results.json",
         "sha256": "d6569a4cc3ec952da4f5e3cacfad4ba2fdb7557cd5becac787314080532440df"
       },
       "source_sha256": "cbbb0420c63559a65c8f595957dfcae80a2761687e277849537f091778825b1c",
@@ -8064,7 +8064,7 @@
       "generated_sha256": "0786aa18fc80b4ea9b4a13eef326a000ca7d9885b332ac6ec0f9d8edf89da9f8",
       "measured": {
         "evidence": {
-          "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/precise-dependencies-v3/results.json",
+          "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/precise-dependencies-v3/results.json",
           "sha256": "bd0ab7acbc5edeb1dc3a85b01eccac19f3651828b19105391c761d6b2e86f34b"
         },
         "total_ms": {
@@ -8415,7 +8415,7 @@
       "status": "passed",
       "reference": "lookup-first-v3",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/precise-layout/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/precise-layout/results.json",
         "sha256": "32e25214f92079d82f52c2459ca83586532912994c08bd840127c03ceae782c6"
       },
       "source_sha256": "69ee73ac19cbd24c8d89df46a06ad618f45cecfb5089d5c07db0924384b9be94",
@@ -8423,7 +8423,7 @@
       "generated_sha256": "95f3666b87b950deae89d660f02d7fa4aa16c1fd792f352bda2101685f36b331",
       "measured": {
         "evidence": {
-          "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/precise-layout/results.json",
+          "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/precise-layout/results.json",
           "sha256": "8d3bbc6ac9ac0e0b6b94254b0ed741552c3adfa5765d2a6de04ad18bc10aa0c9"
         },
         "total_ms": {
@@ -8774,7 +8774,7 @@
       "status": "passed",
       "reference": "module-range-v2",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/prefix-directives/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/prefix-directives/results.json",
         "sha256": "041b060739a0648d1f12b69c3b2b6c05fe60b394a1a7e9e35f39851067bdbf39"
       },
       "source_sha256": "31aa982cea15726bc30e680f4fb1210515f0e7033f92e7190bddd7492f5a8ab2",
@@ -8782,7 +8782,7 @@
       "generated_sha256": "04933f6706c852a5e35ff0e8125ff12a356310f636daa0da3a11f52a5738370e",
       "measured": {
         "evidence": {
-          "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/prefix-directives/results.json",
+          "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/prefix-directives/results.json",
           "sha256": "7ee7c91b2ac12f2ac2e214b1fcb2ebba0bea48cb8dac8a6fa162fd43e4ca5447"
         },
         "total_ms": {
@@ -9133,7 +9133,7 @@
       "status": "passed",
       "reference": "module-range-v2",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/shared-range/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/shared-range/results.json",
         "sha256": "3e304f6480ebf5537fc266727a269c05d6130d545db27b009c8bf6050a084eb0"
       },
       "source_sha256": "37d547665f0b17e7929fef2074bf459d04b66f96f62a725e4cd21efea78a0760",
@@ -9141,7 +9141,7 @@
       "generated_sha256": "17fff4bc4195b889ad32c57559f74ed5c5b876b2748184db6b55ff90e0839119",
       "measured": {
         "evidence": {
-          "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/shared-range/results.json",
+          "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/shared-range/results.json",
           "sha256": "d01be54eba47f79d454085001b3144bf6f0d90b9ad64737ab830a35888ce97a5"
         },
         "total_ms": {
@@ -9492,7 +9492,7 @@
       "status": "passed",
       "reference": "import-accumulator",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/suffix-contributions/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/suffix-contributions/results.json",
         "sha256": "9628197c768127facea62c43bf2a4d197c1774f88326cd226e962ed8f3d4c4de"
       },
       "source_sha256": "864053e88b157193c290008d7151d865167c316a82ae6f69c21ce3b8d759d2c6",
@@ -9500,7 +9500,7 @@
       "generated_sha256": "3b7ea25bc6aa98c9186a78483ff03949ee87db14355bef09bb9e20c0471a30e1",
       "measured": {
         "evidence": {
-          "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/suffix-contributions/results.json",
+          "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/suffix-contributions/results.json",
           "sha256": "54c7508de338de552891672330f5aa22cf3201aa2bd32b36786297d78fa9ea78"
         },
         "total_ms": {
@@ -9851,13 +9851,13 @@
       "status": "failed",
       "reference": "module-range-v2",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/type-rewrite-memo/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/type-rewrite-memo/results.json",
         "sha256": "036a02ac6e814a4eabd8fe8ebcd7fadbaf62c1ba7421caa289b65fb7b61ec444"
       },
       "source_sha256": "98847ad9884d7237db9a32ffe01bf6154099b42066e1e19b646cbb528f29d91b",
       "binary_sha256": "148dc9e95c4375b9e2e809233abbe800d785924eca58736aa0918d3b2d57aab0",
       "generated_sha256": "155b8d2ad4d16b65740fd69718911e809f043f0260fd012ab742d7411de15265",
-      "failure": "AssertionError [ERR_ASSERTION]: Failed global-spine-annotations; see /Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/type-rewrite-memo/logs/global-spine-annotations.stderr",
+      "failure": "AssertionError [ERR_ASSERTION]: Failed global-spine-annotations; see /Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/type-rewrite-memo/logs/global-spine-annotations.stderr",
       "measured": null
     },
     {
@@ -9865,13 +9865,13 @@
       "status": "failed",
       "reference": "module-range-v2",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/type-rewrite-memo-v2/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/type-rewrite-memo-v2/results.json",
         "sha256": "1899814ab6a0c857c65c1badc822ee1fe8d6776ca4c8361ab62be72b09e9e4f3"
       },
       "source_sha256": "e5aaac2bd57e75ce8c260e186e1913f4090674af748dcc8bb8e88b7d4afaa280",
       "binary_sha256": "e0ba8a869e1fcb08cb6e0f2bf44532fe27d6da64d488261f23a5f641d4982cd6",
       "generated_sha256": "a4aec33710893189cb100d3a7fb1229d30cd8fc3eb45a38916ed4cde01971941",
-      "failure": "AssertionError [ERR_ASSERTION]: Failed monomorphize-cache; see /Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/type-rewrite-memo-v2/logs/monomorphize-cache.stderr",
+      "failure": "AssertionError [ERR_ASSERTION]: Failed monomorphize-cache; see /Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/type-rewrite-memo-v2/logs/monomorphize-cache.stderr",
       "measured": null
     },
     {
@@ -9879,7 +9879,7 @@
       "status": "passed",
       "reference": "module-range-v2",
       "evidence": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/proposals/type-rewrite-memo-v3/results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/proposals/type-rewrite-memo-v3/results.json",
         "sha256": "53adec17741996a6199d28a5a3d3df79793e3df77a03ade644a56545386272fa"
       },
       "source_sha256": "e5aaac2bd57e75ce8c260e186e1913f4090674af748dcc8bb8e88b7d4afaa280",
@@ -9887,7 +9887,7 @@
       "generated_sha256": "a4aec33710893189cb100d3a7fb1229d30cd8fc3eb45a38916ed4cde01971941",
       "measured": {
         "evidence": {
-          "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/runs/type-rewrite-memo-v3/results.json",
+          "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/runs/type-rewrite-memo-v3/results.json",
           "sha256": "33986a9043a7ae73e6cd6e0ae138cfb0950c0e0057af90fa93056fcc2ec98523"
         },
         "total_ms": {
@@ -10237,7 +10237,7 @@
   "profiles": [
     {
       "label": "baseline-b8x",
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/baseline-b8x/summary.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/baseline-b8x/summary.json",
       "sha256": "be0206c40e2cbf454f00fdfd0502d45a1d74b8e3c77de8e44158f536f0797ce6",
       "binary_sha256": "e3fa820c4e78fb0f0c5f4d8d7ed91314c73e5b6c0e0b7e3b0e780ec8401a9aa1",
       "identical_go_files": 2992,
@@ -10246,7 +10246,7 @@
     },
     {
       "label": "baseline-gopurs-aff",
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/baseline-gopurs-aff/summary.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/baseline-gopurs-aff/summary.json",
       "sha256": "08874b4bfec7bff9c390c7e37c8dc5be00238e5eeed40af0ae835d24dc4debbe",
       "binary_sha256": "e3fa820c4e78fb0f0c5f4d8d7ed91314c73e5b6c0e0b7e3b0e780ec8401a9aa1",
       "identical_go_files": 294,
@@ -10255,7 +10255,7 @@
     },
     {
       "label": "baseline-gopurs-arrays",
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/baseline-gopurs-arrays/summary.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/baseline-gopurs-arrays/summary.json",
       "sha256": "d2ba95a5bbb4e9d369a332252078d83c33243e8b177b53d81e7018afb05b5280",
       "binary_sha256": "e3fa820c4e78fb0f0c5f4d8d7ed91314c73e5b6c0e0b7e3b0e780ec8401a9aa1",
       "identical_go_files": 217,
@@ -10264,7 +10264,7 @@
     },
     {
       "label": "composition-v1-b8x",
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-b8x/summary.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-b8x/summary.json",
       "sha256": "9c6fc9026d29827de1dfa500c4dc1bf8c1f263a86aad9a75b684805ab3b60061",
       "binary_sha256": "24813afc5824b40cf40c024301596d432a397cdb44902d1aa93ec723c3e12d6d",
       "identical_go_files": 2992,
@@ -10273,14 +10273,14 @@
       "capture_window": "From the requested start marker until process exit; later phases are included",
       "tool_sha256": "4549044dcdb5f9135d4d0008c0eefff4180e8544f2aac160401d3593cfdfb21f",
       "sample": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-b8x/sample.txt",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-b8x/sample.txt",
         "sha256": "388328ce30b122cf129f9bdbc43fbf7ec00d10ffb6107c9e2db39613a1d1179b",
         "bytes": 1663896114
       }
     },
     {
       "label": "composition-v1-gopurs-aff",
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-gopurs-aff/summary.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-gopurs-aff/summary.json",
       "sha256": "57e60c1b9a0a7269dd788ad70cfa28944d55f31a6001b39c9c87b0e35eb16773",
       "binary_sha256": "24813afc5824b40cf40c024301596d432a397cdb44902d1aa93ec723c3e12d6d",
       "identical_go_files": 294,
@@ -10289,14 +10289,14 @@
       "capture_window": "From the requested start marker until process exit; later phases are included",
       "tool_sha256": "4549044dcdb5f9135d4d0008c0eefff4180e8544f2aac160401d3593cfdfb21f",
       "sample": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-gopurs-aff/sample.txt",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-gopurs-aff/sample.txt",
         "sha256": "6bd4f416c63448c7c7fb992b331fba5a4cb3f915e83bab1b75bce8b869fd726a",
         "bytes": 71849021
       }
     },
     {
       "label": "composition-v1-gopurs-arrays",
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-gopurs-arrays/summary.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-gopurs-arrays/summary.json",
       "sha256": "6fc639a0f6e805cd4b989e8649aad79b5d45c5e5fd0336dc019818ab29d2f74c",
       "binary_sha256": "24813afc5824b40cf40c024301596d432a397cdb44902d1aa93ec723c3e12d6d",
       "identical_go_files": 217,
@@ -10305,14 +10305,14 @@
       "capture_window": "From the requested start marker until process exit; later phases are included",
       "tool_sha256": "4549044dcdb5f9135d4d0008c0eefff4180e8544f2aac160401d3593cfdfb21f",
       "sample": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-gopurs-arrays/sample.txt",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-gopurs-arrays/sample.txt",
         "sha256": "d15fdece82a9ea3075e2bf5ea27a8c9824a5225e31b372b9c2111e70b7ebb58c",
         "bytes": 157795196
       }
     },
     {
       "label": "composition-v3-b8x",
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-b8x/summary.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-b8x/summary.json",
       "sha256": "6667e98acf189625a41e2f0eb194fcf8a92d37ae74ef94f1a6ec2b4f4c5a6ed6",
       "binary_sha256": "3c309e72bbe543f688f42a7382fed9b0aa671ff2b5c708e4277d1047f159f7ab",
       "identical_go_files": 2992,
@@ -10321,14 +10321,14 @@
       "capture_window": "From the requested start marker until process exit; later phases are included",
       "tool_sha256": "4549044dcdb5f9135d4d0008c0eefff4180e8544f2aac160401d3593cfdfb21f",
       "sample": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-b8x/sample.txt",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-b8x/sample.txt",
         "sha256": "471fb83f10773d49ee8529e475aea0ff721dd8fef78ef17497bae94a200afc1c",
         "bytes": 1668682693
       }
     },
     {
       "label": "composition-v3-gopurs-aff",
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-aff/summary.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-aff/summary.json",
       "sha256": "b2207fdd59cf94a5bb520ed4967c7959528ff50b70364271a9fe51e463d581b1",
       "binary_sha256": "3c309e72bbe543f688f42a7382fed9b0aa671ff2b5c708e4277d1047f159f7ab",
       "identical_go_files": 294,
@@ -10337,14 +10337,14 @@
       "capture_window": "From the requested start marker until process exit; later phases are included",
       "tool_sha256": "4549044dcdb5f9135d4d0008c0eefff4180e8544f2aac160401d3593cfdfb21f",
       "sample": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-aff/sample.txt",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-aff/sample.txt",
         "sha256": "51b17906ae1390011f7fc6c34f101f9aba148cebb2e7561cecda084bad8eb5cb",
         "bytes": 73640311
       }
     },
     {
       "label": "composition-v3-gopurs-arrays",
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-arrays/summary.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-arrays/summary.json",
       "sha256": "4a0578d8bad834e78fdb37ce868b05211c577ad00022261cac6a5a7f0e0c7a49",
       "binary_sha256": "3c309e72bbe543f688f42a7382fed9b0aa671ff2b5c708e4277d1047f159f7ab",
       "identical_go_files": 217,
@@ -10353,14 +10353,14 @@
       "capture_window": "From the requested start marker until process exit; later phases are included",
       "tool_sha256": "4549044dcdb5f9135d4d0008c0eefff4180e8544f2aac160401d3593cfdfb21f",
       "sample": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-arrays/sample.txt",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-arrays/sample.txt",
         "sha256": "48bdb6d89bad04bf9b8cbc02773a3adf658d2b9450202d2fd886f2d2029578da",
         "bytes": 139829847
       }
     },
     {
       "label": "diagnostic-folds-b8x",
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-folds-b8x/summary.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-folds-b8x/summary.json",
       "sha256": "3f4b7957f3aff896f23063c7f8b9c1a7159ce55c8ec2394513002cc6ec075f87",
       "binary_sha256": "2b436a7feb73edf4526d066ce58d84074e09eb8cafc059a5f0e1e044e9b43f34",
       "identical_go_files": 2992,
@@ -10369,7 +10369,7 @@
     },
     {
       "label": "diagnostic-folds-gopurs-arrays",
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-folds-gopurs-arrays/summary.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-folds-gopurs-arrays/summary.json",
       "sha256": "8884b1d748e9ed8feba99ca0dc356098f8ac543d78d09bec5a2491d5b4338e66",
       "binary_sha256": "2b436a7feb73edf4526d066ce58d84074e09eb8cafc059a5f0e1e044e9b43f34",
       "identical_go_files": 217,
@@ -10378,7 +10378,7 @@
     },
     {
       "label": "diagnostic-invalidations-b8x",
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-invalidations-b8x/summary.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-invalidations-b8x/summary.json",
       "sha256": "0385942a3d3d8568985b45d9977bdddfe8e7b1fe8ce09f57e713802486aae539",
       "binary_sha256": "505f8e9672f148ea1b6178ba44d90f802a4ae7a7200ee2d8cf48914e8f857e1f",
       "identical_go_files": 2992,
@@ -10387,7 +10387,7 @@
     },
     {
       "label": "diagnostic-invalidations-gopurs-arrays",
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-invalidations-gopurs-arrays/summary.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-invalidations-gopurs-arrays/summary.json",
       "sha256": "ee821c438fbb32e8533cf2fa7cd5c14d012ef48cc1aa55a7d77ad2a3beb70a5f",
       "binary_sha256": "505f8e9672f148ea1b6178ba44d90f802a4ae7a7200ee2d8cf48914e8f857e1f",
       "identical_go_files": 217,
@@ -10396,7 +10396,7 @@
     },
     {
       "label": "diagnostic-transitive-b8x",
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-transitive-b8x/summary.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-transitive-b8x/summary.json",
       "sha256": "b91110d6f011123899c1e69c70cad36328b08a64c217d8df9cb07b00ca7c8ffe",
       "binary_sha256": "0dc4f07cba23276b62cb05f2925e69c1131c5d12d5513acefebbd95dd913bb1c",
       "identical_go_files": 2992,
@@ -10405,7 +10405,7 @@
     },
     {
       "label": "diagnostic-transitive-gopurs-arrays",
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-transitive-gopurs-arrays/summary.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-transitive-gopurs-arrays/summary.json",
       "sha256": "4775b3445a4eafd6917d0d5f875100e79cf6ea89cb8a27a7fd4b5ce74ad18dac",
       "binary_sha256": "0dc4f07cba23276b62cb05f2925e69c1131c5d12d5513acefebbd95dd913bb1c",
       "identical_go_files": 217,
@@ -10415,15 +10415,15 @@
   ],
   "profile_archives": [
     {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/compressed-profiles-v1.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/compressed-profiles-v1.json",
       "sha256": "0ef526f757c73c7fc1683f91c3855047149702f45b02ade4cb6c90b41b0ecd1f",
       "logical_bytes_reclaimed": 13402796593,
       "files": [
         {
-          "original": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/baseline-b8x/sample.txt",
+          "original": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/baseline-b8x/sample.txt",
           "original_sha256": "c0d2400b55c9a49e9eb8972b54cf0a73010c4c2cc433e5f7c205d5a07a9ee0a0",
           "original_bytes": 2021557195,
-          "compressed": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/baseline-b8x/sample.txt.gz",
+          "compressed": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/baseline-b8x/sample.txt.gz",
           "compressed_sha256": "e7ef65783d2a4c1ab3275d16e06c30de30d0184f5994f49688f8539ed05d45f1",
           "compressed_bytes": 68879621,
           "restored_bytes_verified": true,
@@ -10431,10 +10431,10 @@
           "original_removed": true
         },
         {
-          "original": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/baseline-gopurs-aff/sample.txt",
+          "original": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/baseline-gopurs-aff/sample.txt",
           "original_sha256": "5f815f6f4935145d0ccdf65dedbcd8eccc03419788f12cd4a3f354f222ff4b01",
           "original_bytes": 74404987,
-          "compressed": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/baseline-gopurs-aff/sample.txt.gz",
+          "compressed": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/baseline-gopurs-aff/sample.txt.gz",
           "compressed_sha256": "dcc6b30b892e73c7663e2735f04c6ffb5956a77336df5365842d24b058fad562",
           "compressed_bytes": 3859038,
           "restored_bytes_verified": true,
@@ -10442,10 +10442,10 @@
           "original_removed": true
         },
         {
-          "original": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/baseline-gopurs-arrays/sample.txt",
+          "original": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/baseline-gopurs-arrays/sample.txt",
           "original_sha256": "aa6b7515dd0a6ba245cd47df04d915c58a3e959e243f0f15e511560548cf752d",
           "original_bytes": 382856234,
-          "compressed": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/baseline-gopurs-arrays/sample.txt.gz",
+          "compressed": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/baseline-gopurs-arrays/sample.txt.gz",
           "compressed_sha256": "3d08f5749aef49307a18eff36ec0ba6c4e2c9044d2637206392898764bdec019",
           "compressed_bytes": 8152248,
           "restored_bytes_verified": true,
@@ -10453,10 +10453,10 @@
           "original_removed": true
         },
         {
-          "original": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-folds-b8x/sample.txt",
+          "original": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-folds-b8x/sample.txt",
           "original_sha256": "a2111c478d74711b2eeaa5e78e151f6ac202e17c43bdedef86a896db03cbed5a",
           "original_bytes": 2105998786,
-          "compressed": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-folds-b8x/sample.txt.gz",
+          "compressed": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-folds-b8x/sample.txt.gz",
           "compressed_sha256": "94b7e3d64ce063221cb3638a99ed028da4056731f4066d6dc802b78485ceae07",
           "compressed_bytes": 74853784,
           "restored_bytes_verified": true,
@@ -10464,10 +10464,10 @@
           "original_removed": true
         },
         {
-          "original": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-folds-gopurs-arrays/sample.txt",
+          "original": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-folds-gopurs-arrays/sample.txt",
           "original_sha256": "8b5231059e21bc3d417bb4a675d1f5e3a2f037c2ad6eee765c99d611000c2085",
           "original_bytes": 371471987,
-          "compressed": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-folds-gopurs-arrays/sample.txt.gz",
+          "compressed": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-folds-gopurs-arrays/sample.txt.gz",
           "compressed_sha256": "cf8470cb1de085bab7f0a21ce737362a9a0d24cb81c3b121a8a598f16e37d1f1",
           "compressed_bytes": 8147873,
           "restored_bytes_verified": true,
@@ -10475,10 +10475,10 @@
           "original_removed": true
         },
         {
-          "original": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-invalidations-b8x/sample.txt",
+          "original": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-invalidations-b8x/sample.txt",
           "original_sha256": "e36cf828fdbd03e2a111ffd00303b7632cfca637770aa1b39693d434fd6fea08",
           "original_bytes": 4040559984,
-          "compressed": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-invalidations-b8x/sample.txt.gz",
+          "compressed": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-invalidations-b8x/sample.txt.gz",
           "compressed_sha256": "29bb1089f4ec0fc768d529565fed9521262df0b51930fac0253f0c194038b527",
           "compressed_bytes": 127188459,
           "restored_bytes_verified": true,
@@ -10486,10 +10486,10 @@
           "original_removed": true
         },
         {
-          "original": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-invalidations-gopurs-arrays/sample.txt",
+          "original": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-invalidations-gopurs-arrays/sample.txt",
           "original_sha256": "f920affc929b1fd598e733a5fed0257d2b6b9ae2adac27d159f3bc3d1ee1bbeb",
           "original_bytes": 413699694,
-          "compressed": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-invalidations-gopurs-arrays/sample.txt.gz",
+          "compressed": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-invalidations-gopurs-arrays/sample.txt.gz",
           "compressed_sha256": "134b43226a85dd0fd58ec60e593abdcf27d9f5f61a3e7823b9359c27e0db9588",
           "compressed_bytes": 9872619,
           "restored_bytes_verified": true,
@@ -10497,10 +10497,10 @@
           "original_removed": true
         },
         {
-          "original": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-transitive-b8x/sample.txt",
+          "original": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-transitive-b8x/sample.txt",
           "original_sha256": "97f25c2edaecd1faf14f1739adcc0a6de99a8f7bb39a442928d501470c553411",
           "original_bytes": 4016761685,
-          "compressed": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-transitive-b8x/sample.txt.gz",
+          "compressed": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-transitive-b8x/sample.txt.gz",
           "compressed_sha256": "9079ab8791cd2b9aa4e0c62b0952b33d319363875e38fe8056b47b3aa265c8fd",
           "compressed_bytes": 125663381,
           "restored_bytes_verified": true,
@@ -10508,10 +10508,10 @@
           "original_removed": true
         },
         {
-          "original": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-transitive-gopurs-arrays/sample.txt",
+          "original": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-transitive-gopurs-arrays/sample.txt",
           "original_sha256": "6740f43f36f3f1527f5f6c77799d0b6db52b3ebfa2bafec5acaa22297aad78a2",
           "original_bytes": 411868003,
-          "compressed": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-transitive-gopurs-arrays/sample.txt.gz",
+          "compressed": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/diagnostic-transitive-gopurs-arrays/sample.txt.gz",
           "compressed_sha256": "ad79401bf02760f165e5cc3793c7ecfd9e117ee07637380d94fc750fe369fec7",
           "compressed_bytes": 9764939,
           "restored_bytes_verified": true,
@@ -10521,15 +10521,15 @@
       ]
     },
     {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/compressed-profiles-v2.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/compressed-profiles-v2.json",
       "sha256": "2f32cd0f3c56f7e4d4a45c73996dea5a748a4a6c972f7325172a1d742cc21bc0",
       "logical_bytes_reclaimed": 1824493478,
       "files": [
         {
-          "original": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-b8x/sample.txt",
+          "original": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-b8x/sample.txt",
           "original_sha256": "388328ce30b122cf129f9bdbc43fbf7ec00d10ffb6107c9e2db39613a1d1179b",
           "original_bytes": 1663896114,
-          "compressed": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-b8x/sample.txt.gz",
+          "compressed": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-b8x/sample.txt.gz",
           "compressed_sha256": "d440f047b7e639d73d19702395d77954b5bad0d4b7c9ca55a4b79f0cf3040624",
           "compressed_bytes": 61529379,
           "restored_bytes_verified": true,
@@ -10537,10 +10537,10 @@
           "original_removed": true
         },
         {
-          "original": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-gopurs-aff/sample.txt",
+          "original": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-gopurs-aff/sample.txt",
           "original_sha256": "6bd4f416c63448c7c7fb992b331fba5a4cb3f915e83bab1b75bce8b869fd726a",
           "original_bytes": 71849021,
-          "compressed": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-gopurs-aff/sample.txt.gz",
+          "compressed": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-gopurs-aff/sample.txt.gz",
           "compressed_sha256": "687a7f1acd9732693fb791602d30dc03d2af747ad4822faaa7d42ab4d29bb2ad",
           "compressed_bytes": 3768505,
           "restored_bytes_verified": true,
@@ -10548,10 +10548,10 @@
           "original_removed": true
         },
         {
-          "original": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-gopurs-arrays/sample.txt",
+          "original": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-gopurs-arrays/sample.txt",
           "original_sha256": "d15fdece82a9ea3075e2bf5ea27a8c9824a5225e31b372b9c2111e70b7ebb58c",
           "original_bytes": 157795196,
-          "compressed": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-gopurs-arrays/sample.txt.gz",
+          "compressed": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v1-gopurs-arrays/sample.txt.gz",
           "compressed_sha256": "fe91455da979b9619d5434ffeb26a5466068b28a9e925ecba62b76236211856d",
           "compressed_bytes": 3748969,
           "restored_bytes_verified": true,
@@ -10561,15 +10561,15 @@
       ]
     },
     {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/compressed-profiles-v3.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/compressed-profiles-v3.json",
       "sha256": "6c5b850ce7fac790022dbab6338994978f01cf18c3cc0acc1be5d2163555658d",
       "logical_bytes_reclaimed": 1813440849,
       "files": [
         {
-          "original": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-b8x/sample.txt",
+          "original": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-b8x/sample.txt",
           "original_sha256": "471fb83f10773d49ee8529e475aea0ff721dd8fef78ef17497bae94a200afc1c",
           "original_bytes": 1668682693,
-          "compressed": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-b8x/sample.txt.gz",
+          "compressed": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-b8x/sample.txt.gz",
           "compressed_sha256": "e52fc0e82501ee433575639b8a6c5c992a0a21104404d1260661b9451defcd77",
           "compressed_bytes": 61475557,
           "restored_bytes_verified": true,
@@ -10577,10 +10577,10 @@
           "original_removed": true
         },
         {
-          "original": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-aff/sample.txt",
+          "original": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-aff/sample.txt",
           "original_sha256": "51b17906ae1390011f7fc6c34f101f9aba148cebb2e7561cecda084bad8eb5cb",
           "original_bytes": 73640311,
-          "compressed": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-aff/sample.txt.gz",
+          "compressed": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-aff/sample.txt.gz",
           "compressed_sha256": "726852932ee8f034729e0d657384e40f12f052683037f4a6823973bd6b6c0304",
           "compressed_bytes": 3900588,
           "restored_bytes_verified": true,
@@ -10588,10 +10588,10 @@
           "original_removed": true
         },
         {
-          "original": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-arrays/sample.txt",
+          "original": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-arrays/sample.txt",
           "original_sha256": "48bdb6d89bad04bf9b8cbc02773a3adf658d2b9450202d2fd886f2d2029578da",
           "original_bytes": 139829847,
-          "compressed": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-arrays/sample.txt.gz",
+          "compressed": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-saturation-20261004/profiles/composition-v3-gopurs-arrays/sample.txt.gz",
           "compressed_sha256": "ad0c7b7fc79ddde8c4fbe7caa24acc9ee6ee5499d0bb5e1163493b2b35604f14",
           "compressed_bytes": 3335857,
           "restored_bytes_verified": true,

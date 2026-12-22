@@ -1,8 +1,8 @@
 # Gopurs compilation refresh — 3 December 2026 (Chantier 16: balanced packages, Release overlay, compact prep, record aliases & PBO structural sharing)
 
-Post-Chantier 16 interleaved campaign covering: (1) all 51 frozen Oct 25 corpora (`b8x` + 50 `gopurs-*` libraries, **51/51 byte-identical JS/Go Release output**), and (2) the 6-scenario end-to-end (`frontend + backend + go build`, one-shot disk `GOPURS_DAEMON=0`, identical `go build` flags) comparison between `iris + gopurs` (Release / `--dev`) and `googoo` on `altbak.pub` (`App` & `AppAll`).
+Post-Chantier 16 interleaved campaign covering: (1) all 51 frozen Oct 25 corpora (`b8x` + 50 `gopurs-*` libraries, **51/51 byte-identical JS/Go Release output**), and (2) the 6-scenario end-to-end (`frontend + backend + go build`, one-shot disk `GOPURS_DAEMON=0`, identical `go build` flags) comparison between `iris + gopurs` (Release / `--dev`) and `googoo` on `polypurs` (`App` & `AppAll`).
 
-## Focus on `gopurs` & `googoo` (end-to-end on common `altbak.pub` corpus, one-shot disk)
+## Focus on `gopurs` & `googoo` (end-to-end on common `polypurs` corpus, one-shot disk)
 
 Scenario (`fe + be + go build`) | [iris](https://github.com/purefunctor/purescript-iris)<br>+ [gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | [iris](https://github.com/purefunctor/purescript-iris)<br>+ [gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | [googoo](https://github.com/i-am-the-slime/iris-go-backend) ([iris](https://github.com/purefunctor/purescript-iris) fork)<br>+ `go build`
 --- | --- | --- | ---

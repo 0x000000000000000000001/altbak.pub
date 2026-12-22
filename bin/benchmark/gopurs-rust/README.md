@@ -5,7 +5,7 @@ Tous les candidats exécutent **gopurs et produisent du Go**.
 Ils utilisent le fork `purescript-backend-optimizer-gopurs` ; Purust sert au
 bootstrap du compilateur.
 
-Depuis `altbak.pub`, archive du lot :
+Depuis `polypurs`, archive du lot :
 
 ```sh
 A=var/benchmark/gopurs-rust-optimization-20261003

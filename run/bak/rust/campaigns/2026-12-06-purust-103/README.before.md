@@ -3197,9 +3197,9 @@ Tool | Hand-written PHP<br>↓<br>Zend / FrankenPHP | Hand-written PureScript<br
 
 Scenario | PS → IR,<br>`purs` official | PS → IR,<br>`purs` TAST fork | PS → IR,<br>[iris](https://github.com/purefunctor/purescript-iris) TAST fork | PS → IR,<br>[mu](https://github.com/0x000000000000000000001/mu)
 --- | --- | --- | --- | ---
-`altbak.pub` `App` (300 modules) — Cold | **2.52 s** | **1.85 s** | **0.16 s** | **0.28 s**
+`polypurs` `App` (300 modules) — Cold | **2.52 s** | **1.85 s** | **0.16 s** | **0.28 s**
 ↳ /purs | — | 0.73x | 0.06x <sub>(0.15)</sub><br>0.08x <sub>(0.16)</sub> | 0.11x <sub>(0.15)</sub><br>0.15x <sub>(0.16)</sub>
-`altbak.pub` `AppAll` (414 modules) — Cold | **2.68 s** | **2.00 s** | **0.18 s** | **0.28 s**
+`polypurs` `AppAll` (414 modules) — Cold | **2.68 s** | **2.00 s** | **0.18 s** | **0.28 s**
 ↳ /purs | — | 0.75x | 0.07x <sub>(0.15)</sub><br>0.09x <sub>(0.16)</sub> | 0.11x <sub>(0.15)</sub><br>0.14x <sub>(0.16)</sub>
 [b8x](https://github.com/0x000000000000000000001/b8x.pub) (2,711 modules) — Cold | **36.26 s** | **29.20 s** | **4.64 s** | **3.55 s**
 ↳ /purs | — | 0.81x | 0.13x <sub>(0.15)</sub><br>0.16x <sub>(0.16)</sub> | 0.10x <sub>(0.15)</sub><br>0.12x <sub>(0.16)</sub>

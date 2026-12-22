@@ -56,7 +56,7 @@ lines += ['let frequency = float System.Diagnostics.Stopwatch.Frequency',
           '    let action = unbox<obj -> obj> (Bench_FFI.opaque value)',
           '    if action null <> value then failwith "opaque changed its input"',
           f'printfn "PASS native F#: {2*len(CASES)} values, generic FP structures and clock/opaque contracts; no benchmark timing"']
-with tempfile.TemporaryDirectory(prefix='altbak-native-fsharp-') as directory:
+with tempfile.TemporaryDirectory(prefix='polypurs-native-fsharp-') as directory:
     check = Path(directory)/'check.fsx'
     check.write_text('\n'.join(lines)+'\n')
     subprocess.run([dotnet, 'fsi', '--exec', str(check)], check=True)

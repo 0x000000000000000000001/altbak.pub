@@ -458,7 +458,7 @@
       "results": {
         "date": "2026-11-21",
         "host": "Apple M4 Pro darwin/arm64",
-        "output": "/Users/0x1/Documents/htdocs/altbak.pub/run/bak/go/modes/pure-wip-included/output",
+        "output": "/Users/0x1/Documents/htdocs/polypurs/run/bak/go/modes/pure-wip-included/output",
         "flags": "go test -pgo=off, 3 repetitions, 100ms/benchmark",
         "tests": "all callback-order/result/input checks passed; later panic after Nothing preserved",
         "source_sha256": {
@@ -2567,20 +2567,20 @@
           }
         ],
         "source_hashes": {
-          "/Users/0x1/Documents/htdocs/altbak.pub/run/bak/go/modes/pure-wip-included/output/purescript/Test_AstTree.go": "76bc91d25bb696aa00b4cae6e5ba4143650c0f0dd6d67ec7b5f8717c173f8b75",
-          "/Users/0x1/Documents/htdocs/altbak.pub/run/bak/go/modes/pure-wip-included/output/purescript/Test_Fib.go": "ddbfa0d701da973991d1ee2643d4a5b8f574a8501f3c3499cdf4352c887a8e0c",
-          "/Users/0x1/Documents/htdocs/altbak.pub/run/bak/go/modes/pure-wip-included/output/purescript/Test_ListOps.go": "6f359e72f79fbef1a70b9886e97939941fe5048d8a87103822d575f76d6348cc",
-          "/Users/0x1/Documents/htdocs/altbak.pub/run/bak/go/modes/pure-wip-included/output/purescript/Test_TCO.go": "9bc36485dcc7884c6a4f404e13380757db5bf1812a9ba3ef550ef070a66b711c",
-          "/Users/0x1/Documents/htdocs/altbak.pub/run/bak/go/modes/pure-wip-included/output/purescript/Test_Records.go": "612dda456b2159298d628866a42f23c655d9e2cf10643af70a6757bf927620ef",
-          "/Users/0x1/Documents/htdocs/altbak.pub/run/bak/go/modes/pure-wip-included/output/purescript/Test_Ackermann.go": "bd491a2aeed5944fdc6eaa79c9cc7e815b483ac5f372b416d9f9333caa7b2ccc",
-          "/Users/0x1/Documents/htdocs/altbak.pub/run/bak/go/modes/pure-wip-included/output/purescript/Test_Church.go": "53e5c21c13d7cefad10f2c4876bf2b5def61b78d402cd0af4b587dfaecf126ca",
-          "/Users/0x1/Documents/htdocs/altbak.pub/run/bak/go/modes/pure-wip-included/output/purescript/Test_Primes.go": "4f7ca3561484fb84d5309b8e1e58a4cf61357b8fd25bc7326ef4db7eaee2abdd",
-          "/Users/0x1/Documents/htdocs/altbak.pub/run/bak/go/modes/pure-wip-included/output/purescript/Test_RBTree.go": "fd0ba7849cf6aec869f6b034fa6b1fa6097b174b2b5bf15bbfca03abb06092b0",
-          "/Users/0x1/Documents/htdocs/altbak.pub/run/bak/go/modes/pure-wip-included/output/purescript/Test_Polymorphism.go": "4e448772a2739adcc3d30edf98efd06524cda5d3f355738e0366fad6ae9cc5ca",
-          "/Users/0x1/Documents/htdocs/altbak.pub/run/bak/go/modes/pure-wip-included/output/purescript/Test_StateMonad.go": "83804336002ffc52cc64e228bb62a3ed66b735579b72568ad337f3efeeac546d",
-          "/Users/0x1/Documents/htdocs/altbak.pub/run/bak/go/modes/pure-wip-included/output/purescript/Test_LazyEvaluation.go": "601f16ac91ef0b37b6e25b29769ed39a3c07e130a70ac78e83f935c4391b7159",
-          "/Users/0x1/Documents/htdocs/altbak.pub/run/bak/go/modes/pure-wip-included/output/purescript/Test_ArrayOps.go": "2b7be9fac6ed1d4639d4e422d990e3e6800c14b3e0ca3a1c124169943fe85807",
-          "/Users/0x1/Documents/htdocs/altbak.pub/run/bak/go/modes/pure-wip-included/output/purescript/Test_RowToList.go": "998e0041e50fa8f082c70e8cfb7db71fe74fc8728c46a44dc72573717ca6b19e"
+          "/Users/0x1/Documents/htdocs/polypurs/run/bak/go/modes/pure-wip-included/output/purescript/Test_AstTree.go": "76bc91d25bb696aa00b4cae6e5ba4143650c0f0dd6d67ec7b5f8717c173f8b75",
+          "/Users/0x1/Documents/htdocs/polypurs/run/bak/go/modes/pure-wip-included/output/purescript/Test_Fib.go": "ddbfa0d701da973991d1ee2643d4a5b8f574a8501f3c3499cdf4352c887a8e0c",
+          "/Users/0x1/Documents/htdocs/polypurs/run/bak/go/modes/pure-wip-included/output/purescript/Test_ListOps.go": "6f359e72f79fbef1a70b9886e97939941fe5048d8a87103822d575f76d6348cc",
+          "/Users/0x1/Documents/htdocs/polypurs/run/bak/go/modes/pure-wip-included/output/purescript/Test_TCO.go": "9bc36485dcc7884c6a4f404e13380757db5bf1812a9ba3ef550ef070a66b711c",
+          "/Users/0x1/Documents/htdocs/polypurs/run/bak/go/modes/pure-wip-included/output/purescript/Test_Records.go": "612dda456b2159298d628866a42f23c655d9e2cf10643af70a6757bf927620ef",
+          "/Users/0x1/Documents/htdocs/polypurs/run/bak/go/modes/pure-wip-included/output/purescript/Test_Ackermann.go": "bd491a2aeed5944fdc6eaa79c9cc7e815b483ac5f372b416d9f9333caa7b2ccc",
+          "/Users/0x1/Documents/htdocs/polypurs/run/bak/go/modes/pure-wip-included/output/purescript/Test_Church.go": "53e5c21c13d7cefad10f2c4876bf2b5def61b78d402cd0af4b587dfaecf126ca",
+          "/Users/0x1/Documents/htdocs/polypurs/run/bak/go/modes/pure-wip-included/output/purescript/Test_Primes.go": "4f7ca3561484fb84d5309b8e1e58a4cf61357b8fd25bc7326ef4db7eaee2abdd",
+          "/Users/0x1/Documents/htdocs/polypurs/run/bak/go/modes/pure-wip-included/output/purescript/Test_RBTree.go": "fd0ba7849cf6aec869f6b034fa6b1fa6097b174b2b5bf15bbfca03abb06092b0",
+          "/Users/0x1/Documents/htdocs/polypurs/run/bak/go/modes/pure-wip-included/output/purescript/Test_Polymorphism.go": "4e448772a2739adcc3d30edf98efd06524cda5d3f355738e0366fad6ae9cc5ca",
+          "/Users/0x1/Documents/htdocs/polypurs/run/bak/go/modes/pure-wip-included/output/purescript/Test_StateMonad.go": "83804336002ffc52cc64e228bb62a3ed66b735579b72568ad337f3efeeac546d",
+          "/Users/0x1/Documents/htdocs/polypurs/run/bak/go/modes/pure-wip-included/output/purescript/Test_LazyEvaluation.go": "601f16ac91ef0b37b6e25b29769ed39a3c07e130a70ac78e83f935c4391b7159",
+          "/Users/0x1/Documents/htdocs/polypurs/run/bak/go/modes/pure-wip-included/output/purescript/Test_ArrayOps.go": "2b7be9fac6ed1d4639d4e422d990e3e6800c14b3e0ca3a1c124169943fe85807",
+          "/Users/0x1/Documents/htdocs/polypurs/run/bak/go/modes/pure-wip-included/output/purescript/Test_RowToList.go": "998e0041e50fa8f082c70e8cfb7db71fe74fc8728c46a44dc72573717ca6b19e"
         },
         "files": {
           "main.go": "18402f82b4ca3da4825c3a71b173e981ed06d357f21cd84063cc32b56214baa2",

@@ -1,6 +1,6 @@
 module NativeDiagnostics
 
-// Idiomatic typed F# implementations of the three altbak diagnostic suites:
+// Idiomatic typed F# implementations of the three polypurs diagnostic suites:
 //   1. Array Indexing (nativeReads & boxedReads)
 //   2. JSON Decoding  (parseJson, decodePayload, decodePayloadText, fingerprintPayload)
 //   3. JSON to Typed AST (decodeTypedAst, decodeTypedAstText, fingerprintModule)

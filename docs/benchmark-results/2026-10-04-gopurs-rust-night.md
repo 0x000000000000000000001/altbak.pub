@@ -159,7 +159,7 @@ exactement les sorties Go du compilateur sans profil.
 - Entrées d'entraînement : `8b589139388aac64ef2eea98c201c354402c6a2adbaff4d4e7b211f124120171`.
 - Profil fusionné : `db05826ede6d5884d9361d44260c1ec585c3696f132791ba2199697fca6ec93c`.
 - Binaire installé : `526a5d1adf0f86279ec146d8333126e6a82d07d2f5b1ed0a817c89cf9073237d`.
-- Métadonnées complètes : `/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-night-20261004/production/gopurs-rust-build-Jhjgzy/pgo-profile.json`.
+- Métadonnées complètes : `/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-night-20261004/production/gopurs-rust-build-Jhjgzy/pgo-profile.json`.
 
 La sélection isolée et ce build public ont des profils distincts : les mesures
 finales ci-dessus portent sur le **binaire installé**. Le profil se régénère par
@@ -183,7 +183,7 @@ réutilisé.
 
 ## Méthode, gates et reproduction
 
-- Commande : `node altbak.pub/bin/benchmark/gopurs-rust/publish-night.mjs gopurs-rust-night-20261004 publication-gates.json --publish`
+- Commande : `node polypurs/bin/benchmark/gopurs-rust/publish-night.mjs gopurs-rust-night-20261004 publication-gates.json --publish`
 - Métrique : `backend total` (chargement/tri, préparation, PBO, génération/émission Go, points d'entrée, drain) ;
   frontend, builds, exécution et démarrage/sortie du processus exclus.
 - Corpus et compilateurs gelés, un échauffement par variante, processus sérialisés,
@@ -193,7 +193,7 @@ réutilisé.
 - Intervalle à 95 % : rééchantillonnage apparié des logarithmes des ratios Rust/Go,
   100 000 réplications déterministes ; chaque paire reste groupée.
 - Échantillons bruts relus : 147.
-- Archive : `/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-night-20261004`.
+- Archive : `/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-night-20261004`.
 
 | Gate | Type | Attendu | Trouvé | Requis | SHA-256 |
 | --- | --- | --- | --- | --- | --- |

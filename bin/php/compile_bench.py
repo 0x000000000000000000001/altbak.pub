@@ -206,13 +206,13 @@ def main() -> None:
     app_stable_dir = ROOT / 'run/bak/php/modes/stable'
     subprocess.run([sys.executable, '-B', str(ROOT / 'bin/php/driver.py'), '--stable', '--build-only'], check=True)
     projects = [
-        (f'altbak.pub AppStable ({stable_count})', 'https://github.com/0x000000000000000000001/altbak.pub', app_stable_dir, 'AppStable'),
+        (f'polypurs AppStable ({stable_count})', 'https://github.com/0x000000000000000000001/polypurs', app_stable_dir, 'AppStable'),
     ]
     if wip_count != stable_count:
         app_wip_dir = ROOT / 'run/bak/php/modes/pure-wip-included'
         subprocess.run([sys.executable, '-B', str(ROOT / 'bin/php/driver.py'), '--wip-included', '--build-only'], check=True)
         projects.append(
-            (f'altbak.pub AppWip ({wip_count})', 'https://github.com/0x000000000000000000001/altbak.pub', app_wip_dir, 'AppWip'),
+            (f'polypurs AppWip ({wip_count})', 'https://github.com/0x000000000000000000001/polypurs', app_wip_dir, 'AppWip'),
         )
     for lib in PHPURS_LIBS:
         d = HTDOCS / 'phpurs' / lib

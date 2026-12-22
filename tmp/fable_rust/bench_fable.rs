@@ -1,7 +1,7 @@
 // Append this harness after Fable's generated Runner.rs at the crate root.
 // Runner.rs has inner attributes and must not be expanded with include!.
 // The build driver installs mimalloc, matching the Purust reference harness.
-mod altbak_fable_benchmark {
+mod polypurs_fable_benchmark {
     use super::BenchFable;
     use std::hint::black_box;
     use std::time::{Duration, Instant};
@@ -133,6 +133,6 @@ mod altbak_fable_benchmark {
 fn main() {
     std::thread::Builder::new().name("benchmark".into())
         .stack_size(1024 * 1024 * 1024)
-        .spawn(altbak_fable_benchmark::main).expect("benchmark thread")
+        .spawn(polypurs_fable_benchmark::main).expect("benchmark thread")
         .join().expect("benchmark completed");
 }

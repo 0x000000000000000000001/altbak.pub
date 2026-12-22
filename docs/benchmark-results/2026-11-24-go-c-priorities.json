@@ -21,7 +21,7 @@
   "GOMAXPROCS": "default",
   "js_reference_remeasured": false,
   "catalogue": {
-    "path": "/Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/ratio-measurements.json",
+    "path": "/Users/0x1/Documents/htdocs/polypurs/bin/benchmark/ratio-measurements.json",
     "sha256": "340a2b13a163122c78885c764fdc7379f7a8df257c4d46e4fd938269b2bc287f"
   },
   "runner_sha256": "dfa966b195646f79882fa24feec9c49cc73657df3dbd2ae2440c5d5589d7c311",
@@ -3611,8 +3611,8 @@
     "/tmp/gopurs-c-json-streaming-fast/purescript/json_decimal_exact.go": "6d50de347db27a7ca27fecd68c106f7868898ab4ae76bdba2aa3f2929187150b",
     "/tmp/gopurs-c-json-streaming-fast/generate-stream.py": "20bfc6643d55f90843e81c66dcc6d65d06f2765a9f9cb008cbb668f29d273f04",
     "/tmp/gopurs-c-json-streaming-fast/json-streaming-harness": "47f31e1c6ccecefba0b920029158e602de78f939434cf66a793bc74fba5f2381",
-    "/Users/0x1/Documents/htdocs/altbak.pub/src/Test/JsonDecoding/JsonDecoding.purs": "1e9810c75fbbf3d5400f66422110bdcf2b1a5a873658838e1bd81f25406100fe",
-    "/Users/0x1/Documents/htdocs/altbak.pub/test/fixtures/json-decoding/corpus.json": "0ab72448440c4369dcc8422bf402156ce0c6fa8ebdc93d6f13a127ddbcf8e93a",
-    "/Users/0x1/Documents/htdocs/altbak.pub/test/fixtures/json-decoding/expected.json": "052a0987272bbb871feb17a3cc0f93258f95ce6971ddade6474cfdd1b4ae023b"
+    "/Users/0x1/Documents/htdocs/polypurs/src/Test/JsonDecoding/JsonDecoding.purs": "1e9810c75fbbf3d5400f66422110bdcf2b1a5a873658838e1bd81f25406100fe",
+    "/Users/0x1/Documents/htdocs/polypurs/test/fixtures/json-decoding/corpus.json": "0ab72448440c4369dcc8422bf402156ce0c6fa8ebdc93d6f13a127ddbcf8e93a",
+    "/Users/0x1/Documents/htdocs/polypurs/test/fixtures/json-decoding/expected.json": "052a0987272bbb871feb17a3cc0f93258f95ce6971ddade6474cfdd1b4ae023b"
   }
 }

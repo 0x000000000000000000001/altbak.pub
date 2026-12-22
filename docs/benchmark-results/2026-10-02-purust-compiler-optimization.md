@@ -38,7 +38,7 @@ use **three measured rounds**; the final JS/native comparison uses five pairs.
 The old temporary benchmark directory had disappeared. All **548 frozen files**
 were restored from the checkouts and verified against the published manifest,
 including both original compiler executables. They are retained under
-`altbak.pub/var/benchmark/purust-compiler-20261002/reference/`.
+`polypurs/var/benchmark/purust-compiler-20261002/reference/`.
 The input TAST manifest hash remains
 `b05785ab746528af700ab808066550cbd13df059aa2c7773ff5560d10ede0786`.
 

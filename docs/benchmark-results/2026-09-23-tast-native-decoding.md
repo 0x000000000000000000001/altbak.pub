@@ -160,7 +160,7 @@ README cells for that suite stay at the previous official values (Go
   `scratch/tast-revolution-20260923/`.
 - Reproduce:
   1. `cd gopurs/gopurs && npm run build:native`
-  2. `cd altbak.pub-gopurs && python3 bin/benchmark/json-diagnostic.py build --suite JsonTypedAst --workspace <new>`
+  2. `cd polypurs-gopurs && python3 bin/benchmark/json-diagnostic.py build --suite JsonTypedAst --workspace <new>`
   3. `python3 bin/benchmark/json-diagnostic.py measure --suite JsonTypedAst --workspace <new> --output <out>`
   4. Paired: `python3 scratch/tast-decode-20260923/campaign.py --suite JsonTypedAst --before var/benchmark/json-tast-stf-20260923 --after <new> --output <dir> --pairs 5`
 

@@ -95,7 +95,7 @@ class SharpRunner(unittest.TestCase):
 
     def test_build_records_selection_and_rejects_changed_oracles(self):
         with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary) / "altbak"
+            root = Path(temporary) / "polypurs"
             root.mkdir()
             backend = root.parent / "sharpurs/sharpurs/bin/sharpurs-native"
             backend.parent.mkdir(parents=True)

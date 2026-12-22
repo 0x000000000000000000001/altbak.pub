@@ -122,7 +122,7 @@ npm run build
 python3 bench/build-json.py --workspace /path/to/work --snapshot /path/to/preserved-rust
 python3 bench/paired.py --workspace /path/to/work \
   --rust /path/to/preserved-rust --baseline /path/to/preserved-baseline \
-  --corpus ../../altbak.pub/test/fixtures/json-decoding/corpus.json \
+  --corpus ../../polypurs/test/fixtures/json-decoding/corpus.json \
   --go /path/to/published/benchmark-go --c /path/to/published/benchmark-c \
   --output /path/to/paired.json
 ```

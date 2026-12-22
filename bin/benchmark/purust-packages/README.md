@@ -12,7 +12,7 @@ qualification and measurements serial, and retain failed attempts as evidence.
 <details>
 <summary>Archived commands, fixes and validation procedures</summary>
 
-Run commands from the `altbak.pub` repository. Frontend preparation, compiler
+Run commands from the `polypurs` repository. Frontend preparation, compiler
 qualification, measurements and application builds run **serially**. Each
 script writes its logs and evidence to the archive; existing result files are
 never replaced by a retry.

@@ -3340,19 +3340,19 @@
     },
     "binaries": {
       "baseline": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-native-20260930/baseline/rust/rust-project/target/release/purust_output",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-native-20260930/baseline/rust/rust-project/target/release/purust_output",
         "sha256": "4b5785ce0f66e68d666f1bb680e32a88bff1affa231e63effa5dc076647d9aac"
       },
       "rust": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-native-20260930/move-v1",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-native-20260930/move-v1",
         "sha256": "ac9748719a7f9aaf9e4d88e6912468733fdab3663e01b50aac3feff9cc7f91de"
       },
       "go": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub-gopurs/var/benchmark/json-reference-owned-20260925/owned/JsonDecoding/benchmark-go",
+        "path": "/Users/0x1/Documents/htdocs/polypurs-gopurs/var/benchmark/json-reference-owned-20260925/owned/JsonDecoding/benchmark-go",
         "sha256": "d37d08ce58337bed932af002dac8359a59607973066f6c457d8435c8e2719109"
       },
       "c": {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub-gopurs/var/benchmark/json-reference-owned-20260925/owned/JsonDecoding/benchmark-c",
+        "path": "/Users/0x1/Documents/htdocs/polypurs-gopurs/var/benchmark/json-reference-owned-20260925/owned/JsonDecoding/benchmark-c",
         "sha256": "cc79b404d4f6930b6d36ea62cb19a0de63e8d8e0d0dab3ba6f548a486869c047"
       }
     },
@@ -3364,21 +3364,21 @@
       "suite": "JsonDecoding",
       "binary_sha256": "ac9748719a7f9aaf9e4d88e6912468733fdab3663e01b50aac3feff9cc7f91de",
       "sources": {
-        "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-native-20260930/candidate/rust/src/Test/JsonDecoding.js": "b09d90b8fec282fd028862d76456521b5a1bfdda7702bc326dbfed5ab5fdedf7",
-        "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-native-20260930/candidate/rust/src/Test/JsonDecoding.purs": "1e9810c75fbbf3d5400f66422110bdcf2b1a5a873658838e1bd81f25406100fe",
-        "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-native-20260930/candidate/rust/src/Test/JsonDecoding.rs": "d71b433f9347975c04ab54069fc704986d6c7de0924472d10654f7009a3164c7",
-        "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-native-20260930/candidate/rust/spago.yaml": "26fcbda44f281e0b9f790b15751bb4446305b6748bf2d7da2e2934ce89ae12ca"
+        "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-native-20260930/candidate/rust/src/Test/JsonDecoding.js": "b09d90b8fec282fd028862d76456521b5a1bfdda7702bc326dbfed5ab5fdedf7",
+        "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-native-20260930/candidate/rust/src/Test/JsonDecoding.purs": "1e9810c75fbbf3d5400f66422110bdcf2b1a5a873658838e1bd81f25406100fe",
+        "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-native-20260930/candidate/rust/src/Test/JsonDecoding.rs": "d71b433f9347975c04ab54069fc704986d6c7de0924472d10654f7009a3164c7",
+        "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-native-20260930/candidate/rust/spago.yaml": "26fcbda44f281e0b9f790b15751bb4446305b6748bf2d7da2e2934ce89ae12ca"
       },
       "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)"
     },
     "inputs": {
-      "/Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/json-diagnostic.py": "2fafa55af18908ee04f2ce452f4a7086050287f075b966329ecd71713a258210",
-      "/Users/0x1/Documents/htdocs/altbak.pub/src/Test/JsonDecoding.js": "b09d90b8fec282fd028862d76456521b5a1bfdda7702bc326dbfed5ab5fdedf7",
-      "/Users/0x1/Documents/htdocs/altbak.pub/src/Test/JsonDecoding.purs": "1e9810c75fbbf3d5400f66422110bdcf2b1a5a873658838e1bd81f25406100fe",
-      "/Users/0x1/Documents/htdocs/altbak.pub/src/Test/JsonDecoding.rs": "d71b433f9347975c04ab54069fc704986d6c7de0924472d10654f7009a3164c7",
-      "/Users/0x1/Documents/htdocs/altbak.pub/test/fixtures/json-decoding/README.md": "1acdea6e6ae488572d6f75c4883cee385d4d07a4ba68d0039793cf0788769e92",
-      "/Users/0x1/Documents/htdocs/altbak.pub/test/fixtures/json-decoding/corpus.json": "0ab72448440c4369dcc8422bf402156ce0c6fa8ebdc93d6f13a127ddbcf8e93a",
-      "/Users/0x1/Documents/htdocs/altbak.pub/test/fixtures/json-decoding/expected.json": "052a0987272bbb871feb17a3cc0f93258f95ce6971ddade6474cfdd1b4ae023b",
+      "/Users/0x1/Documents/htdocs/polypurs/bin/benchmark/json-diagnostic.py": "2fafa55af18908ee04f2ce452f4a7086050287f075b966329ecd71713a258210",
+      "/Users/0x1/Documents/htdocs/polypurs/src/Test/JsonDecoding.js": "b09d90b8fec282fd028862d76456521b5a1bfdda7702bc326dbfed5ab5fdedf7",
+      "/Users/0x1/Documents/htdocs/polypurs/src/Test/JsonDecoding.purs": "1e9810c75fbbf3d5400f66422110bdcf2b1a5a873658838e1bd81f25406100fe",
+      "/Users/0x1/Documents/htdocs/polypurs/src/Test/JsonDecoding.rs": "d71b433f9347975c04ab54069fc704986d6c7de0924472d10654f7009a3164c7",
+      "/Users/0x1/Documents/htdocs/polypurs/test/fixtures/json-decoding/README.md": "1acdea6e6ae488572d6f75c4883cee385d4d07a4ba68d0039793cf0788769e92",
+      "/Users/0x1/Documents/htdocs/polypurs/test/fixtures/json-decoding/corpus.json": "0ab72448440c4369dcc8422bf402156ce0c6fa8ebdc93d6f13a127ddbcf8e93a",
+      "/Users/0x1/Documents/htdocs/polypurs/test/fixtures/json-decoding/expected.json": "052a0987272bbb871feb17a3cc0f93258f95ce6971ddade6474cfdd1b4ae023b",
       "/Users/0x1/Documents/htdocs/purescript/.stack-work/dist/aarch64-osx/ghc-9.8.4/build/purs/purs": "efac5816a482d5581cfc990892f8b24f1d3343f8df1798572ea1a0a96bd07991",
       "/Users/0x1/Documents/htdocs/purust/purust/bin/purust": "893925937ed730c41b147a83310a0a1c41a2349d0f8b5681ed59bb57f77e382a",
       "/Users/0x1/Documents/htdocs/purust/purust/bin/purust.js": "471a6cee76f33c6ab6e1e1ff8d2fae5cbd7ec841ec5b356f9f2b4eedbfba09e7",
@@ -5349,11 +5349,11 @@
       },
       "binaries": {
         "baseline": {
-          "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-native-20260930/consume3-boxed/rust-project/target/release/purust_output",
+          "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-native-20260930/consume3-boxed/rust-project/target/release/purust_output",
           "sha256": "6b777818529298431186ca1f645ecdbfe1536e9e6c9da7ff405eb54d3b13f14d"
         },
         "rust": {
-          "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-native-20260930/consume3-native/rust-project/target/release/purust_output",
+          "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-native-20260930/consume3-native/rust-project/target/release/purust_output",
           "sha256": "5783e9320446fd965cab24de3bb9039e039ec37cd3e3be6089d5935381cb09ce"
         }
       },
@@ -5376,7 +5376,7 @@
             "--source",
             "output",
             "--out",
-            "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-native-20260930/consume3-boxed/rust-project",
+            "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-native-20260930/consume3-boxed/rust-project",
             "--no-json-layouts"
           ],
           [
@@ -5384,7 +5384,7 @@
             "build",
             "--release",
             "--manifest-path",
-            "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-native-20260930/consume3-boxed/rust-project/Cargo.toml",
+            "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-native-20260930/consume3-boxed/rust-project/Cargo.toml",
             "--bin",
             "purust_output"
           ]
@@ -5394,10 +5394,10 @@
           "debug": false
         },
         "sha256": {
-          "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-native-20260930/consume3-boxed/rust-project/target/release/purust_output": "6b777818529298431186ca1f645ecdbfe1536e9e6c9da7ff405eb54d3b13f14d",
-          "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-native-20260930/consume3-boxed/src/Test/JsonDecoding.rs": "6e1f9fac43db41e4e49d0037cd3e9eb5859e021752f7ab22008e7ef4acf20435",
+          "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-native-20260930/consume3-boxed/rust-project/target/release/purust_output": "6b777818529298431186ca1f645ecdbfe1536e9e6c9da7ff405eb54d3b13f14d",
+          "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-native-20260930/consume3-boxed/src/Test/JsonDecoding.rs": "6e1f9fac43db41e4e49d0037cd3e9eb5859e021752f7ab22008e7ef4acf20435",
           "/Users/0x1/Documents/htdocs/purust/purust/bin/purust.js": "b6badabf9f5721d86f41555c2eb24d28982a5e8c40e14306ed2ea0dd696a2652",
-          "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-native-20260930/consume3-boxed/src/Test/JsonDecoding.purs": "1e9810c75fbbf3d5400f66422110bdcf2b1a5a873658838e1bd81f25406100fe"
+          "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-native-20260930/consume3-boxed/src/Test/JsonDecoding.purs": "1e9810c75fbbf3d5400f66422110bdcf2b1a5a873658838e1bd81f25406100fe"
         }
       },
       "native": {
@@ -5415,14 +5415,14 @@
             "--source",
             "output",
             "--out",
-            "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-native-20260930/consume3-native/rust-project"
+            "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-native-20260930/consume3-native/rust-project"
           ],
           [
             "cargo",
             "build",
             "--release",
             "--manifest-path",
-            "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-native-20260930/consume3-native/rust-project/Cargo.toml",
+            "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-native-20260930/consume3-native/rust-project/Cargo.toml",
             "--bin",
             "purust_output"
           ]
@@ -5432,10 +5432,10 @@
           "debug": false
         },
         "sha256": {
-          "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-native-20260930/consume3-native/rust-project/target/release/purust_output": "5783e9320446fd965cab24de3bb9039e039ec37cd3e3be6089d5935381cb09ce",
-          "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-native-20260930/consume3-native/src/Test/JsonDecoding.rs": "6e1f9fac43db41e4e49d0037cd3e9eb5859e021752f7ab22008e7ef4acf20435",
+          "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-native-20260930/consume3-native/rust-project/target/release/purust_output": "5783e9320446fd965cab24de3bb9039e039ec37cd3e3be6089d5935381cb09ce",
+          "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-native-20260930/consume3-native/src/Test/JsonDecoding.rs": "6e1f9fac43db41e4e49d0037cd3e9eb5859e021752f7ab22008e7ef4acf20435",
           "/Users/0x1/Documents/htdocs/purust/purust/bin/purust.js": "b6badabf9f5721d86f41555c2eb24d28982a5e8c40e14306ed2ea0dd696a2652",
-          "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-native-20260930/consume3-native/src/Test/JsonDecoding.purs": "1e9810c75fbbf3d5400f66422110bdcf2b1a5a873658838e1bd81f25406100fe"
+          "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-native-20260930/consume3-native/src/Test/JsonDecoding.purs": "1e9810c75fbbf3d5400f66422110bdcf2b1a5a873658838e1bd81f25406100fe"
         }
       }
     }
@@ -7214,14 +7214,14 @@
     "build": {
       "suite": "JsonDecoding",
       "sources": {
-        "/Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/json-diagnostic.py": "2fafa55af18908ee04f2ce452f4a7086050287f075b966329ecd71713a258210",
-        "/Users/0x1/Documents/htdocs/altbak.pub/src/Test/JsonDecoding.go": "f6dd35c4cc91e7600c867afba8e7004a8d582c1ee64b8d3edeaaa1a6583dd307",
-        "/Users/0x1/Documents/htdocs/altbak.pub/src/Test/JsonDecoding.js": "b09d90b8fec282fd028862d76456521b5a1bfdda7702bc326dbfed5ab5fdedf7",
-        "/Users/0x1/Documents/htdocs/altbak.pub/src/Test/JsonDecoding.purs": "1e9810c75fbbf3d5400f66422110bdcf2b1a5a873658838e1bd81f25406100fe",
-        "/Users/0x1/Documents/htdocs/altbak.pub/src/Test/JsonDecoding.rs": "d71b433f9347975c04ab54069fc704986d6c7de0924472d10654f7009a3164c7",
-        "/Users/0x1/Documents/htdocs/altbak.pub/test/fixtures/json-decoding/README.md": "1acdea6e6ae488572d6f75c4883cee385d4d07a4ba68d0039793cf0788769e92",
-        "/Users/0x1/Documents/htdocs/altbak.pub/test/fixtures/json-decoding/corpus.json": "0ab72448440c4369dcc8422bf402156ce0c6fa8ebdc93d6f13a127ddbcf8e93a",
-        "/Users/0x1/Documents/htdocs/altbak.pub/test/fixtures/json-decoding/expected.json": "052a0987272bbb871feb17a3cc0f93258f95ce6971ddade6474cfdd1b4ae023b",
+        "/Users/0x1/Documents/htdocs/polypurs/bin/benchmark/json-diagnostic.py": "2fafa55af18908ee04f2ce452f4a7086050287f075b966329ecd71713a258210",
+        "/Users/0x1/Documents/htdocs/polypurs/src/Test/JsonDecoding.go": "f6dd35c4cc91e7600c867afba8e7004a8d582c1ee64b8d3edeaaa1a6583dd307",
+        "/Users/0x1/Documents/htdocs/polypurs/src/Test/JsonDecoding.js": "b09d90b8fec282fd028862d76456521b5a1bfdda7702bc326dbfed5ab5fdedf7",
+        "/Users/0x1/Documents/htdocs/polypurs/src/Test/JsonDecoding.purs": "1e9810c75fbbf3d5400f66422110bdcf2b1a5a873658838e1bd81f25406100fe",
+        "/Users/0x1/Documents/htdocs/polypurs/src/Test/JsonDecoding.rs": "d71b433f9347975c04ab54069fc704986d6c7de0924472d10654f7009a3164c7",
+        "/Users/0x1/Documents/htdocs/polypurs/test/fixtures/json-decoding/README.md": "1acdea6e6ae488572d6f75c4883cee385d4d07a4ba68d0039793cf0788769e92",
+        "/Users/0x1/Documents/htdocs/polypurs/test/fixtures/json-decoding/corpus.json": "0ab72448440c4369dcc8422bf402156ce0c6fa8ebdc93d6f13a127ddbcf8e93a",
+        "/Users/0x1/Documents/htdocs/polypurs/test/fixtures/json-decoding/expected.json": "052a0987272bbb871feb17a3cc0f93258f95ce6971ddade6474cfdd1b4ae023b",
         "/Users/0x1/Documents/htdocs/gopurs/gopurs/bin/gopurs-native": "fd744d34de678227521e63fb53a7d4f9e99f3455cd5783d14fa9a40baa5e9fee",
         "/Users/0x1/Documents/htdocs/gopurs/gopurs-aff/src/Effect/Aff/Class.purs": "622ce459e71b0b8862185fc9a8e9ca44304545c41d6383e78a8fc1cdae49374f",
         "/Users/0x1/Documents/htdocs/gopurs/gopurs-aff/src/Effect/Aff/Compat.purs": "73bc1722d4ad05c802b65eb653fefef52e9aa61ebe505f3214138a2d3ac545f8",
@@ -8137,7 +8137,7 @@
       "c": {
         "binary_sha256": "cc79b404d4f6930b6d36ea62cb19a0de63e8d8e0d0dab3ba6f548a486869c047",
         "sources": {
-          "/Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/json-diagnostic/decoding.cc": "5db23f9333bedddd1346f89191e7afb33262cb2483cc4147b0f7a555cd442475"
+          "/Users/0x1/Documents/htdocs/polypurs/bin/benchmark/json-diagnostic/decoding.cc": "5db23f9333bedddd1346f89191e7afb33262cb2483cc4147b0f7a555cd442475"
         },
         "command": [
           "clang++",
@@ -8147,8 +8147,8 @@
           "-L/opt/homebrew/opt/simdjson/lib",
           "-lsimdjson",
           "-o",
-          "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-decoding-native-final2-20260930/benchmark-c",
-          "/Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/json-diagnostic/decoding.cc"
+          "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-decoding-native-final2-20260930/benchmark-c",
+          "/Users/0x1/Documents/htdocs/polypurs/bin/benchmark/json-diagnostic/decoding.cc"
         ],
         "compiler": "Apple clang version 17.0.0 (clang-1700.3.19.1)",
         "parser": "simdjson at /opt/homebrew/opt/simdjson",
@@ -8158,10 +8158,10 @@
         "suite": "JsonDecoding",
         "binary_sha256": "60b76fc3998fe3caee42c34ab34026ba3966b7dc55ec94f8f92d3c87d08d127d",
         "sources": {
-          "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-decoding-native-final2-20260930/rust/src/Test/JsonDecoding.js": "b09d90b8fec282fd028862d76456521b5a1bfdda7702bc326dbfed5ab5fdedf7",
-          "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-decoding-native-final2-20260930/rust/src/Test/JsonDecoding.purs": "1e9810c75fbbf3d5400f66422110bdcf2b1a5a873658838e1bd81f25406100fe",
-          "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-decoding-native-final2-20260930/rust/src/Test/JsonDecoding.rs": "d71b433f9347975c04ab54069fc704986d6c7de0924472d10654f7009a3164c7",
-          "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-decoding-native-final2-20260930/rust/spago.yaml": "26fcbda44f281e0b9f790b15751bb4446305b6748bf2d7da2e2934ce89ae12ca"
+          "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-decoding-native-final2-20260930/rust/src/Test/JsonDecoding.js": "b09d90b8fec282fd028862d76456521b5a1bfdda7702bc326dbfed5ab5fdedf7",
+          "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-decoding-native-final2-20260930/rust/src/Test/JsonDecoding.purs": "1e9810c75fbbf3d5400f66422110bdcf2b1a5a873658838e1bd81f25406100fe",
+          "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-decoding-native-final2-20260930/rust/src/Test/JsonDecoding.rs": "d71b433f9347975c04ab54069fc704986d6c7de0924472d10654f7009a3164c7",
+          "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-decoding-native-final2-20260930/rust/spago.yaml": "26fcbda44f281e0b9f790b15751bb4446305b6748bf2d7da2e2934ce89ae12ca"
         },
         "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)"
       },
@@ -8441,8 +8441,8 @@
         "-L/opt/homebrew/opt/simdjson/lib",
         "-lsimdjson",
         "-o",
-        "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/json-decoding-native-final2-20260930/benchmark-c",
-        "/Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/json-diagnostic/decoding.cc"
+        "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/json-decoding-native-final2-20260930/benchmark-c",
+        "/Users/0x1/Documents/htdocs/polypurs/bin/benchmark/json-diagnostic/decoding.cc"
       ],
       "binary_sha256": "cc79b404d4f6930b6d36ea62cb19a0de63e8d8e0d0dab3ba6f548a486869c047",
       "scope": "fresh simdjson parsing, ordinary owned C++ strings/vectors/optionals; successful fingerprints validated exactly, malformed inputs only required to fail; final result destruction separately reported"

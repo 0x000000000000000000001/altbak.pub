@@ -4,7 +4,7 @@ Date : 2026-10-04. 49 cellules Rust examinées, **45 mesurées et 4 en échec de
 
 ## Protocole
 
-- Compilateurs et entrées TAST/FFI figés dans `/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-packages-rust-20261004`.
+- Compilateurs et entrées TAST/FFI figés dans `/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-packages-rust-20261004`.
 - Frontend hors chronomètre ; mesure `[gopurs] backend total` incluant chargement, préparation, PBO, génération, écritures et drain.
 - Pour chaque paquet validé : une chauffe Rust puis 5 mesures, exécutions sérialisées ; médiane publiée.
 - Workers chargement/préparation/PBO/émission **8/8/8/8**, pipeline actif ; sorties et caches PBO réinitialisés entre les processus.

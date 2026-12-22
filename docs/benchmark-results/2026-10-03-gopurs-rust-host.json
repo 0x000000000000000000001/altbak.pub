@@ -3,7 +3,7 @@
   "verified_at": "2026-10-03T17:00:01.023Z",
   "compiler": "gopurs",
   "target": "Go for every host",
-  "archive": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-host-20261003",
+  "archive": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-host-20261003",
   "host": {
     "cpu": "Apple M4 Pro",
     "logical_cpus": 14,
@@ -30,11 +30,11 @@
   },
   "source_records": [
     {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-host-20261003/qualification/results.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-host-20261003/qualification/results.json",
       "sha256": "dec2cc289e0213077f7f36e296f654f994d7d5284059066681e87138f415e1fa"
     },
     {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/gopurs-rust-host-20261003/timings/results.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/gopurs-rust-host-20261003/timings/results.json",
       "sha256": "9a508760b8e8b782322cd665c76a2b8bfc97bdb1ae9fe3f528b31934d25403d6"
     }
   ],

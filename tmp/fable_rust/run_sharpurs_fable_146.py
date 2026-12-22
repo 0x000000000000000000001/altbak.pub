@@ -39,10 +39,10 @@ def expected_all_labels() -> list[str]:
 def binary_paths(cargo_target: Path) -> dict[str, Path]:
     rel = cargo_target / "release"
     return {
-        "bench143": rel / "altbak-fable-143",
-        "array_indexing": rel / "altbak-fable-array-indexing",
-        "json_decoding": rel / "altbak-fable-json-decoding",
-        "json_typed_ast": rel / "altbak-fable-json-typed-ast",
+        "bench143": rel / "polypurs-fable-143",
+        "array_indexing": rel / "polypurs-fable-array-indexing",
+        "json_decoding": rel / "polypurs-fable-json-decoding",
+        "json_typed_ast": rel / "polypurs-fable-json-typed-ast",
     }
 
 

@@ -44,7 +44,7 @@ for (const output of process.argv.slice(2)) {
   assert.equal(arrays.sumArray(23), 23);
 
   const oldCwd = process.cwd();
-  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "altbak-extended-check-"));
+  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "polypurs-extended-check-"));
   const write = fs.writeFileSync, read = fs.readFileSync;
   let writes = 0, reads = 0, fileValue;
   fs.mkdirSync(path.join(scratch, "var"));

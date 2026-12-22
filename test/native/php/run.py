@@ -84,10 +84,10 @@ lines += ['$exports = [];', f'$bench = require {json.dumps(str(ROOT / "src/Bench
           'if ($calls !== 0) throw new RuntimeException("constructing a batch executed its Effect");',
           '$elapsed = $batch();',
           'if (!is_float($elapsed) || !is_finite($elapsed) || $elapsed < 0 || $calls !== 3) throw new RuntimeException("native batch ABI");',
-          'if ($GLOBALS["altbak_benchmark_result"] !== 7) throw new RuntimeException("batch result not consumed");',
+          'if ($GLOBALS["polypurs_benchmark_result"] !== 7) throw new RuntimeException("batch result not consumed");',
           '$batch(); if ($calls !== 6) throw new RuntimeException("batch must be reusable");',
           f'echo "PASS native PHP: {2*len(CASES)} values, {len(PROBES)} generic/structural cases, repeated calls, clock/opaque/batch contracts; no benchmark timing\\n";']
-with tempfile.TemporaryDirectory(prefix='altbak-native-php-') as directory:
+with tempfile.TemporaryDirectory(prefix='polypurs-native-php-') as directory:
     check = Path(directory) / 'check.php'
     check.write_text('\n'.join(lines)+'\n')
     subprocess.run([os.environ.get('PHP', 'php'), str(check)], check=True)

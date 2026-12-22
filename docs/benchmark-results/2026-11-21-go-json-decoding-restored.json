@@ -20,19 +20,19 @@
     },
     "builds": {
       "baseline": {
-        "workspace": "/Users/0x1/Documents/htdocs/altbak.pub/run/bak/go/modes/test-JsonDecoding/builds/20261121T184845.977900Z-7271",
+        "workspace": "/Users/0x1/Documents/htdocs/polypurs/run/bak/go/modes/test-JsonDecoding/builds/20261121T184845.977900Z-7271",
         "manifest": {
           "suite": "JsonDecoding",
           "sources": {
-            "/Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/go_profile.py": "a4e7dcd974cf5b755bc8a793919cf591b5f27bb5edc40f2530b258c82a012056",
-            "/Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/json-diagnostic.py": "e0dd98e28963ac400e2f54da2f2a2db0ab92d6220dde9e9bc762d7d9ce6d58cd",
-            "/Users/0x1/Documents/htdocs/altbak.pub/src/Test/JsonDecoding/JsonDecoding.go": "f6dd35c4cc91e7600c867afba8e7004a8d582c1ee64b8d3edeaaa1a6583dd307",
-            "/Users/0x1/Documents/htdocs/altbak.pub/src/Test/JsonDecoding/JsonDecoding.js": "b09d90b8fec282fd028862d76456521b5a1bfdda7702bc326dbfed5ab5fdedf7",
-            "/Users/0x1/Documents/htdocs/altbak.pub/src/Test/JsonDecoding/JsonDecoding.purs": "1e9810c75fbbf3d5400f66422110bdcf2b1a5a873658838e1bd81f25406100fe",
-            "/Users/0x1/Documents/htdocs/altbak.pub/src/Test/JsonDecoding/JsonDecoding.rs": "d71b433f9347975c04ab54069fc704986d6c7de0924472d10654f7009a3164c7",
-            "/Users/0x1/Documents/htdocs/altbak.pub/test/fixtures/json-decoding/README.md": "1acdea6e6ae488572d6f75c4883cee385d4d07a4ba68d0039793cf0788769e92",
-            "/Users/0x1/Documents/htdocs/altbak.pub/test/fixtures/json-decoding/corpus.json": "0ab72448440c4369dcc8422bf402156ce0c6fa8ebdc93d6f13a127ddbcf8e93a",
-            "/Users/0x1/Documents/htdocs/altbak.pub/test/fixtures/json-decoding/expected.json": "052a0987272bbb871feb17a3cc0f93258f95ce6971ddade6474cfdd1b4ae023b",
+            "/Users/0x1/Documents/htdocs/polypurs/bin/benchmark/go_profile.py": "a4e7dcd974cf5b755bc8a793919cf591b5f27bb5edc40f2530b258c82a012056",
+            "/Users/0x1/Documents/htdocs/polypurs/bin/benchmark/json-diagnostic.py": "e0dd98e28963ac400e2f54da2f2a2db0ab92d6220dde9e9bc762d7d9ce6d58cd",
+            "/Users/0x1/Documents/htdocs/polypurs/src/Test/JsonDecoding/JsonDecoding.go": "f6dd35c4cc91e7600c867afba8e7004a8d582c1ee64b8d3edeaaa1a6583dd307",
+            "/Users/0x1/Documents/htdocs/polypurs/src/Test/JsonDecoding/JsonDecoding.js": "b09d90b8fec282fd028862d76456521b5a1bfdda7702bc326dbfed5ab5fdedf7",
+            "/Users/0x1/Documents/htdocs/polypurs/src/Test/JsonDecoding/JsonDecoding.purs": "1e9810c75fbbf3d5400f66422110bdcf2b1a5a873658838e1bd81f25406100fe",
+            "/Users/0x1/Documents/htdocs/polypurs/src/Test/JsonDecoding/JsonDecoding.rs": "d71b433f9347975c04ab54069fc704986d6c7de0924472d10654f7009a3164c7",
+            "/Users/0x1/Documents/htdocs/polypurs/test/fixtures/json-decoding/README.md": "1acdea6e6ae488572d6f75c4883cee385d4d07a4ba68d0039793cf0788769e92",
+            "/Users/0x1/Documents/htdocs/polypurs/test/fixtures/json-decoding/corpus.json": "0ab72448440c4369dcc8422bf402156ce0c6fa8ebdc93d6f13a127ddbcf8e93a",
+            "/Users/0x1/Documents/htdocs/polypurs/test/fixtures/json-decoding/expected.json": "052a0987272bbb871feb17a3cc0f93258f95ce6971ddade6474cfdd1b4ae023b",
             "/Users/0x1/Documents/htdocs/gopurs/gopurs/bin/gopurs-native": "e2fb4a7ee1034b06eb6dcd597600be0d80a085f50438b3cabed2d857ac54782d",
             "/Users/0x1/Documents/htdocs/gopurs/gopurs-aff/src/Effect/Aff/Class.purs": "622ce459e71b0b8862185fc9a8e9ca44304545c41d6383e78a8fc1cdae49374f",
             "/Users/0x1/Documents/htdocs/gopurs/gopurs-aff/src/Effect/Aff/Compat.purs": "73bc1722d4ad05c802b65eb653fefef52e9aa61ebe505f3214138a2d3ac545f8",
@@ -977,7 +977,7 @@
           "c": {
             "binary_sha256": "cc79b404d4f6930b6d36ea62cb19a0de63e8d8e0d0dab3ba6f548a486869c047",
             "sources": {
-              "/Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/json-diagnostic/decoding.cc": "5db23f9333bedddd1346f89191e7afb33262cb2483cc4147b0f7a555cd442475"
+              "/Users/0x1/Documents/htdocs/polypurs/bin/benchmark/json-diagnostic/decoding.cc": "5db23f9333bedddd1346f89191e7afb33262cb2483cc4147b0f7a555cd442475"
             },
             "command": [
               "clang++",
@@ -987,8 +987,8 @@
               "-L/opt/homebrew/opt/simdjson/lib",
               "-lsimdjson",
               "-o",
-              "/Users/0x1/Documents/htdocs/altbak.pub/run/bak/go/modes/test-JsonDecoding/builds/20261121T184845.977900Z-7271/benchmark-c",
-              "/Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/json-diagnostic/decoding.cc"
+              "/Users/0x1/Documents/htdocs/polypurs/run/bak/go/modes/test-JsonDecoding/builds/20261121T184845.977900Z-7271/benchmark-c",
+              "/Users/0x1/Documents/htdocs/polypurs/bin/benchmark/json-diagnostic/decoding.cc"
             ],
             "compiler": "Apple clang version 17.0.0 (clang-1700.3.19.1)",
             "parser": "simdjson at /opt/homebrew/opt/simdjson",
@@ -1594,19 +1594,19 @@
         }
       },
       "current": {
-        "workspace": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/go-json-regression-20261121/after-build",
+        "workspace": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/go-json-regression-20261121/after-build",
         "manifest": {
           "suite": "JsonDecoding",
           "sources": {
-            "/Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/go_profile.py": "a4e7dcd974cf5b755bc8a793919cf591b5f27bb5edc40f2530b258c82a012056",
-            "/Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/json-diagnostic.py": "e0dd98e28963ac400e2f54da2f2a2db0ab92d6220dde9e9bc762d7d9ce6d58cd",
-            "/Users/0x1/Documents/htdocs/altbak.pub/src/Test/JsonDecoding/JsonDecoding.go": "f6dd35c4cc91e7600c867afba8e7004a8d582c1ee64b8d3edeaaa1a6583dd307",
-            "/Users/0x1/Documents/htdocs/altbak.pub/src/Test/JsonDecoding/JsonDecoding.js": "b09d90b8fec282fd028862d76456521b5a1bfdda7702bc326dbfed5ab5fdedf7",
-            "/Users/0x1/Documents/htdocs/altbak.pub/src/Test/JsonDecoding/JsonDecoding.purs": "1e9810c75fbbf3d5400f66422110bdcf2b1a5a873658838e1bd81f25406100fe",
-            "/Users/0x1/Documents/htdocs/altbak.pub/src/Test/JsonDecoding/JsonDecoding.rs": "d71b433f9347975c04ab54069fc704986d6c7de0924472d10654f7009a3164c7",
-            "/Users/0x1/Documents/htdocs/altbak.pub/test/fixtures/json-decoding/README.md": "1acdea6e6ae488572d6f75c4883cee385d4d07a4ba68d0039793cf0788769e92",
-            "/Users/0x1/Documents/htdocs/altbak.pub/test/fixtures/json-decoding/corpus.json": "0ab72448440c4369dcc8422bf402156ce0c6fa8ebdc93d6f13a127ddbcf8e93a",
-            "/Users/0x1/Documents/htdocs/altbak.pub/test/fixtures/json-decoding/expected.json": "052a0987272bbb871feb17a3cc0f93258f95ce6971ddade6474cfdd1b4ae023b",
+            "/Users/0x1/Documents/htdocs/polypurs/bin/benchmark/go_profile.py": "a4e7dcd974cf5b755bc8a793919cf591b5f27bb5edc40f2530b258c82a012056",
+            "/Users/0x1/Documents/htdocs/polypurs/bin/benchmark/json-diagnostic.py": "e0dd98e28963ac400e2f54da2f2a2db0ab92d6220dde9e9bc762d7d9ce6d58cd",
+            "/Users/0x1/Documents/htdocs/polypurs/src/Test/JsonDecoding/JsonDecoding.go": "f6dd35c4cc91e7600c867afba8e7004a8d582c1ee64b8d3edeaaa1a6583dd307",
+            "/Users/0x1/Documents/htdocs/polypurs/src/Test/JsonDecoding/JsonDecoding.js": "b09d90b8fec282fd028862d76456521b5a1bfdda7702bc326dbfed5ab5fdedf7",
+            "/Users/0x1/Documents/htdocs/polypurs/src/Test/JsonDecoding/JsonDecoding.purs": "1e9810c75fbbf3d5400f66422110bdcf2b1a5a873658838e1bd81f25406100fe",
+            "/Users/0x1/Documents/htdocs/polypurs/src/Test/JsonDecoding/JsonDecoding.rs": "d71b433f9347975c04ab54069fc704986d6c7de0924472d10654f7009a3164c7",
+            "/Users/0x1/Documents/htdocs/polypurs/test/fixtures/json-decoding/README.md": "1acdea6e6ae488572d6f75c4883cee385d4d07a4ba68d0039793cf0788769e92",
+            "/Users/0x1/Documents/htdocs/polypurs/test/fixtures/json-decoding/corpus.json": "0ab72448440c4369dcc8422bf402156ce0c6fa8ebdc93d6f13a127ddbcf8e93a",
+            "/Users/0x1/Documents/htdocs/polypurs/test/fixtures/json-decoding/expected.json": "052a0987272bbb871feb17a3cc0f93258f95ce6971ddade6474cfdd1b4ae023b",
             "/Users/0x1/Documents/htdocs/gopurs/gopurs/bin/gopurs-native": "1a6f4c014a85cf8b5075fb2acb93c162fd506f9dcfa72e602890fef3b43d3751",
             "/Users/0x1/Documents/htdocs/gopurs/gopurs-aff/src/Effect/Aff/Class.purs": "622ce459e71b0b8862185fc9a8e9ca44304545c41d6383e78a8fc1cdae49374f",
             "/Users/0x1/Documents/htdocs/gopurs/gopurs-aff/src/Effect/Aff/Compat.purs": "73bc1722d4ad05c802b65eb653fefef52e9aa61ebe505f3214138a2d3ac545f8",
@@ -2551,7 +2551,7 @@
           "c": {
             "binary_sha256": "cc79b404d4f6930b6d36ea62cb19a0de63e8d8e0d0dab3ba6f548a486869c047",
             "sources": {
-              "/Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/json-diagnostic/decoding.cc": "5db23f9333bedddd1346f89191e7afb33262cb2483cc4147b0f7a555cd442475"
+              "/Users/0x1/Documents/htdocs/polypurs/bin/benchmark/json-diagnostic/decoding.cc": "5db23f9333bedddd1346f89191e7afb33262cb2483cc4147b0f7a555cd442475"
             },
             "command": [
               "clang++",
@@ -2561,8 +2561,8 @@
               "-L/opt/homebrew/opt/simdjson/lib",
               "-lsimdjson",
               "-o",
-              "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/go-json-regression-20261121/after-build/benchmark-c",
-              "/Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/json-diagnostic/decoding.cc"
+              "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/go-json-regression-20261121/after-build/benchmark-c",
+              "/Users/0x1/Documents/htdocs/polypurs/bin/benchmark/json-diagnostic/decoding.cc"
             ],
             "compiler": "Apple clang version 17.0.0 (clang-1700.3.19.1)",
             "parser": "simdjson at /opt/homebrew/opt/simdjson",
@@ -5788,15 +5788,15 @@
     "build": {
       "suite": "JsonDecoding",
       "sources": {
-        "/Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/go_profile.py": "a4e7dcd974cf5b755bc8a793919cf591b5f27bb5edc40f2530b258c82a012056",
-        "/Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/json-diagnostic.py": "e0dd98e28963ac400e2f54da2f2a2db0ab92d6220dde9e9bc762d7d9ce6d58cd",
-        "/Users/0x1/Documents/htdocs/altbak.pub/src/Test/JsonDecoding/JsonDecoding.go": "f6dd35c4cc91e7600c867afba8e7004a8d582c1ee64b8d3edeaaa1a6583dd307",
-        "/Users/0x1/Documents/htdocs/altbak.pub/src/Test/JsonDecoding/JsonDecoding.js": "b09d90b8fec282fd028862d76456521b5a1bfdda7702bc326dbfed5ab5fdedf7",
-        "/Users/0x1/Documents/htdocs/altbak.pub/src/Test/JsonDecoding/JsonDecoding.purs": "1e9810c75fbbf3d5400f66422110bdcf2b1a5a873658838e1bd81f25406100fe",
-        "/Users/0x1/Documents/htdocs/altbak.pub/src/Test/JsonDecoding/JsonDecoding.rs": "d71b433f9347975c04ab54069fc704986d6c7de0924472d10654f7009a3164c7",
-        "/Users/0x1/Documents/htdocs/altbak.pub/test/fixtures/json-decoding/README.md": "1acdea6e6ae488572d6f75c4883cee385d4d07a4ba68d0039793cf0788769e92",
-        "/Users/0x1/Documents/htdocs/altbak.pub/test/fixtures/json-decoding/corpus.json": "0ab72448440c4369dcc8422bf402156ce0c6fa8ebdc93d6f13a127ddbcf8e93a",
-        "/Users/0x1/Documents/htdocs/altbak.pub/test/fixtures/json-decoding/expected.json": "052a0987272bbb871feb17a3cc0f93258f95ce6971ddade6474cfdd1b4ae023b",
+        "/Users/0x1/Documents/htdocs/polypurs/bin/benchmark/go_profile.py": "a4e7dcd974cf5b755bc8a793919cf591b5f27bb5edc40f2530b258c82a012056",
+        "/Users/0x1/Documents/htdocs/polypurs/bin/benchmark/json-diagnostic.py": "e0dd98e28963ac400e2f54da2f2a2db0ab92d6220dde9e9bc762d7d9ce6d58cd",
+        "/Users/0x1/Documents/htdocs/polypurs/src/Test/JsonDecoding/JsonDecoding.go": "f6dd35c4cc91e7600c867afba8e7004a8d582c1ee64b8d3edeaaa1a6583dd307",
+        "/Users/0x1/Documents/htdocs/polypurs/src/Test/JsonDecoding/JsonDecoding.js": "b09d90b8fec282fd028862d76456521b5a1bfdda7702bc326dbfed5ab5fdedf7",
+        "/Users/0x1/Documents/htdocs/polypurs/src/Test/JsonDecoding/JsonDecoding.purs": "1e9810c75fbbf3d5400f66422110bdcf2b1a5a873658838e1bd81f25406100fe",
+        "/Users/0x1/Documents/htdocs/polypurs/src/Test/JsonDecoding/JsonDecoding.rs": "d71b433f9347975c04ab54069fc704986d6c7de0924472d10654f7009a3164c7",
+        "/Users/0x1/Documents/htdocs/polypurs/test/fixtures/json-decoding/README.md": "1acdea6e6ae488572d6f75c4883cee385d4d07a4ba68d0039793cf0788769e92",
+        "/Users/0x1/Documents/htdocs/polypurs/test/fixtures/json-decoding/corpus.json": "0ab72448440c4369dcc8422bf402156ce0c6fa8ebdc93d6f13a127ddbcf8e93a",
+        "/Users/0x1/Documents/htdocs/polypurs/test/fixtures/json-decoding/expected.json": "052a0987272bbb871feb17a3cc0f93258f95ce6971ddade6474cfdd1b4ae023b",
         "/Users/0x1/Documents/htdocs/gopurs/gopurs/bin/gopurs-native": "e2fb4a7ee1034b06eb6dcd597600be0d80a085f50438b3cabed2d857ac54782d",
         "/Users/0x1/Documents/htdocs/gopurs/gopurs-aff/src/Effect/Aff/Class.purs": "622ce459e71b0b8862185fc9a8e9ca44304545c41d6383e78a8fc1cdae49374f",
         "/Users/0x1/Documents/htdocs/gopurs/gopurs-aff/src/Effect/Aff/Compat.purs": "73bc1722d4ad05c802b65eb653fefef52e9aa61ebe505f3214138a2d3ac545f8",
@@ -6741,7 +6741,7 @@
       "c": {
         "binary_sha256": "cc79b404d4f6930b6d36ea62cb19a0de63e8d8e0d0dab3ba6f548a486869c047",
         "sources": {
-          "/Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/json-diagnostic/decoding.cc": "5db23f9333bedddd1346f89191e7afb33262cb2483cc4147b0f7a555cd442475"
+          "/Users/0x1/Documents/htdocs/polypurs/bin/benchmark/json-diagnostic/decoding.cc": "5db23f9333bedddd1346f89191e7afb33262cb2483cc4147b0f7a555cd442475"
         },
         "command": [
           "clang++",
@@ -6751,8 +6751,8 @@
           "-L/opt/homebrew/opt/simdjson/lib",
           "-lsimdjson",
           "-o",
-          "/Users/0x1/Documents/htdocs/altbak.pub/run/bak/go/modes/test-JsonDecoding/builds/20261121T184845.977900Z-7271/benchmark-c",
-          "/Users/0x1/Documents/htdocs/altbak.pub/bin/benchmark/json-diagnostic/decoding.cc"
+          "/Users/0x1/Documents/htdocs/polypurs/run/bak/go/modes/test-JsonDecoding/builds/20261121T184845.977900Z-7271/benchmark-c",
+          "/Users/0x1/Documents/htdocs/polypurs/bin/benchmark/json-diagnostic/decoding.cc"
         ],
         "compiler": "Apple clang version 17.0.0 (clang-1700.3.19.1)",
         "parser": "simdjson at /opt/homebrew/opt/simdjson",
@@ -7027,7 +7027,7 @@
   },
   "diagnosis": {
     "date": "2026-11-21",
-    "original_application": "/Users/0x1/Documents/htdocs/altbak.pub/run/bak/go/modes/test-JsonDecoding/builds/20261121T184845.977900Z-7271",
+    "original_application": "/Users/0x1/Documents/htdocs/polypurs/run/bak/go/modes/test-JsonDecoding/builds/20261121T184845.977900Z-7271",
     "scratch": "/tmp/gopurs-json-borrow-probe",
     "actual_IR_readers": [
       {
@@ -7174,7 +7174,7 @@
     "diagnostic-probes/replay.mjs": "d8023af7fa7e08f0ef0a7feb7f20ea1aa89e26527bfedf14c4df9d5461533fcd",
     "diagnostic-probes/trace.log": "d36626efc819dd9a2f33c76f2255197909734fe7fd99fc62f6784c37edad0883"
   },
-  "local_evidence": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/go-json-regression-20261121",
+  "local_evidence": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/go-json-regression-20261121",
   "publication": {
     "value_us": 2172.4790000000003,
     "c_reference_us": 657.69,

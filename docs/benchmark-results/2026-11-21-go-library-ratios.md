@@ -60,14 +60,14 @@ No C measurements were added for these WIP cases.
 - `Gopurs.ArrayEquality`: recognize canonical scalar `Eq` dictionaries and emit
   a direct element loop. Custom instances retain their callbacks. Tests cover
   empty/different-length arrays, unequal final elements, NaN, signed zero,
-  Unicode/WTF-8, booleans, and argument evaluation order. The actual altbak Go
+  Unicode/WTF-8, booleans, and argument evaluation order. The actual polypurs Go
   output contains the specialized loop.
 - `Gopurs.TailRecEffect`: replace the private `Step` reference of the standard
   Effect/ST `tailRecM` instances with loop-local state. User references and their
   mutexes retain their normal behavior. Tests verify deferred effects, capture
   order, replay of one action, immediate completion, distinct state/result
   types, exception propagation and rejection of custom instances. The four
-  unchanged altbak reference cases pass in release and development modes.
+  unchanged polypurs reference cases pass in release and development modes.
 
 The JS compiler builds without errors or warnings, and the native compiler was
 rebuilt successfully with the local TAST fork. Targeted tests, six adjacent array
@@ -97,7 +97,7 @@ the archive. No benchmark-specific special case, result cache or input mutation
 was introduced.
 
 ```sh
-# Run from altbak.pub after rebuilding gopurs with npm run build:native.
+# Run from polypurs after rebuilding gopurs with npm run build:native.
 GOPURS_GO_PACKAGES=0 GOPURS_GO_PACKAGE_OVERLAY=0 \
   python3 bin/native/driver.py go --wip-included --build-only \
   --build-dir var/benchmark/go-ratios-20261121/after

@@ -2,7 +2,7 @@
 
 Official benchmark refresh (1 warmup + 5 measured runs, median reported, pure one-shot CLI `GOPURS_DAEMON=0`, zero hidden daemon, isolated workspaces) for:
 1. **Standalone `mu`** (`PureScript → tcorefn` JSON, 300 / 414 / 2,710 modules)
-2. **Unified self-hosted `gopurs`** (`mu + pbo + gopurs` single 100% PureScript static Go binary, zero `purs`, zero `iris`, zero `spago`, zero `node`, zero `corefn.json` on disk, Stage 1 == Stage 2 bit-for-bit identical with 0 bytes diff) on `b8x` (2,711 modules, `Test.Main`, **287/287 tests passing in both Release and `--dev`**) and `altbak.pub` (`App` & `AppAll`, 6 scenarios).
+2. **Unified self-hosted `gopurs`** (`mu + pbo + gopurs` single 100% PureScript static Go binary, zero `purs`, zero `iris`, zero `spago`, zero `node`, zero `corefn.json` on disk, Stage 1 == Stage 2 bit-for-bit identical with 0 bytes diff) on `b8x` (2,711 modules, `Test.Main`, **287/287 tests passing in both Release and `--dev`**) and `polypurs` (`App` & `AppAll`, 6 scenarios).
 
 Raw samples, binary SHA-256 digests, and platform metadata are archived in [`2026-12-04-gopurs-unified-m10.json`](2026-12-04-gopurs-unified-m10.json).
 

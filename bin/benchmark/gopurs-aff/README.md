@@ -7,7 +7,7 @@ comparison of different output languages is retained separately.
 ## Gopurs hosted in JavaScript, Go and Rust (all generate Go)
 
 Build `gopurs/bin/gopurs-rust` with `npm run build:rust -- --keep-workspace`
-in the sibling compiler checkout. Then run from `altbak.pub`:
+in the sibling compiler checkout. Then run from `polypurs`:
 
 ```sh
 A=var/benchmark/gopurs-rust-host-NEW
@@ -38,7 +38,7 @@ JavaScript bundles and native executables. It generates one TAST from
 metric is the compiler's `backend total`, excluding `purs`, process startup/exit,
 `go build`, Cargo and application execution.
 
-Run from `altbak.pub` in the sibling-repository `htdocs` layout:
+Run from `polypurs` in the sibling-repository `htdocs` layout:
 
 ```sh
 W=var/benchmark/gopurs-purust-aff-NEW

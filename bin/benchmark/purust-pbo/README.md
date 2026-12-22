@@ -5,7 +5,7 @@ reference is the qualified TAST stage 2 (`002ed7b5…`). All compiler experiment
 use the original frozen 238-module `gopurs-aff` corpus and its 484-file exact
 Rust output oracle. The separate 244-module corpus has its own oracle.
 
-## Commands (from `altbak.pub`)
+## Commands (from `polypurs`)
 
 ```sh
 node bin/benchmark/purust-pbo/experiment.mjs init NEW_ARCHIVE

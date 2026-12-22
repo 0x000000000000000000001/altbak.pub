@@ -409,7 +409,7 @@ ${historicalReports.length ? `\n${table(['Rapport JSON conservé', 'SHA-256'], h
 
 ## Méthode, gates et reproduction
 
-- Commande : \`node altbak.pub/bin/benchmark/gopurs-rust/publish-night.mjs ${basename(archive)} ${basename(gatesPath)} --publish\`
+- Commande : \`node polypurs/bin/benchmark/gopurs-rust/publish-night.mjs ${basename(archive)} ${basename(gatesPath)} --publish\`
 - Métrique : \`backend total\` (chargement/tri, préparation, PBO, génération/émission Go, points d'entrée, drain) ;
   frontend, builds, exécution et démarrage/sortie du processus exclus.
 - Corpus et compilateurs gelés, un échauffement par variante, processus sérialisés,

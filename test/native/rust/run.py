@@ -10,7 +10,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from oracle import ROOT, NOMINAL, cases
 
-with tempfile.TemporaryDirectory(prefix='altbak-native-rust-') as temporary:
+with tempfile.TemporaryDirectory(prefix='polypurs-native-rust-') as temporary:
     folder = Path(temporary)
     lines = ['#![allow(dead_code, unused_mut, unused_variables, non_snake_case)]']
     structural_modules = []

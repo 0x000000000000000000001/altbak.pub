@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-with tempfile.TemporaryDirectory(prefix='altbak-batch-contract-') as temporary:
+with tempfile.TemporaryDirectory(prefix='polypurs-batch-contract-') as temporary:
     work = Path(temporary)
     shutil.copy2(ROOT / 'src/Bench.js', work / 'Bench.mjs')
     (work / 'check.mjs').write_text('''

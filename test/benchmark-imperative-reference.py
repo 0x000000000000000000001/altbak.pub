@@ -18,7 +18,7 @@ class ImperativeReference(unittest.TestCase):
         cls.compiler = shutil.which('clang')
         if not cls.compiler:
             raise unittest.SkipTest('clang is required for the native reference')
-        cls.workspace = tempfile.TemporaryDirectory(prefix='altbak-imperative-reference-')
+        cls.workspace = tempfile.TemporaryDirectory(prefix='polypurs-imperative-reference-')
         cls.binary = Path(cls.workspace.name) / 'reference'
         subprocess.run([cls.compiler, '-std=c11', '-O3', '-Wall', '-Wextra', '-Werror',
                         str(SOURCE), '-o', str(cls.binary)], check=True, capture_output=True, text=True)

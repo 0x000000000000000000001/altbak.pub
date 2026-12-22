@@ -260,7 +260,7 @@ let runRowToList _ =
   let dict = KeysCons (KeysCons (KeysCons (KeysCons (KeysCons KeysNil)))) in
   keys dict record
 
-external monotonic_ns : unit -> int64 = "altbak_monotonic_ns"
+external monotonic_ns : unit -> int64 = "polypurs_monotonic_ns"
 
 let consume act arg =
   ignore (Sys.opaque_identity (act (Sys.opaque_identity arg)))

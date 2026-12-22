@@ -3,7 +3,7 @@
 ## Project goal
 This project is a **proof of concept** demonstrating the power of abstraction and portability offered by **PureScript**. The goal is to show how the exact same pure functional code (without any manual FFI) can be compiled and executed natively on radically different ecosystems.
 
-![altbak.pub prism: one pure PureScript codebase refracted through CoreFn / TAST into Rust, Go, C / C++, PHP, JavaScript, Java / C#, Erlang, and Scheme](docs/assets/altbak-prism.png)
+![polypurs prism: one pure PureScript codebase refracted through CoreFn / TAST into Rust, Go, C / C++, PHP, JavaScript, Java / C#, Erlang, and Scheme](docs/assets/polypurs-prism.png)
 
 ## Contents
 
@@ -42,7 +42,7 @@ This project is a **proof of concept** demonstrating the power of abstraction an
 ## Comprehensive benchmarks
 The benchmark suite runs a **wide variety** of computationally intensive tasks: AST evaluation, massive list processing, tail call optimization, deep record updates... These tests apply massive **pressure** on the call stack, garbage collector, disk I/O, event loops, and runtime execution engines to measure the raw ability of the compiler and the underlying virtual machine.
 
-![altbak.pub five empirical benchmark layers: Core CPU, Adaptive Scaling, Extended, Applications, and Compilation](docs/assets/altbak-layers.png)
+![polypurs five empirical benchmark layers: Core CPU, Adaptive Scaling, Extended, Applications, and Compilation](docs/assets/polypurs-layers.png)
 
 **Methodology (generality & empiricism):** Across every target language in this suite, benchmarks serve strictly as empirical diagnostic probes—paired with generated-code inspection and CPU/allocation profiling—to uncover structural bottlenecks (boxing, closures, monadic overhead, ownership, loop lowering, data-structure dispatch). Every optimization added to a backend, `purescript-backend-optimizer`, or `mu` must remain a **general, semantics-preserving pass**, never a narrow pattern match tailored to an individual benchmark.
 
@@ -4535,9 +4535,9 @@ Tool | Hand-written PHP<br>↓<br>Zend / FrankenPHP | Hand-written PureScript<br
 
 Scenario | PS → IR,<br>`purs` official | PS → IR,<br>`purs` TAST fork | PS → IR,<br>[iris](https://github.com/purefunctor/purescript-iris) TAST fork | PS → IR,<br>[mu](https://github.com/0x000000000000000000001/mu) (Go) | PS → IR,<br>[mu](https://github.com/0x000000000000000000001/mu) (Rust)
 --- | --- | --- | --- | --- | ---
-`altbak.pub` `App` (300 modules) — Cold | **2.52 s** | **1.85 s** | **0.16 s** | **0.21 s** | **0.15 s**
+`polypurs` `App` (300 modules) — Cold | **2.52 s** | **1.85 s** | **0.16 s** | **0.21 s** | **0.15 s**
 ↳ /purs | — | 0.73x | 0.06x <sub>(0.15)</sub><br>0.09x <sub>(0.16)</sub> | 0.08x <sub>(0.15)</sub><br>0.12x <sub>(0.16)</sub> | 0.06x <sub>(0.15)</sub><br>0.08x <sub>(0.16)</sub>
-`altbak.pub` `AppAll` (414 modules) — Cold | **2.68 s** | **2.00 s** | **0.18 s** | **0.23 s** | **0.18 s**
+`polypurs` `AppAll` (414 modules) — Cold | **2.68 s** | **2.00 s** | **0.18 s** | **0.23 s** | **0.18 s**
 ↳ /purs | — | 0.75x | 0.07x <sub>(0.15)</sub><br>0.09x <sub>(0.16)</sub> | 0.09x <sub>(0.15)</sub><br>0.12x <sub>(0.16)</sub> | 0.07x <sub>(0.15)</sub><br>0.09x <sub>(0.16)</sub>
 [b8x](https://github.com/0x000000000000000000001/b8x.pub) (2,711 modules) — Cold | **36.26 s** | **29.20 s** | **4.64 s** | **2.28 s** | **1.79 s**
 ↳ /purs | — | 0.81x | 0.13x <sub>(0.15)</sub><br>0.16x <sub>(0.16)</sub> | 0.06x <sub>(0.15)</sub><br>0.08x <sub>(0.16)</sub> | 0.05x <sub>(0.15)</sub><br>0.06x <sub>(0.16)</sub>
@@ -4906,7 +4906,7 @@ Benchmark   | [purust](https://github.com/0x000000000000000000001/purust) JS bin
 
 Benchmark   | [phpurs](https://github.com/0x000000000000000000001/phpurs) JS binary<br>(Node.js V8) | [phpurs](https://github.com/0x000000000000000000001/phpurs) Go binary<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs)) | [phpurs](https://github.com/0x000000000000000000001/phpurs) Go binary<br>with `--dev`<br>(compiled by [gopurs](https://github.com/0x000000000000000000001/gopurs)) | [phpurs](https://github.com/0x000000000000000000001/phpurs) Rust binary<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust)) | [phpurs](https://github.com/0x000000000000000000001/phpurs) Rust binary<br>with `--dev`<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust))
 ----------- | --------- | ------------------ | --------------------- | ------------------ | ---------------------
-[altbak.pub AppStable (148)](https://github.com/0x000000000000000000001/altbak.pub) | 6766.80 ms | 1148.30 ms | 726.60 ms | 706.80 ms | 560.40 ms
+[polypurs AppStable (148)](https://github.com/0x000000000000000000001/polypurs) | 6766.80 ms | 1148.30 ms | 726.60 ms | 706.80 ms | 560.40 ms
 ↳ /JS | — | 0.17x | 0.11x | 0.10x | 0.08x
 [phpurs-avar](https://github.com/0x000000000000000000001/phpurs-avar) | 1471.00 ms | 284.30 ms | 194.50 ms | 207.40 ms | 160.50 ms
 ↳ /JS | — | 0.19x | 0.13x | 0.14x | 0.11x

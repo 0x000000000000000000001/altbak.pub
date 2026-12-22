@@ -110,7 +110,7 @@ TAST manifest SHA-256:
 
 ## Rerunning
 
-From `altbak.pub`, with current installed compilers and existing Aff TAST:
+From `polypurs`, with current installed compilers and existing Aff TAST:
 
 ```sh
 TMPDIR=/path/to/durable/workspaces \

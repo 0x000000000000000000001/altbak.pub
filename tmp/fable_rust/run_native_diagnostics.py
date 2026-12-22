@@ -198,12 +198,12 @@ def build_diagnostics(build_dir: Path, dotnet: Path, fable_package: Path) -> Pat
 
     (build_dir / "Cargo.toml").write_text(
         '''[package]
-name = "altbak-fable-diagnostics"
+name = "polypurs-fable-diagnostics"
 version = "0.1.0"
 edition = "2024"
 
 [[bin]]
-name = "altbak-fable-diagnostics"
+name = "polypurs-fable-diagnostics"
 path = "rust/main.rs"
 
 [dependencies]
@@ -227,7 +227,7 @@ lto = "thin"
         timeout=600,
     )
 
-    binary = build_dir / "target/release/altbak-fable-diagnostics"
+    binary = build_dir / "target/release/polypurs-fable-diagnostics"
     if not binary.is_file():
         raise RuntimeError(f"Expected built binary missing: {binary}")
 
@@ -279,7 +279,7 @@ lto = "thin"
 
 
 def run_diagnostics(build_dir: Path, output_path: Path | None) -> dict:
-    binary = build_dir / "target/release/altbak-fable-diagnostics"
+    binary = build_dir / "target/release/polypurs-fable-diagnostics"
     if not binary.is_file():
         raise FileNotFoundError(f"Missing built binary: {binary}; run without --run-only or with --build-only first")
 

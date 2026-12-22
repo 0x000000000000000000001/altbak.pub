@@ -505,7 +505,7 @@ f64Wave xs =
     trunc (avg * 100000000.0)
 
 -- ============================================================================
--- Benchmark harness (matches altbak.pub `Bench.purs` protocol)
+-- Benchmark harness (matches polypurs `Bench.purs` protocol)
 -- ============================================================================
 
 benchCase :: String -> Int -> (Unit -> Int) -> (Int -> String) -> Effect Unit

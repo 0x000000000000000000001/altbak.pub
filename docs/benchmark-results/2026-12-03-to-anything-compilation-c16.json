@@ -1685,7 +1685,7 @@
     "additional_observations": {
       "b8x_test_suite_release": "287/287 tests passed",
       "b8x_test_suite_dev": "287/287 tests passed (11.46 s)",
-      "altbak_parity_release": "106/106 + 5/5 Extended passed (zero runtime regression)"
+      "polypurs_parity_release": "106/106 + 5/5 Extended passed (zero runtime regression)"
     }
   }
 }

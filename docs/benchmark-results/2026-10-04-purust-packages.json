@@ -2,7 +2,7 @@
   "schema": 1,
   "status": "passed",
   "date": "2026-10-04",
-  "archive": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3",
+  "archive": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3",
   "protocol": {
     "rounds": 5,
     "warmups_per_host": 1,
@@ -24,7 +24,7 @@
   },
   "compilers": {
     "purust": {
-      "directory": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/compilers/purust",
+      "directory": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/compilers/purust",
       "origin": "/Users/0x1/Documents/htdocs/purust/purust",
       "files": [
         {
@@ -46,18 +46,18 @@
     }
   },
   "qualification": {
-    "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/unicode-bootstrap/qualification.json",
+    "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/unicode-bootstrap/qualification.json",
     "sha256": "7eafe89fbec0526bcea68392eee0502ca7503fad1b83e6f8802985c47e1fcd47"
   },
   "rerun": {
-    "previous_archive": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision1",
+    "previous_archive": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision1",
     "evidence": [
       {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision1/libraries-final-results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision1/libraries-final-results.json",
         "sha256": "765f84292e63a952c1215887598e7f9fea22f84cd0316266fec3ee2c85831549"
       },
       {
-        "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision1/b8x-results.json",
+        "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision1/b8x-results.json",
         "sha256": "6693630e8d9ef96545b00c10cd5138d0a8c5aa5be35f37147822bb6b32bba4ce"
       }
     ],
@@ -73,21 +73,21 @@
   },
   "evidence": [
     {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/libraries-results.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/libraries-results.json",
       "sha256": "c0b6df1d7c92d76c4f83e601bf2bbe97fadc20e296b2d8b39605e40b60f6eb0f"
     },
     {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/b8x-results.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/b8x-results.json",
       "sha256": "96ebaacb9107fbcc0d4401a50845d10efa914c7587ac4143320a12d333eded7c"
     }
   ],
   "validation": [
     {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/validation/results.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/validation/results.json",
       "sha256": "5dc12758e9ebdc85584da15f31a567aefd8998e4a9326b05b3ba38235736511b"
     },
     {
-      "path": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/b8x-validation/results.json",
+      "path": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/b8x-validation/results.json",
       "sha256": "e28207a35e20a0c6e1c1608d5f6192f47aa821e83eef006dad6e36c89d2e06d5"
     }
   ],
@@ -156,7 +156,7 @@
         "tast_bytes": 111282877,
         "tast_sha256": "342d47470cf31de0f07e95c08e23967fdb090f2817a3fd9f6ebbda56419f10fe"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/b8x/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/b8x/definition.json",
       "definition_sha256": "7989af9fa733dfb409e47de7443298af46818175be21186d80727dd73390d3df",
       "generated_sha256": "34f3d1f98710b41a359e5d878cee51f76c1ec9ee469a952a764688cce58ee250",
       "generated_files": 2816
@@ -210,7 +210,7 @@
         "tast_bytes": 27140536,
         "tast_sha256": "886f2552f02ce92fa6fec03ec79e84a6566cb6c7e29adf5cd6ba6a222b4a8f72"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-aff/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-aff/definition.json",
       "definition_sha256": "5a8cfbf7f60d9f8f1fa26cfa67bd172251b4452d595447b8a756695896756743",
       "generated_sha256": "9fc875e5a93224f45da9c10486f5ccdd85bd2347fb9dd58a059d38e2d026b071",
       "generated_files": 494
@@ -264,7 +264,7 @@
         "tast_bytes": 25907623,
         "tast_sha256": "71a1c95180b9c3d4dbcf71b54a48ad576a1453caef3d17b4c3a4595591f3b3ff"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-argonaut-codecs/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-argonaut-codecs/definition.json",
       "definition_sha256": "e2c941ede42c212c5536a137b74ada9f33d4136acd27df9235d926174340bb50",
       "generated_sha256": "3d2580c35458f263fc2d2c0bf00b37749cfa1bb3f63f4f6ea7e3cd2ad12102b8",
       "generated_files": 532
@@ -318,7 +318,7 @@
         "tast_bytes": 23791657,
         "tast_sha256": "e32a0f4a1a436b51e5ac8035926abe95d18eca15ff519eaa72ac43d9be3d43a3"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-argonaut-core/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-argonaut-core/definition.json",
       "definition_sha256": "3288d7f0add995c43a34c6f7fede1676836384b946b7e8a9ac3e60b9dece1cfb",
       "generated_sha256": "6692d286e171495044457f37865786640400fef1e9db57ba2e9e8bd35be305c8",
       "generated_files": 512
@@ -372,7 +372,7 @@
         "tast_bytes": 2525771,
         "tast_sha256": "13d1e03da131cae6d141efc81d04e15ad30ecae6cdac5341969e513d00af1de6"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-arraybuffer-types/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-arraybuffer-types/definition.json",
       "definition_sha256": "6f14ee8277fdc40c98a336e7ba47f19d4cd9b1e8f4b9bdb8bbe36958b1cd9ad6",
       "generated_sha256": "c34e1ea28ae6b59e35bd379f3e7ef06c9cf944567ba5ca1506060ae1a0f37516",
       "generated_files": 120
@@ -426,7 +426,7 @@
         "tast_bytes": 16871100,
         "tast_sha256": "288ca0cc146ef6ffb05155c40ace225c80ea1146205178055755d19436d81c38"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-arrays/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-arrays/definition.json",
       "definition_sha256": "fd69ec12602c9ae1bdd35ca5d549e2e2483d6e9013e23aeb3ed83e27ac87a9a4",
       "generated_sha256": "41c2a404f3600269dd0514881f15404a42cea2bee32836863d0443fc8ab999aa",
       "generated_files": 346
@@ -480,7 +480,7 @@
         "tast_bytes": 2721503,
         "tast_sha256": "b234a607446607192ddf3bb5159262bc4a0eccf91f898a76188b08aab37881c5"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-assert/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-assert/definition.json",
       "definition_sha256": "c19f2df7b344bae5ffdd0092759270bb40ed2a0b599ceef8432e060df8f39606",
       "generated_sha256": "fcf3f97224f4aa928aad61f04614c700c89d1e19b825aac195569b646831f26f",
       "generated_files": 124
@@ -534,7 +534,7 @@
         "tast_bytes": 25690823,
         "tast_sha256": "3cc5538f7b5754186ba93fb094af7234e4f5174fccc840e0029b92b1be9bd258"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-avar/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-avar/definition.json",
       "definition_sha256": "50742fdbd7b2d059d43235fb7140292490cbf87def99be01efe78b102aa111b1",
       "generated_sha256": "3ae0e1b8fdb740521175bd6089b10a7baf6dbcc895babc50141697327ee53f7e",
       "generated_files": 482
@@ -588,7 +588,7 @@
         "tast_bytes": 15250017,
         "tast_sha256": "53b2468e3911caebef7d974716849632f3c98ff68133f1c988b8e655f647d12e"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-catenable-lists/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-catenable-lists/definition.json",
       "definition_sha256": "5826e630b1142059fcfbeaa3c64e497ee00874c9cd2c125d8a61e90cc684e350",
       "generated_sha256": "89fba0a998e15b1d9f19c58367cb4763f97a419dcd6ca2f60ac9457ae7c102c9",
       "generated_files": 312
@@ -642,7 +642,7 @@
         "tast_bytes": 2843068,
         "tast_sha256": "368380b6f7541810bc914fcf890145fd4c96afce64100f6f4dcd6769ad89537c"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-console/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-console/definition.json",
       "definition_sha256": "17b26a41bc92115f6d4ba2196f5b255861b34b9fc4a5bf7fb020373beffe6625",
       "generated_sha256": "07ee45f38cfc500ff14c9361a6b32586b6a9cf794794648d3a0f196b6f6f25d2",
       "generated_files": 126
@@ -696,7 +696,7 @@
         "tast_bytes": 20946582,
         "tast_sha256": "2d806c005bebdc39ba60a5044e5086dc5b8492103c4b2a58ed163e4be244ebbb"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-datetime/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-datetime/definition.json",
       "definition_sha256": "ac78351f4944cdc71f2a4db958c3199186c28f4cb2d60f591bc89a10c64b7f53",
       "generated_sha256": "82d402f00c44183ad2d0415c7715c2ea3f2f635664972416404aa8cde7b6267a",
       "generated_files": 402
@@ -750,7 +750,7 @@
         "tast_bytes": 4373733,
         "tast_sha256": "ba5ccd875bbac58f7f1cd25254693f747c6c0ed411858f5c2076e1cdaa08a309"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-effect/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-effect/definition.json",
       "definition_sha256": "620120b1f6b6c500a14647a87f9cbf5cde7f1bceb4b525ebd95080c5fdaecf6f",
       "generated_sha256": "7533fbb10272c432f8f6603201779ffc6be6f70ddbd44112fc99e52041b45922",
       "generated_files": 136
@@ -804,7 +804,7 @@
         "tast_bytes": 14269882,
         "tast_sha256": "8c6dc0f8b80fbe7f983706bed9de0bbfa4585279360a79bc63500581aa7def38"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-enums/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-enums/definition.json",
       "definition_sha256": "f5800e8682589082fecb510266b627b7218dd73dff318795841db72357514c40",
       "generated_sha256": "dc56416b8a1a268d43283dbbae03d83fd617fd92b5466de7f6738682130c34a5",
       "generated_files": 344
@@ -858,7 +858,7 @@
         "tast_bytes": 4014714,
         "tast_sha256": "88c5070946c63e05566f1f44b6df90ebf8e02568998c9c5154fca4891294fd2b"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-exceptions/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-exceptions/definition.json",
       "definition_sha256": "9bb01c2b2c3dd058eb94ce3d4e5d55aa6803c4d0c64d991abbf818d4c96035ff",
       "generated_sha256": "7b44d966ec1158a705c1fcfdeb649562596087f89d47c141c82ccc9131e9e4ca",
       "generated_files": 172
@@ -912,7 +912,7 @@
         "tast_bytes": 2716868,
         "tast_sha256": "a8234e241a3953cf13d7b2842a30cc61a68acd2ecc84a00149b479540c81bd1d"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-exists/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-exists/definition.json",
       "definition_sha256": "8ab82b0690398de3c7064a7873b6a0eaec3638ff9a8a719cdffa9b8fe1752f76",
       "generated_sha256": "f60abf58262d18d4527fd8b43d08320cef807746cbb0d8a75d4718f612b3aea8",
       "generated_files": 128
@@ -966,7 +966,7 @@
         "tast_bytes": 14568696,
         "tast_sha256": "2b79788899fe0932a76240959ac9034cbdcda6b3158c11f1f1bb2a31fe09e081"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-foldable-traversable/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-foldable-traversable/definition.json",
       "definition_sha256": "d1c99308c803c56318f4902d83f00e947e634207c98214fd20948cb5ccd9da76",
       "generated_sha256": "b08e881e6c4917bc91e1779938203ec1c462d5f5477a7a0e1a4118c39518cd89",
       "generated_files": 332
@@ -1020,7 +1020,7 @@
         "tast_bytes": 22057313,
         "tast_sha256": "3e0c566df5ebeaba1d5b612713eaf6be79e859c0ce91c0f81383d62e74bfbb36"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-foreign/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-foreign/definition.json",
       "definition_sha256": "8bb50a7e5505f9143b81c09d5556ace6c8f6ca3316077497934a4a2b57939ee2",
       "generated_sha256": "42343d9d027bc628baee9f7a597364e8de9b8d5f21c998ba83a70906127c361e",
       "generated_files": 462
@@ -1074,7 +1074,7 @@
         "tast_bytes": 25732208,
         "tast_sha256": "d433d495da969691b04abcdc79984dd8e4c55fabbcd30ccf5c9f0f507e1b2858"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-foreign-object/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-foreign-object/definition.json",
       "definition_sha256": "16c883f172ccdc1068a29f25a41650147acf7dd330593217cb1d6c91bf113c61",
       "generated_sha256": "c80dbe35570171dfcb1c77d809a34aa053201ad6de0151b5d630d85a40232f40",
       "generated_files": 512
@@ -1128,7 +1128,7 @@
         "tast_bytes": 20245636,
         "tast_sha256": "7d0b9689d54e182c35580f6a28d0a8c6d420ce0b82518f3607fcc1e82489fd3f"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-free/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-free/definition.json",
       "definition_sha256": "25644b94ec953b2c3a9aa43c07c98a02e70cdaa5a426584ab88aa248b376b0e4",
       "generated_sha256": "4af978c151f85b9e111fb758d22e76cc034a00d718e4bac493e271380de7a06f",
       "generated_files": 404
@@ -1182,7 +1182,7 @@
         "tast_bytes": 3690684,
         "tast_sha256": "1ff751bc13bc4b4d009f283d7193df0d3cb7ee9f294a21f7a4e2a95c985aa290"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-functions/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-functions/definition.json",
       "definition_sha256": "f4db7be7127c6849918727ba5789836910149ce1bf2e9853b5e7b6a6c7896eb1",
       "generated_sha256": "50b1dfa6a40944a64ef25d77a3bfe36f2c95d1cd3b6fc16baf4c8e4b7eb64c7c",
       "generated_files": 130
@@ -1236,7 +1236,7 @@
         "tast_bytes": 13161292,
         "tast_sha256": "51178e88478b6e253b7ce039cdfa956aeafeddc764a428ecb63e2b0aac98510e"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-integers/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-integers/definition.json",
       "definition_sha256": "9983e96d271d3b84c14fca70882cd51ea8f8d54803908c4f5bdcaf2d16913626",
       "generated_sha256": "362eb9a988695d735b525054b037d8ddc055d2a1ca774c76f5b04756f756e248",
       "generated_files": 330
@@ -1290,7 +1290,7 @@
         "tast_bytes": 24991152,
         "tast_sha256": "30d92e857a1cb1872e9ce62b07dfed547904b44169564c537713a34a0c49f309"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-js-bigints/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-js-bigints/definition.json",
       "definition_sha256": "8df955fa3d9258a8b1e6f3baefd392d2de29174085ab78222ca9182837ddc597",
       "generated_sha256": "b5a0872342a0b93d6f61e2ddcc4360a47f7bef1ba6db0559316f5e7a0b805c62",
       "generated_files": 540
@@ -1344,7 +1344,7 @@
         "tast_bytes": 25500662,
         "tast_sha256": "05176050d22e0f458b14457749163a302b3ecbe939444b1f49b4076fdd423426"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-js-date/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-js-date/definition.json",
       "definition_sha256": "903a9d8aa22a77508c337296b8c9872efb94a6de41671ffd1885fe11c24dc809",
       "generated_sha256": "b34828f2168335f4a88bc752503f7286521d96cc2667c187812348623cfdde7a",
       "generated_files": 506
@@ -1398,7 +1398,7 @@
         "tast_bytes": 26525126,
         "tast_sha256": "c4a03c2c83e8eff3d4f336dbd17acf5536505347b52edb38834ce64fb217201a"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-js-promise/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-js-promise/definition.json",
       "definition_sha256": "d6f6e36259a18f5631fd9cb8ccc966ad9f26e120616c6d9b8e6129901ac80169",
       "generated_sha256": "08339f4bb8bef2b4557c406e097d38e5fdc7911e94f6ca7b2e6566150f1e39e6",
       "generated_files": 524
@@ -1452,7 +1452,7 @@
         "tast_bytes": 26997108,
         "tast_sha256": "4c1edc6c1ba2c18266715084b34b51b116f40b6c9eb1ac23538425499832e91c"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-js-promise-aff/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-js-promise-aff/definition.json",
       "definition_sha256": "8b5273b9d2bd00ae6e352146d4b0633b55c8b0082821e884a723334f0f621b84",
       "generated_sha256": "5a5547d9c038c9b79b9ce4017eee73298bd1616161326783988dfbe7f4e1fae7",
       "generated_files": 552
@@ -1506,7 +1506,7 @@
         "tast_bytes": 10831122,
         "tast_sha256": "991e01593cccc3463203f2c7641557884186f312825d4a881d9e2803049f027d"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-lazy/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-lazy/definition.json",
       "definition_sha256": "18456ddc5548e9229e136482edb0b99443ec058c33ce684955354cc3eb9d1e6d",
       "generated_sha256": "21fb75da86ee7aca27f0fa4b32b45c39da93ee9257f23595e190b4456d810f8a",
       "generated_files": 274
@@ -1560,7 +1560,7 @@
         "tast_bytes": 22583973,
         "tast_sha256": "43c1f26f4333f1c0c310bbde3ba58faa87605c6e00de9bd3af075f1dbcd24ae7"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-node-buffer/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-node-buffer/definition.json",
       "definition_sha256": "b6fa2475c9bfbcf41ee2828493450e2b04d815be554e5f84b316afd9530f74e4",
       "generated_sha256": "63d54810048b9ec3e01fa867ba63cc5e9d07fb1afc9952f890f481c554d00572",
       "generated_files": 488
@@ -1614,7 +1614,7 @@
         "tast_bytes": 30160433,
         "tast_sha256": "f61ab30e2fe7754951aa7c6938614e05058166ab76e9b2277a28bb49b761bbb1"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-node-child-process/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-node-child-process/definition.json",
       "definition_sha256": "9b70dabeb12de94bef5ec5390a62f33620d99104bac2bab5594c3d3c1478c0ba",
       "generated_sha256": "40ff0c40f2b9aa32b65bc5ab59dac621214d7095f68f00024ece1741de68fd4d",
       "generated_files": 606
@@ -1668,7 +1668,7 @@
         "tast_bytes": 34531624,
         "tast_sha256": "75a4bb1203920cdab520996c61dee75b44f2fe34c7813ad1287bedb21149ef09"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-node-event-emitter/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-node-event-emitter/definition.json",
       "definition_sha256": "195476e49688f5d5d5fe11110dcb56886dc7a5b82244879eb39de01bb03a6f82",
       "generated_sha256": "7b09c410ca3f1e9df075658617f03d94746c8b6e72971c5ec868659bccf40277",
       "generated_files": 606
@@ -1722,7 +1722,7 @@
         "tast_bytes": 29101821,
         "tast_sha256": "76f406c325fe2c221d1394e1d6b832c64938ccc21541163716210c511f3cb4b5"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-node-fs/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-node-fs/definition.json",
       "definition_sha256": "c733855317407a831a5d4af5b2037c0ad5409167dfa88e1bb069ded050960c85",
       "generated_sha256": "b52069de302b87661b07c8d07805352641cdd85e6567730be24bbb07c6dc357c",
       "generated_files": 574
@@ -1776,7 +1776,7 @@
         "tast_bytes": 30366239,
         "tast_sha256": "93ce5e0160bd456576cb369bd499dcb83a122a171aa32cedcee6558b5bd75925"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-node-http/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-node-http/definition.json",
       "definition_sha256": "d3f977ef492deb99b1bda76d730d9741f41ddecb1cb379c154ec8c36615ce379",
       "generated_sha256": "0f4d687598bb286ad99550fee33b2e403a9c83b3e790edb127da92823c14d62d",
       "generated_files": 628
@@ -1830,7 +1830,7 @@
         "tast_bytes": 29351610,
         "tast_sha256": "9ecff7433fe9c0a30a8779136c0560b95251c40f0aa547bb158da42b63f4e028"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-node-net/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-node-net/definition.json",
       "definition_sha256": "fd548d063a54a9e593a9136f95c0472c06771e545f20182fbc9043007e7eee66",
       "generated_sha256": "33acda7c7a89286ae5e6f0d571b6afccb78be5208aa72a99c11bf36d0b17e7b6",
       "generated_files": 600
@@ -1884,7 +1884,7 @@
         "tast_bytes": 26634306,
         "tast_sha256": "9161a83d77e44e54b94c91f00a22c51bb51dcd56af0a31e84c2c152b23111a0a"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-node-os/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-node-os/definition.json",
       "definition_sha256": "7cc6f3c42ea33829265c0c05e4d6790b4fea9b07da19c94c5859238a689f349f",
       "generated_sha256": "185f08e4b634de61ccefd9fe6a932b5add260cee0f23b8fe0e767034bca3495b",
       "generated_files": 556
@@ -1938,7 +1938,7 @@
         "tast_bytes": 2751071,
         "tast_sha256": "21bd3cfbcad4b66427dbdbac8264ac85bfade7c85602485a38c506eeecca0ed5"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-node-path/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-node-path/definition.json",
       "definition_sha256": "e44a411d28ec32904fb22314f904fdc598d6138290d9e43ddd5496d64ad60901",
       "generated_sha256": "0c593cd5b62e947798abe676cccc78c66a9df929f90383d68c4892158d1c45e6",
       "generated_files": 126
@@ -1992,7 +1992,7 @@
         "tast_bytes": 28788427,
         "tast_sha256": "42a08c78ead5368aa03ea04ade52adcad38fc6ab491afdc282a10f181ee8ab2e"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-node-process/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-node-process/definition.json",
       "definition_sha256": "0bcc5246dccc3d3f649f9d75beed38cbffb0ccb4a93e86e56bca5ca44ee5b69c",
       "generated_sha256": "307b7c8cf34d28387d51173023e1aa460aac91a986371d327380e9bff97f5a2e",
       "generated_files": 576
@@ -2046,7 +2046,7 @@
         "tast_bytes": 38286610,
         "tast_sha256": "55be19f15000f7351bd0c89e52af8a3bfe5d368281d3972a2da17e40f83b26fb"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-node-streams/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-node-streams/definition.json",
       "definition_sha256": "9c9336acf10e4d7e31e0858386213ff5e7b7ea6887f5e51664ae2e94049c2765",
       "generated_sha256": "3bf018269a01301c30466bfeee747df658d782fd5ed87bb5c0b993a2c6829811",
       "generated_files": 688
@@ -2100,7 +2100,7 @@
         "tast_bytes": 28598524,
         "tast_sha256": "90718a366bb2561e0727f678cfef1eec4d0b9b7c7032f6bd466eb4314f5ff415"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-now/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-now/definition.json",
       "definition_sha256": "bd683fb28335e6451925653c8739d0fbb22b3af2ca65cc2d7ebd2acceee17018",
       "generated_sha256": "d3f87bc2ec94bbd7bcfc099cf0a05a740b9db410348f46cc26ad1c88bf976048",
       "generated_files": 580
@@ -2154,7 +2154,7 @@
         "tast_bytes": 21863561,
         "tast_sha256": "e202131f3db9d6159b60b563fc8860dcd7d63e3d6bd84bc868ab2b383a975529"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-nullable/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-nullable/definition.json",
       "definition_sha256": "cec56ab95edf7f040fc89290cccc5e26a1a75f4bbf12bef2aa8aa93b1956e2db",
       "generated_sha256": "f85ea8ede4582bd9ea6a3bdab46c3afabfe2b574c8746b92d222d392b156d013",
       "generated_files": 466
@@ -2208,7 +2208,7 @@
         "tast_bytes": 13422553,
         "tast_sha256": "ab48b7576481592ee42664735b406854635927d03fa961af1513926e821beed7"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-numbers/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-numbers/definition.json",
       "definition_sha256": "1382ddb01534d49cf58456bab8c18520e01eb854bb333743e03afe0c6d73c841",
       "generated_sha256": "bce1f0d2322de6f7d5d65527fbeeee49082924de16383042ff27bb98ee2ea0fd",
       "generated_files": 328
@@ -2262,7 +2262,7 @@
         "tast_bytes": 25850618,
         "tast_sha256": "50de5dde8edfddc8615a70c69816db695c2b26b8f425c11013d6420bfcb6542e"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-ordered-collections/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-ordered-collections/definition.json",
       "definition_sha256": "aeee7b535a7280a3069097a7b70bc3ec3af7236fe99c7cb3b5fdf202fd4456e8",
       "generated_sha256": "adfad15509a2142755aca72b84d2ceae3cfc25559c7a8ba42328d5362f7e032f",
       "generated_files": 488
@@ -2316,7 +2316,7 @@
         "tast_bytes": 3810630,
         "tast_sha256": "ef52a6acef64dd7bf01240797837a03c694277594e4c652690d7dc087e072d7a"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-partial/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-partial/definition.json",
       "definition_sha256": "ee316b7ffcce38b3ade908861e5f5fe93f64e192a5b5e98954c92581ab76ba9f",
       "generated_sha256": "20b8f3e0ce949b800a0785eeaea4a6c757f04c6b67b1eadfb6f01a5324477a84",
       "generated_files": 174
@@ -2370,7 +2370,7 @@
         "tast_bytes": 13892299,
         "tast_sha256": "bbb5c23bf0585cf64078052852d16b6eae8879f928ae7d111012e9ad63a20af2"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-prelude/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-prelude/definition.json",
       "definition_sha256": "34271f86c40ab523b83099826cce27355c6900863dd07b277614dbe74b8441a6",
       "generated_sha256": "0d808fe73cae201c1acff95af7d741b75c9f9570b34ef90ca2e2599e22b9eeab",
       "generated_files": 332
@@ -2424,7 +2424,7 @@
         "tast_bytes": 22850083,
         "tast_sha256": "34ae49244561c86af86309e4d9103cba2945e61dbb2a4a80b7edad79537b77a1"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-quickcheck/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-quickcheck/definition.json",
       "definition_sha256": "44d9aa7dd0662fea0a3d3a856d03c8a4f863ec265183f5262fe9a16423bfd5b7",
       "generated_sha256": "d600b501fccb23ca24c37b6ebcab790e5df8275fc8c35af33f2859280d12642c",
       "generated_files": 472
@@ -2478,7 +2478,7 @@
         "tast_bytes": 12837374,
         "tast_sha256": "0338fe290a8601f548184bc92ca670c9b6a5388e38f98dbe74c35402a8b34c67"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-random/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-random/definition.json",
       "definition_sha256": "2ae4c11711249b6d530c20848e64b1700bccb83396ddf4d4e912e1642d4d1228",
       "generated_sha256": "763ba9edb860f4288d80af7f635c7fca27926a0489ef5de52edfabad04cad56d",
       "generated_files": 330
@@ -2532,7 +2532,7 @@
         "tast_bytes": 13109620,
         "tast_sha256": "d891a7ce81387ae988074a063a315bd4c3f7e8f329d330464ee3f0888ce5567e"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-record/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-record/definition.json",
       "definition_sha256": "6ca544d5e8902e18462da3c852f119055eac1a14e8dd9ad34d177f34818b770f",
       "generated_sha256": "829e1a1a23fb5cd18d364609e92286e6df377c0552fe6b1dcb5617911baee627",
       "generated_files": 336
@@ -2586,7 +2586,7 @@
         "tast_bytes": 2990649,
         "tast_sha256": "007c37a554da886d8ef37c97618ec4011417b5ccaa229cc1fac39619e4810af4"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-refs/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-refs/definition.json",
       "definition_sha256": "fde8397bd5e34d5e2e1b41e8509d47ffb47cb2f737576e580db693e0c777d4ab",
       "generated_sha256": "a1629aa229ba560bdd3a7809a3cffe5659e957af83cac30c3b30e7513ac5886c",
       "generated_files": 130
@@ -2640,7 +2640,7 @@
         "tast_bytes": 29579386,
         "tast_sha256": "196e422bbe2cc8a3f10ee6e17687b04e20edbff737e4afba5df3a0371ef09a88"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-run/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-run/definition.json",
       "definition_sha256": "b8597763f4ece6f1d784acf0f1f3e0276540a96a6327b100e78a42f0b2b25a93",
       "generated_sha256": "96d46833c09adb9dbcaf89404cc12d79e39bc39684cca7f15f22fcb1f966a3d9",
       "generated_files": 538
@@ -2694,7 +2694,7 @@
         "tast_bytes": 47598889,
         "tast_sha256": "3141a7da4eb77d9702ca13cb4a4ef08eb00c4ae5c4b95ec16887f9fa95e50c61"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-spec/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-spec/definition.json",
       "definition_sha256": "d44d5e00bfee87dd4cd611e1cc4f6a793ab69945dbf298f6ebd8b21aeff3f8ce",
       "generated_sha256": "a41b4f0ec5a7521c5e6c995ec3ae23f7da4762d6b12e80885b944b6ea1eef1c5",
       "generated_files": 790
@@ -2748,7 +2748,7 @@
         "tast_bytes": 45557332,
         "tast_sha256": "2d7ea62c01d6714e52e188f34544a5e3b980cf9776736e920030cbbb0a715aae"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-spec-discovery/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-spec-discovery/definition.json",
       "definition_sha256": "66804e9733e9256d606348600165c8e50cdba6a03f0e18ae23d64bc609ae5be1",
       "generated_sha256": "5a488af586227d72fc3219296177b0a321861e6a7a072abd4f8c01fee6d3a846",
       "generated_files": 768
@@ -2802,7 +2802,7 @@
         "tast_bytes": 46574946,
         "tast_sha256": "d40c846da1b533af33db69df0ea7eec380f48ca923042888261728bf4a07aca3"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-spec-node/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-spec-node/definition.json",
       "definition_sha256": "957aa8c1143af518c47d896cf2b79b6d9e74890d8862cb33c080758bd2d8c8d4",
       "generated_sha256": "965f9eefb1e96999576e83b51cb7ad2755cbf5af0c01ee0b1afa04304d0cebd3",
       "generated_files": 772
@@ -2856,7 +2856,7 @@
         "tast_bytes": 12872947,
         "tast_sha256": "3f0d314ec947e7de8be208bb35378a1918bf4969617917a389554712ffa2caa7"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-st/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-st/definition.json",
       "definition_sha256": "547d2c31e5b8a6491366cbf8fc5e94fbfe784f81630d6f5a38dad8f5e36b5cb7",
       "generated_sha256": "29d11c4b54e3d7775dd37e70bcefbdc514d379663dee7146b0fde2fddd63ad9a",
       "generated_files": 328
@@ -2910,7 +2910,7 @@
         "tast_bytes": 17249954,
         "tast_sha256": "160a1221764771e1032725cf9ee3a888ac183ce009462ebac4780596b2148864"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-strings/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-strings/definition.json",
       "definition_sha256": "e6d2319f09b016bc3d4588695060eaccdd38f5ed186b112f3a9c89f789da4963",
       "generated_sha256": "7332856ab209e67a2a382b9a3e1b9318a548d9b964dc912bf0a71cd2c24ca508",
       "generated_files": 392
@@ -2964,7 +2964,7 @@
         "tast_bytes": 22767776,
         "tast_sha256": "0684516441c5046215bb9b87f5742172500645250cd5915d110af292d7931de4"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-strings-extra/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-strings-extra/definition.json",
       "definition_sha256": "9a6f40b7fcf0720109fbabc7290f2a2b85b351e714b05e2a85937c8f8d3df68e",
       "generated_sha256": "93eb58685772810dc333c7c98d6cf7c0ad90392607216fba249416a9a738e986",
       "generated_files": 380
@@ -3018,7 +3018,7 @@
         "tast_bytes": 13160122,
         "tast_sha256": "be2cedf92daad4dd32d851b866d202b6539e323eb5396748656953f60e761f68"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-unfoldable/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-unfoldable/definition.json",
       "definition_sha256": "09ca045b000c69653815a2ab0ac9974b8482ea8bc3e1914ebb313724788b01e4",
       "generated_sha256": "712f3e5f15d03e9d33e0f0dc0c5fa1ddda92c6c753106269cd4d62d14a913cd3",
       "generated_files": 332
@@ -3072,7 +3072,7 @@
         "tast_bytes": 10652064,
         "tast_sha256": "89a80f5fb4a70c6a5a153c63a9579864c3f4add09e2a932dc317fdcb86dbdf9d"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-unsafe-coerce/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-unsafe-coerce/definition.json",
       "definition_sha256": "4e24d4fbedd2afd3387f28846d975fe4e91ddfc48240e0b16de6a13f8f03e77e",
       "generated_sha256": "75ad989927d8148b1e2c2a1921373263ffb88434064c38a564ecbb34ca75acfe",
       "generated_files": 278
@@ -3126,7 +3126,7 @@
         "tast_bytes": 33334262,
         "tast_sha256": "da4da81443997e9d3934dafb45a0b70859897f03b548bc1a4d9be3159a381d46"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-uuid/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-uuid/definition.json",
       "definition_sha256": "20478190d90afe48180a8dd7aa00370e753266c880acd1d03617d4060e72af43",
       "generated_sha256": "b11993f3f3d32fd2ee24deb317b16767047cbec39742f2d841d7ef4a20fc3060",
       "generated_files": 586
@@ -3180,7 +3180,7 @@
         "tast_bytes": 17408964,
         "tast_sha256": "bfbdda9f2e9ad424490b86a036f193babfbc483fe8225e449b502a4b2b55b518"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-variant/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-variant/definition.json",
       "definition_sha256": "c906cf2bde21534736dc803b92bfca1bb68b2d80f913e4ad372086b01801ed16",
       "generated_sha256": "b46212a56155dbfc8ce5215e1c0997ad7fad44bdf32ca7d015a3e179475189ea",
       "generated_files": 336
@@ -3234,7 +3234,7 @@
         "tast_bytes": 55200247,
         "tast_sha256": "86f332f6949171856b67341c5317a98d5a3400d6a5bb607c6136a321dc36feaa"
       },
-      "definition": "/Users/0x1/Documents/htdocs/altbak.pub/var/benchmark/purust-packages-20261004/revision3/cases/purust-yoga-json/definition.json",
+      "definition": "/Users/0x1/Documents/htdocs/polypurs/var/benchmark/purust-packages-20261004/revision3/cases/purust-yoga-json/definition.json",
       "definition_sha256": "03d611daf7c97ae4f7895b92e90e8f67bad2a5c3240762372a4592e70e63ed03",
       "generated_sha256": "bbe4d359dce1b9dce976ff82e68458bdbfa1e20aea7eb036d4b9da8be994e64a",
       "generated_files": 780

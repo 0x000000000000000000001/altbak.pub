@@ -35,7 +35,7 @@ class OutputValidation(unittest.TestCase):
         class StopBeforeCompilation(Exception):
             pass
 
-        with tempfile.TemporaryDirectory(prefix="altbak-cpp-sources-") as temporary:
+        with tempfile.TemporaryDirectory(prefix="polypurs-cpp-sources-") as temporary:
             root = Path(temporary).resolve()
             paths = ['src/Bench.purs', 'src/Test/Fib/Fib.purs',
                      'src/Test/JsonDecoding/JsonDecoding.purs', 'src/Test/JsonTypedAst/JsonTypedAst.purs',
@@ -85,7 +85,7 @@ class OutputValidation(unittest.TestCase):
                 driver.validate_output(output, self.expected, True)
 
     def test_cli_exits_nonzero_for_wrong_native_output(self):
-        with tempfile.TemporaryDirectory(prefix="altbak-cpp-runner-test-") as directory:
+        with tempfile.TemporaryDirectory(prefix="polypurs-cpp-runner-test-") as directory:
             folder = Path(directory)
             binary = folder / "fake-benchmark"
             wrong_output = self.smoke.replace("Test.AstTree 7", "Test.AstTree 999")

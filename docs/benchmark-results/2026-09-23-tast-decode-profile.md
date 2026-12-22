@@ -281,7 +281,7 @@ candidates before the native callback ABI.
 
 - Corpus sha256 `ef5ed1bae6ae52d084a4b3fd9d1e9e90a5da2c3a2d1e6e3aa56122007e0b223a`
   (same as the published campaign).
-- Reference workspace: `altbak.pub-gopurs/var/benchmark/json-tast-ref-20260923`
+- Reference workspace: `polypurs-gopurs/var/benchmark/json-tast-ref-20260923`
   (`benchmark` sha256 `53361072…`, `benchmark.mjs` sha256 `8917cb3f…`).
 - b8x reference: `scratch/tast-decode-20260923/reference` (`build.log`,
   `result.json`).
@@ -291,12 +291,12 @@ candidates before the native callback ABI.
 - ST probe: `probe-binary` sha256 `6ec79544…`, built by `build-probe.py`;
   raw A/B reports `probe-ab-cpu.json` and `probe-ab-alloc.json`.
 - Integrated port: workspace
-  `altbak.pub-gopurs/var/benchmark/json-tast-stf-20260923`; official results in
+  `polypurs-gopurs/var/benchmark/json-tast-stf-20260923`; official results in
   `var/benchmark/stf-results-20260923`; paired campaigns in
   `var/benchmark/stf-campaign-20260923` and `stf-campaign-2-20260923`
   (aggregation: `scratch/tast-decode-20260923/aggregate.py`).
 - Reproduce:
-  1. `python3 altbak.pub-gopurs/bin/benchmark/json-diagnostic.py build --suite JsonTypedAst --workspace <new>`
+  1. `python3 polypurs-gopurs/bin/benchmark/json-diagnostic.py build --suite JsonTypedAst --workspace <new>`
   2. `python3 … measure --suite JsonTypedAst --workspace <ws> --output <out>`
   3. `scratch/tast-decode-20260923/build-profile.sh` then `run-profile.sh cpu|alloc|validate|live`.
   4. Paired: `scratch/tast-decode-20260923/campaign.py --suite JsonTypedAst --before <ws> --after <ws> --output <dir> --pairs 5`.

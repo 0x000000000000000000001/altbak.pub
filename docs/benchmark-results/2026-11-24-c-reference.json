@@ -8,13 +8,13 @@
     "clang",
     "-O3",
     "-o",
-    "/tmp/altbak-c-reference-20261124/benchmark-c",
-    "/tmp/altbak-c-reference-20261124/bench_native.c"
+    "/tmp/polypurs-c-reference-20261124/benchmark-c",
+    "/tmp/polypurs-c-reference-20261124/bench_native.c"
   ],
   "run_command": [
-    "/tmp/altbak-c-reference-20261124/benchmark-c"
+    "/tmp/polypurs-c-reference-20261124/benchmark-c"
   ],
-  "workspace": "/tmp/altbak-c-reference-20261124",
+  "workspace": "/tmp/polypurs-c-reference-20261124",
   "source": {
     "path": "tmp/bench_native.c",
     "sha256": "66156bcdee70d092c9f31298ea97aabac08e794760c8fd7a0176c9014a535af0",

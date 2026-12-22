@@ -38,7 +38,7 @@ $elapsed = \phpurs_execute_effect($batch);
 if (!is_float($elapsed) || !is_finite($elapsed) || $elapsed < 0 || $calls !== 3) {
     throw new RuntimeException('generated batch ABI: expected a float and exactly three action calls');
 }
-if ($GLOBALS['altbak_benchmark_result'] !== 7) throw new RuntimeException('batch result was not consumed');
+if ($GLOBALS['polypurs_benchmark_result'] !== 7) throw new RuntimeException('batch result was not consumed');
 \phpurs_execute_effect($batch);
 if ($calls !== 6) throw new RuntimeException('reusing a batch must execute it again');
 $partial = ($GLOBALS['Bench_measureBatch'])(2)(7)($action);
@@ -48,14 +48,14 @@ if (!is_float($elapsed) || $calls !== 8) throw new RuntimeException('generated c
 ''']
     if mode == 'x':
         probes.append(r'''
-$GLOBALS['altbak_extended_result'] = null;
+$GLOBALS['polypurs_extended_result'] = null;
 $consume = $GLOBALS['Bench_Extended_consumeResult'];
 $effect = $consume('value', 'value');
-if ($GLOBALS['altbak_extended_result'] !== null) throw new RuntimeException('extended sink ran before its Effect');
+if ($GLOBALS['polypurs_extended_result'] !== null) throw new RuntimeException('extended sink ran before its Effect');
 \phpurs_execute_effect($effect);
-if ($GLOBALS['altbak_extended_result'] !== 'value') throw new RuntimeException('extended grouped wrapper ABI');
+if ($GLOBALS['polypurs_extended_result'] !== 'value') throw new RuntimeException('extended grouped wrapper ABI');
 \phpurs_execute_effect($consume('other')('other'));
-if ($GLOBALS['altbak_extended_result'] !== 'other') throw new RuntimeException('extended curried wrapper ABI');
+if ($GLOBALS['polypurs_extended_result'] !== 'other') throw new RuntimeException('extended curried wrapper ABI');
 $bad = $consume('expected', 'actual');
 $rejected = false;
 try { \phpurs_execute_effect($bad); } catch (RuntimeException $error) { $rejected = true; }
@@ -73,7 +73,7 @@ if (!$rejected) throw new RuntimeException('extended sink accepted an unstable r
             ]
         detail = f'{len(NOMINAL)} nominal prepare/act results'
     probes.append(f'echo "PASS generated PHP {mode} ({entry}): numeric Effect ABI, grouped/curried calls, sink, {detail}; no benchmark timing\\n";')
-    with tempfile.TemporaryDirectory(prefix='altbak-generated-php-') as temporary:
+    with tempfile.TemporaryDirectory(prefix='polypurs-generated-php-') as temporary:
         script = Path(temporary) / 'check.php'
         script.write_text(bootstrap + '\n' + '\n'.join(probes) + '\n')
         subprocess.run([php, '-d', 'xdebug.mode=off', str(script)], check=True)

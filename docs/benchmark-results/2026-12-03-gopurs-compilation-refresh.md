@@ -1,6 +1,6 @@
 # Gopurs compilation refresh — 3 December 2026 (post-Chantier 15: incremental delta, single-pass Go scanning, dead FFI wrapper pruning, runtime hub split, async cold writes, zero-alloc metadata & GOGC=800)
 
-All 51 existing project rows (`b8x` + 50 `gopurs-*` libraries) have fresh, fully interleaved cold JS Release, Go Release and Go Dev measurements on the frozen 25 October TAST corpus, with 51/51 byte-identical JS/Go Release outputs. **The Rust Release column is estimated from historical per-project Rust/Go ratios.** A fresh 4-round interleaved end-to-end (`frontend + backend + go build`, one-shot disk without daemon) comparison between `iris + gopurs` (Release / `--dev`) and `googoo` on the common `altbak.pub` (`App` and `AppAll`) corpora is included below.
+All 51 existing project rows (`b8x` + 50 `gopurs-*` libraries) have fresh, fully interleaved cold JS Release, Go Release and Go Dev measurements on the frozen 25 October TAST corpus, with 51/51 byte-identical JS/Go Release outputs. **The Rust Release column is estimated from historical per-project Rust/Go ratios.** A fresh 4-round interleaved end-to-end (`frontend + backend + go build`, one-shot disk without daemon) comparison between `iris + gopurs` (Release / `--dev`) and `googoo` on the common `polypurs` (`App` and `AppAll`) corpora is included below.
 
 ## Summary vs 25 October & 2 December 2026 (Chantier 14)
 
@@ -19,7 +19,7 @@ All 51 existing project rows (`b8x` + 50 `gopurs-*` libraries) have fresh, fully
 | **Total** (all 51) | Go `--dev` | 265.63 s | 33.97 s | **23.61 s** | -30.5% | -91.1% |
 | **Total** (all 51) | Rust Release (est.) | 256.92 s | 61.15 s | **48.78 s** | -20.2% | -81.0% |
 
-## Focus on `gopurs` & `googoo` (end-to-end on common `altbak.pub` corpus, one-shot disk)
+## Focus on `gopurs` & `googoo` (end-to-end on common `polypurs` corpus, one-shot disk)
 
 Scenario (`fe + be + go build`) | [iris](https://github.com/purefunctor/purescript-iris)<br>+ [gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | [iris](https://github.com/purefunctor/purescript-iris)<br>+ [gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | [googoo](https://github.com/i-am-the-slime/iris-go-backend) ([iris](https://github.com/purefunctor/purescript-iris) fork)<br>+ `go build`
 --- | --- | --- | ---

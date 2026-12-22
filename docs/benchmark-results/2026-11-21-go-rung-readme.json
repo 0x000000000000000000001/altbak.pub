@@ -27,7 +27,7 @@
       [
         "node",
         "/Users/0x1/Documents/htdocs/gopurs/gopurs/tools/library-go-dependencies.mjs",
-        "/Users/0x1/Documents/htdocs/altbak.pub-gopurs/run/bak/go/modes/pure/output",
+        "/Users/0x1/Documents/htdocs/polypurs-gopurs/run/bak/go/modes/pure/output",
         "/Users/0x1/Documents/htdocs/gopurs/gopurs-strings"
       ],
       [
@@ -45,7 +45,7 @@
         "build",
         "-pgo=off",
         "-o",
-        "/Users/0x1/Documents/htdocs/altbak.pub-gopurs/run/bak/go/modes/pure/benchmark",
+        "/Users/0x1/Documents/htdocs/polypurs-gopurs/run/bak/go/modes/pure/benchmark",
         "./main"
       ]
     ],
@@ -62,15 +62,15 @@
         "key": "go-pure",
         "mode": "pure",
         "command": [
-          "/Users/0x1/Documents/htdocs/altbak.pub-gopurs/bin/go/run",
+          "/Users/0x1/Documents/htdocs/polypurs-gopurs/bin/go/run",
           "--run-only"
         ],
-        "cwd": "/Users/0x1/Documents/htdocs/altbak.pub-gopurs",
-        "artifact": "/Users/0x1/Documents/htdocs/altbak.pub-gopurs/run/bak/go/modes/pure",
-        "manifest": "/Users/0x1/Documents/htdocs/altbak.pub-gopurs/run/bak/go/modes/pure/manifest.json",
+        "cwd": "/Users/0x1/Documents/htdocs/polypurs-gopurs",
+        "artifact": "/Users/0x1/Documents/htdocs/polypurs-gopurs/run/bak/go/modes/pure",
+        "manifest": "/Users/0x1/Documents/htdocs/polypurs-gopurs/run/bak/go/modes/pure/manifest.json",
         "manifest_sha256": "b87225aaa0ae5daea85a986ce2d007c7866e4207c844f0f3145bd1c03a29892e",
         "payload_sha256": {
-          "/Users/0x1/Documents/htdocs/altbak.pub-gopurs/run/bak/go/modes/pure/benchmark": "1ffa8be5cbf85707170820ef225f3688afc1e31cb87675dd687ebd760f9b1e35"
+          "/Users/0x1/Documents/htdocs/polypurs-gopurs/run/bak/go/modes/pure/benchmark": "1ffa8be5cbf85707170820ef225f3688afc1e31cb87675dd687ebd760f9b1e35"
         }
       }
     ],
@@ -82,7 +82,7 @@
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "result_sha256": "b64b116dc49eda49a8467156de24396cdb1ee5c6b6f1359a6258d481d01fcd98",
         "command": [
-          "/Users/0x1/Documents/htdocs/altbak.pub-gopurs/bin/go/run",
+          "/Users/0x1/Documents/htdocs/polypurs-gopurs/bin/go/run",
           "--run-only"
         ]
       },
@@ -93,7 +93,7 @@
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "result_sha256": "eaec388b45a42277028d2b87ff6e365d79db225f0726a23b73d4aee8867f26a5",
         "command": [
-          "/Users/0x1/Documents/htdocs/altbak.pub-gopurs/bin/go/run",
+          "/Users/0x1/Documents/htdocs/polypurs-gopurs/bin/go/run",
           "--run-only"
         ]
       },
@@ -104,7 +104,7 @@
         "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "result_sha256": "45783383b1765dc32d834ba575a3fff04a05e8520753143ad339b03ce3df84df",
         "command": [
-          "/Users/0x1/Documents/htdocs/altbak.pub-gopurs/bin/go/run",
+          "/Users/0x1/Documents/htdocs/polypurs-gopurs/bin/go/run",
           "--run-only"
         ]
       }

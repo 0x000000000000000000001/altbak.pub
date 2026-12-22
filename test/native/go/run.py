@@ -70,7 +70,7 @@ func TestTypedRowDictionary(t *testing.T) {
 }''',
 }
 
-with tempfile.TemporaryDirectory(prefix='altbak-native-go-') as temporary:
+with tempfile.TemporaryDirectory(prefix='polypurs-native-go-') as temporary:
     folder = Path(temporary)
     (folder / 'go.mod').write_text('module nativecontracts\n\ngo 1.22\n')
     bench = folder / 'Bench'

@@ -106,7 +106,7 @@ def fresh_workspace(directory):
     directory = directory.resolve()
     if directory == ROOT or directory in ROOT.parents or directory.is_symlink():
         fail(f'Refusing workspace location: {directory}')
-    marker = directory / '.altbak-cpp-build'
+    marker = directory / '.polypurs-cpp-build'
     if directory.exists() and any(directory.iterdir()) and not marker.is_file():
         fail(f'Nonempty directory is not an isolated C++ workspace: {directory}')
     directory.mkdir(parents=True, exist_ok=True)
@@ -346,7 +346,7 @@ def execute(args, mode, cases, directory):
     if digest(binary) != metadata['binary_sha256']:
         fail('Compiled binary changed since build')
     env = os.environ.copy()
-    env['ALTBAK_CPP_SMOKE'] = '1' if args.smoke else '0'
+    env['POLYPURS_CPP_SMOKE'] = '1' if args.smoke else '0'
     log = directory / (('smoke-' if args.smoke else 'run-') + str(time.time_ns()) + '.log')
     output = []
     with log.open('w') as stream:

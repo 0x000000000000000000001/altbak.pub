@@ -21,7 +21,7 @@ $measureBatch = function($iterations, $expected, $act) {
         $start = hrtime(true);
         for ($i = 0; $i < $iterations; $i++) {
             $result = $act();
-            $GLOBALS['altbak_benchmark_result'] = $result;
+            $GLOBALS['polypurs_benchmark_result'] = $result;
         }
         $elapsed = (hrtime(true) - $start) / 1000.0;
         if ($result !== $expected) throw new \RuntimeException('Unstable benchmark result');

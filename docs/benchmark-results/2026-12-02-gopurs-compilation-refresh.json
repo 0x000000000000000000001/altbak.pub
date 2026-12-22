@@ -37295,7 +37295,7 @@
       ]
     }
   ],
-  "end_to_end_altbak": {
+  "end_to_end_polypurs": {
     "date": "2026-12-02",
     "protocol": {
       "rounds": "1 warmup + 3 measured interleaved (median reported)",

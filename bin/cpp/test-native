@@ -22,7 +22,7 @@ if len(sources) != 28:
 flags = ["-std=c++11", "-Wall", "-Wextra", "-DNDEBUG"]
 flags += (["-O1", "-g", "-fsanitize=address,undefined", "-fno-sanitize-recover=all",
            "-fno-omit-frame-pointer"] if args.sanitize else ["-O3"])
-with tempfile.TemporaryDirectory(prefix="altbak-cpp-check-") as directory:
+with tempfile.TemporaryDirectory(prefix="polypurs-cpp-check-") as directory:
     executable = Path(directory) / "native-check"
     command = shlex.split(os.environ.get("CXX", "clang++")) + flags + [
         "-I", str(runtime), str(ROOT / "test/cpp-native.cpp"), str(ROOT / "bin/cpp/bench_ffi.cc"),

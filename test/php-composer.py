@@ -20,7 +20,7 @@ import driver
 
 class ComposerPreparation(unittest.TestCase):
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory(prefix='altbak-composer-')
+        self.temporary = tempfile.TemporaryDirectory(prefix='polypurs-composer-')
         self.addCleanup(self.temporary.cleanup)
         self.directory = Path(self.temporary.name).resolve()
         self.php = shutil.which(os.environ.get('PHP', 'php'))

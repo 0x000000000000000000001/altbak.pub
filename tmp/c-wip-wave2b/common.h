@@ -1,5 +1,5 @@
-#ifndef ALTBAK_C_WIP_WAVE2B_COMMON_H
-#define ALTBAK_C_WIP_WAVE2B_COMMON_H
+#ifndef POLYPURS_C_WIP_WAVE2B_COMMON_H
+#define POLYPURS_C_WIP_WAVE2B_COMMON_H
 
 #include <errno.h>
 #include <math.h>

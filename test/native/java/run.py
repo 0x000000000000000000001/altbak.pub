@@ -55,7 +55,7 @@ def java_tool(name):
         if home and (Path(home)/'bin'/name).is_file():
             return str(Path(home)/'bin'/name)
     return name
-with tempfile.TemporaryDirectory(prefix='altbak-native-java-') as directory:
+with tempfile.TemporaryDirectory(prefix='polypurs-native-java-') as directory:
     folder = Path(directory)
     names = ['Bench']
     (folder/'Bench.java').write_text('public final class Bench {\n'+(ROOT/'src/Bench.java').read_text()+'\n}\n')

@@ -1,7 +1,7 @@
 // JSON to Typed AST diagnostic harness appended after Fable's generated DiagJsonTypedAst.rs.
 // Drives sharpurs-compiled Test.JsonTypedAst + PureScript.Backend.Optimizer.CoreFn.Json + Argonaut
 // through Fable -> Rust, validates all 12/12 BIT-FOR-BIT SHA-256 against expected.json, and measures parse/decode/combined.
-mod altbak_fable_json_typed_ast {
+mod polypurs_fable_json_typed_ast {
     use super::DiagJsonTypedAst;
     use fable_library_rust::Native_::{Any, LrcPtr};
     use fable_library_rust::String_::{fromSlice, string as FableStr};
@@ -155,10 +155,10 @@ mod altbak_fable_json_typed_ast {
 
     pub fn main() {
         let mut corpus_path = String::from(
-            "/Users/0x1/Documents/htdocs/altbak.pub-purust/test/fixtures/json-typed-ast/tast-corpus.json.gz",
+            "/Users/0x1/Documents/htdocs/polypurs-purust/test/fixtures/json-typed-ast/tast-corpus.json.gz",
         );
         let mut expected_path = String::from(
-            "/Users/0x1/Documents/htdocs/altbak.pub-purust/test/fixtures/json-typed-ast/expected.json",
+            "/Users/0x1/Documents/htdocs/polypurs-purust/test/fixtures/json-typed-ast/expected.json",
         );
         let mut check_only = false;
         let mut json_output = false;
@@ -345,7 +345,7 @@ fn main() {
     std::thread::Builder::new()
         .name("diag-json-typed-ast".into())
         .stack_size(1024 * 1024 * 1024)
-        .spawn(altbak_fable_json_typed_ast::main)
+        .spawn(polypurs_fable_json_typed_ast::main)
         .expect("diag thread")
         .join()
         .expect("diag completed");

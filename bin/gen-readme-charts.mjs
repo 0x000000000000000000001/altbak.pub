@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generate dark Neon DSO SVG bar charts for altbak.pub/README.md.
+// Generate dark Neon DSO SVG bar charts for polypurs/README.md.
 // Parses every value directly from README.md (zero hardcoded benchmark numbers).
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";

@@ -341,12 +341,12 @@ def build(dotnet: Path, fable_pkg: Path) -> Path:
         mod_rs.write_text(cleaned)
     (rust / "main.rs").write_text(generate_main_rs(lib_cases))
     (BUILD_ROOT / "Cargo.toml").write_text('''[package]
-name = "altbak-fable-native-143"
+name = "polypurs-fable-native-143"
 version = "0.1.0"
 edition = "2024"
 
 [[bin]]
-name = "altbak-fable-native-143"
+name = "polypurs-fable-native-143"
 path = "rust/main.rs"
 
 [dependencies]
@@ -363,7 +363,7 @@ lto = "thin"
         ["cargo", "build", "--offline", "--release", "--manifest-path", str(BUILD_ROOT / "Cargo.toml")],
         cwd=BUILD_ROOT, env=env, check=True,
     )
-    binary = BUILD_ROOT / "target/release/altbak-fable-native-143"
+    binary = BUILD_ROOT / "target/release/polypurs-fable-native-143"
     print(f"[03-check-only] validating all {len(CORE_CASES) + len(lib_cases)} exact oracles...", flush=True)
     subprocess.run([str(binary), "--check-only"], cwd=BUILD_ROOT, check=True)
     return binary
@@ -390,7 +390,7 @@ def main():
     parser.add_argument("--fable-package", type=Path, default=Path("/Users/0x1/.nuget/packages/fable/5.17.2"))
     args = parser.parse_args()
 
-    binary = BUILD_ROOT / "target/release/altbak-fable-native-143"
+    binary = BUILD_ROOT / "target/release/polypurs-fable-native-143"
     if not args.run_only:
         binary = build(args.dotnet, args.fable_package)
     if args.build_only:

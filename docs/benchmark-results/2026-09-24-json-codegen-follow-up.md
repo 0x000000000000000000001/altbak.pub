@@ -207,7 +207,7 @@ cd /path/to/gopurs
 npm run build:native -- --keep-workspace
 node --test tools/closed-dictionaries.test.mjs tools/foreign-forwarders.test.mjs tools/immediate-applications.test.mjs
 
-cd /path/to/altbak.pub-gopurs
+cd /path/to/polypurs-gopurs
 python3 bin/benchmark/json-diagnostic.py build --suite JsonDecoding --workspace NEW_BUILD
 python3 bin/benchmark/json-diagnostic/specialized/run.py setup --source NEW_BUILD --workspace NEW_AUDIT
 python3 bin/benchmark/json-diagnostic/specialized/run.py campaign --workspace NEW_AUDIT --compare-workspace PRESERVED_BASELINE_AUDIT --processes 6 --output NEW_PAIRED_RESULTS

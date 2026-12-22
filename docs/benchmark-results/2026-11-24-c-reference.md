@@ -27,7 +27,7 @@ Total of median rows: **9.106989424 ms**.
 ## Protocol and provenance
 
 Apple M4 Pro, darwin/arm64, Apple clang 17.0.0, `clang -O3`. The source
-`tmp/bench_native.c` was copied unchanged into `/tmp/altbak-c-reference-20261124`
+`tmp/bench_native.c` was copied unchanged into `/tmp/polypurs-c-reference-20261124`
 and compiled once. Each process performs three global warmups, three local
 invocations, power-of-two calibration toward 10 ms (maximum 16,777,216
 iterations), then ten timed batches. The table uses the median of three

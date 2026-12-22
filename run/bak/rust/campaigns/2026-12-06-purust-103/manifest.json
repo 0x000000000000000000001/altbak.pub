@@ -1245,16 +1245,16 @@
       "mode": "pure",
       "command": [
         "python3",
-        "/Users/0x1/Documents/htdocs/altbak.pub-purust/bin/native/driver.py",
+        "/Users/0x1/Documents/htdocs/polypurs-purust/bin/native/driver.py",
         "rust",
         "--wip-included",
         "--run-only"
       ],
-      "artifact": "/Users/0x1/Documents/htdocs/altbak.pub-purust/run/bak/rust/modes/pure-wip-included",
-      "manifest": "/Users/0x1/Documents/htdocs/altbak.pub-purust/run/bak/rust/modes/pure-wip-included/manifest.json",
+      "artifact": "/Users/0x1/Documents/htdocs/polypurs-purust/run/bak/rust/modes/pure-wip-included",
+      "manifest": "/Users/0x1/Documents/htdocs/polypurs-purust/run/bak/rust/modes/pure-wip-included/manifest.json",
       "manifest_sha256": "0292a753d0b8b3e6b5863c864bb2f2a87641103ffddc0544b584ef64d260ca6b",
       "payload_sha256": {
-        "/Users/0x1/Documents/htdocs/altbak.pub-purust/run/bak/rust/modes/pure-wip-included/benchmark": "9c10ac8a1adf17f2b3f22f360392ad3e576ce3ab7e31de5423ccc555a4267de0"
+        "/Users/0x1/Documents/htdocs/polypurs-purust/run/bak/rust/modes/pure-wip-included/benchmark": "9c10ac8a1adf17f2b3f22f360392ad3e576ce3ab7e31de5423ccc555a4267de0"
       }
     }
   ],
@@ -1267,7 +1267,7 @@
       "result_sha256": "df70667dd0e33985556c56ad01463db6df8c2acba77544c22b57e644d2260944",
       "command": [
         "python3",
-        "/Users/0x1/Documents/htdocs/altbak.pub-purust/bin/native/driver.py",
+        "/Users/0x1/Documents/htdocs/polypurs-purust/bin/native/driver.py",
         "rust",
         "--wip-included",
         "--run-only"
@@ -1281,7 +1281,7 @@
       "result_sha256": "2e5411056d81846229d702a7a5d94d79c53b74cebe349eef555d77269d35bac0",
       "command": [
         "python3",
-        "/Users/0x1/Documents/htdocs/altbak.pub-purust/bin/native/driver.py",
+        "/Users/0x1/Documents/htdocs/polypurs-purust/bin/native/driver.py",
         "rust",
         "--wip-included",
         "--run-only"
@@ -1295,7 +1295,7 @@
       "result_sha256": "0f1c919191d760db14b1aa1d2cd8ea7085ed00de6dd9fe6700f8baf1a1710e5f",
       "command": [
         "python3",
-        "/Users/0x1/Documents/htdocs/altbak.pub-purust/bin/native/driver.py",
+        "/Users/0x1/Documents/htdocs/polypurs-purust/bin/native/driver.py",
         "rust",
         "--wip-included",
         "--run-only"

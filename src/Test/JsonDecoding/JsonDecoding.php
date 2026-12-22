@@ -103,7 +103,7 @@ $drive = function ($parse, $decode, $decodeText, $encode, $fingerprint) {
             }
             $phases[$phase] = ['samples' => $samples, 'time_us' => $minTime];
         }
-        $GLOBALS['altbak_json_sink'] = $sink;
+        $GLOBALS['polypurs_json_sink'] = $sink;
         echo \json_encode([
             'backend' => 'php',
             'modules' => \count($files),

@@ -125,10 +125,10 @@ PBO_ENV_VAR = {
 
 
 def compiler_build_env(backend_name, env):
-    """When invoked from altbak.pub-<backend>, point PBO to purescript-backend-optimizer-<backend>."""
+    """When invoked from polypurs-<backend>, point PBO to purescript-backend-optimizer-<backend>."""
     build_env = dict(env)
     var = PBO_ENV_VAR.get(backend_name)
-    if var and not build_env.get(var) and ROOT.name == f'altbak.pub-{backend_name}':
+    if var and not build_env.get(var) and ROOT.name == f'polypurs-{backend_name}':
         worktree_pbo = ROOT.parent / f'purescript-backend-optimizer-{backend_name}'
         if worktree_pbo.is_dir():
             build_env[var] = str(worktree_pbo)
@@ -259,7 +259,7 @@ def sync_embedded_runtime(backend_directory):
 
 def prepare(directory, language, args, selected_cases=None):
     include_wip = bool(getattr(args, 'wip_included', False))
-    marker = directory / '.altbak-native-workspace'
+    marker = directory / '.polypurs-native-workspace'
     identity = f'{ROOT}\n{language}\n'
     if directory.is_symlink() or directory == ROOT or directory in ROOT.parents:
         raise ValueError(f'Unsafe workspace: {directory}')
@@ -414,7 +414,7 @@ def main():
     env['PATH'] = str(ROOT / 'run/bak/js/node_modules/.bin') + os.pathsep + env['PATH']
     config = profile(args.language, args, env)
     if args.dev:
-        print('[altbak/go] Build mode: DEV (--dev); generated Go packages use -N -l.', flush=True)
+        print('[polypurs/go] Build mode: DEV (--dev); generated Go packages use -N -l.', flush=True)
     print(f'{args.language}: mode={args.mode}, selection={selection_name}, profile={json.dumps(config, sort_keys=True)}', flush=True)
     binary = directory / 'benchmark'
     manifest_path = directory / 'manifest.json'
@@ -494,7 +494,7 @@ def main():
             iris_purs.unlink(missing_ok=True)
             iris_purs.symlink_to(iris_shim.resolve())
             spago_env = dict(env, PATH=str(iris_bin) + os.pathsep + env['PATH'])
-            print(f'[altbak/{args.language}] Frontend: iris ({iris_shim})', flush=True)
+            print(f'[polypurs/{args.language}] Frontend: iris ({iris_shim})', flush=True)
         commands.append(logged(['spago', 'build'], directory, logs / 'spago.log', spago_env))
     if args.language == 'go':
         backend = ROOT.parent / 'gopurs/gopurs/bin/gopurs'
