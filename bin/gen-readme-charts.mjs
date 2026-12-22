@@ -200,6 +200,7 @@ function buildChartSpecs(tables) {
   const feT = findTable(tables, "##### Frontend (");
   const b8xT = findTable(tables, "##### Focus on [b8x]");
   const compGoT = findTable(tables, "#### ... to Go");
+  const compJsT = findTable(tables, "#### ... to JS");
   const compGgT = findTable(tables, "##### Focus on [gopurs]");
   const compRsT = findTable(tables, "#### ... to Rust");
   const compPhpT = findTable(tables, "#### ... to PHP");
@@ -353,8 +354,10 @@ function buildChartSpecs(tables) {
   const jsCols = [
     [1, "purs official"],
     [2, "Arista backend-es"],
-    [3, "JS FFI (FP)"],
-    [4, "JS FFI (imp.)"],
+    [3, "iris"],
+    [4, "purjs"],
+    [5, "JS FFI (FP)"],
+    [6, "JS FFI (imp.)"],
   ];
   const goCols = [
     [1, "gopurs"],
@@ -414,9 +417,11 @@ function buildChartSpecs(tables) {
   const extCols = [
     [1, "purs JS"],
     [2, "backend-es"],
-    [3, "gopurs (Go)"],
-    [4, "purust (Rust, WIP)"],
-    [5, "phpurs (PHP)"],
+    [3, "iris"],
+    [4, "purjs"],
+    [5, "gopurs (Go)"],
+    [6, "purust (Rust, WIP)"],
+    [7, "phpurs (PHP)"],
   ];
   const appGoCols = [
     [1, "purs (JS)"],
@@ -438,13 +443,20 @@ function buildChartSpecs(tables) {
   const b8xCols = [
     [1, "PS → JS, purs"],
     [2, "PS → JS, iris"],
-    [3, "PS → IR, mu"],
-    [4, "PS → Go, gopurs"],
-    [5, "PS → Go, gopurs --dev"],
-    [6, "PS → PHP, phpurs"],
-    [7, "PS → PHP, phpurs --dev"],
-    [8, "PS → Rust, purust"],
-    [9, "PS → Rust, purust --dev"],
+    [3, "PS → JS, purjs"],
+    [4, "PS → JS, purjs --dev"],
+    [5, "PS → IR, mu"],
+    [6, "PS → Go, gopurs"],
+    [7, "PS → Go, gopurs --dev"],
+    [8, "PS → PHP, phpurs"],
+    [9, "PS → PHP, phpurs --dev"],
+    [10, "PS → Rust, purust"],
+    [11, "PS → Rust, purust --dev"],
+  ];
+  const compJsCols = [
+    [1, "purjs JS host"],
+    [2, "purjs Rust host"],
+    [3, "purjs Rust --dev"],
   ];
   const compGoCols = [
     [1, "gopurs JS host"],
@@ -544,10 +556,12 @@ function buildChartSpecs(tables) {
         { label: withCoverageLabel("gopurs", totalRowOf(goT)[1]),       value: totalVal(goT, 1, "ms") },
         { label: "C -O3 (ref)",                                         value: totalVal(cT, 1, "ms") },
         { label: withCoverageLabel("googoo", totalRowOf(goT)[4]),       value: totalVal(goT, 4, "ms") },
-        { label: withCoverageLabel("JS FFI (imp.)", totalRowOf(jsT)[4]), value: totalVal(jsT, 4, "ms") },
+        { label: withCoverageLabel("JS FFI (imp.)", totalRowOf(jsT)[6]), value: totalVal(jsT, 6, "ms") },
         { label: withCoverageLabel("purust", totalRowOf(rustT)[1]),     value: totalVal(rustT, 1, "ms") },
+        { label: withCoverageLabel("purjs", totalRowOf(jsT)[4]),        value: totalVal(jsT, 4, "ms") },
         { label: withCoverageLabel("backend-es", totalRowOf(jsT)[2]),   value: totalVal(jsT, 2, "ms") },
         { label: withCoverageLabel("phpurs", totalRowOf(phpT)[1]),      value: totalVal(phpT, 1, "ms") },
+        { label: withCoverageLabel("iris", totalRowOf(jsT)[3]),         value: totalVal(jsT, 3, "ms") },
         { label: withCoverageLabel("purs JS", totalRowOf(jsT)[1]),      value: totalVal(jsT, 1, "ms") },
       ],
     },
@@ -564,10 +578,12 @@ function buildChartSpecs(tables) {
         { label: withCoverageLabel("gopurs", totalRowOf(goT)[1]),       ...ratioVal(goT, "/C", 1) },
         { label: "C -O3 (ref)",                                         value: 1, display: "1.00x" },
         { label: withCoverageLabel("googoo", totalRowOf(goT)[4]),       ...ratioVal(goT, "/C", 4) },
-        { label: withCoverageLabel("JS FFI (imp.)", totalRowOf(jsT)[4]), ...ratioVal(jsT, "/C", 4) },
+        { label: withCoverageLabel("JS FFI (imp.)", totalRowOf(jsT)[6]), ...ratioVal(jsT, "/C", 6) },
         { label: withCoverageLabel("purust", totalRowOf(rustT)[1]),     ...ratioVal(rustT, "/C", 1) },
+        { label: withCoverageLabel("purjs", totalRowOf(jsT)[4]),        ...ratioVal(jsT, "/C", 4) },
         { label: withCoverageLabel("backend-es", totalRowOf(jsT)[2]),   ...ratioVal(jsT, "/C", 2) },
         { label: withCoverageLabel("phpurs", totalRowOf(phpT)[1]),      ...ratioVal(phpT, "/C", 1) },
+        { label: withCoverageLabel("iris", totalRowOf(jsT)[3]),         ...ratioVal(jsT, "/C", 3) },
         { label: withCoverageLabel("purs JS", totalRowOf(jsT)[1]),      ...ratioVal(jsT, "/C", 1) },
       ],
     },
@@ -584,10 +600,12 @@ function buildChartSpecs(tables) {
         { label: withCoverageLabel("gopurs", totalRowOf(goT)[1]),       ...ratioVal(goT, "/JS", 1) },
         { label: "C -O3 (ref)",                                         ...ratioVal(cT, "/JS", 1) },
         { label: withCoverageLabel("googoo", totalRowOf(goT)[4]),       ...ratioVal(goT, "/JS", 4) },
-        { label: withCoverageLabel("JS FFI (imp.)", totalRowOf(jsT)[4]), ...ratioVal(jsT, "/JS", 4) },
+        { label: withCoverageLabel("JS FFI (imp.)", totalRowOf(jsT)[6]), ...ratioVal(jsT, "/JS", 6) },
         { label: withCoverageLabel("purust", totalRowOf(rustT)[1]),     ...ratioVal(rustT, "/JS", 1) },
+        { label: withCoverageLabel("purjs", totalRowOf(jsT)[4]),        ...ratioVal(jsT, "/JS", 4) },
         { label: withCoverageLabel("backend-es", totalRowOf(jsT)[2]),   ...ratioVal(jsT, "/JS", 2) },
         { label: withCoverageLabel("phpurs", totalRowOf(phpT)[1]),      ...ratioVal(phpT, "/JS", 1) },
+        { label: withCoverageLabel("iris", totalRowOf(jsT)[3]),         ...ratioVal(jsT, "/JS", 3) },
         { label: withCoverageLabel("purs JS", totalRowOf(jsT)[1]),      value: 1, display: "1.00x" },
       ],
     },
@@ -647,6 +665,14 @@ function buildChartSpecs(tables) {
       rows: fromTotals(b8xT, "s", b8xCols),
     },
     ...makeTableRatios("compile-b8x", "b8x end-to-end compilation", b8xT, "2,711 modules", b8xCols, ["/JS"]),
+    {
+      id: "compile-js",
+      ariaLabel: "JS backend cold end-to-end compilation time across projects (lower is better)",
+      unit: "s",
+      caption: `${countDataRows(compJsT)} projects`,
+      rows: fromTotals(compJsT, "s", compJsCols),
+    },
+    ...makeTableRatios("compile-js", "JS backend cold end-to-end compilation", compJsT, `${countDataRows(compJsT)} projects`, compJsCols, ["/JS"]),
     {
       id: "compile-go",
       ariaLabel: "Go backend cold compilation time across projects (lower is better)",
