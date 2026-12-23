@@ -33,6 +33,11 @@ This project is a **proof of concept** demonstrating the power of abstraction an
   - [Application results](#application-results)
 - [Rewrites](#rewrite-benchmark-results)
   - [From PHP](#from-php)
+  - [From Go](#from-go)
+  - [From JavaScript / TypeScript](#from-javascript--typescript)
+  - [From Rust](#from-rust)
+  - [From C / C++](#from-c--c)
+  - [From Python](#from-python)
 - [Compilation times](#compilation-times)
   - [... to anything](#-to-anything)
     - [Frontend (`purs` vs `iris` vs `mu`)](#frontend-purescript--corefn--tast-target-agnostic)
@@ -4760,6 +4765,8 @@ App scenario | Hand-written PureScript<br>↓<br>[official](https://github.com/p
 
 ### Rewrite benchmark results
 
+**Rewrite benchmarks (TODO roadmap & compiler stress tests)** track real-world open-source tools rewritten in pure PureScript and measured against their original hand-written implementations. Chasing parity with battle-tested codebases (as [typurs](https://github.com/0x000000000000000000001/typurs) does against TypeScript 7, driving major improvements in `purust`) exposes structural compiler bottlenecks that micro-benchmarks miss: lexers, large ADT ASTs, arenas/ownership, bitstreams, regex engines, template compilers, and VMs. Rows marked `(TODO)` are planned targets, listed with the main compiler dimensions they stress.
+
 #### From PHP
 
 ![Rewrite benchmarks: PureScript Go & Rust extensions vs PHP (lower is better)](docs/assets/charts/rewrites-php.svg?v=1589586c)
@@ -4777,12 +4784,92 @@ Tool | Hand-written PHP<br>↓<br>Zend / FrankenPHP | Hand-written PureScript<br
 ↳ /PHP | — | 0.29x | 0.20x |
 [symfony/expression-language](https://github.com/symfony/expression-language) → [sfpurs-expression-language](https://github.com/0x000000000000000000001/sfpurs-expression-language):<br>8 ops, JIT ON | 164.85 μs | 63.57 μs | 45.46 μs |
 ↳ /PHP | — | 0.39x | 0.28x |
+| | | | <div align="center">**TODO**<br>↓</div> |
+[symfony/routing](https://github.com/symfony/routing) (radix/regex URL matcher: string slicing, prefix trees, zero-alloc dispatch) | (TODO) | (TODO) | (TODO) |
+[symfony/yaml](https://github.com/symfony/yaml) (YAML 1.2 parser & dumper: indentation-sensitive lexing, maps, Unicode escapes) | (TODO) | (TODO) | (TODO) |
+[twigphp/Twig](https://github.com/twigphp/Twig) (template lexer, parser & compiler: streaming scanner, AST passes, string ropes) | (TODO) | (TODO) | (TODO) |
+[league/commonmark](https://github.com/thephpleague/commonmark) (CommonMark + GFM engine: two-phase block/inline parsing, HTML escaping) | (TODO) | (TODO) | (TODO) |
+[nikic/PHP-Parser](https://github.com/nikic/PHP-Parser) (PHP 8.4 lexer & AST parser: large sum-type ASTs, heavy pattern matching) | (TODO) | (TODO) | (TODO) |
 **Total** | <strong>0.40 ms</strong> | <strong>0.13 ms</strong> | <strong>0.09 ms</strong> |
 ↳ /PHP | — | <strong>0.33x</strong> | <strong>0.23x</strong> |
 ↳ μ/PHP | — | <strong>0.34x</strong> | <strong>0.24x</strong> |
 ↳ Q₂/PHP | — | <strong>0.34x</strong> | <strong>0.24x</strong> |
 ↳ Q₄/PHP | — | <strong>0.39x</strong> | <strong>0.28x</strong> |
 ↳ G/PHP | — | <strong>0.33x</strong> | <strong>0.23x</strong> |
+
+</details>
+
+#### From Go
+
+<details>
+<summary>Planned targets (TODO)</summary>
+
+Tool | Hand-written Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purjs](https://github.com/0x000000000000000000001/purjs)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO
+--- | --- | --- | --- | --- |
+[microsoft/typescript-go](https://github.com/microsoft/typescript-go) (TypeScript 7) → [typurs](https://github.com/0x000000000000000000001/typurs)<br>(TS lexer, parser, binder, checker, emitter: large ASTs, interning, multicore checking) | (WIP) | (TODO) | (TODO) | (WIP) |
+[evanw/esbuild](https://github.com/evanw/esbuild)<br>(JS/TS bundler & minifier: byte lexing, parallel AST walks, VLQ source maps) | (TODO) | (TODO) | (TODO) | (TODO) |
+[yuin/goldmark](https://github.com/yuin/goldmark)<br>(CommonMark parser: zero-copy byte-slice scanning, buffered HTML emission) | (TODO) | (TODO) | (TODO) | (TODO) |
+[pelletier/go-toml](https://github.com/pelletier/go-toml)<br>(TOML v1.0 parser & encoder: state-machine lexing, UTF-8 validation, numeric parsing) | (TODO) | (TODO) | (TODO) | (TODO) |
+[itchyny/gojq](https://github.com/itchyny/gojq)<br>(`jq` JSON query engine: dynamic value interpreter, backtracking streams, bytecode VM) | (TODO) | (TODO) | (TODO) | (TODO) |
+
+</details>
+
+#### From JavaScript / TypeScript
+
+<details>
+<summary>Planned targets (TODO)</summary>
+
+Tool | Hand-written JS / TS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[purjs](https://github.com/0x000000000000000000001/purjs)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO
+--- | --- | --- | --- | --- |
+[prettier/prettier](https://github.com/prettier/prettier)<br>(Doc IR formatter: Wadler-Lindig layout trees, backtracking fits, string ropes) | (TODO) | (TODO) | (TODO) | (TODO) |
+[acornjs/acorn](https://github.com/acornjs/acorn)<br>(ECMAScript parser: recursive-descent lexing, hot char-code loops, AST allocation) | (TODO) | (TODO) | (TODO) | (TODO) |
+[markedjs/marked](https://github.com/markedjs/marked)<br>(Markdown compiler: sticky regex tokenization, inline rule dispatch, string builders) | (TODO) | (TODO) | (TODO) | (TODO) |
+[ajv-validator/ajv](https://github.com/ajv-validator/ajv)<br>(JSON Schema validator: schema compilation, dynamic JSON traversal, `Either` errors) | (TODO) | (TODO) | (TODO) | (TODO) |
+[postcss/postcss](https://github.com/postcss/postcss)<br>(CSS tokenizer, AST & transforms: char-code scanning, tree rewrites, source maps) | (TODO) | (TODO) | (TODO) | (TODO) |
+
+</details>
+
+#### From Rust
+
+<details>
+<summary>Planned targets (TODO)</summary>
+
+Tool | Hand-written Rust<br>↓<br>rustc -O3 | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO
+--- | --- | --- | --- |
+[serde-rs/json](https://github.com/serde-rs/json)<br>(JSON parser & serializer: UTF-8 byte-slice scanning, escape skipping, float formatting) | (TODO) | (TODO) | (TODO) |
+[pulldown-cmark/pulldown-cmark](https://github.com/pulldown-cmark/pulldown-cmark)<br>(pull-parser CommonMark engine: streaming event iterators, compact enum state machines) | (TODO) | (TODO) | (TODO) |
+[oxc-project/oxc](https://github.com/oxc-project/oxc)<br>(JS/TS parser & linter: compact AST layouts, tight lexer tables, cache-friendly walks) | (TODO) | (TODO) | (TODO) |
+[parcel-bundler/lightningcss](https://github.com/parcel-bundler/lightningcss)<br>(CSS parser, minifier & bundler: huge enum ASTs, bitflags, color/calc constant folding) | (TODO) | (TODO) | (TODO) |
+[BurntSushi/rust-csv](https://github.com/BurntSushi/rust-csv)<br>(streaming CSV parser/writer: byte-buffer DFA, zero-copy field splitting, tight loops) | (TODO) | (TODO) | (TODO) |
+
+</details>
+
+#### From C / C++
+
+<details>
+<summary>Planned targets (TODO)</summary>
+
+Tool | Hand-written C / C++<br>↓<br>clang -O3 | Hand-written PureScript<br>↓<br>[purjs](https://github.com/0x000000000000000000001/purjs)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO
+--- | --- | --- | --- | --- |
+[ebiggers/libdeflate](https://github.com/ebiggers/libdeflate) / [madler/zlib](https://github.com/madler/zlib)<br>(DEFLATE/gzip codec: bitstreams, Huffman lookup tables, LZ77 hash chains, sliding windows) | (TODO) | (TODO) | (TODO) | (TODO) |
+[lz4/lz4](https://github.com/lz4/lz4)<br>(LZ4 block/frame codec: hash-table match finding, tight branchless byte-copy loops) | (TODO) | (TODO) | (TODO) | (TODO) |
+[simdjson/simdjson](https://github.com/simdjson/simdjson)<br>(structural JSON indexer: bitmasks, branchless UTF-8 & number parsing, SIMD/SWAR) | (TODO) | (TODO) | (TODO) | (TODO) |
+[lua/lua](https://github.com/lua/lua)<br>(Lua 5.4 parser & register VM: bytecode dispatch loop, tagged values, hash tables, closures) | (TODO) | (TODO) | (TODO) | (TODO) |
+[lvandeve/lodepng](https://github.com/lvandeve/lodepng)<br>(PNG encoder/decoder: CRC32, scanline filtering, zlib pipeline, batch pixel buffers) | (TODO) | (TODO) | (TODO) | (TODO) |
+
+</details>
+
+#### From Python
+
+<details>
+<summary>Planned targets (TODO)</summary>
+
+Tool | Hand-written Python<br>↓<br>CPython | Hand-written PureScript<br>↓<br>[purjs](https://github.com/0x000000000000000000001/purjs)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO
+--- | --- | --- | --- | --- |
+[pygments/pygments](https://github.com/pygments/pygments)<br>(syntax highlighter: regex lexer state stacks, token streaming, HTML/ANSI emitters) | (TODO) | (TODO) | (TODO) | (TODO) |
+[pallets/jinja](https://github.com/pallets/jinja)<br>(Jinja2 template compiler & evaluator: lexer, AST compilation, context lookup, autoescaping) | (TODO) | (TODO) | (TODO) | (TODO) |
+[yaml/pyyaml](https://github.com/yaml/pyyaml)<br>(YAML parser & emitter: full scanner, event composer, anchor/alias resolver) | (TODO) | (TODO) | (TODO) | (TODO) |
+[psf/black](https://github.com/psf/black)<br>(Python formatter: CST/AST formatting, line-splitting heuristics, comment attachment) | (TODO) | (TODO) | (TODO) | (TODO) |
 
 </details>
 
