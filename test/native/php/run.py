@@ -50,7 +50,7 @@ lines = ['<?php', 'error_reporting(E_ALL);', 'set_error_handler(function($level,
 for name in ORACLE['NOMINAL']:
     for suffix in ['FFI', 'FFICheatcode']:
         stem = name + suffix
-        path = ROOT / f'src/Test/{name}/{stem}.php'
+        path = ROOT / f'src/core/Test/{name}/{stem}.php'
         lines += ['$exports = [];', f'$module = require {json.dumps(str(path))};', f'$kernels[{json.dumps(stem)}] = $module[{json.dumps("run"+stem)}];']
         if stem in PROBES:
             # Instrument only this test copy, after validating the actual helper
@@ -75,7 +75,7 @@ for stem in ['AstTreeFFICheatcode', 'FibFFICheatcode', 'AckermannFFICheatcode', 
     argument, expected = ORACLE['NOMINAL'][name]
     for _ in range(2):
         lines.append(f'if ($kernels[{json.dumps(stem)}]({argument}) !== {expected}) throw new RuntimeException("repeat invocation failed");')
-lines += ['$exports = [];', f'$bench = require {json.dumps(str(ROOT / "src/Bench.php"))};',
+lines += ['$exports = [];', f'$bench = require {json.dumps(str(ROOT / "src/common/Bench.php"))};',
           '$before = hrtime(true) / 1000.0;', '$clock = $bench["benchNow"]();', '$after = hrtime(true) / 1000.0;',
           'if ($clock < $before - 1.0 || $clock > $after + 1.0) throw new RuntimeException("clock must use monotonic microseconds");',
           'foreach ([123, 1.25, "ok"] as $value) if ($bench["opaque"]($value)() !== $value) throw new RuntimeException("opaque changed its input");',

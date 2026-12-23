@@ -13,7 +13,7 @@ environment = driver["environment"]
 
 with tempfile.TemporaryDirectory(prefix="polypurs-clock-") as directory:
     work = Path(directory)
-    shutil.copyfile(ROOT / "src/Bench.js", work / "Bench.mjs")
+    shutil.copyfile(ROOT / "src/common/Bench.js", work / "Bench.mjs")
     (work / "clock.mjs").write_text('''import assert from 'node:assert/strict';
 import {benchNow, opaque} from './Bench.mjs';
 const a = benchNow();
@@ -27,7 +27,7 @@ console.log('JS clock and opaque passed');
 ''')
     subprocess.run(["node", "clock.mjs"], cwd=work, check=True)
     package, compatibility = driver["scheme_tool"](work)
-    (work / "clock.ss").write_text(f'''(load {json.dumps(str(ROOT / "src/Bench.ss"))})
+    (work / "clock.ss").write_text(f'''(load {json.dumps(str(ROOT / "src/common/Bench.ss"))})
 (import (except (chezscheme) opaque) (Bench foreign)
         (prefix (purescm pstring) ps:))
 (define a (benchNow))
@@ -46,7 +46,7 @@ console.log('JS clock and opaque passed');
 ''')
     subprocess.run(["chez", "--libdirs", str(package / "lib"),
                     "--script", "clock.ss"], cwd=work, env=environment("scm"), check=True)
-    shutil.copyfile(ROOT / "src/Bench.erl", work / "bench@foreign.erl")
+    shutil.copyfile(ROOT / "src/common/Bench.erl", work / "bench@foreign.erl")
     subprocess.run(["erlc", "+warnings_as_errors", "bench@foreign.erl"], cwd=work, check=True)
     subprocess.run(["erl", "+S", "1:1", "-noshell", "-pa", str(work), "-eval",
                     "A=(bench@foreign:benchNow())(), timer:sleep(25), "

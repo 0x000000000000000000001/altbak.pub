@@ -40,7 +40,9 @@ def main():
     assert builds['before']['rust']['rustc'] == builds['after']['rust']['rustc']
     for path in [a.before, a.after]:
         for suffix in ['purs', 'rs']:
-            candidate_source = path / 'sources' / diag.ROOT.name / f'src/Test/JsonTypedAst/JsonTypedAst.{suffix}'
+            candidate_source = path / 'sources' / diag.ROOT.name / f'src/core/Test/JsonTypedAst/JsonTypedAst.{suffix}'
+            if not candidate_source.is_file():
+                candidate_source = path / 'sources' / diag.ROOT.name / f'src/Test/JsonTypedAst/JsonTypedAst.{suffix}'
             if not candidate_source.is_file():
                 # Existing frozen campaigns keep their original flat layout.
                 candidate_source = path / f'sources/polypurs/src/Test/JsonTypedAst.{suffix}'

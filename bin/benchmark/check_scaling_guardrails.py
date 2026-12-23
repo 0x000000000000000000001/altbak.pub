@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Mechanical guardrails for Adaptive Multi-Core & GPU Scaling (Phase 5.4).
+"""Mechanical guardrails for Auto-Scaling: Multi-Core CPU & GPU (Phase 5.4).
 
 Verifies automatically (no manual judgment):
-  1. Source opacity across bin/benchmark/scaling-*/:
+  1. Source opacity across src/scaling/:
      - 0 GPU / Purwgsl / Purust / backend-specific imports or symbols in *.purs
      - 0 foreign imports and 0 sibling .rs/.go/.wgsl/.js files
      - 3 scales (small, mid, big) present per workload family

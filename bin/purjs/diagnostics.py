@@ -39,7 +39,7 @@ def copy_spago_cache(work: Path):
 
 def build_array_indexing(work: Path, compiler: str):
     (work / "src/Test/ArrayIndexing").mkdir(parents=True, exist_ok=True)
-    shutil.copy2(ROOT / "src/Test/ArrayIndexing/ArrayIndexing.purs", work / "src/Test/ArrayIndexing/ArrayIndexing.purs")
+    shutil.copy2(ROOT / "src/core/Test/ArrayIndexing/ArrayIndexing.purs", work / "src/Test/ArrayIndexing/ArrayIndexing.purs")
     (work / "src/ArrayIndexingMain.purs").write_text(
         "module ArrayIndexingMain (main) where\n"
         "import Prelude (pure)\n"
@@ -112,7 +112,7 @@ def measure_array_indexing(compiler: str) -> dict:
 def build_json_diag(work: Path, compiler: str, suite: str) -> str:
     (work / f"src/Test/{suite}").mkdir(parents=True, exist_ok=True)
     for ext in [".purs", ".js"]:
-        src = ROOT / f"src/Test/{suite}/{suite}{ext}"
+        src = ROOT / f"src/core/Test/{suite}/{suite}{ext}"
         if src.is_file():
             shutil.copy2(src, work / f"src/Test/{suite}/{suite}{ext}")
     deps = [

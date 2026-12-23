@@ -28,8 +28,8 @@ def inspect(directory, test='ListOps'):
     binary = directory / 'benchmark'
     if sha(binary) != manifest['binary_sha256']:
         raise ValueError(f'Executable differs from its manifest: {binary}')
-    source_key = f'src/Test/{test}/{test}.purs'
-    source = directory / source_key
+    source_key = f'src/core/Test/{test}/{test}.purs'
+    source = directory / f'src/Test/{test}/{test}.purs'
     if sha(source) != manifest['inputs'][source_key]:
         raise ValueError(f'{test} source differs from its manifest: {source}')
     return manifest
@@ -51,7 +51,7 @@ def main():
         if manifests['before'][key] != manifests['after'][key]:
             raise ValueError(f'The configurations differ: {key}')
     sources = {name: {key: value for key, value in manifest['inputs'].items()
-                     if key.startswith(('src/', 'srx/'))}
+                     if key.startswith('src/')}
                for name, manifest in manifests.items()}
     if sources['before'] != sources['after']:
         raise ValueError('The benchmark sources differ')

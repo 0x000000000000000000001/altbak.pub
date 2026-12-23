@@ -76,7 +76,7 @@ def main():
         print(f'Artifact: {work}', flush=True)
         oracle_sha = cases_digest()
         copy_suite_sources(work / 'src', source_root=ROOT / 'src', suffixes={'.purs'})
-        shutil.copyfile(ROOT / 'src/Bench.js', work / 'src/Bench.js')
+        shutil.copyfile(ROOT / 'src/common/Bench.js', work / 'src/Bench.js')
         if mode == 'test':
             entry = 'AppX'
             (work / 'src/AppX.purs').write_text(generate_single_test_module(selected_cases[0], module_name='AppX'))

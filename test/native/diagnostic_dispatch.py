@@ -215,13 +215,14 @@ class OptionalSources(unittest.TestCase):
     def test_regular_snapshots_exclude_separate_json_and_generate_suite_entry(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary) / "repo"
-            paths = ["src/Bench.purs", "src/Test/Fib/Fib.purs", "srx/AppX.purs", "srx/Test/STArray.purs",
-                     "src/Test/JsonTypedAst/JsonTypedAst.purs", "src/Test/JsonTypedAst/JsonTypedAst.go",
-                     "src/Test/JsonTypedAst/JsonTypedAst.js",
-                     "src/Test/JsonDecoding/JsonDecoding.purs", "src/Test/JsonDecoding/JsonDecoding.go",
-                     "src/Test/JsonDecoding/JsonDecoding.js",
-                     "src/Bench/ArrayFixtures.purs", "src/Bench/StringFixtures.purs",
-                     "src/Test/ArrayMap10000/ArrayMap10000.purs"]
+            paths = ["src/common/Bench.purs", "src/core/Test/Fib/Fib.purs",
+                     "src/extended/AppX.purs", "src/extended/Test/STArray.purs",
+                     "src/core/Test/JsonTypedAst/JsonTypedAst.purs", "src/core/Test/JsonTypedAst/JsonTypedAst.go",
+                     "src/core/Test/JsonTypedAst/JsonTypedAst.js",
+                     "src/core/Test/JsonDecoding/JsonDecoding.purs", "src/core/Test/JsonDecoding/JsonDecoding.go",
+                     "src/core/Test/JsonDecoding/JsonDecoding.js",
+                     "src/common/Bench/ArrayFixtures.purs", "src/common/Bench/StringFixtures.purs",
+                     "src/core/Test/ArrayMap10000/ArrayMap10000.purs"]
             paths += [f"run/bak/{runtime}/spago.{runtime}.yaml" for runtime in ["go", "php"]]
             paths += [f"run/bak/php/{name}" for name in ["composer.json", "composer.lock"]]
             for relative in paths:
@@ -262,16 +263,16 @@ class OptionalSources(unittest.TestCase):
             for filename in ['status_suite.py', 'cases.json']:
                 shutil.copyfile(ROOT / 'bin/benchmark' / filename, helpers / filename)
             sources = {
-                'src/Test/Fib/Fib.purs': 'module Test.Fib where\n',
-                'src/Test/JsonTypedAst/JsonTypedAst.purs': 'module Test.JsonTypedAst where\n',
-                'src/Test/JsonDecoding/JsonDecoding.purs': 'module Test.JsonDecoding where\n',
-                'src/Test/JsonTypedAst/JsonTypedAst.go': 'typed foreign',
-                'src/Test/JsonDecoding/JsonDecoding.js': 'general foreign',
-                'src/Test/ArrayMap10000/ArrayMap10000.purs': 'module Test.ArrayMap10000 where\n',
-                'src/Bench/ArrayFixtures.purs': 'module Bench.ArrayFixtures where\n',
-                'src/Bench/StringFixtures.purs': 'module Bench.StringFixtures where\n',
-                'srx/Test/STArray.purs': 'module Helper where\n',
-                'src/AppX.purs': 'user AppX',
+                'src/core/Test/Fib/Fib.purs': 'module Test.Fib where\n',
+                'src/core/Test/JsonTypedAst/JsonTypedAst.purs': 'module Test.JsonTypedAst where\n',
+                'src/core/Test/JsonDecoding/JsonDecoding.purs': 'module Test.JsonDecoding where\n',
+                'src/core/Test/JsonTypedAst/JsonTypedAst.go': 'typed foreign',
+                'src/core/Test/JsonDecoding/JsonDecoding.js': 'general foreign',
+                'src/core/Test/ArrayMap10000/ArrayMap10000.purs': 'module Test.ArrayMap10000 where\n',
+                'src/common/Bench/ArrayFixtures.purs': 'module Bench.ArrayFixtures where\n',
+                'src/common/Bench/StringFixtures.purs': 'module Bench.StringFixtures where\n',
+                'src/extended/Test/STArray.purs': 'module Helper where\n',
+                'src/extended/AppX.purs': 'user AppX',
                 'run/bak/go/spago.go.yaml': '{}',
             }
             for relative, contents in sources.items():
@@ -290,8 +291,8 @@ class OptionalSources(unittest.TestCase):
             arguments = (root / 'spago-arguments').read_text().splitlines()
             self.assertEqual(arguments[:3], ['build', '-q', '--purs-args'])
             self.assertEqual(arguments[3].split(), [
-                '--exclude-files', 'src/Test/JsonDecoding/JsonDecoding.purs',
-                '--exclude-files', 'src/Test/JsonTypedAst/JsonTypedAst.purs'])
+                '--exclude-files', 'src/core/Test/JsonDecoding/JsonDecoding.purs',
+                '--exclude-files', 'src/core/Test/JsonTypedAst/JsonTypedAst.purs'])
             for relative, contents in sources.items():
                 self.assertEqual((root / relative).read_text(), contents)
 
@@ -335,7 +336,7 @@ class JsonSuites(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             base = Path(temporary)
             root, compiler, pbo = base / 'repo', base / 'gopurs/gopurs', base / 'pbo'
-            sources = root / 'src/Test'
+            sources = root / 'src/core/Test'
             paths = [compiler / 'bin/gopurs-native', pbo / 'src/Resolver.purs',
                      base / 'purescript/.stack-work/dist/test/build/purs/purs',
                      compiler.parent / 'gopurs-argonaut-core/spago.yaml',
@@ -363,7 +364,7 @@ class JsonSuites(unittest.TestCase):
     def test_js_general_build_copies_only_its_sources_and_omits_pbo(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            sources, work = root / 'src/Test', root / 'work'
+            sources, work = root / 'src/core/Test', root / 'work'
             sources.mkdir(parents=True)
             work.mkdir()
             for name in ['JsonDecoding', 'JsonTypedAst']:

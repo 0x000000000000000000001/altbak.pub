@@ -1,7 +1,7 @@
 /*
  * Idiomatic C11 reference implementation (-O3) for variant/open-dispatch-2000.
  *
- * Timing protocol matches src/Bench.purs and bin/benchmark/c-reference/optics.c.
+ * Timing protocol matches src/common/Bench.purs and bin/benchmark/c-reference/optics.c.
  */
 #include <stdbool.h>
 #include <stdint.h>

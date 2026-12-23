@@ -1,7 +1,7 @@
 /*
  * Idiomatic C11 reference implementation (-O3) for optics/profunctor-lens-2000.
  *
- * Timing protocol matches src/Bench.purs and bin/benchmark/c-reference/macro40.c:
+ * Timing protocol matches src/common/Bench.purs and bin/benchmark/c-reference/macro40.c:
  *   - 3 warm-up runs validating the exact int32 oracle
  *   - adaptive batch calibration up to 10,000 us (or 16,777,216 iters)
  *   - best of 10 measured batches (us/invocation)

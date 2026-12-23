@@ -51,7 +51,7 @@ def write_json(path, value):
 
 
 def inputs():
-    result = suite_source_hashes(suffixes={'.purs', '.php'}, root=ROOT, include_srx=True)
+    result = suite_source_hashes(suffixes={'.purs', '.php'}, root=ROOT, include_extended=True)
     backend = ROOT.parent / 'phpurs/phpurs/bin'
     paths = [p for p in [backend / 'phpurs', backend / 'phpurs.js', backend / 'phpurs-native'] if p.is_file()]
     spago_lock = ROOT / 'run/bak/php/spago.lock'
@@ -190,7 +190,7 @@ def prepare(directory, args, selected_cases=None):
         (directory / 'src/AppX.purs').write_text(generate_single_test_module(case, module_name='AppX'))
     elif args.mode == 'x':
         entry = 'AppX'
-        shutil.copytree(ROOT / 'srx', directory / 'src', dirs_exist_ok=True)
+        shutil.copytree(ROOT / 'src/extended', directory / 'src', dirs_exist_ok=True)
         (directory / 'var').mkdir(exist_ok=True)
     else:
         entry = entry_module_name(include_wip)

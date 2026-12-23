@@ -28,7 +28,7 @@ def java_tool(name):
 
 
 def inputs():
-    result = suite_source_hashes(suffixes={'.purs', '.java'}, root=ROOT, include_srx=True)
+    result = suite_source_hashes(suffixes={'.purs', '.java'}, root=ROOT, include_extended=True)
     backend_bin = ROOT.parent / 'javapurs/javapurs/bin'
     spago_lock = ROOT / 'run/bak/java/spago.lock'
     paths = [Path(__file__).resolve(), ROOT / 'bin/native/driver.py', ROOT / 'bin/benchmark/validate.py',

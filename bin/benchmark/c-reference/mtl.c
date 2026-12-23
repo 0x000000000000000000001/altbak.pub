@@ -1,7 +1,7 @@
 /*
  * Idiomatic C11 reference implementation (-O3) for mtl/tagless-appm-2000.
  *
- * Timing protocol matches src/Bench.purs and bin/benchmark/c-reference/optics.c.
+ * Timing protocol matches src/common/Bench.purs and bin/benchmark/c-reference/optics.c.
  */
 #include <stdint.h>
 #include <stdio.h>

@@ -20,6 +20,7 @@ sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
+SRC_DIR = ROOT / "src/scaling/3tier"
 ROW_RE = re.compile(
     r"\(Test\)\s*\n\s*([^\n]+)\s*\n\s*\(Output & Warm-up\)\s*\n\s*(-?\d+)\s*\n"
     r".*?\(Execution time - best of 10\)\s*\n\s*([0-9.]+)\s+μs\s*\n\s*Batch iterations:\s*(\d+)",
@@ -55,7 +56,7 @@ def parse_output(text):
 
 def collect_js_sources():
     pkg_dirs = [
-        ROOT.parent / "purwgsl/.spago/p",
+        ROOT.parent / "purwgsl-router/.spago/p",
         ROOT.parent / "purust/purust/.spago/p",
         ROOT / "run/bak/js/spago/p",
     ]
@@ -72,8 +73,8 @@ def collect_js_sources():
                 m = re.search(r"(?m)^module\s+([A-Z][\w.]*)\b", text)
                 if m and m.group(1) not in modules:
                     modules[m.group(1)] = f
-    modules["Bench"] = ROOT / "src/Bench.purs"
-    modules["Scaling3Tier"] = HERE / "Scaling3Tier.purs"
+    modules["Bench"] = ROOT / "src/common/Bench.purs"
+    modules["Scaling3Tier"] = SRC_DIR / "Scaling3Tier.purs"
 
     selected = {}
     pending = ["Scaling3Tier"]
@@ -105,7 +106,7 @@ def build_js(work):
 def build_c(work):
     c_bin = work / "c_scaling3tier"
     subprocess.run(
-        ["clang", "-O3", "-std=c11", str(HERE / "c_reference.c"), "-o", str(c_bin)],
+        ["clang", "-O3", "-std=c11", str(SRC_DIR / "c_reference.c"), "-o", str(c_bin)],
         check=True,
         capture_output=True,
         text=True,
@@ -121,7 +122,6 @@ def build_purust(work, purust_bin, cargo_target_dir):
         [
             str(purust_bin),
             "--spago",
-            "--sources", str(HERE / "Scaling3Tier.purs"),
             "--main", "Scaling3Tier",
             "--output", str(nogpu_out),
             "--out", str(nogpu_rust),
@@ -146,7 +146,6 @@ def build_purust(work, purust_bin, cargo_target_dir):
         [
             str(purust_bin),
             "--spago",
-            "--sources", str(HERE / "Scaling3Tier.purs"),
             "--main", "Scaling3Tier",
             "--output", str(out_dir),
             "--out", str(rust_dir),

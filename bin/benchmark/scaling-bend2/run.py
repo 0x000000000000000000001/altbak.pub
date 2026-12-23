@@ -33,6 +33,8 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 HTDOCS = ROOT.parent
+SCALING_ROOT = ROOT / "src/scaling"
+SRC_DIR = SCALING_ROOT / "bend2"
 
 EXPECTED_ROWS = [
     ("gameoflife/small", "2601177279"),
@@ -58,12 +60,11 @@ FOREIGN_IMPORT_RE = re.compile(r"(?m)^\s*foreign\s+import\b")
 
 def validate_scaling_sources():
     """Guardrail 5.4(3): verify 0 GPU/FFI imports, 0 sibling FFI files, 3 scales present."""
-    scaling_dirs = sorted(
-        p for p in (ROOT / "bin/benchmark").iterdir()
-        if p.is_dir() and p.name.startswith("scaling-")
-    )
+    if not SCALING_ROOT.is_dir():
+        raise RuntimeError(f"Missing scaling sources directory: {SCALING_ROOT}")
+    scaling_dirs = sorted(p for p in SCALING_ROOT.iterdir() if p.is_dir())
     if not scaling_dirs:
-        raise RuntimeError("No bin/benchmark/scaling-* directories found")
+        raise RuntimeError(f"No scaling subdirectories found under {SCALING_ROOT}")
     checked_purs = 0
     for sdir in scaling_dirs:
         for f in sorted(sdir.rglob("*")):
@@ -84,7 +85,7 @@ def validate_scaling_sources():
                     raise RuntimeError(f"Forbidden GPU/backend reference '{m.group(0)}' in {f}")
                 if FOREIGN_IMPORT_RE.search(code):
                     raise RuntimeError(f"Forbidden foreign import in scaling benchmark {f}")
-    sb_text = (HERE / "ScalingBend2.purs").read_text(encoding="utf-8")
+    sb_text = (SRC_DIR / "ScalingBend2.purs").read_text(encoding="utf-8")
     for fam in ("gameoflife", "mandelbrot", "merkle", "f64-wave"):
         for scale in ("small", "mid", "big"):
             token = f'"{fam}/{scale}"'
@@ -146,7 +147,7 @@ def parse_route_trace(stderr_text, backend):
 
 def collect_purs_sources():
     pkg_dirs = [
-        HTDOCS / "purwgsl/.spago/p",
+        HTDOCS / "purwgsl-router/.spago/p",
         HTDOCS / "purust/purust/.spago/p",
         ROOT / ".spago/p",
         ROOT / "run/bak/js/spago/p",
@@ -164,8 +165,8 @@ def collect_purs_sources():
                 m = re.search(r"(?m)^module\s+([A-Z][\w.]*)\b", text)
                 if m and m.group(1) not in modules:
                     modules[m.group(1)] = f
-    modules["Bench"] = ROOT / "src/Bench.purs"
-    modules["ScalingBend2"] = HERE / "ScalingBend2.purs"
+    modules["Bench"] = ROOT / "src/common/Bench.purs"
+    modules["ScalingBend2"] = SRC_DIR / "ScalingBend2.purs"
     selected = {}
     pending = ["ScalingBend2"]
     while pending:
@@ -206,7 +207,7 @@ def build_js_es(work):
 def build_c(work):
     c_bin = work / "c_bend2_ref"
     subprocess.run(
-        ["clang", "-O3", "-std=c11", str(HERE / "c_reference.c"), "-o", str(c_bin)],
+        ["clang", "-O3", "-std=c11", str(SRC_DIR / "c_reference.c"), "-o", str(c_bin)],
         check=True,
         capture_output=True,
         text=True,
@@ -222,7 +223,6 @@ def build_purust(work, purust_cmd, cargo_target_dir):
         [
             *purust_cmd,
             "--spago",
-            "--sources", str(HERE / "ScalingBend2.purs"),
             "--main", "ScalingBend2",
             "--output", str(nogpu_out),
             "--out", str(nogpu_rust),
@@ -247,7 +247,6 @@ def build_purust(work, purust_cmd, cargo_target_dir):
         [
             *purust_cmd,
             "--spago",
-            "--sources", str(HERE / "ScalingBend2.purs"),
             "--main", "ScalingBend2",
             "--output", str(out_dir),
             "--out", str(rust_dir),
@@ -279,20 +278,20 @@ def build_purust(work, purust_cmd, cargo_target_dir):
 
 
 def build_gopurs(work, gopurs_bin):
-    gopurs_polypurs = HTDOCS / "polypurs-gopurs"
+    gopurs_altbak = HTDOCS / "polypurs-gopurs"
     go_out = work / "gopurs_out"
     go_bin = work / "gopurs_bend2"
     subprocess.run(
         [
             str(gopurs_bin),
             "--spago",
-            "--sources", str(HERE / "ScalingBend2.purs"),
+            "--sources", str(SRC_DIR / "ScalingBend2.purs"),
             "--main", "ScalingBend2",
             "--output", str(go_out),
             "-o", str(go_bin),
             "--force",
         ],
-        cwd=gopurs_polypurs,
+        cwd=gopurs_altbak,
         check=True,
         capture_output=True,
         text=True,
@@ -375,7 +374,7 @@ def render_markdown(data):
     g_tiers = data["tiers"]["gopurs_auto"]
 
     lines = [
-        "### Adaptive Multi-Core & GPU Scaling (Bend 2 Showcase + CPU Witness)",
+        "### Auto-Scaling: Multi-Core CPU & GPU (Bend 2 Showcase + CPU Witness)",
         "",
         "Standard PureScript source (`Data.Array`, `Data.Int.Bits`, 0 GPU APIs, 0 custom FFI, 0 pragmas). "
         "Each workload is measured across 3 scales (`small`, `mid`, `big` matching Bend 2 official sizes and checksums) "

@@ -134,7 +134,7 @@ def prepare_project(spec: dict, work: Path) -> None:
         suite = spec["suite"]
         (work / f"src/Test/{suite}").mkdir(parents=True, exist_ok=True)
         for ext in [".purs", ".js"]:
-            s = ROOT / f"src/Test/{suite}/{suite}{ext}"
+            s = ROOT / f"src/core/Test/{suite}/{suite}{ext}"
             if s.is_file():
                 shutil.copy2(s, work / f"src/Test/{suite}/{suite}{ext}")
         deps = [

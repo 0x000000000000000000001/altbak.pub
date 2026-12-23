@@ -37,8 +37,8 @@ class OutputValidation(unittest.TestCase):
 
         with tempfile.TemporaryDirectory(prefix="polypurs-cpp-sources-") as temporary:
             root = Path(temporary).resolve()
-            paths = ['src/Bench.purs', 'src/Test/Fib/Fib.purs',
-                     'src/Test/JsonDecoding/JsonDecoding.purs', 'src/Test/JsonTypedAst/JsonTypedAst.purs',
+            paths = ['src/common/Bench.purs', 'src/core/Test/Fib/Fib.purs',
+                     'src/core/Test/JsonDecoding/JsonDecoding.purs', 'src/core/Test/JsonTypedAst/JsonTypedAst.purs',
                      'deps/prelude/src/Prelude.purs']
             for relative in paths:
                 path = root / relative

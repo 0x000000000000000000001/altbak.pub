@@ -58,12 +58,12 @@ def java_tool(name):
 with tempfile.TemporaryDirectory(prefix='polypurs-native-java-') as directory:
     folder = Path(directory)
     names = ['Bench']
-    (folder/'Bench.java').write_text('public final class Bench {\n'+(ROOT/'src/Bench.java').read_text()+'\n}\n')
+    (folder/'Bench.java').write_text('public final class Bench {\n'+(ROOT/'src/common/Bench.java').read_text()+'\n}\n')
     for name in ORACLE['NOMINAL']:
         for suffix in ['FFI', 'FFICheatcode']:
             stem = name+suffix; names.append(stem)
             probe = '\npublic static void functionalChecks() {\n' + PROBES[stem] + '\n}\n' if stem in PROBES else ''
-            (folder/(stem+'.java')).write_text('public final class '+stem+' {\n'+(ROOT/f'src/Test/{name}/{stem}.java').read_text()+probe+'\n}\n')
+            (folder/(stem+'.java')).write_text('public final class '+stem+' {\n'+(ROOT/f'src/core/Test/{name}/{stem}.java').read_text()+probe+'\n}\n')
     lines = ['public final class NativeCheck {', 'public static void main(String[] args) {']
     lines += [stem + '.functionalChecks();' for stem in PROBES]
     for name, argument, expected in CASES:

@@ -282,7 +282,7 @@ def source_hashes() -> dict:
     hashes = {}
     for t in TARGETS:
         for ext in (".purs", ".rs"):
-            p = ROOT / "src" / t["rel_dir"] / (t["stem"] + ext)
+            p = ROOT / "src/core" / t["rel_dir"] / (t["stem"] + ext)
             if not p.is_file():
                 raise FileNotFoundError(f"Missing diagnostic source: {p}")
             hashes[str(p.relative_to(ROOT))] = sha256_file(p)
@@ -320,7 +320,7 @@ def build_all(build_dir: Path, env: dict):
         shutil.rmtree(src_dir)
     for t in TARGETS:
         for ext in (".purs", ".rs"):
-            src = ROOT / "src" / t["rel_dir"] / (t["stem"] + ext)
+            src = ROOT / "src/core" / t["rel_dir"] / (t["stem"] + ext)
             dst = src_dir / t["rel_dir"] / (t["stem"] + ext)
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dst)

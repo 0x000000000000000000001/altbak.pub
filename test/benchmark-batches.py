@@ -9,7 +9,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory(prefix='polypurs-batch-contract-') as temporary:
     work = Path(temporary)
-    shutil.copy2(ROOT / 'src/Bench.js', work / 'Bench.mjs')
+    shutil.copy2(ROOT / 'src/common/Bench.js', work / 'Bench.mjs')
     (work / 'check.mjs').write_text('''
 import assert from 'node:assert/strict';
 import {measureBatch, opaque} from './Bench.mjs';
@@ -30,7 +30,7 @@ console.log('JS batch: deferred execution, exact counts, recomputation, oracle r
     php = shutil.which('php')
     if php:
         (work / 'check.php').write_text('<?php\n$exports = [];\n$bench = require ' +
-            json.dumps(str(ROOT / 'src/Bench.php')) + ''';
+            json.dumps(str(ROOT / 'src/common/Bench.php')) + ''';
 $calls = 0;
 $act = $bench['measureBatch'](17, 42, function() use (&$calls) { $calls++; return 42; });
 if ($calls !== 0) throw new Exception('Effect ran during construction');

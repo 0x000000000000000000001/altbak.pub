@@ -31,7 +31,7 @@ DIAGNOSTIC_MAP = {
     'JSON Decoding': ('JsonDecoding', 'combined'),
 }
 DIAGNOSTICS = ['Array Indexing', 'JSON to Typed AST', 'JSON Decoding']
-WIP_BENCHMARKS = ()
+WIP_BENCHMARKS = ('array/record-pipeline', 'crypto/sha3-256')
 METRICS = ['/', 'μ', 'Q₂', 'Q₄', 'G']
 NOTE_PREFIX = '<sub>Phpurs runtime campaign:'
 

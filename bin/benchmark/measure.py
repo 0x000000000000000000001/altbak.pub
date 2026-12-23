@@ -34,7 +34,7 @@ def digest(path):
 
 def fingerprints():
     result = {str(p.relative_to(ROOT)): digest(p)
-              for folder in ['src', 'srx', 'bin', 'test/native', 'tmp']
+              for folder in ['src', 'bin', 'test/native', 'tmp']
               for p in sorted((ROOT / folder).rglob('*'))
               if p.is_file() and 'node_modules' not in p.parts and p.suffix in
               {'.purs', '.js', '.go', '.rs', '.fs', '.java', '.cc', '.ss', '.erl', '.php', '.py', '.mjs', '.c', '.hs', '.kk', '.ml'}}
