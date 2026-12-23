@@ -81,8 +81,15 @@ def purjs_command(args):
 
 def environment():
     env = os.environ.copy()
-    paths = [ROOT / "run/bak/js/node_modules/.bin", ROOT.parent / "purjs/node_modules/.bin"]
-    env["PATH"] = os.pathsep.join(map(str, paths)) + os.pathsep + env.get("PATH", "")
+    candidates = [ROOT / "run/bak/js/node_modules/.bin", ROOT.parent / "purjs/node_modules/.bin"]
+    paths = []
+    for p in candidates:
+        try:
+            if p.is_dir():
+                paths.append(str(p))
+        except OSError:
+            pass
+    env["PATH"] = os.pathsep.join(paths) + os.pathsep + env.get("PATH", "")
     return env
 
 
