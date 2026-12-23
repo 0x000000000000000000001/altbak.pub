@@ -174,10 +174,10 @@
   <line x1="205.0" y1="154.3" x2="551.5" y2="154.3" stroke="#FCAF5B" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
   <rect x="200.8" y="152.8" width="354.9" height="22.4" rx="4.5" fill="none" stroke="url(#stroke-orange)" stroke-width="1.5"/>
   <rect x="200" y="192.0" width="632" height="24" rx="5" fill="#0A121B" fill-opacity="0.65" stroke="#172838" stroke-width="0.75"/>
-  <rect x="200.8" y="192.8" width="355.6" height="22.4" rx="4.5" fill="none" stroke="#FB923C" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
-  <rect x="200.8" y="192.8" width="355.6" height="22.4" rx="4.5" fill="url(#fill-orange)"/>
-  <line x1="205.0" y1="194.3" x2="552.2" y2="194.3" stroke="#FCAF5B" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
-  <rect x="200.8" y="192.8" width="355.6" height="22.4" rx="4.5" fill="none" stroke="url(#stroke-orange)" stroke-width="1.5"/>
+  <rect x="200.8" y="192.8" width="356.6" height="22.4" rx="4.5" fill="none" stroke="#FB923C" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
+  <rect x="200.8" y="192.8" width="356.6" height="22.4" rx="4.5" fill="url(#fill-orange)"/>
+  <line x1="205.0" y1="194.3" x2="553.2" y2="194.3" stroke="#FCAF5B" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
+  <rect x="200.8" y="192.8" width="356.6" height="22.4" rx="4.5" fill="none" stroke="url(#stroke-orange)" stroke-width="1.5"/>
   <rect x="200" y="232.0" width="632" height="24" rx="5" fill="#0A121B" fill-opacity="0.65" stroke="#172838" stroke-width="0.75"/>
   <rect x="200.8" y="232.8" width="358.4" height="22.4" rx="4.5" fill="none" stroke="#FB923C" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
   <rect x="200.8" y="232.8" width="358.4" height="22.4" rx="4.5" fill="url(#fill-orange)"/>
@@ -197,7 +197,7 @@
   <text x="186" y="168.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#C4D5E5">backend-es</text>
   <text x="567.5" y="168.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#BACDE0">14767.19 ms</text>
   <text x="186" y="208.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#C4D5E5">purjs</text>
-  <text x="568.2" y="208.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#BACDE0">14890.28 ms</text>
+  <text x="569.2" y="208.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#BACDE0">15052.94 ms</text>
   <text x="186" y="248.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#C4D5E5">iris</text>
   <text x="571.0" y="248.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#BACDE0">15339.91 ms</text>
   <text x="186" y="288.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#C4D5E5">phpurs (PHP)</text>

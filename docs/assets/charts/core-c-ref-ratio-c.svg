@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="422" viewBox="0 0 860 422" role="img" aria-label="C reference vs full-suite 151-test targets: ratio vs C (-O3) (lower is better)">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="422" viewBox="0 0 860 422" role="img" aria-label="C reference vs full-suite 153-test targets: ratio vs C (-O3) (lower is better)">
   <defs>
     <radialGradient id="dso-bg" cx="55%" cy="45%" r="72%">
       <stop offset="0%" stop-color="#0E1822"/>
@@ -200,13 +200,13 @@
   <line x1="195" y1="295.0" x2="200" y2="295.0" stroke="#4D7396" stroke-width="1"/>
   <line x1="195" y1="329.0" x2="200" y2="329.0" stroke="#4D7396" stroke-width="1"/>
   <line x1="195" y1="363.0" x2="200" y2="363.0" stroke="#4D7396" stroke-width="1"/>
-  <text x="182" y="405" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6E8DA8">151 tests · vs refs</text>
+  <text x="182" y="405" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6E8DA8">153 tests · vs refs</text>
   <text x="186" y="24" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="0.02em" fill="#F3F9FF">Ratio /C</text>
   <rect x="200" y="47.0" width="632" height="20" rx="4.5" fill="#0A121B" fill-opacity="0.65" stroke="#172838" stroke-width="0.75"/>
-  <rect x="200.8" y="47.8" width="20.4" height="18.4" rx="4.0" fill="none" stroke="#3AE8A7" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
-  <rect x="200.8" y="47.8" width="20.4" height="18.4" rx="4.0" fill="url(#fill-green)"/>
-  <line x1="205.0" y1="49.3" x2="217.0" y2="49.3" stroke="#63F5BF" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
-  <rect x="200.8" y="47.8" width="20.4" height="18.4" rx="4.0" fill="none" stroke="url(#stroke-green)" stroke-width="1.5"/>
+  <rect x="200.8" y="47.8" width="21.2" height="18.4" rx="4.0" fill="none" stroke="#3AE8A7" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
+  <rect x="200.8" y="47.8" width="21.2" height="18.4" rx="4.0" fill="url(#fill-green)"/>
+  <line x1="205.0" y1="49.3" x2="217.8" y2="49.3" stroke="#63F5BF" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
+  <rect x="200.8" y="47.8" width="21.2" height="18.4" rx="4.0" fill="none" stroke="url(#stroke-green)" stroke-width="1.5"/>
   <rect x="200" y="81.0" width="632" height="20" rx="4.5" fill="#0A121B" fill-opacity="0.65" stroke="#172838" stroke-width="0.75"/>
   <rect x="200.8" y="81.8" width="32.0" height="18.4" rx="4.0" fill="none" stroke="#3AE8A7" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
   <rect x="200.8" y="81.8" width="32.0" height="18.4" rx="4.0" fill="url(#fill-green)"/>
@@ -223,10 +223,10 @@
   <line x1="205.0" y1="151.3" x2="292.5" y2="151.3" stroke="#63F5BF" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
   <rect x="200.8" y="149.8" width="95.9" height="18.4" rx="4.0" fill="none" stroke="url(#stroke-green)" stroke-width="1.5"/>
   <rect x="200" y="183.0" width="632" height="20" rx="4.5" fill="#0A121B" fill-opacity="0.65" stroke="#172838" stroke-width="0.75"/>
-  <rect x="200.8" y="183.8" width="131.7" height="18.4" rx="4.0" fill="none" stroke="#A3E635" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
-  <rect x="200.8" y="183.8" width="131.7" height="18.4" rx="4.0" fill="url(#fill-lime)"/>
-  <line x1="205.0" y1="185.3" x2="328.3" y2="185.3" stroke="#BFF74A" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
-  <rect x="200.8" y="183.8" width="131.7" height="18.4" rx="4.0" fill="none" stroke="url(#stroke-lime)" stroke-width="1.5"/>
+  <rect x="200.8" y="183.8" width="99.9" height="18.4" rx="4.0" fill="none" stroke="#3AE8A7" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
+  <rect x="200.8" y="183.8" width="99.9" height="18.4" rx="4.0" fill="url(#fill-green)"/>
+  <line x1="205.0" y1="185.3" x2="296.5" y2="185.3" stroke="#63F5BF" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
+  <rect x="200.8" y="183.8" width="99.9" height="18.4" rx="4.0" fill="none" stroke="url(#stroke-green)" stroke-width="1.5"/>
   <rect x="200" y="217.0" width="632" height="20" rx="4.5" fill="#0A121B" fill-opacity="0.65" stroke="#172838" stroke-width="0.75"/>
   <rect x="200.8" y="217.8" width="182.9" height="18.4" rx="4.0" fill="none" stroke="#A3E635" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
   <rect x="200.8" y="217.8" width="182.9" height="18.4" rx="4.0" fill="url(#fill-lime)"/>
@@ -257,8 +257,8 @@
   <rect x="214.1" y="9" width="44.0" height="19" rx="4" fill="#0B1D2C" stroke="#52C7FA" stroke-width="1"/>
   <text x="236.1" y="22" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#E8F8FF">1× C</text>
   <text x="186" y="61.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#C4D5E5">purust</text>
-  <rect x="229.0" y="49.0" width="44.0" height="16" rx="3" fill="#0A121B"/>
-  <text x="233.0" y="61.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#BACDE0">0.61x</text>
+  <rect x="229.8" y="49.0" width="44.0" height="16" rx="3" fill="#0A121B"/>
+  <text x="233.8" y="61.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#BACDE0">0.63x</text>
   <text x="186" y="95.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#C4D5E5">gopurs</text>
   <text x="244.6" y="95.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#BACDE0">0.93x</text>
   <text x="186" y="129.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="650" fill="#F3F9FF">C -O3 (ref)</text>
@@ -266,12 +266,12 @@
   <text x="186" y="163.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#C4D5E5">JS FFI (imp.)</text>
   <text x="308.5" y="163.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#BACDE0">2.70x</text>
   <text x="186" y="197.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#C4D5E5">purjs</text>
-  <text x="344.3" y="197.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#BACDE0">3.69x</text>
-  <text x="186" y="231.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#C4D5E5">googoo (143/151)</text>
+  <text x="312.5" y="197.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#BACDE0">2.81x</text>
+  <text x="186" y="231.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#C4D5E5">googoo (143/153)</text>
   <text x="395.5" y="231.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#BACDE0">5.11x</text>
   <text x="186" y="265.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#C4D5E5">backend-es</text>
   <text x="537.5" y="265.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#BACDE0">9.04x</text>
-  <text x="186" y="299.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#C4D5E5">phpurs</text>
+  <text x="186" y="299.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#C4D5E5">phpurs (151/153)</text>
   <text x="549.0" y="299.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#BACDE0">9.36x</text>
   <text x="186" y="333.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#C4D5E5">iris</text>
   <text x="623.1" y="333.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#BACDE0">11.41x</text>
