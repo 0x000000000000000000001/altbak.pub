@@ -138,8 +138,16 @@ def parse_route_trace(stderr_text, backend):
             else:
                 tiers[lbl] = "1c"
         elif backend == "gopurs":
-            has_par = any("-> par" in l or "tier=par" in l or "workers=" in l for l in lines)
-            tiers[lbl] = "14c CPU" if has_par else "1c"
+            has_gpu = any("tier=gpu" in l or "gpu-wgsl" in l for l in lines)
+            has_par = any("-> cpu-par" in l or "-> par" in l or "tier=par" in l or "workers=" in l for l in lines)
+            if has_gpu and has_par:
+                tiers[lbl] = "Metal GPU + CPU-par"
+            elif has_gpu:
+                tiers[lbl] = "Metal GPU"
+            elif has_par:
+                tiers[lbl] = "14c CPU"
+            else:
+                tiers[lbl] = "1c"
         else:
             tiers[lbl] = "1c"
     return tiers, by_row
@@ -278,20 +286,18 @@ def build_purust(work, purust_cmd, cargo_target_dir):
 
 
 def build_gopurs(work, gopurs_bin):
-    gopurs_altbak = HTDOCS / "polypurs-gopurs"
     go_out = work / "gopurs_out"
     go_bin = work / "gopurs_bend2"
     subprocess.run(
         [
             str(gopurs_bin),
             "--spago",
-            "--sources", str(SRC_DIR / "ScalingBend2.purs"),
             "--main", "ScalingBend2",
             "--output", str(go_out),
             "-o", str(go_bin),
             "--force",
         ],
-        cwd=gopurs_altbak,
+        cwd=ROOT,
         check=True,
         capture_output=True,
         text=True,
@@ -301,7 +307,7 @@ def build_gopurs(work, gopurs_bin):
 
 def run_trace_pass(name, cmd, trace_env, backend):
     env = os.environ.copy()
-    for k in ("PURUST_NO_AUTO_PAR", "PURUST_NO_GPU", "PURUST_ROUTE_TRACE", "GOPURS_NO_AUTO_PAR", "GOPURS_ROUTE_TRACE"):
+    for k in ("PURUST_NO_AUTO_PAR", "PURUST_NO_GPU", "PURUST_ROUTE_TRACE", "GOPURS_NO_AUTO_PAR", "GOPURS_NO_GPU", "GOPURS_ROUTE_TRACE"):
         env.pop(k, None)
     env.update(trace_env)
     res = subprocess.run(cmd, env=env, capture_output=True, text=True)
@@ -318,7 +324,7 @@ def run_trace_pass(name, cmd, trace_env, backend):
 
 def measure_column(name, cmd, extra_env, runs):
     env = os.environ.copy()
-    for k in ("PURUST_NO_AUTO_PAR", "PURUST_NO_GPU", "PURUST_ROUTE_TRACE", "GOPURS_NO_AUTO_PAR", "GOPURS_ROUTE_TRACE"):
+    for k in ("PURUST_NO_AUTO_PAR", "PURUST_NO_GPU", "PURUST_ROUTE_TRACE", "GOPURS_NO_AUTO_PAR", "GOPURS_NO_GPU", "GOPURS_ROUTE_TRACE"):
         env.pop(k, None)
     env.update(extra_env)
     samples = {lbl: [] for lbl, _ in EXPECTED_ROWS}
@@ -439,11 +445,38 @@ def main():
     ap.add_argument("--json", help="Write JSON results to path")
     ap.add_argument("--markdown", help="Write Markdown table to path")
     ap.add_argument("--check-only", action="store_true", help="Only run source opacity linter")
+    ap.add_argument("--only-gopurs", action="store_true", help="Re-measure gopurs columns and merge into --json")
+    ap.add_argument("--only-gopurs-auto", action="store_true", help="Re-measure only gopurs_auto and merge into --json")
     args = ap.parse_args()
 
     n_purs = validate_scaling_sources()
     print(f"[scaling-bend2] source opacity guardrail OK ({n_purs} scaling .purs files verified, 0 GPU/FFI imports)", flush=True)
     if args.check_only:
+        return
+
+    gopurs_gpu_lib = HTDOCS / "gopurs/gpu-bridge/target/release/libgopurs_gpu.dylib"
+    go_auto_env = {"GOPURS_GPU_LIB": str(gopurs_gpu_lib)} if gopurs_gpu_lib.is_file() else {}
+
+    if args.only_gopurs or args.only_gopurs_auto:
+        if not args.json or not Path(args.json).is_file():
+            raise RuntimeError("--only-gopurs requires an existing --json file to merge into")
+        data = json.loads(Path(args.json).read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory(prefix="scaling_bend2_go_") as td:
+            work = Path(td)
+            gopurs_cmd_bin = build_gopurs(work, args.gopurs_bin)
+            g_trace_env = {"GOPURS_ROUTE_TRACE": "1", **go_auto_env}
+            g_tiers, _ = run_trace_pass("gopurs-auto", gopurs_cmd_bin, g_trace_env, "gopurs")
+            for lbl, _ in EXPECTED_ROWS:
+                if lbl.endswith("/small") and g_tiers[lbl] != "1c":
+                    raise RuntimeError(f"Guardrail violation: {lbl} routed to {g_tiers[lbl]} on gopurs (must stay 1c)")
+                if lbl.startswith("f64-wave/") and "GPU" in g_tiers[lbl]:
+                    raise RuntimeError(f"Guardrail violation: f64 witness {lbl} dispatched to GPU on gopurs ({g_tiers[lbl]})")
+            data["tiers"]["gopurs_auto"] = g_tiers
+            data["columns"]["gopurs_auto"] = measure_column("gopurs-auto", gopurs_cmd_bin, go_auto_env, args.runs)
+            if args.only_gopurs:
+                data["columns"]["gopurs_1c"] = measure_column("gopurs-1c", gopurs_cmd_bin, {"GOPURS_NO_AUTO_PAR": "1", "GOPURS_NO_GPU": "1"}, args.slow_runs)
+        Path(args.json).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        print(f"[scaling-bend2] updated gopurs columns in {args.json}", flush=True)
         return
 
     purust_cmd = ["node", args.purust_js] if args.purust_js.endswith(".js") else [args.purust_js]
@@ -457,7 +490,7 @@ def main():
 
         # Untimed mechanical route trace passes (Step 5.4)
         p3_tiers, p3_trace = run_trace_pass("purust-3tier", purust_cmd_bin, {"PURUST_ROUTE_TRACE": "1"}, "purust")
-        g_tiers, g_trace = run_trace_pass("gopurs-auto", gopurs_cmd_bin, {"GOPURS_ROUTE_TRACE": "1"}, "gopurs")
+        g_tiers, g_trace = run_trace_pass("gopurs-auto", gopurs_cmd_bin, {"GOPURS_ROUTE_TRACE": "1", **go_auto_env}, "gopurs")
 
         # Mechanical tier assertions
         for lbl, _ in EXPECTED_ROWS:
@@ -478,8 +511,8 @@ def main():
         columns["purust_3tier"] = measure_column("purust-3tier", purust_cmd_bin, {}, args.runs)
         columns["purust_2tier"] = measure_column("purust-2tier", purust_cmd_bin, {"PURUST_NO_GPU": "1"}, args.runs)
         columns["purust_1c"] = measure_column("purust-1c", purust_cmd_bin, {"PURUST_NO_AUTO_PAR": "1", "PURUST_NO_GPU": "1"}, args.runs)
-        columns["gopurs_auto"] = measure_column("gopurs-auto", gopurs_cmd_bin, {}, args.runs)
-        columns["gopurs_1c"] = measure_column("gopurs-1c", gopurs_cmd_bin, {"GOPURS_NO_AUTO_PAR": "1"}, args.slow_runs)
+        columns["gopurs_auto"] = measure_column("gopurs-auto", gopurs_cmd_bin, go_auto_env, args.runs)
+        columns["gopurs_1c"] = measure_column("gopurs-1c", gopurs_cmd_bin, {"GOPURS_NO_AUTO_PAR": "1", "GOPURS_NO_GPU": "1"}, args.slow_runs)
         columns["c_o3"] = measure_column("c-o3", c_cmd, {}, args.runs)
         columns["js_es"] = measure_column("js-es", js_cmd, {}, args.slow_runs)
 

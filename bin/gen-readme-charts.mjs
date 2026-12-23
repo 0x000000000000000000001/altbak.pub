@@ -194,6 +194,9 @@ function buildChartSpecs(tables) {
   const cT = findTable(tables, "#### C (reference)");
   const scalingT = findTable(tables, "#### Scaling Results");
   const scalingBend2T = findTable(tables, "#### Bend 2 GPU Comparison");
+  const scalingBend216T = findTable(tables, "#### Bend 2 Full Suite (16/16)");
+  const scalingSha3T = findTable(tables, "#### SHA3-256 (0-FFI)");
+  const scalingLinalgT = findTable(tables, "#### Linear Algebra & Vectors");
   const extT = findTable(tables, "#### Extended Results");
   const appGoT = findTable(tables, "#### Application Results");
   const rwPhpT = findTable(tables, "#### From PHP");
@@ -405,14 +408,37 @@ function buildChartSpecs(tables) {
     [4, "gopurs (1c)"],
     [5, "gopurs (auto)"],
     [6, "purust (1c)"],
-    [7, "purust (2-tier)"],
-    [8, "purust (3-tier)"],
+    [8, "purust (auto)"],
   ];
   const scalingBend2Cols = [
     [2, "C -O3 (M4 Pro 1c)"],
-    [3, "purust 3-tier (M4 Pro)"],
-    [4, "Bend 2 (M4, pinned)"],
-    [5, "Bend 2 (M4 Max, pinned)"],
+    [3, "gopurs (auto, M4 Pro)"],
+    [4, "purust (auto, M4 Pro)"],
+    [5, "Bend 2 (M4, pinned)"],
+    [6, "Bend 2 (M4 Max, pinned)"],
+  ];
+  const scalingBend216Cols = [
+    [4, "C -O3 (1c ref)"],
+    [5, "gopurs (1c)"],
+    [6, "gopurs (auto)"],
+    [7, "purust (1c)"],
+    [9, "purust (auto)"],
+    [10, "Bend 2 (M4 Max, pinned)"],
+  ];
+  const scalingSha3Cols = [
+    [2, "backend-es (JS 1c)"],
+    [3, "gopurs (1c)"],
+    [4, "gopurs (auto)"],
+    [5, "purust (1c)"],
+    [6, "purust (auto)"],
+  ];
+  const scalingLinalgCols = [
+    [2, "backend-es (JS 1c)"],
+    [3, "C -O3 (1c ref)"],
+    [4, "gopurs (1c)"],
+    [5, "gopurs (auto)"],
+    [6, "purust (1c)"],
+    [8, "purust (auto)"],
   ];
   const extCols = [
     [1, "purs JS"],
@@ -625,6 +651,30 @@ function buildChartSpecs(tables) {
       rows: fromTotals(scalingBend2T, "ms", scalingBend2Cols),
     },
     ...makeTableRatios("scaling-bend2", "Adaptive scaling vs Bend 2 (big)", scalingBend2T, `${countDataRows(scalingBend2T)} big tests`, scalingBend2Cols, ["/C"]),
+    {
+      id: "scaling-bend2-16",
+      ariaLabel: "Bend 2 full 16/16 runtime suite total execution time (lower is better, log scale)",
+      unit: "s",
+      caption: `${countDataRows(scalingBend216T)} big tests`,
+      rows: fromTotals(scalingBend216T, "s", scalingBend216Cols),
+    },
+    ...makeTableRatios("scaling-bend2-16", "Bend 2 full 16/16 runtime suite", scalingBend216T, `${countDataRows(scalingBend216T)} big tests`, scalingBend216Cols, ["/C"]),
+    {
+      id: "scaling-sha3",
+      ariaLabel: "SHA3-256 pure PureScript total execution time (lower is better, log scale)",
+      unit: "s",
+      caption: `${countDataRows(scalingSha3T)} tests`,
+      rows: fromTotals(scalingSha3T, "s", scalingSha3Cols),
+    },
+    ...makeTableRatios("scaling-sha3", "SHA3-256 pure PureScript", scalingSha3T, `${countDataRows(scalingSha3T)} tests`, scalingSha3Cols, ["/JS"]),
+    {
+      id: "scaling-linalg",
+      ariaLabel: "Linear algebra & vectors total execution time (lower is better, log scale)",
+      unit: "s",
+      caption: `${countDataRows(scalingLinalgT)} tests`,
+      rows: fromTotals(scalingLinalgT, "s", scalingLinalgCols),
+    },
+    ...makeTableRatios("scaling-linalg", "Linear algebra & vectors", scalingLinalgT, `${countDataRows(scalingLinalgT)} tests`, scalingLinalgCols, ["/C", "/JS"]),
     {
       id: "extended",
       ariaLabel: "Extended benchmarks (I/O, mutability, async) total execution time (lower is better)",

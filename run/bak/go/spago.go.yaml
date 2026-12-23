@@ -68,5 +68,5 @@ workspace:
     unfoldable:
       path: "../gopurs/gopurs-unfoldable"
     float32:
-      path: "../purust-router/purust-float32"
+      path: "../purust/purust-float32"
 
