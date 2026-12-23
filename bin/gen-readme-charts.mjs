@@ -451,8 +451,9 @@ function buildChartSpecs(tables) {
   ];
   const appGoCols = [
     [1, "purs (JS)"],
-    [2, "gopurs (Go)"],
-    [3, "purust (Rust)"],
+    [2, "purjs (JS)"],
+    [3, "gopurs (Go)"],
+    [4, "purust (Rust)"],
   ];
   const rwPhpCols = [
     [1, "PHP (FrankenPHP)"],
@@ -685,12 +686,12 @@ function buildChartSpecs(tables) {
     ...makeTableRatios("extended", "Extended benchmarks", extT, `${countDataRows(extT)} tests`, extCols, ["/JS"]),
     {
       id: "apps-go",
-      ariaLabel: "Application runtime benchmarks: PureScript on Go & Rust vs JS (lower is better)",
+      ariaLabel: "Application runtime benchmarks: purjs, Go & Rust vs official JS (lower is better)",
       unit: "s",
       caption: `${countDataRows(appGoT)} apps`,
       rows: fromTotals(appGoT, "s", appGoCols),
     },
-    ...makeTableRatios("apps-go", "Application runtime benchmarks (Go & Rust vs JS)", appGoT, `${countDataRows(appGoT)} apps`, appGoCols, ["/JS"]),
+    ...makeTableRatios("apps-go", "Application runtime benchmarks (purjs, Go & Rust vs official JS)", appGoT, `${countDataRows(appGoT)} apps`, appGoCols, ["/JS"]),
     {
       id: "rewrites-php",
       ariaLabel: "Rewrite benchmarks: PureScript Go & Rust extensions vs PHP (lower is better)",

@@ -4725,36 +4725,36 @@ Benchmark | Hand-written PureScript<br>↓<br>[official](https://github.com/pure
 
 #### Application Results
 
-![Application runtime benchmarks: PureScript on Go & Rust vs JS (lower is better)](docs/assets/charts/apps-go.svg?v=dcce08ed)
+![Application runtime benchmarks: purjs, Go & Rust vs official JS (lower is better)](docs/assets/charts/apps-go.svg?v=f6b15739)
 
-![Application runtime benchmarks: PureScript on Go & Rust vs JS, ratio vs JS (lower is better)](docs/assets/charts/apps-go-ratio-js.svg?v=cb869b07)
+![Application runtime benchmarks: purjs, Go & Rust vs official JS, ratio vs JS (lower is better)](docs/assets/charts/apps-go-ratio-js.svg?v=0d8b65fe)
 
 <details>
 <summary>Detailed results</summary>
 
-App scenario | Hand-written PureScript<br>↓<br>[official](https://github.com/purescript/purescript)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO
---- | --- | --- | --- |
-| | | <div align="center">**WIP**<br>↓</div> | <div align="center">**WIP**<br>↓</div> |
-[CST](https://github.com/natefaubion/purescript-language-cst-parser) (corpus parsing) | 63.74 ms | 76.56 ms | 59.87 ms |
-↳ /JS | — | 1.20x | 0.94x |
-[CST](https://github.com/natefaubion/purescript-language-cst-parser) (fixture parsing) | 9.15 ms | 10.04 ms | 9.31 ms |
-↳ /JS | — | 1.10x | 1.02x |
-[tidy](https://github.com/natefaubion/purescript-tidy) (parsing + formatting) | 14.83 ms | 14.60 ms | 12.22 ms |
-↳ /JS | — | 0.98x | 0.82x |
-[tidy](https://github.com/natefaubion/purescript-tidy) (10 iterations) | 315.09 ms | 149.77 ms | 132.24 ms |
-↳ /JS | — | 0.48x | 0.42x |
-[b8x](https://github.com/0x000000000000000000001/b8x.pub) (287 tests) | 11.67 s | 11.68 s | 11.66 s |
-↳ /JS | — | 1.00x | 1.00x |
-[gopurs](https://github.com/0x000000000000000000001/gopurs) ([50 gopurs-* packages](#-to-go)) | 175.75 s | 28.07 s | 25.54 s |
-↳ /JS | — | 0.16x | 0.15x |
-[phpurs](https://github.com/0x000000000000000000001/phpurs) ([20 projects](#-to-php)) | 47.44 s | 8.12 s | 5.89 s |
-↳ /JS | — | 0.17x | 0.12x |
-**Total** | <strong>235.27 s</strong> | <strong>48.12 s</strong> | <strong>43.30 s</strong> |
-↳ /JS | — | <strong>0.20x</strong> | <strong>0.18x</strong> |
-↳ μ/JS | — | <strong>0.73x</strong> | <strong>0.64x</strong> |
-↳ Q₂/JS | — | <strong>0.98x</strong> | <strong>0.82x</strong> |
-↳ Q₄/JS | — | <strong>1.20x</strong> | <strong>1.02x</strong> |
-↳ G/JS | — | <strong>0.56x</strong> | <strong>0.48x</strong> |
+App scenario | Hand-written PureScript<br>↓<br>[official](https://github.com/purescript/purescript)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[purjs](https://github.com/0x000000000000000000001/purjs)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO
+--- | --- | --- | --- | --- |
+| | | | <div align="center">**WIP**<br>↓</div> | <div align="center">**WIP**<br>↓</div> |
+[CST](https://github.com/natefaubion/purescript-language-cst-parser) (corpus parsing) | 63.74 ms | 35.82 ms | 76.56 ms | 59.87 ms |
+↳ /JS | — | 0.56x | 1.20x | 0.94x |
+[CST](https://github.com/natefaubion/purescript-language-cst-parser) (fixture parsing) | 9.15 ms | 4.98 ms | 10.04 ms | 9.31 ms |
+↳ /JS | — | 0.54x | 1.10x | 1.02x |
+[tidy](https://github.com/natefaubion/purescript-tidy) (parsing + formatting) | 14.83 ms | 8.06 ms | 14.60 ms | 12.22 ms |
+↳ /JS | — | 0.54x | 0.98x | 0.82x |
+[tidy](https://github.com/natefaubion/purescript-tidy) (10 iterations) | 315.09 ms | 249.18 ms | 149.77 ms | 132.24 ms |
+↳ /JS | — | 0.79x | 0.48x | 0.42x |
+[b8x](https://github.com/0x000000000000000000001/b8x.pub) (287 tests) | 11.67 s | 11.58 s | 11.68 s | 11.66 s |
+↳ /JS | — | 0.99x | 1.00x | 1.00x |
+[gopurs](https://github.com/0x000000000000000000001/gopurs) ([50 gopurs-* packages](#-to-go)) | 175.75 s | 146.86 s | 28.07 s | 25.54 s |
+↳ /JS | — | 0.84x | 0.16x | 0.15x |
+[phpurs](https://github.com/0x000000000000000000001/phpurs) ([20 projects](#-to-php)) | 47.44 s | 37.71 s | 8.12 s | 5.89 s |
+↳ /JS | — | 0.79x | 0.17x | 0.12x |
+**Total** | <strong>235.27 s</strong> | <strong>196.45 s</strong> | <strong>48.12 s</strong> | <strong>43.30 s</strong> |
+↳ /JS | — | <strong>0.84x</strong> | <strong>0.20x</strong> | <strong>0.18x</strong> |
+↳ μ/JS | — | <strong>0.72x</strong> | <strong>0.73x</strong> | <strong>0.64x</strong> |
+↳ Q₂/JS | — | <strong>0.79x</strong> | <strong>0.98x</strong> | <strong>0.82x</strong> |
+↳ Q₄/JS | — | <strong>0.99x</strong> | <strong>1.20x</strong> | <strong>1.02x</strong> |
+↳ G/JS | — | <strong>0.71x</strong> | <strong>0.56x</strong> | <strong>0.48x</strong> |
 
 </details>
 
