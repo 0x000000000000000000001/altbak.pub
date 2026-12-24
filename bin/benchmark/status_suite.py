@@ -22,6 +22,7 @@ SECTION_TITLES = {
     "rust": "Rust",
     "js": "JavaScript",
     "php": "PHP",
+    "pypurs": "Python",
     "sharp": "F#/C#",
     "java": "Java",
 }
@@ -32,6 +33,7 @@ FOREIGN_EXTENSIONS = {
     "js": ".js",
     "es": ".js",
     "php": ".php",
+    "pypurs": ".py",
     "sharp": ".fs",
     "java": ".java",
     "cpp": ".cc",

@@ -184,6 +184,7 @@ function buildChartSpecs(tables) {
   const scmT = findTable(tables, "#### Scheme");
   const erlT = findTable(tables, "#### Erlang");
   const phpT = findTable(tables, "#### PHP");
+  const pyT = findTable(tables, "#### Python");
   const rustT = findTable(tables, "#### Rust");
   const fsT = findTable(tables, "#### F#/C#");
   const javaT = findTable(tables, "#### Java");
@@ -208,6 +209,7 @@ function buildChartSpecs(tables) {
   const compRsT = findTable(tables, "#### ... to Rust");
   const compPhpT = findTable(tables, "#### ... to PHP");
   const compOctoT = findTable(tables, "#### ... to Multi-tier");
+  const compPyT = findTable(tables, "#### ... to Python");
 
   // Discover the exact common 14-test set measured by Koka (same 14 across all n=14 tables)
   const common14 = new Set();
@@ -388,6 +390,11 @@ function buildChartSpecs(tables) {
     [2, "PHP FFI (FP)"],
     [3, "PHP FFI (imp.)"],
   ];
+  const pyCols = [
+    [1, "pypurs"],
+    [2, "Python FFI (FP)"],
+    [3, "Python FFI (imp.)"],
+  ];
   const rustCols = [
     [1, "purust"],
     [2, "sharpurs→Fable"],
@@ -484,6 +491,8 @@ function buildChartSpecs(tables) {
     [11, "PS → Rust, purust --dev"],
     [12, "PS → 4x, octopurs"],
     [13, "PS → 4x, octopurs --dev"],
+    [14, "PS → Python, pypurs"],
+    [15, "PS → Python, pypurs --dev"],
   ];
   const compJsCols = [
     [1, "purjs JS host"],
@@ -522,6 +531,11 @@ function buildChartSpecs(tables) {
     [3, "octopurs Inc 1-file"],
     [4, "octopurs --dev Inc"],
   ];
+  const compPyCols = [
+    [1, "pypurs JS host"],
+    [2, "pypurs Rust host"],
+    [3, "pypurs Rust --dev"],
+  ];
 
   return [
     ...makeStatusCharts("core-javascript", "JavaScript benchmarks", jsT, jsCols),
@@ -529,6 +543,7 @@ function buildChartSpecs(tables) {
     ...makeStatusCharts("core-scheme", "Scheme benchmarks", scmT, scmCols),
     ...makeStatusCharts("core-erlang", "Erlang benchmarks", erlT, erlCols),
     ...makeStatusCharts("core-php", "PHP benchmarks", phpT, phpCols),
+    ...makeStatusCharts("core-python", "Python benchmarks", pyT, pyCols),
     ...makeStatusCharts("core-rust", "Rust benchmarks", rustT, rustCols),
     ...makeStatusCharts("core-fsharp", "F#/C# benchmarks", fsT, fsCols),
     ...makeStatusCharts("core-java", "Java benchmarks", javaT, javaCols),
@@ -601,6 +616,7 @@ function buildChartSpecs(tables) {
         { label: withCoverageLabel("phpurs", totalRowOf(phpT)[1]),      value: totalVal(phpT, 1, "ms") },
         { label: withCoverageLabel("iris", totalRowOf(jsT)[3]),         value: totalVal(jsT, 3, "ms") },
         { label: withCoverageLabel("purs JS", totalRowOf(jsT)[1]),      value: totalVal(jsT, 1, "ms") },
+        { label: withCoverageLabel("pypurs", totalRowOf(pyT)[1]),       value: totalVal(pyT, 1, "ms") },
       ],
     },
     {
@@ -623,6 +639,7 @@ function buildChartSpecs(tables) {
         { label: withCoverageLabel("phpurs", totalRowOf(phpT)[1]),      ...ratioVal(phpT, "/C", 1) },
         { label: withCoverageLabel("iris", totalRowOf(jsT)[3]),         ...ratioVal(jsT, "/C", 3) },
         { label: withCoverageLabel("purs JS", totalRowOf(jsT)[1]),      ...ratioVal(jsT, "/C", 1) },
+        { label: withCoverageLabel("pypurs", totalRowOf(pyT)[1]),       ...ratioVal(pyT, "/C", 1) },
       ],
     },
     {
@@ -645,6 +662,7 @@ function buildChartSpecs(tables) {
         { label: withCoverageLabel("phpurs", totalRowOf(phpT)[1]),      ...ratioVal(phpT, "/JS", 1) },
         { label: withCoverageLabel("iris", totalRowOf(jsT)[3]),         ...ratioVal(jsT, "/JS", 3) },
         { label: withCoverageLabel("purs JS", totalRowOf(jsT)[1]),      value: 1, display: "1.00x" },
+        { label: withCoverageLabel("pypurs", totalRowOf(pyT)[1]),       ...ratioVal(pyT, "/JS", 1) },
       ],
     },
     {
@@ -767,6 +785,14 @@ function buildChartSpecs(tables) {
       rows: fromTotals(compPhpT, "s", compPhpCols),
     },
     ...makeTableRatios("compile-php", "PHP backend cold end-to-end compilation", compPhpT, `${countDataRows(compPhpT)} projects`, compPhpCols, ["/JS"]),
+    {
+      id: "compile-python",
+      ariaLabel: "Python backend cold end-to-end compilation time across projects (lower is better)",
+      unit: "s",
+      caption: `${countDataRows(compPyT)} projects`,
+      rows: fromTotals(compPyT, "s", compPyCols),
+    },
+    ...makeTableRatios("compile-python", "Python backend cold end-to-end compilation", compPyT, `${countDataRows(compPyT)} projects`, compPyCols, ["/JS"]),
     {
       id: "compile-octopurs",
       ariaLabel: "Multi-tier octopurs end-to-end compilation time across projects (lower is better)",

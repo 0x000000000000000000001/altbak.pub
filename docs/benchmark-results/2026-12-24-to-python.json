@@ -1,0 +1,967 @@
+{
+  "created_at_utc": "2026-12-24T15:43:31Z",
+  "rounds": 3,
+  "pypurs_version": "pypurs 0.1.0",
+  "projects": [
+    {
+      "name": "hello-world",
+      "modules": 93,
+      "js_ms": 1288.9,
+      "native_ms": 244.3,
+      "native_dev_ms": 226.6,
+      "runs": {
+        "js": [
+          {
+            "total_ms": 1217,
+            "wall_ms": 1357.49,
+            "phases": {
+              "mu frontend": 454,
+              "optimize + emit": 758,
+              "backend total": 1217
+            }
+          },
+          {
+            "total_ms": 1159,
+            "wall_ms": 1283.93,
+            "phases": {
+              "mu frontend": 434,
+              "optimize + emit": 720,
+              "backend total": 1159
+            }
+          },
+          {
+            "total_ms": 1167,
+            "wall_ms": 1288.86,
+            "phases": {
+              "mu frontend": 425,
+              "optimize + emit": 736,
+              "backend total": 1167
+            }
+          }
+        ],
+        "native": [
+          {
+            "total_ms": 238,
+            "wall_ms": 247.14,
+            "phases": {
+              "mu frontend": 83,
+              "optimize + emit": 147,
+              "backend total": 238
+            }
+          },
+          {
+            "total_ms": 232,
+            "wall_ms": 240.87,
+            "phases": {
+              "mu frontend": 82,
+              "optimize + emit": 142,
+              "backend total": 232
+            }
+          },
+          {
+            "total_ms": 235,
+            "wall_ms": 244.26,
+            "phases": {
+              "mu frontend": 82,
+              "optimize + emit": 145,
+              "backend total": 235
+            }
+          }
+        ],
+        "native-dev": [
+          {
+            "total_ms": 217,
+            "wall_ms": 226.55,
+            "phases": {
+              "mu frontend": 79,
+              "optimize + emit": 130,
+              "backend total": 217
+            }
+          },
+          {
+            "total_ms": 206,
+            "wall_ms": 214.26,
+            "phases": {
+              "mu frontend": 76,
+              "optimize + emit": 122,
+              "backend total": 206
+            }
+          },
+          {
+            "total_ms": 227,
+            "wall_ms": 236.05,
+            "phases": {
+              "mu frontend": 78,
+              "optimize + emit": 142,
+              "backend total": 227
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "task-list-api",
+      "modules": 162,
+      "js_ms": 2215.7,
+      "native_ms": 423.6,
+      "native_dev_ms": 349.3,
+      "runs": {
+        "js": [
+          {
+            "total_ms": 2088,
+            "wall_ms": 2215.66,
+            "phases": {
+              "mu frontend": 710,
+              "optimize + emit": 1370,
+              "backend total": 2088
+            }
+          },
+          {
+            "total_ms": 2043,
+            "wall_ms": 2166.92,
+            "phases": {
+              "mu frontend": 700,
+              "optimize + emit": 1330,
+              "backend total": 2043
+            }
+          },
+          {
+            "total_ms": 2099,
+            "wall_ms": 2225.71,
+            "phases": {
+              "mu frontend": 725,
+              "optimize + emit": 1360,
+              "backend total": 2099
+            }
+          }
+        ],
+        "native": [
+          {
+            "total_ms": 411,
+            "wall_ms": 423.61,
+            "phases": {
+              "mu frontend": 130,
+              "optimize + emit": 271,
+              "backend total": 411
+            }
+          },
+          {
+            "total_ms": 422,
+            "wall_ms": 435.01,
+            "phases": {
+              "mu frontend": 129,
+              "optimize + emit": 284,
+              "backend total": 422
+            }
+          },
+          {
+            "total_ms": 400,
+            "wall_ms": 411.97,
+            "phases": {
+              "mu frontend": 123,
+              "optimize + emit": 267,
+              "backend total": 400
+            }
+          }
+        ],
+        "native-dev": [
+          {
+            "total_ms": 348,
+            "wall_ms": 359.89,
+            "phases": {
+              "mu frontend": 129,
+              "optimize + emit": 209,
+              "backend total": 348
+            }
+          },
+          {
+            "total_ms": 336,
+            "wall_ms": 348.02,
+            "phases": {
+              "mu frontend": 121,
+              "optimize + emit": 206,
+              "backend total": 336
+            }
+          },
+          {
+            "total_ms": 337,
+            "wall_ms": 349.27,
+            "phases": {
+              "mu frontend": 121,
+              "optimize + emit": 206,
+              "backend total": 337
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "pypurs-arrays",
+      "modules": 105,
+      "js_ms": 2932.1,
+      "native_ms": 2576.5,
+      "native_dev_ms": 1239.5,
+      "runs": {
+        "js": [
+          {
+            "total_ms": 2739,
+            "wall_ms": 2861.13,
+            "phases": {
+              "mu frontend": 604,
+              "optimize + emit": 2130,
+              "backend total": 2739
+            }
+          },
+          {
+            "total_ms": 2804,
+            "wall_ms": 2932.13,
+            "phases": {
+              "mu frontend": 642,
+              "optimize + emit": 2157,
+              "backend total": 2804
+            }
+          },
+          {
+            "total_ms": 2824,
+            "wall_ms": 2952.82,
+            "phases": {
+              "mu frontend": 668,
+              "optimize + emit": 2151,
+              "backend total": 2824
+            }
+          }
+        ],
+        "native": [
+          {
+            "total_ms": 2525,
+            "wall_ms": 2540.69,
+            "phases": {
+              "mu frontend": 114,
+              "optimize + emit": 2404,
+              "backend total": 2525
+            }
+          },
+          {
+            "total_ms": 2561,
+            "wall_ms": 2576.46,
+            "phases": {
+              "mu frontend": 117,
+              "optimize + emit": 2436,
+              "backend total": 2561
+            }
+          },
+          {
+            "total_ms": 2588,
+            "wall_ms": 2608.1,
+            "phases": {
+              "mu frontend": 116,
+              "optimize + emit": 2465,
+              "backend total": 2588
+            }
+          }
+        ],
+        "native-dev": [
+          {
+            "total_ms": 1224,
+            "wall_ms": 1239.47,
+            "phases": {
+              "mu frontend": 113,
+              "optimize + emit": 1103,
+              "backend total": 1224
+            }
+          },
+          {
+            "total_ms": 1217,
+            "wall_ms": 1231.62,
+            "phases": {
+              "mu frontend": 114,
+              "optimize + emit": 1095,
+              "backend total": 1217
+            }
+          },
+          {
+            "total_ms": 1241,
+            "wall_ms": 1262.04,
+            "phases": {
+              "mu frontend": 120,
+              "optimize + emit": 1112,
+              "backend total": 1241
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "pypurs-strings",
+      "modules": 122,
+      "js_ms": 3449.8,
+      "native_ms": 1258.2,
+      "native_dev_ms": 489.4,
+      "runs": {
+        "js": [
+          {
+            "total_ms": 3280,
+            "wall_ms": 3420.42,
+            "phases": {
+              "mu frontend": 679,
+              "optimize + emit": 2595,
+              "backend total": 3280
+            }
+          },
+          {
+            "total_ms": 3313,
+            "wall_ms": 3449.82,
+            "phases": {
+              "mu frontend": 691,
+              "optimize + emit": 2616,
+              "backend total": 3313
+            }
+          },
+          {
+            "total_ms": 3356,
+            "wall_ms": 3491.78,
+            "phases": {
+              "mu frontend": 701,
+              "optimize + emit": 2649,
+              "backend total": 3356
+            }
+          }
+        ],
+        "native": [
+          {
+            "total_ms": 1199,
+            "wall_ms": 1216.4,
+            "phases": {
+              "mu frontend": 116,
+              "optimize + emit": 1074,
+              "backend total": 1199
+            }
+          },
+          {
+            "total_ms": 1261,
+            "wall_ms": 1280.27,
+            "phases": {
+              "mu frontend": 122,
+              "optimize + emit": 1130,
+              "backend total": 1261
+            }
+          },
+          {
+            "total_ms": 1238,
+            "wall_ms": 1258.23,
+            "phases": {
+              "mu frontend": 118,
+              "optimize + emit": 1112,
+              "backend total": 1238
+            }
+          }
+        ],
+        "native-dev": [
+          {
+            "total_ms": 474,
+            "wall_ms": 487.08,
+            "phases": {
+              "mu frontend": 117,
+              "optimize + emit": 348,
+              "backend total": 474
+            }
+          },
+          {
+            "total_ms": 476,
+            "wall_ms": 489.35,
+            "phases": {
+              "mu frontend": 117,
+              "optimize + emit": 350,
+              "backend total": 476
+            }
+          },
+          {
+            "total_ms": 502,
+            "wall_ms": 516.83,
+            "phases": {
+              "mu frontend": 128,
+              "optimize + emit": 366,
+              "backend total": 502
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "pypurs-ordered-collections",
+      "modules": 143,
+      "js_ms": 4053.2,
+      "native_ms": 1653.7,
+      "native_dev_ms": 685.1,
+      "runs": {
+        "js": [
+          {
+            "total_ms": 3941,
+            "wall_ms": 4102.3,
+            "phases": {
+              "mu frontend": 880,
+              "optimize + emit": 3052,
+              "backend total": 3941
+            }
+          },
+          {
+            "total_ms": 3886,
+            "wall_ms": 4053.22,
+            "phases": {
+              "mu frontend": 863,
+              "optimize + emit": 3013,
+              "backend total": 3886
+            }
+          },
+          {
+            "total_ms": 3861,
+            "wall_ms": 4030.29,
+            "phases": {
+              "mu frontend": 851,
+              "optimize + emit": 2996,
+              "backend total": 3861
+            }
+          }
+        ],
+        "native": [
+          {
+            "total_ms": 1637,
+            "wall_ms": 1653.73,
+            "phases": {
+              "mu frontend": 175,
+              "optimize + emit": 1452,
+              "backend total": 1637
+            }
+          },
+          {
+            "total_ms": 1642,
+            "wall_ms": 1662.7,
+            "phases": {
+              "mu frontend": 174,
+              "optimize + emit": 1459,
+              "backend total": 1642
+            }
+          },
+          {
+            "total_ms": 1632,
+            "wall_ms": 1649.74,
+            "phases": {
+              "mu frontend": 165,
+              "optimize + emit": 1457,
+              "backend total": 1632
+            }
+          }
+        ],
+        "native-dev": [
+          {
+            "total_ms": 659,
+            "wall_ms": 675.01,
+            "phases": {
+              "mu frontend": 176,
+              "optimize + emit": 474,
+              "backend total": 659
+            }
+          },
+          {
+            "total_ms": 672,
+            "wall_ms": 687.5,
+            "phases": {
+              "mu frontend": 184,
+              "optimize + emit": 479,
+              "backend total": 672
+            }
+          },
+          {
+            "total_ms": 669,
+            "wall_ms": 685.1,
+            "phases": {
+              "mu frontend": 180,
+              "optimize + emit": 480,
+              "backend total": 669
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "pypurs-aff",
+      "modules": 125,
+      "js_ms": 2156.0,
+      "native_ms": 434.9,
+      "native_dev_ms": 374.6,
+      "runs": {
+        "js": [
+          {
+            "total_ms": 1987,
+            "wall_ms": 2121.25,
+            "phases": {
+              "mu frontend": 683,
+              "optimize + emit": 1298,
+              "backend total": 1987
+            }
+          },
+          {
+            "total_ms": 2033,
+            "wall_ms": 2172.74,
+            "phases": {
+              "mu frontend": 688,
+              "optimize + emit": 1336,
+              "backend total": 2033
+            }
+          },
+          {
+            "total_ms": 2022,
+            "wall_ms": 2156.04,
+            "phases": {
+              "mu frontend": 696,
+              "optimize + emit": 1320,
+              "backend total": 2022
+            }
+          }
+        ],
+        "native": [
+          {
+            "total_ms": 418,
+            "wall_ms": 432.5,
+            "phases": {
+              "mu frontend": 135,
+              "optimize + emit": 274,
+              "backend total": 418
+            }
+          },
+          {
+            "total_ms": 421,
+            "wall_ms": 434.85,
+            "phases": {
+              "mu frontend": 131,
+              "optimize + emit": 281,
+              "backend total": 421
+            }
+          },
+          {
+            "total_ms": 430,
+            "wall_ms": 444.46,
+            "phases": {
+              "mu frontend": 132,
+              "optimize + emit": 290,
+              "backend total": 430
+            }
+          }
+        ],
+        "native-dev": [
+          {
+            "total_ms": 360,
+            "wall_ms": 374.56,
+            "phases": {
+              "mu frontend": 135,
+              "optimize + emit": 216,
+              "backend total": 360
+            }
+          },
+          {
+            "total_ms": 360,
+            "wall_ms": 373.92,
+            "phases": {
+              "mu frontend": 130,
+              "optimize + emit": 222,
+              "backend total": 360
+            }
+          },
+          {
+            "total_ms": 383,
+            "wall_ms": 395.99,
+            "phases": {
+              "mu frontend": 139,
+              "optimize + emit": 235,
+              "backend total": 383
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "pypurs-spec",
+      "modules": 290,
+      "js_ms": 8721.9,
+      "native_ms": 1381.7,
+      "native_dev_ms": 1242.8,
+      "runs": {
+        "js": [
+          {
+            "total_ms": 7120,
+            "wall_ms": 7273.04,
+            "phases": {
+              "mu frontend": 2152,
+              "optimize + emit": 4955,
+              "backend total": 7120
+            }
+          },
+          {
+            "total_ms": 8857,
+            "wall_ms": 9005.97,
+            "phases": {
+              "mu frontend": 1971,
+              "optimize + emit": 6875,
+              "backend total": 8857
+            }
+          },
+          {
+            "total_ms": 8567,
+            "wall_ms": 8721.9,
+            "phases": {
+              "mu frontend": 2037,
+              "optimize + emit": 6516,
+              "backend total": 8567
+            }
+          }
+        ],
+        "native": [
+          {
+            "total_ms": 1260,
+            "wall_ms": 1278.92,
+            "phases": {
+              "mu frontend": 314,
+              "optimize + emit": 936,
+              "backend total": 1260
+            }
+          },
+          {
+            "total_ms": 1363,
+            "wall_ms": 1381.71,
+            "phases": {
+              "mu frontend": 330,
+              "optimize + emit": 1023,
+              "backend total": 1363
+            }
+          },
+          {
+            "total_ms": 1648,
+            "wall_ms": 1667.9,
+            "phases": {
+              "mu frontend": 358,
+              "optimize + emit": 1278,
+              "backend total": 1648
+            }
+          }
+        ],
+        "native-dev": [
+          {
+            "total_ms": 989,
+            "wall_ms": 1005.63,
+            "phases": {
+              "mu frontend": 307,
+              "optimize + emit": 672,
+              "backend total": 989
+            }
+          },
+          {
+            "total_ms": 1227,
+            "wall_ms": 1242.76,
+            "phases": {
+              "mu frontend": 335,
+              "optimize + emit": 880,
+              "backend total": 1227
+            }
+          },
+          {
+            "total_ms": 1863,
+            "wall_ms": 1883.78,
+            "phases": {
+              "mu frontend": 327,
+              "optimize + emit": 1526,
+              "backend total": 1863
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "pypurs-node-http",
+      "modules": 171,
+      "js_ms": 3029.4,
+      "native_ms": 563.0,
+      "native_dev_ms": 606.4,
+      "runs": {
+        "js": [
+          {
+            "total_ms": 2891,
+            "wall_ms": 3029.36,
+            "phases": {
+              "mu frontend": 883,
+              "optimize + emit": 1998,
+              "backend total": 2891
+            }
+          },
+          {
+            "total_ms": 2895,
+            "wall_ms": 3074.33,
+            "phases": {
+              "mu frontend": 938,
+              "optimize + emit": 1936,
+              "backend total": 2895
+            }
+          },
+          {
+            "total_ms": 2655,
+            "wall_ms": 2813.87,
+            "phases": {
+              "mu frontend": 882,
+              "optimize + emit": 1744,
+              "backend total": 2655
+            }
+          }
+        ],
+        "native": [
+          {
+            "total_ms": 578,
+            "wall_ms": 594.7,
+            "phases": {
+              "mu frontend": 159,
+              "optimize + emit": 409,
+              "backend total": 578
+            }
+          },
+          {
+            "total_ms": 547,
+            "wall_ms": 562.97,
+            "phases": {
+              "mu frontend": 158,
+              "optimize + emit": 379,
+              "backend total": 547
+            }
+          },
+          {
+            "total_ms": 536,
+            "wall_ms": 552.43,
+            "phases": {
+              "mu frontend": 164,
+              "optimize + emit": 360,
+              "backend total": 536
+            }
+          }
+        ],
+        "native-dev": [
+          {
+            "total_ms": 527,
+            "wall_ms": 544.59,
+            "phases": {
+              "mu frontend": 175,
+              "optimize + emit": 341,
+              "backend total": 527
+            }
+          },
+          {
+            "total_ms": 669,
+            "wall_ms": 687.73,
+            "phases": {
+              "mu frontend": 196,
+              "optimize + emit": 461,
+              "backend total": 669
+            }
+          },
+          {
+            "total_ms": 590,
+            "wall_ms": 606.36,
+            "phases": {
+              "mu frontend": 148,
+              "optimize + emit": 432,
+              "backend total": 590
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "polypurs-core (150)",
+      "modules": 305,
+      "js_ms": 6546.3,
+      "native_ms": 884.1,
+      "native_dev_ms": 816.2,
+      "runs": {
+        "js": [
+          {
+            "total_ms": 6405,
+            "wall_ms": 6546.34,
+            "phases": {
+              "mu frontend": 1603,
+              "optimize + emit": 4795,
+              "backend total": 6405
+            }
+          },
+          {
+            "total_ms": 6356,
+            "wall_ms": 6550.74,
+            "phases": {
+              "mu frontend": 1550,
+              "optimize + emit": 4792,
+              "backend total": 6356
+            }
+          },
+          {
+            "total_ms": 5069,
+            "wall_ms": 5214.82,
+            "phases": {
+              "mu frontend": 1399,
+              "optimize + emit": 3663,
+              "backend total": 5069
+            }
+          }
+        ],
+        "native": [
+          {
+            "total_ms": 853,
+            "wall_ms": 871.75,
+            "phases": {
+              "mu frontend": 221,
+              "optimize + emit": 623,
+              "backend total": 853
+            }
+          },
+          {
+            "total_ms": 869,
+            "wall_ms": 884.09,
+            "phases": {
+              "mu frontend": 230,
+              "optimize + emit": 629,
+              "backend total": 869
+            }
+          },
+          {
+            "total_ms": 1020,
+            "wall_ms": 1036.43,
+            "phases": {
+              "mu frontend": 278,
+              "optimize + emit": 732,
+              "backend total": 1020
+            }
+          }
+        ],
+        "native-dev": [
+          {
+            "total_ms": 907,
+            "wall_ms": 924.24,
+            "phases": {
+              "mu frontend": 229,
+              "optimize + emit": 668,
+              "backend total": 907
+            }
+          },
+          {
+            "total_ms": 725,
+            "wall_ms": 738.31,
+            "phases": {
+              "mu frontend": 219,
+              "optimize + emit": 497,
+              "backend total": 725
+            }
+          },
+          {
+            "total_ms": 801,
+            "wall_ms": 816.17,
+            "phases": {
+              "mu frontend": 263,
+              "optimize + emit": 528,
+              "backend total": 801
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "b8x (Test.Main)",
+      "modules": 1287,
+      "js_ms": 33303.6,
+      "native_ms": 5082.7,
+      "native_dev_ms": 3614.3,
+      "runs": {
+        "js": [
+          {
+            "total_ms": 36645,
+            "wall_ms": 36894.49,
+            "phases": {
+              "mu frontend": 8873,
+              "optimize + emit": 27761,
+              "backend total": 36645
+            }
+          },
+          {
+            "total_ms": 33048,
+            "wall_ms": 33303.64,
+            "phases": {
+              "mu frontend": 8074,
+              "optimize + emit": 24959,
+              "backend total": 33048
+            }
+          },
+          {
+            "total_ms": 30364,
+            "wall_ms": 30617.75,
+            "phases": {
+              "mu frontend": 7203,
+              "optimize + emit": 23150,
+              "backend total": 30364
+            }
+          }
+        ],
+        "native": [
+          {
+            "total_ms": 5056,
+            "wall_ms": 5082.71,
+            "phases": {
+              "mu frontend": 1247,
+              "optimize + emit": 3799,
+              "backend total": 5056
+            }
+          },
+          {
+            "total_ms": 5156,
+            "wall_ms": 5183.16,
+            "phases": {
+              "mu frontend": 1331,
+              "optimize + emit": 3815,
+              "backend total": 5156
+            }
+          },
+          {
+            "total_ms": 4835,
+            "wall_ms": 4859.3,
+            "phases": {
+              "mu frontend": 1275,
+              "optimize + emit": 3551,
+              "backend total": 4835
+            }
+          }
+        ],
+        "native-dev": [
+          {
+            "total_ms": 3589,
+            "wall_ms": 3614.33,
+            "phases": {
+              "mu frontend": 1538,
+              "optimize + emit": 2039,
+              "backend total": 3589
+            }
+          },
+          {
+            "total_ms": 5300,
+            "wall_ms": 5330.29,
+            "phases": {
+              "mu frontend": 1332,
+              "optimize + emit": 3956,
+              "backend total": 5300
+            }
+          },
+          {
+            "total_ms": 3304,
+            "wall_ms": 3326.15,
+            "phases": {
+              "mu frontend": 1269,
+              "optimize + emit": 2025,
+              "backend total": 3304
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

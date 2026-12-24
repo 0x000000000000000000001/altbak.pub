@@ -1,0 +1,155 @@
+package:
+  name: ps-pypurs-test
+  dependencies:
+    - aff
+    - argonaut-core
+    - arrays
+    - console
+    - control
+    - datetime
+    - effect
+    - either
+    - enums
+    - exceptions
+    - foldable-traversable
+    - foreign
+    - foreign-object
+    - functions
+    - identity
+    - integers
+    - lazy
+    - lists
+    - maybe
+    - newtype
+    - nonempty
+    - now
+    - nullable
+    - numbers
+    - ordered-collections
+    - partial
+    - prelude
+    - random
+    - record
+    - refs
+    - st
+    - strings
+    - tailrec
+    - transformers
+    - tuples
+    - unfoldable
+workspace:
+  packageSet:
+    registry: 77.10.1
+  extraPackages:
+    prelude:
+      path: "../pypurs/pypurs-prelude"
+    control:
+      path: "../pypurs/pypurs-control"
+    debug:
+      path: "../pypurs/pypurs-debug"
+    effect:
+      path: "../pypurs/pypurs-effect"
+    console:
+      path: "../pypurs/pypurs-console"
+    unsafe-coerce:
+      path: "../pypurs/pypurs-unsafe-coerce"
+    partial:
+      path: "../pypurs/pypurs-partial"
+    functions:
+      path: "../pypurs/pypurs-functions"
+    refs:
+      path: "../pypurs/pypurs-refs"
+    st:
+      path: "../pypurs/pypurs-st"
+    exceptions:
+      path: "../pypurs/pypurs-exceptions"
+    assert:
+      path: "../pypurs/pypurs-assert"
+    arrays:
+      path: "../pypurs/pypurs-arrays"
+    foldable-traversable:
+      path: "../pypurs/pypurs-foldable-traversable"
+    unfoldable:
+      path: "../pypurs/pypurs-unfoldable"
+    strings:
+      path: "../pypurs/pypurs-strings"
+    integers:
+      path: "../pypurs/pypurs-integers"
+    numbers:
+      path: "../pypurs/pypurs-numbers"
+    math:
+      path: "../pypurs/pypurs-math"
+    enums:
+      path: "../pypurs/pypurs-enums"
+    lazy:
+      path: "../pypurs/pypurs-lazy"
+    nullable:
+      path: "../pypurs/pypurs-nullable"
+    record:
+      path: "../pypurs/pypurs-record"
+    foreign:
+      path: "../pypurs/pypurs-foreign"
+    foreign-object:
+      path: "../pypurs/pypurs-foreign-object"
+    ordered-collections:
+      path: "../pypurs/pypurs-ordered-collections"
+    catenable-lists:
+      path: "../pypurs/pypurs-catenable-lists"
+    free:
+      path: "../pypurs/pypurs-free"
+    random:
+      path: "../pypurs/pypurs-random"
+    strings-extra:
+      path: "../pypurs/pypurs-strings-extra"
+    argonaut-core:
+      path: "../pypurs/pypurs-argonaut-core"
+    datetime:
+      path: "../pypurs/pypurs-datetime"
+    now:
+      path: "../pypurs/pypurs-now"
+    aff:
+      path: "../pypurs/pypurs-aff"
+    avar:
+      path: "../pypurs/pypurs-avar"
+    js-promise:
+      path: "../pypurs/pypurs-js-promise"
+    js-promise-aff:
+      path: "../pypurs/pypurs-js-promise-aff"
+    js-date:
+      path: "../pypurs/pypurs-js-date"
+    js-bigints:
+      path: "../pypurs/pypurs-js-bigints"
+    js-uri:
+      path: "../pypurs/pypurs-js-uri"
+    uuid:
+      path: "../pypurs/pypurs-uuid"
+    variant:
+      path: "../pypurs/pypurs-variant"
+    run:
+      path: "../pypurs/pypurs-run"
+    simple-json:
+      path: "../pypurs/pypurs-simple-json"
+    yoga-json:
+      path: "../pypurs/pypurs-yoga-json"
+    arraybuffer-types:
+      path: "../pypurs/pypurs-arraybuffer-types"
+    node-buffer:
+      path: "../pypurs/pypurs-node-buffer"
+    node-path:
+      path: "../pypurs/pypurs-node-path"
+    node-process:
+      path: "../pypurs/pypurs-node-process"
+    node-event-emitter:
+      path: "../pypurs/pypurs-node-event-emitter"
+    node-streams:
+      path: "../pypurs/pypurs-node-streams"
+    node-fs:
+      path: "../pypurs/pypurs-node-fs"
+    node-net:
+      path: "../pypurs/pypurs-node-net"
+    node-http:
+      path: "../pypurs/pypurs-node-http"
+    node-os:
+      path: "../pypurs/pypurs-node-os"
+    node-child-process:
+      path: "../pypurs/pypurs-node-child-process"
