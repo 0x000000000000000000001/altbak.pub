@@ -207,6 +207,7 @@ function buildChartSpecs(tables) {
   const compGgT = findTable(tables, "##### Focus on [gopurs]");
   const compRsT = findTable(tables, "#### ... to Rust");
   const compPhpT = findTable(tables, "#### ... to PHP");
+  const compOctoT = findTable(tables, "#### ... to Multi-tier");
 
   // Discover the exact common 14-test set measured by Koka (same 14 across all n=14 tables)
   const common14 = new Set();
@@ -287,6 +288,8 @@ function buildChartSpecs(tables) {
         return { suffix: "ratio-purs", title: "Ratio /purs", refLabel: "1× purs", ariaDesc: "ratio vs purs official" };
       case "gopurs/googoo":
         return { suffix: "ratio-googoo", title: "Ratio /googoo", refLabel: "1× googoo", ariaDesc: "ratio vs googoo" };
+      case "/Cold":
+        return { suffix: "ratio-cold", title: "Ratio /Cold", refLabel: "1× Cold", ariaDesc: "ratio vs Cold Release" };
       default:
         throw new Error(`Unknown ratio label: ${ratioLabel}`);
     }
@@ -479,6 +482,8 @@ function buildChartSpecs(tables) {
     [9, "PS → PHP, phpurs --dev"],
     [10, "PS → Rust, purust"],
     [11, "PS → Rust, purust --dev"],
+    [12, "PS → 4x, octopurs"],
+    [13, "PS → 4x, octopurs --dev"],
   ];
   const compJsCols = [
     [1, "purjs JS host"],
@@ -510,6 +515,12 @@ function buildChartSpecs(tables) {
     [3, "phpurs Go --dev"],
     [4, "phpurs Rust host"],
     [5, "phpurs Rust --dev"],
+  ];
+  const compOctoCols = [
+    [1, "octopurs Cold"],
+    [2, "octopurs --dev Cold"],
+    [3, "octopurs Inc 1-file"],
+    [4, "octopurs --dev Inc"],
   ];
 
   return [
@@ -710,7 +721,7 @@ function buildChartSpecs(tables) {
     ...makeTableRatios("compile-frontend", "Frontend compilation", feT, `${countDataRows(feT)} scenarios`, feCols, ["/purs"]),
     {
       id: "compile-b8x",
-      ariaLabel: "b8x end-to-end compilation time: JS vs Go vs PHP vs Rust across 2,711 modules (lower is better)",
+      ariaLabel: "b8x end-to-end compilation time: JS vs Go vs PHP vs Rust vs Multi-tier octopurs across 2,711 modules (lower is better)",
       unit: "s",
       caption: "2,711 modules",
       rows: fromTotals(b8xT, "s", b8xCols),
@@ -756,6 +767,14 @@ function buildChartSpecs(tables) {
       rows: fromTotals(compPhpT, "s", compPhpCols),
     },
     ...makeTableRatios("compile-php", "PHP backend cold end-to-end compilation", compPhpT, `${countDataRows(compPhpT)} projects`, compPhpCols, ["/JS"]),
+    {
+      id: "compile-octopurs",
+      ariaLabel: "Multi-tier octopurs end-to-end compilation time across projects (lower is better)",
+      unit: "s",
+      caption: `${countDataRows(compOctoT)} projects`,
+      rows: fromTotals(compOctoT, "s", compOctoCols),
+    },
+    ...makeTableRatios("compile-octopurs", "Multi-tier octopurs compilation", compOctoT, `${countDataRows(compOctoT)} projects`, compOctoCols, ["/Cold"]),
   ];
 }
 
