@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Measure the 3 separate JS diagnostics (Array Indexing, JSON to Typed AST, JSON Decoding)
 for purjs and purescript-iris using the exact polypurs protocol (3 processes, frozen oracles)."""
+from __future__ import annotations
+
 import argparse
 import gzip
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import statistics
 import subprocess
@@ -17,7 +20,41 @@ ROOT = Path(__file__).resolve().parents[2]
 HTDOCS = ROOT.parent
 PURJS_NATIVE = HTDOCS / "purjs/bin/purjs-native"
 IRIS_BIN = HTDOCS / "purescript-iris/target/release/iris"
+BPURS_BIN = Path.home() / ".local/bin/bpurs"
 PBO_DIR = HTDOCS / "purescript-backend-optimizer-purjs"
+
+
+def bpurs_sources_closure(work: Path, entry: str, extra_dirs: list[Path] | None = None) -> list[str]:
+    modules = {}
+    dirs = [*(extra_dirs or []), work / "src", work / ".spago/p"]
+    for directory in dirs:
+        if not directory.is_dir():
+            continue
+        for path in sorted(directory.rglob("*.purs")):
+            if directory.name == "p" and "src" not in path.relative_to(directory).parts:
+                continue
+            source = path.read_text()
+            decl = re.search(r"(?m)^module\s+([A-Z][\w.]*)\b", source)
+            if not decl:
+                continue
+            name = decl[1]
+            if name not in modules:
+                modules[name] = path
+    selected = {}
+    pending = [entry]
+    while pending:
+        name = pending.pop()
+        if name in selected or name == "Prim" or name.startswith("Prim."):
+            continue
+        if name not in modules:
+            raise RuntimeError(f"Missing dependency {name} for bpurs")
+        path = modules[name]
+        selected[name] = path
+        pending.extend(re.findall(r"(?m)^import\s+([A-Z][\w.]*)\b", path.read_text()))
+        js_sib = path.with_suffix(".js")
+        if js_sib.is_file():
+            pending.extend(re.findall(r"""['"]\.\./([A-Z][\w.]*)/index\.js['"]""", js_sib.read_text()))
+    return [str(path.resolve()) for _, path in sorted(selected.items())]
 
 
 def env_with_spago():
@@ -56,6 +93,14 @@ def build_array_indexing(work: Path, compiler: str):
     subprocess.run(["spago", "fetch"], cwd=work, env=env, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     if compiler == "purjs":
         subprocess.run([str(PURJS_NATIVE), "--main", "ArrayIndexingMain", "-q"], cwd=work, env=env, check=True)
+    elif compiler == "bpurs":
+        globs = work / "bpurs-sources.txt"
+        globs.write_text("\n".join(bpurs_sources_closure(work, "ArrayIndexingMain")) + "\n")
+        subprocess.run(
+            [str(BPURS_BIN), "compile", "--release", "--no-cache", "-g", "js", "-o", "output", "--source-globs-file", str(globs)],
+            cwd=work, env=env, check=True, stdout=subprocess.DEVNULL,
+        )
+        (work / "output/package.json").write_text('{"type":"module"}\n')
     else:
         subprocess.run([str(IRIS_BIN), "build", "--output", "output"], cwd=work, env=env, check=True, stdout=subprocess.DEVNULL)
     shutil.copy2(ROOT / "bin/benchmark/array-indexing/driver.mjs", work / "driver.mjs")
@@ -135,6 +180,19 @@ def build_json_diag(work: Path, compiler: str, suite: str) -> str:
     if compiler == "purjs":
         subprocess.run([str(PURJS_NATIVE), "--main", f"Test.{suite}", "-q"], cwd=work, env=env, check=True)
         return f"./output/Test.{suite}/main.mjs"
+    if compiler == "bpurs":
+        extra = [HTDOCS / "gopurs/gopurs-argonaut-codecs/src"]
+        if suite == "JsonTypedAst":
+            extra.append(PBO_DIR / "src")
+        globs = work / "bpurs-sources.txt"
+        globs.write_text("\n".join(bpurs_sources_closure(work, f"Test.{suite}", extra)) + "\n")
+        subprocess.run(
+            [str(BPURS_BIN), "compile", "--release", "--no-cache", "-g", "js", "-o", "output", "--source-globs-file", str(globs)],
+            cwd=work, env=env, check=True, stdout=subprocess.DEVNULL,
+        )
+        (work / "output/package.json").write_text('{"type":"module"}\n')
+        (work / "run-entry.mjs").write_text(f'import {{ main }} from "./output/Test.{suite}/index.js";\nmain();\n')
+        return "./run-entry.mjs"
     subprocess.run([str(IRIS_BIN), "build", "--output", "output"], cwd=work, env=env, check=True, stdout=subprocess.DEVNULL)
     (work / "run-entry.mjs").write_text(f'import {{ main }} from "./output/Test.{suite}/index.js";\nmain();\n')
     return "./run-entry.mjs"

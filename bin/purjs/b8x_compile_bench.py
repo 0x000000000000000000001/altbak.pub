@@ -75,8 +75,8 @@ def prepare_workspace(work: Path) -> None:
         p = B8X_SRC / f
         if p.exists():
             shutil.copy2(p.resolve(), work / f)
-    cached_spago = Path("/tmp/purjs-b8x-smoke/.spago")
-    if cached_spago.is_dir():
+    cached_spago = next((p for p in [Path("/tmp/diag-purjs-b8x/.spago"), Path("/tmp/purjs-b8x-smoke/.spago")] if p.is_dir()), None)
+    if cached_spago is not None:
         shutil.copytree(cached_spago, work / ".spago", symlinks=False)
     else:
         subprocess.run([str(SPAGO_BIN), "fetch"], cwd=work, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)

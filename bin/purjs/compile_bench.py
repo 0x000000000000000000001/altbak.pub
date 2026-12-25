@@ -7,6 +7,8 @@ Protocol matches polypurs bin/php/compile_bench.py:
   - 1 warmup + 3 interleaved measured rounds (median reported)
   - Byte-for-byte JS == Native Release output identity verified on every project
 """
+from __future__ import annotations
+
 import argparse
 from datetime import datetime, timezone
 import hashlib
@@ -27,6 +29,7 @@ HTDOCS = ROOT.parent
 PURJS_DIR = HTDOCS / "purjs"
 PURJS_NATIVE = PURJS_DIR / "bin/purjs-native"
 PURJS_JS = PURJS_DIR / "bin/purjs.js"
+BPURS_BIN = Path.home() / ".local/bin/bpurs"
 SPAGO_BIN = PURJS_DIR / "node_modules/.bin/spago"
 PBO_DIR = HTDOCS / "purescript-backend-optimizer-purjs"
 MU_DIR = HTDOCS / "mu-purjs"
@@ -54,7 +57,53 @@ def hash_output(out_dir: Path) -> dict[str, str]:
     return result
 
 
-def run_once(cwd: Path, main_mod: str, host: str, spago_test: bool = False) -> tuple[int, float, dict[str, int], int, dict[str, str]]:
+def bpurs_closure_for_project(cwd: Path, main_mod: str, spago_test: bool) -> list[str]:
+    """Collect the exact reachable .purs closure (matching purjs --main pruning) for bpurs."""
+    modules = {}
+    search_roots = []
+    # Include extraPackages from spago.yaml if present
+    spago_yaml = cwd / "spago.yaml"
+    if spago_yaml.is_file():
+        for m in re.finditer(r'(?m)^\s*path:\s*(?:"([^"\n]+)"|\'([^\'\n]+)\'|([^\s#\n]+))', spago_yaml.read_text()):
+            raw = m.group(1) or m.group(2) or m.group(3)
+            p = (cwd / raw).resolve()
+            if (p / "src").is_dir():
+                search_roots.append((p / "src", False))
+    if (cwd / "src").is_dir():
+        search_roots.append((cwd / "src", False))
+    if spago_test and (cwd / "test").is_dir():
+        search_roots.append((cwd / "test", False))
+    if (cwd / ".spago/p").is_dir():
+        search_roots.append((cwd / ".spago/p", True))
+    for directory, require_src in search_roots:
+        for path in sorted(directory.rglob("*.purs")):
+            if require_src and "src" not in path.relative_to(directory).parts:
+                continue
+            try:
+                source = path.read_text()
+            except OSError:
+                continue
+            decl = re.search(r"(?m)^module\s+([A-Z][\w.]*)\b", source)
+            if decl and decl[1] not in modules:
+                modules[decl[1]] = path
+    selected = {}
+    pending = [main_mod]
+    while pending:
+        name = pending.pop()
+        if name in selected or name == "Prim" or name.startswith("Prim."):
+            continue
+        if name not in modules:
+            continue
+        path = modules[name]
+        selected[name] = path
+        pending.extend(re.findall(r"(?m)^import\s+([A-Z][\w.]*)\b", path.read_text()))
+        js_sib = path.with_suffix(".js")
+        if js_sib.is_file():
+            pending.extend(re.findall(r"""['"]\.\./([A-Z][\w.]*)/index\.js['"]""", js_sib.read_text()))
+    return [str(path.resolve()) for _, path in sorted(selected.items())]
+
+
+def run_once(cwd: Path, main_mod: str, host: str, spago_test: bool = False, bpurs_globs: Path | None = None) -> tuple[int, float, dict[str, int], int, dict[str, str]]:
     clean_state(cwd)
     spago_flag = "--spago-test" if spago_test else "--spago"
     if host == "js":
@@ -63,13 +112,17 @@ def run_once(cwd: Path, main_mod: str, host: str, spago_test: bool = False) -> t
         cmd = [str(PURJS_NATIVE), spago_flag, "--no-cache", "--verbose", "--main", main_mod]
     elif host == "native-dev":
         cmd = [str(PURJS_NATIVE), spago_flag, "--no-cache", "--verbose", "--dev", "--main", main_mod]
+    elif host == "bpurs-release":
+        cmd = [str(BPURS_BIN), "compile", "--release", "--no-cache", "-g", "js", "-o", "output", "--source-globs-file", str(bpurs_globs)]
+    elif host == "bpurs-dev":
+        cmd = [str(BPURS_BIN), "compile", "--dev", "--no-cache", "-g", "js", "-o", "output", "--source-globs-file", str(bpurs_globs)]
     else:
         raise ValueError(host)
     t0 = time.perf_counter()
     proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=300)
     wall_ms = (time.perf_counter() - t0) * 1000.0
     if proc.returncode != 0:
-        raise RuntimeError(f"{host} failed in {cwd} ({proc.returncode}):\n{proc.stderr[-1500:]}")
+        raise RuntimeError(f"{host} failed in {cwd} ({proc.returncode}):\n{proc.stderr[-1500:]}\n{proc.stdout[-500:]}")
     raw = proc.stderr + "\n" + proc.stdout
     m = TOTAL_RE.search(raw)
     total_ms = int(m.group(1)) if m else int(round(wall_ms))
@@ -102,9 +155,10 @@ def prepare_project(spec: dict, work: Path) -> None:
                 p = src / f
                 if p.exists():
                     shutil.copy2(p.resolve(), work / f)
-            cached = Path("/tmp/purjs-b8x-smoke/.spago")
-            if cached.is_dir():
-                shutil.copytree(cached, work / ".spago", symlinks=False)
+            for cached in [Path("/tmp/diag-purjs-b8x/.spago"), Path("/tmp/purjs-b8x-smoke/.spago")]:
+                if cached.is_dir():
+                    shutil.copytree(cached, work / ".spago", symlinks=False)
+                    break
             copy_spago_if_needed(work)
             return
         shutil.copytree(
@@ -187,19 +241,34 @@ def measure_project(spec: dict, rounds: int) -> dict:
             raise RuntimeError(f"{spec['name']}: JS vs Native output mismatch: diff={diff_keys[:5]}, changed={changed[:5]}")
         run_once(work, main_mod, "native-dev", spago_test)
 
-        samples = {"js": [], "native": [], "native-dev": []}
-        walls = {"js": [], "native": [], "native-dev": []}
-        phase_runs = {"js": [], "native": [], "native-dev": []}
-        orders = [["js", "native", "native-dev"], ["native", "native-dev", "js"], ["native-dev", "js", "native"]]
+        # Check bpurs compatibility on this project
+        bpurs_globs = work / ".bpurs-sources.txt"
+        bpurs_sources = bpurs_closure_for_project(work, main_mod, spago_test)
+        bpurs_globs.write_text("\n".join(bpurs_sources) + "\n")
+        bpurs_error = None
+        active_hosts = ["js", "native", "native-dev"]
+        if BPURS_BIN.is_file():
+            try:
+                run_once(work, main_mod, "bpurs-release", spago_test, bpurs_globs)
+                run_once(work, main_mod, "bpurs-dev", spago_test, bpurs_globs)
+                active_hosts.extend(["bpurs-release", "bpurs-dev"])
+            except Exception as exc:
+                bpurs_error = str(exc).splitlines()[:6]
+                print(f"  [bpurs skipped on {spec['name']}]: {' | '.join(bpurs_error[:2])}", flush=True)
+
+        samples = {h: [] for h in active_hosts}
+        walls = {h: [] for h in active_hosts}
+        phase_runs = {h: [] for h in active_hosts}
         for r in range(rounds):
-            for host in orders[r % len(orders)]:
-                ms, wall, phases, _, _ = run_once(work, main_mod, host, spago_test)
+            order = active_hosts[r % len(active_hosts):] + active_hosts[:r % len(active_hosts)]
+            for host in order:
+                ms, wall, phases, _, _ = run_once(work, main_mod, host, spago_test, bpurs_globs)
                 samples[host].append(ms)
                 walls[host].append(wall)
                 phase_runs[host].append(phases)
 
         summary = {}
-        for host in ["js", "native", "native-dev"]:
+        for host in active_hosts:
             summary[host] = {
                 "samples_ms": samples[host],
                 "median_ms": float(statistics.median(samples[host])),
@@ -212,11 +281,16 @@ def measure_project(spec: dict, rounds: int) -> dict:
                     for k in phase_runs[host][0]
                 },
             }
+        bp_str = (
+            f" | bpurs-rel={summary['bpurs-release']['wall_median_ms']:6.0f}ms | bpurs-dev={summary['bpurs-dev']['wall_median_ms']:6.0f}ms"
+            if "bpurs-release" in summary
+            else " | bpurs=FAIL"
+        )
         print(
             f"{spec['name']:30s} ({modules:4d} mods, {len(js_files):4d} files exact): "
             f"JS={summary['js']['wall_median_ms']:7.0f}ms | "
             f"Native={summary['native']['wall_median_ms']:6.0f}ms ({summary['native']['wall_median_ms']/summary['js']['wall_median_ms']:.2f}x) | "
-            f"Dev={summary['native-dev']['wall_median_ms']:6.0f}ms ({summary['native-dev']['wall_median_ms']/summary['js']['wall_median_ms']:.2f}x)",
+            f"Dev={summary['native-dev']['wall_median_ms']:6.0f}ms ({summary['native-dev']['wall_median_ms']/summary['js']['wall_median_ms']:.2f}x){bp_str}",
             flush=True,
         )
         return {
@@ -224,6 +298,8 @@ def measure_project(spec: dict, rounds: int) -> dict:
             "url": spec["url"],
             "main": main_mod,
             "modules": modules,
+            "bpurs_modules": len(bpurs_sources),
+            "bpurs_error": bpurs_error,
             "identical_files": len(js_files),
             "hosts": summary,
         }
