@@ -5466,9 +5466,9 @@ Inc 1-file — shared utility (`Util.Json.String`) | **20.02 s** | **2.35 s** | 
 
 #### ... to JS
 
-![JS backend cold end-to-end compilation time across projects (lower is better)](docs/assets/charts/compile-js.svg?v=c544d27c)
+![JS backend cold end-to-end compilation time across projects (lower is better)](docs/assets/charts/compile-js.svg?v=7fb43a54)
 
-![JS backend cold end-to-end compilation across projects (ratio vs JS host, lower is better)](docs/assets/charts/compile-js-ratio-js.svg?v=f18ee9d1)
+![JS backend cold end-to-end compilation across projects (ratio vs JS host, lower is better)](docs/assets/charts/compile-js-ratio-js.svg?v=588ee502)
 
 <details>
 <summary>Detailed results</summary>

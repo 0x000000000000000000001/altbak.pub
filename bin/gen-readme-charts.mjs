@@ -1010,9 +1010,10 @@ function renderSvg(spec) {
 
   const completeRows = rows.filter((r) => !hasPartialCoverage(r.label));
   const colorMinVal = completeRows.length > 0 ? completeRows[0].value : minVal;
+  const firstCompleteIdx = rows.findIndex((r) => !hasPartialCoverage(r.label));
   const firstBoldIdx = spec.highlight
     ? rows.findIndex((r) => r.label === spec.highlight)
-    : 0;
+    : (firstCompleteIdx >= 0 ? firstCompleteIdx : 0);
   const coloredRows = rows.map((r, i) => ({
     ...r,
     color: assignColor(r.value, colorMinVal, maxVal, isLog),
