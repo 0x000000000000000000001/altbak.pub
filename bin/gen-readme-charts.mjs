@@ -471,13 +471,15 @@ function buildChartSpecs(tables) {
     [2, "gopurs (Go ext)"],
     [3, "purust (Rust ext)"],
   ];
+  // Omit bpurs (n=2/5, fails on b8x which represents >90% of the total) from the
+  // Frontend summary SVGs so the bar scale compares complete 5/5 frontends fairly.
+  // bpurs remains documented in the detailed Markdown table.
   const feCols = [
     [1, "PS → IR, purs official"],
     [2, "PS → IR, purs TAST fork"],
     [3, "PS → IR, iris TAST fork"],
     [4, "PS → IR, mu (Go)"],
     [5, "PS → IR, mu (Rust)"],
-    [6, "PS → IR, bpurs"],
   ];
   const b8xCols = [
     [1, "PS → JS, purs"],

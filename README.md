@@ -5405,9 +5405,9 @@ Tool | Hand-written Python<br>↓<br>CPython | Hand-written PureScript<br>↓<br
 
 ##### Frontend (`PureScript → CoreFn / TAST`, target-agnostic)
 
-![Frontend compilation time: mu vs iris TAST fork vs purs TAST fork vs purs official (lower is better)](docs/assets/charts/compile-frontend.svg?v=1ae385c0)
+![Frontend compilation time: mu vs iris TAST fork vs purs TAST fork vs purs official (lower is better)](docs/assets/charts/compile-frontend.svg?v=18504357)
 
-![Frontend compilation: mu vs iris TAST fork vs purs TAST fork vs purs official — ratio vs purs (lower is better)](docs/assets/charts/compile-frontend-ratio-purs.svg?v=701023ad)
+![Frontend compilation: mu vs iris TAST fork vs purs TAST fork vs purs official — ratio vs purs (lower is better)](docs/assets/charts/compile-frontend-ratio-purs.svg?v=24decd85)
 
 <details>
 <summary>Detailed results</summary>
