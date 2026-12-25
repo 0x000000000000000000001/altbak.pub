@@ -914,12 +914,18 @@ function fitLogAxis(minVal, maxVal, plotWidth, labelReservePx) {
   };
 }
 
+function hasPartialCoverage(label) {
+  const m = label.match(/\((\d+)\/(\d+)\)/);
+  return Boolean(m && Number(m[1]) < Number(m[2]));
+}
+
 function assignColor(v, minVal, maxVal, isLog = false) {
   if (maxVal <= minVal || maxVal <= 0) return "green";
   const span = (maxVal - minVal) / maxVal;
-  const t = isLog && minVal > 0 && v > 0
+  const rawT = isLog && minVal > 0 && v > 0
     ? ((Math.log10(v) - Math.log10(minVal)) / (Math.log10(maxVal) - Math.log10(minVal))) * span
     : (v - minVal) / maxVal;
+  const t = Math.max(0, rawT);
   if (t < 0.2) return "green";
   if (t < 0.4) return "lime";
   if (t < 0.6) return "yellow";
@@ -1002,12 +1008,14 @@ function renderSvg(spec) {
     : fitLinearAxis(maxVal, plotWidth, labelReservePx, spec.refValue || 0);
   const minorTicks = buildMinorTicks(axis);
 
+  const completeRows = rows.filter((r) => !hasPartialCoverage(r.label));
+  const colorMinVal = completeRows.length > 0 ? completeRows[0].value : minVal;
   const firstBoldIdx = spec.highlight
     ? rows.findIndex((r) => r.label === spec.highlight)
     : 0;
   const coloredRows = rows.map((r, i) => ({
     ...r,
-    color: assignColor(r.value, minVal, maxVal, isLog),
+    color: assignColor(r.value, colorMinVal, maxVal, isLog),
     bold: i === firstBoldIdx,
   }));
 
