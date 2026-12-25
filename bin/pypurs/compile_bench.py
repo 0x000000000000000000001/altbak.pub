@@ -79,8 +79,9 @@ def copy_spago_if_needed(work: Path) -> None:
     if not (work / ".spago").is_dir() and (PYPURS_DIR / ".spago").is_dir():
         shutil.copytree(PYPURS_DIR / ".spago", work / ".spago", symlinks=False)
     env = os.environ.copy()
-    env["PATH"] = str(PYPURS_DIR / "node_modules/.bin") + os.pathsep + env.get("PATH", "")
-    subprocess.run([str(SPAGO_BIN), "fetch"], cwd=work, env=env, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    env["PATH"] = env.get("PATH", "") + os.pathsep + str(PYPURS_DIR / "node_modules/.bin")
+    spago_exe = shutil.which("spago") or str(SPAGO_BIN)
+    subprocess.run([spago_exe, "fetch"], cwd=work, env=env, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 
 
 def build_extra_packages_yaml(exclude: str = "") -> str:

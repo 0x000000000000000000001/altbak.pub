@@ -1,11 +1,16 @@
 import hashlib
 import json
+import math
 import os
 import sys
 import time
 
 
 def _canonical(value):
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, float) and math.isfinite(value) and value == int(value) and abs(value) < 1e16:
+        return int(value)
     if isinstance(value, list):
         return [_canonical(v) for v in value]
     if isinstance(value, dict):

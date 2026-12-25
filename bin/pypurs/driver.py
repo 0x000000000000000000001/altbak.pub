@@ -118,7 +118,8 @@ def environment():
         ROOT / "run/bak/js/node_modules/.bin",
     ]
     paths = [str(p) for p in candidates if p.is_dir()]
-    env["PATH"] = os.pathsep.join(paths) + os.pathsep + env.get("PATH", "")
+    if paths:
+        env["PATH"] = env.get("PATH", "") + os.pathsep + os.pathsep.join(paths)
     return env
 
 

@@ -1,0 +1,38 @@
+{
+  "created_at_utc": "2026-12-25T10:00:58Z",
+  "python_version": "Python 3.13.18",
+  "results": {
+    "File I/O": {
+      "median_us": 578118.958008,
+      "runs_us": [
+        557034.458008,
+        578118.958008,
+        581020.666992
+      ]
+    },
+    "STArray Operations": {
+      "median_us": 0.416992,
+      "runs_us": [
+        0.416992,
+        0.458008,
+        0.416992
+      ]
+    },
+    "String Operations": {
+      "median_us": 1216.541992,
+      "runs_us": [
+        1216.541992,
+        1258.958008,
+        1215.25
+      ]
+    },
+    "Aff Operations": {
+      "median_us": 10056.875,
+      "runs_us": [
+        10056.875,
+        10030.0,
+        10140.541016
+      ]
+    }
+  }
+}

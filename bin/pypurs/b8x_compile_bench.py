@@ -68,7 +68,8 @@ def prepare_workspace(work: Path) -> None:
         if cached.is_dir():
             shutil.copytree(cached, work / ".spago", symlinks=False)
             return
-    subprocess.run([str(SPAGO_BIN), "fetch"], cwd=work, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    spago_exe = shutil.which("spago") or str(SPAGO_BIN)
+    subprocess.run([spago_exe, "fetch"], cwd=work, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 
 
 def measure_mode(work: Path, dev: bool, rounds: int) -> dict:
