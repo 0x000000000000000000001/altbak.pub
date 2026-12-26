@@ -139,25 +139,25 @@
   <text x="172" y="265" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6E8DA8">8 projects · log scale</text>
   <text x="186" y="24" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="0.02em" fill="#F3F9FF">Ratio /JS</text>
   <rect x="200" y="48.0" width="632" height="24" rx="5" fill="#0A121B" fill-opacity="0.65" stroke="#172838" stroke-width="0.75"/>
-  <rect x="200.8" y="48.8" width="92.6" height="22.4" rx="4.5" fill="none" stroke="#3AE8A7" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
-  <rect x="200.8" y="48.8" width="92.6" height="22.4" rx="4.5" fill="url(#fill-green)"/>
-  <line x1="205.0" y1="50.3" x2="289.2" y2="50.3" stroke="#63F5BF" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
-  <rect x="200.8" y="48.8" width="92.6" height="22.4" rx="4.5" fill="none" stroke="url(#stroke-green)" stroke-width="1.5"/>
+  <rect x="200.8" y="48.8" width="108.6" height="22.4" rx="4.5" fill="none" stroke="#3AE8A7" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
+  <rect x="200.8" y="48.8" width="108.6" height="22.4" rx="4.5" fill="url(#fill-green)"/>
+  <line x1="205.0" y1="50.3" x2="305.2" y2="50.3" stroke="#63F5BF" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
+  <rect x="200.8" y="48.8" width="108.6" height="22.4" rx="4.5" fill="none" stroke="url(#stroke-green)" stroke-width="1.5"/>
   <rect x="200" y="88.0" width="632" height="24" rx="5" fill="#0A121B" fill-opacity="0.65" stroke="#172838" stroke-width="0.75"/>
-  <rect x="200.8" y="88.8" width="103.9" height="22.4" rx="4.5" fill="none" stroke="#3AE8A7" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
-  <rect x="200.8" y="88.8" width="103.9" height="22.4" rx="4.5" fill="url(#fill-green)"/>
-  <line x1="205.0" y1="90.3" x2="300.5" y2="90.3" stroke="#63F5BF" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
-  <rect x="200.8" y="88.8" width="103.9" height="22.4" rx="4.5" fill="none" stroke="url(#stroke-green)" stroke-width="1.5"/>
+  <rect x="200.8" y="88.8" width="125.2" height="22.4" rx="4.5" fill="none" stroke="#3AE8A7" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
+  <rect x="200.8" y="88.8" width="125.2" height="22.4" rx="4.5" fill="url(#fill-green)"/>
+  <line x1="205.0" y1="90.3" x2="321.8" y2="90.3" stroke="#63F5BF" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
+  <rect x="200.8" y="88.8" width="125.2" height="22.4" rx="4.5" fill="none" stroke="url(#stroke-green)" stroke-width="1.5"/>
   <rect x="200" y="128.0" width="632" height="24" rx="5" fill="#0A121B" fill-opacity="0.65" stroke="#172838" stroke-width="0.75"/>
-  <rect x="200.8" y="128.8" width="139.3" height="22.4" rx="4.5" fill="none" stroke="#3AE8A7" stroke-width="3.4" stroke-opacity="0.80" filter="url(#neon-glow-strong)"/>
-  <rect x="200.8" y="128.8" width="139.3" height="22.4" rx="4.5" fill="url(#fill-green-bold)"/>
-  <line x1="205.0" y1="130.3" x2="335.9" y2="130.3" stroke="#63F5BF" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
-  <rect x="200.8" y="128.8" width="139.3" height="22.4" rx="4.5" fill="none" stroke="url(#stroke-green)" stroke-width="1.75"/>
+  <rect x="200.8" y="128.8" width="145.6" height="22.4" rx="4.5" fill="none" stroke="#3AE8A7" stroke-width="3.4" stroke-opacity="0.80" filter="url(#neon-glow-strong)"/>
+  <rect x="200.8" y="128.8" width="145.6" height="22.4" rx="4.5" fill="url(#fill-green-bold)"/>
+  <line x1="205.0" y1="130.3" x2="342.2" y2="130.3" stroke="#63F5BF" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
+  <rect x="200.8" y="128.8" width="145.6" height="22.4" rx="4.5" fill="none" stroke="url(#stroke-green)" stroke-width="1.75"/>
   <rect x="200" y="168.0" width="632" height="24" rx="5" fill="#0A121B" fill-opacity="0.65" stroke="#172838" stroke-width="0.75"/>
-  <rect x="200.8" y="168.8" width="327.9" height="22.4" rx="4.5" fill="none" stroke="#FACC15" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
-  <rect x="200.8" y="168.8" width="327.9" height="22.4" rx="4.5" fill="url(#fill-yellow)"/>
-  <line x1="205.0" y1="170.3" x2="524.5" y2="170.3" stroke="#FDE047" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
-  <rect x="200.8" y="168.8" width="327.9" height="22.4" rx="4.5" fill="none" stroke="url(#stroke-yellow)" stroke-width="1.5"/>
+  <rect x="200.8" y="168.8" width="312.6" height="22.4" rx="4.5" fill="none" stroke="#FACC15" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
+  <rect x="200.8" y="168.8" width="312.6" height="22.4" rx="4.5" fill="url(#fill-yellow)"/>
+  <line x1="205.0" y1="170.3" x2="509.2" y2="170.3" stroke="#FDE047" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
+  <rect x="200.8" y="168.8" width="312.6" height="22.4" rx="4.5" fill="none" stroke="url(#stroke-yellow)" stroke-width="1.5"/>
   <rect x="200" y="208.0" width="632" height="24" rx="5" fill="#0A121B" fill-opacity="0.65" stroke="#172838" stroke-width="0.75"/>
   <rect x="200.8" y="208.8" width="529.9" height="22.4" rx="4.5" fill="none" stroke="#F87171" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
   <rect x="200.8" y="208.8" width="529.9" height="22.4" rx="4.5" fill="url(#fill-red)"/>
@@ -168,13 +168,13 @@
   <rect x="706.5" y="9" width="50.0" height="19" rx="4" fill="#0B1D2C" stroke="#52C7FA" stroke-width="1"/>
   <text x="731.5" y="22" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#E8F8FF">1× JS</text>
   <text x="186" y="64.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#C4D5E5">bpurs --dev (6/8)</text>
-  <text x="305.2" y="64.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#BACDE0">0.0084x</text>
+  <text x="321.2" y="64.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#BACDE0">0.010x</text>
   <text x="186" y="104.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#C4D5E5">bpurs --release (6/8)</text>
-  <text x="316.5" y="104.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#BACDE0">0.0095x</text>
+  <text x="337.8" y="104.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#BACDE0">0.012x</text>
   <text x="186" y="144.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="650" fill="#F3F9FF">purjs Rust --dev</text>
-  <text x="351.9" y="144.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="650" fill="#73F7C4">0.014x</text>
+  <text x="358.2" y="144.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="650" fill="#73F7C4">0.015x</text>
   <text x="186" y="184.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#C4D5E5">purjs Rust host</text>
-  <text x="540.5" y="184.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#BACDE0">0.11x</text>
+  <text x="525.2" y="184.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#BACDE0">0.093x</text>
   <text x="186" y="224.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#C4D5E5">purjs JS host</text>
   <text x="742.5" y="224.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="500" fill="#BACDE0">1.00x</text>
 </svg>

@@ -8,6 +8,8 @@ Matches the exact polypurs Focus on b8x protocol:
   4. Inc 1-file shared utility (src/Util/Json/String.purs string literal edit, preserving signature)
 1 warmup + 3 measured rounds (median reported), with fe (mu) and be (opt+codegen+emit) breakdown.
 """
+from __future__ import annotations
+
 import argparse
 from datetime import datetime, timezone
 import json
@@ -39,8 +41,17 @@ def clean_build(work: Path) -> None:
             shutil.rmtree(p)
 
 
-def run_purjs(work: Path, dev: bool, no_cache: bool = False) -> dict:
-    cmd = [str(PURJS_NATIVE), "--spago-test", "--verbose", "--main", "Test.Main"]
+def run_purjs(
+    work: Path,
+    dev: bool,
+    no_cache: bool = False,
+    daemon_socket: str | None = None,
+    verbose: bool = True,
+) -> dict:
+    cmd = [str(PURJS_NATIVE)]
+    if daemon_socket is not None:
+        cmd.extend(["--daemon", "--socket", daemon_socket])
+    cmd.extend(["--spago-test", "--verbose" if verbose else "-q", "--main", "Test.Main"])
     if dev:
         cmd.append("--dev")
     if no_cache:
@@ -49,7 +60,10 @@ def run_purjs(work: Path, dev: bool, no_cache: bool = False) -> dict:
     proc = subprocess.run(cmd, cwd=work, capture_output=True, text=True, timeout=300)
     wall_ms = (time.perf_counter() - t0) * 1000.0
     if proc.returncode != 0:
-        raise RuntimeError(f"purjs failed (dev={dev}):\n{proc.stderr[-2000:]}\n{proc.stdout[-1000:]}")
+        raise RuntimeError(
+            f"purjs failed (dev={dev}, daemon={daemon_socket is not None}):\n"
+            f"{proc.stderr[-2000:]}\n{proc.stdout[-1000:]}"
+        )
     raw = proc.stderr + "\n" + proc.stdout
     phases = {k.strip(): int(v) for k, v in PHASE_RE.findall(raw)}
     m_tot = TOTAL_RE.search(raw)
@@ -149,6 +163,96 @@ def measure_mode(work: Path, dev: bool, rounds: int) -> dict:
     return summary
 
 
+def measure_daemon_dev(work: Path, rounds: int) -> dict:
+    main_file = work / "test/Main.purs"
+    shared_file = work / "src/Util/Json/String.purs"
+    orig_main = main_file.read_text()
+    orig_shared = shared_file.read_text()
+    assert "Aff crashed: " in orig_main, "Expected literal in b8x test/Main.purs"
+    assert "Unexpected string value" in orig_shared, "Expected literal in b8x src/Util/Json/String.purs"
+
+    scenarios = ["cold", "noop", "inc_entry_literal", "inc_entry_structural", "inc_shared_utility"]
+    runs = {s: [] for s in scenarios}
+
+    for r in range(rounds + 1):  # r=0 is warmup
+        sock = str(work.parent / f"b8x-daemon-{r}.sock")
+        main_file.write_text(orig_main)
+        shared_file.write_text(orig_shared)
+        clean_build(work)
+        subprocess.run(
+            [str(PURJS_NATIVE), "daemon", "start", "--socket", sock],
+            cwd=work,
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        try:
+            # Scenario 1: Cold (daemon running, fresh output/ and caches)
+            cold = run_purjs(work, dev=True, daemon_socket=sock)
+
+            # Warm no-op (without --verbose so daemon takes its O(stat) no-op fast path)
+            noop_samples = [
+                run_purjs(work, dev=True, daemon_socket=sock, verbose=False) for _ in range(5)
+            ]
+            noop = sorted(noop_samples, key=lambda x: x["wall_ms"])[2]
+
+            # Scenario 2: entry literal edit
+            main_file.write_text(orig_main.replace("Aff crashed: ", f"Aff crashed ({r}): ", 1))
+            inc_lit = run_purjs(work, dev=True, daemon_socket=sock)
+
+            # Scenario 3: entry structural export edit
+            main_file.write_text(orig_main + f"\nbenchMarker{r} :: Int\nbenchMarker{r} = {r}\n")
+            inc_struct = run_purjs(work, dev=True, daemon_socket=sock)
+
+            # Scenario 4: shared utility edit
+            shared_file.write_text(
+                orig_shared.replace("Unexpected string value", f"Unexpected string value ({r})", 1)
+            )
+            inc_shared = run_purjs(work, dev=True, daemon_socket=sock)
+        finally:
+            subprocess.run(
+                [str(PURJS_NATIVE), "daemon", "stop", "--socket", sock],
+                cwd=work,
+                capture_output=True,
+                text=True,
+                timeout=30,
+            )
+            main_file.write_text(orig_main)
+            shared_file.write_text(orig_shared)
+
+        tag = "warmup" if r == 0 else f"round-{r}"
+        print(
+            f"[b8x dev-daemon {tag}] cold={cold['wall_ms']/1000:.3f}s "
+            f"(fe={cold['fe_ms']/1000:.2f}s be={cold['be_ms']/1000:.2f}s) | "
+            f"noop={noop['wall_ms']:.2f}ms | lit={inc_lit['wall_ms']:.1f}ms | "
+            f"struct={inc_struct['wall_ms']:.1f}ms | shared={inc_shared['wall_ms']:.1f}ms",
+            flush=True,
+        )
+        if r > 0:
+            runs["cold"].append(cold)
+            runs["noop"].append(noop)
+            runs["inc_entry_literal"].append(inc_lit)
+            runs["inc_entry_structural"].append(inc_struct)
+            runs["inc_shared_utility"].append(inc_shared)
+
+    summary = {}
+    for s in scenarios:
+        wall_ms = statistics.median(x["wall_ms"] for x in runs[s])
+        total_s = statistics.median(x["total_ms"] for x in runs[s]) / 1000.0
+        fe_s = statistics.median(x["fe_ms"] for x in runs[s]) / 1000.0
+        be_s = statistics.median(x["be_ms"] for x in runs[s]) / 1000.0
+        summary[s] = {
+            "wall_ms": round(wall_ms, 2),
+            "wall_s": round(wall_ms / 1000.0, 4),
+            "total_s": round(total_s, 4),
+            "fe_s": round(fe_s, 4),
+            "be_s": round(be_s, 4),
+            "runs": runs[s],
+        }
+    return summary
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rounds", type=int, default=3)
@@ -164,6 +268,7 @@ def main() -> None:
         prepare_workspace(work)
         rel = measure_mode(work, dev=False, rounds=args.rounds)
         dev = measure_mode(work, dev=True, rounds=args.rounds)
+        dev_daemon = measure_daemon_dev(work, rounds=args.rounds)
 
     archive = {
         "created_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -171,6 +276,7 @@ def main() -> None:
         "purjs_version": subprocess.check_output([str(PURJS_NATIVE), "--version"], text=True).strip(),
         "release": rel,
         "dev": dev,
+        "dev_daemon": dev_daemon,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(archive, indent=2) + "\n")

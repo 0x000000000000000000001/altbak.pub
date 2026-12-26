@@ -5406,7 +5406,7 @@ Tool | Hand-written Python<br>↓<br>CPython | Hand-written PureScript<br>↓<br
 
 ##### Frontend (`PureScript → CoreFn / TAST`, target-agnostic)
 
-![Frontend compilation time: mu vs iris TAST fork vs purs TAST fork vs purs official (lower is better)](docs/assets/charts/compile-frontend.svg?v=18504357)
+![Frontend compilation time: mu vs iris TAST fork vs purs TAST fork vs purs official (lower is better)](docs/assets/charts/compile-frontend.svg?v=7f7cb10c)
 
 ![Frontend compilation: mu vs iris TAST fork vs purs TAST fork vs purs official — ratio vs purs (lower is better)](docs/assets/charts/compile-frontend-ratio-purs.svg?v=24decd85)
 
@@ -5415,21 +5415,21 @@ Tool | Hand-written Python<br>↓<br>CPython | Hand-written PureScript<br>↓<br
 
 Scenario | PS → IR,<br>`purs` official | PS → IR,<br>`purs` TAST fork | PS → IR,<br>[iris](https://github.com/purefunctor/purescript-iris) TAST fork | PS → IR,<br>[mu](https://github.com/0x000000000000000000001/mu) (Go) | PS → IR,<br>[mu](https://github.com/0x000000000000000000001/mu) (Rust) | PS → IR,<br>[bpurs](https://github.com/arazorda/bpurs)
 --- | --- | --- | --- | --- | --- | ---
-`polypurs` `App` (300 modules) — Cold | **2.52 s** | **1.85 s** | **0.16 s** | **0.21 s** | **0.20 s** | **0.07 s**
-↳ /purs | — | 0.73x | 0.06x <sub>(0.15)</sub><br>0.09x <sub>(0.16)</sub> | 0.08x <sub>(0.15)</sub><br>0.12x <sub>(0.16)</sub> | 0.08x <sub>(0.15)</sub><br>0.11x <sub>(0.16)</sub> | 0.03x <sub>(0.15)</sub><br>0.04x <sub>(0.16)</sub>
-`polypurs` `AppAll` (414 modules) — Cold | **2.68 s** | **2.00 s** | **0.18 s** | **0.23 s** | **0.24 s** | **0.09 s**
-↳ /purs | — | 0.75x | 0.07x <sub>(0.15)</sub><br>0.09x <sub>(0.16)</sub> | 0.09x <sub>(0.15)</sub><br>0.12x <sub>(0.16)</sub> | 0.09x <sub>(0.15)</sub><br>0.12x <sub>(0.16)</sub> | 0.03x <sub>(0.15)</sub><br>0.05x <sub>(0.16)</sub>
-[b8x](https://github.com/0x000000000000000000001/b8x.pub) (2,711 modules) — Cold | **36.26 s** | **29.20 s** | **4.64 s** | **2.28 s** | **1.62 s** | —
-↳ /purs | — | 0.81x | 0.13x <sub>(0.15)</sub><br>0.16x <sub>(0.16)</sub> | 0.06x <sub>(0.15)</sub><br>0.08x <sub>(0.16)</sub> | 0.04x <sub>(0.15)</sub><br>0.06x <sub>(0.16)</sub> | —
-[b8x](https://github.com/0x000000000000000000001/b8x.pub) — Inc 1-file (`Test.Main`) | **1.66 s** | **1.28 s** | **1.25 s** | **0.14 s** | **0.13 s** | —
-↳ /purs | — | 0.77x | 0.75x <sub>(0.15)</sub><br>0.98x <sub>(0.16)</sub> | 0.08x <sub>(0.15)</sub><br>0.11x <sub>(0.16)</sub> | 0.08x <sub>(0.15)</sub><br>0.10x <sub>(0.16)</sub> | —
-[b8x](https://github.com/0x000000000000000000001/b8x.pub) — Inc shared (`Util.Json.String`) | **28.82 s** | **23.38 s** | **4.51 s** | **0.12 s** | **0.13 s** | —
-↳ /purs | — | 0.81x | 0.16x <sub>(0.15)</sub><br>0.19x <sub>(0.16)</sub> | 0.00x <sub>(0.15)</sub><br>0.01x <sub>(0.16)</sub> | 0.00x <sub>(0.15)</sub><br>0.01x <sub>(0.16)</sub> | —
-**Total** | <strong>71.94 s</strong> | <strong>57.71 s</strong> | <strong>10.74 s</strong> | <strong>2.98 s</strong> | <strong>2.31 s</strong> | <strong>0.16 s</strong> (n=2/5)
+`polypurs` `App` (300 modules) — Cold | **2.52 s** | **1.85 s** | **0.16 s** | **0.21 s** | **0.16 s** | **0.07 s**
+↳ /purs | — | 0.73x | 0.06x <sub>(0.15)</sub><br>0.09x <sub>(0.16)</sub> | 0.08x <sub>(0.15)</sub><br>0.12x <sub>(0.16)</sub> | 0.06x <sub>(0.15)</sub><br>0.09x <sub>(0.16)</sub> | 0.03x <sub>(0.15)</sub><br>0.04x <sub>(0.16)</sub>
+`polypurs` `AppAll` (414 modules) — Cold | **2.68 s** | **2.00 s** | **0.18 s** | **0.23 s** | **0.21 s** | **0.09 s**
+↳ /purs | — | 0.75x | 0.07x <sub>(0.15)</sub><br>0.09x <sub>(0.16)</sub> | 0.09x <sub>(0.15)</sub><br>0.12x <sub>(0.16)</sub> | 0.08x <sub>(0.15)</sub><br>0.10x <sub>(0.16)</sub> | 0.03x <sub>(0.15)</sub><br>0.05x <sub>(0.16)</sub>
+[b8x](https://github.com/0x000000000000000000001/b8x.pub) (2,711 modules) — Cold | **36.26 s** | **29.20 s** | **4.64 s** | **2.28 s** | **1.64 s** | —
+↳ /purs | — | 0.81x | 0.13x <sub>(0.15)</sub><br>0.16x <sub>(0.16)</sub> | 0.06x <sub>(0.15)</sub><br>0.08x <sub>(0.16)</sub> | 0.05x <sub>(0.15)</sub><br>0.06x <sub>(0.16)</sub> | —
+[b8x](https://github.com/0x000000000000000000001/b8x.pub) — Inc 1-file (`Test.Main`) | **1.66 s** | **1.28 s** | **1.25 s** | **0.14 s** | **0.12 s** | —
+↳ /purs | — | 0.77x | 0.75x <sub>(0.15)</sub><br>0.98x <sub>(0.16)</sub> | 0.08x <sub>(0.15)</sub><br>0.11x <sub>(0.16)</sub> | 0.07x <sub>(0.15)</sub><br>0.09x <sub>(0.16)</sub> | —
+[b8x](https://github.com/0x000000000000000000001/b8x.pub) — Inc shared (`Util.Json.String`) | **28.82 s** | **23.38 s** | **4.51 s** | **0.12 s** | **0.10 s** | —
+↳ /purs | — | 0.81x | 0.16x <sub>(0.15)</sub><br>0.19x <sub>(0.16)</sub> | 0.00x <sub>(0.15)</sub><br>0.01x <sub>(0.16)</sub> | 0.00x <sub>(0.15)</sub><br>0.00x <sub>(0.16)</sub> | —
+**Total** | <strong>71.94 s</strong> | <strong>57.71 s</strong> | <strong>10.74 s</strong> | <strong>2.98 s</strong> | <strong>2.23 s</strong> | <strong>0.17 s</strong> (n=2/5)
 ↳ /purs | — | <strong>0.80x</strong> | <strong>0.15x</strong> <sub>(0.15)</sub><br><strong>0.19x</strong> <sub>(0.16)</sub> | <strong>0.04x</strong> <sub>(0.15)</sub><br><strong>0.05x</strong> <sub>(0.16)</sub> | <strong>0.03x</strong> <sub>(0.15)</sub><br><strong>0.04x</strong> <sub>(0.16)</sub> | <strong>0.03x</strong> <sub>(0.15)</sub><br><strong>0.04x</strong> <sub>(0.16)</sub>
-↳ μ/purs | — | <strong>0.77x</strong> | <strong>0.23x</strong> <sub>(0.15)</sub><br><strong>0.30x</strong> <sub>(0.16)</sub> | <strong>0.06x</strong> <sub>(0.15)</sub><br><strong>0.08x</strong> <sub>(0.16)</sub> | <strong>0.06x</strong> <sub>(0.15)</sub><br><strong>0.08x</strong> <sub>(0.16)</sub> | <strong>0.03x</strong> <sub>(0.15)</sub><br><strong>0.04x</strong> <sub>(0.16)</sub>
-↳ Q₂/purs | — | <strong>0.77x</strong> | <strong>0.13x</strong> <sub>(0.15)</sub><br><strong>0.16x</strong> <sub>(0.16)</sub> | <strong>0.08x</strong> <sub>(0.15)</sub><br><strong>0.11x</strong> <sub>(0.16)</sub> | <strong>0.08x</strong> <sub>(0.15)</sub><br><strong>0.10x</strong> <sub>(0.16)</sub> | <strong>0.03x</strong> <sub>(0.15)</sub><br><strong>0.04x</strong> <sub>(0.16)</sub>
-↳ Q₄/purs | — | <strong>0.81x</strong> | <strong>0.75x</strong> <sub>(0.15)</sub><br><strong>0.98x</strong> <sub>(0.16)</sub> | <strong>0.09x</strong> <sub>(0.15)</sub><br><strong>0.12x</strong> <sub>(0.16)</sub> | <strong>0.09x</strong> <sub>(0.15)</sub><br><strong>0.12x</strong> <sub>(0.16)</sub> | <strong>0.03x</strong> <sub>(0.15)</sub><br><strong>0.05x</strong> <sub>(0.16)</sub>
+↳ μ/purs | — | <strong>0.77x</strong> | <strong>0.23x</strong> <sub>(0.15)</sub><br><strong>0.30x</strong> <sub>(0.16)</sub> | <strong>0.06x</strong> <sub>(0.15)</sub><br><strong>0.08x</strong> <sub>(0.16)</sub> | <strong>0.05x</strong> <sub>(0.15)</sub><br><strong>0.07x</strong> <sub>(0.16)</sub> | <strong>0.03x</strong> <sub>(0.15)</sub><br><strong>0.04x</strong> <sub>(0.16)</sub>
+↳ Q₂/purs | — | <strong>0.77x</strong> | <strong>0.13x</strong> <sub>(0.15)</sub><br><strong>0.16x</strong> <sub>(0.16)</sub> | <strong>0.08x</strong> <sub>(0.15)</sub><br><strong>0.11x</strong> <sub>(0.16)</sub> | <strong>0.06x</strong> <sub>(0.15)</sub><br><strong>0.09x</strong> <sub>(0.16)</sub> | <strong>0.03x</strong> <sub>(0.15)</sub><br><strong>0.04x</strong> <sub>(0.16)</sub>
+↳ Q₄/purs | — | <strong>0.81x</strong> | <strong>0.75x</strong> <sub>(0.15)</sub><br><strong>0.98x</strong> <sub>(0.16)</sub> | <strong>0.09x</strong> <sub>(0.15)</sub><br><strong>0.12x</strong> <sub>(0.16)</sub> | <strong>0.08x</strong> <sub>(0.15)</sub><br><strong>0.10x</strong> <sub>(0.16)</sub> | <strong>0.03x</strong> <sub>(0.15)</sub><br><strong>0.05x</strong> <sub>(0.16)</sub>
 ↳ G/purs | — | <strong>0.77x</strong> | <strong>0.15x</strong> <sub>(0.15)</sub><br><strong>0.19x</strong> <sub>(0.16)</sub> | <strong>0.04x</strong> <sub>(0.15)</sub><br><strong>0.06x</strong> <sub>(0.16)</sub> | <strong>0.04x</strong> <sub>(0.15)</sub><br><strong>0.05x</strong> <sub>(0.16)</sub> | <strong>0.03x</strong> <sub>(0.15)</sub><br><strong>0.04x</strong> <sub>(0.16)</sub>
 
 > Note: `bpurs 0.15.17` (`compile -g corefn --no-cache`) fails on `b8x` with `[KindsDoNotUnify]` (`Could not match kind Row Type with kind Type` + 11 additional errors); its `Total` and `/purs` ratios cover the `n=2/5` matched scenarios (`App`, `AppAll`).
@@ -5438,31 +5438,31 @@ Scenario | PS → IR,<br>`purs` official | PS → IR,<br>`purs` TAST fork | PS �
 
 ##### Focus on [b8x](https://github.com/0x000000000000000000001/b8x.pub): JS vs Go vs PHP vs Rust vs Python end-to-end compilation (2,711 modules, `Test.Main`)
 
-![b8x end-to-end compilation time: JS vs Go vs PHP vs Rust vs Python across 2,711 modules (lower is better)](docs/assets/charts/compile-b8x.svg?v=1af97f9f)
+![b8x end-to-end compilation time: JS vs Go vs PHP vs Rust vs Python across 2,711 modules (lower is better)](docs/assets/charts/compile-b8x.svg?v=55dd6d89)
 
-![b8x end-to-end compilation: JS vs Go vs PHP vs Rust vs Python across 2,711 modules, ratio vs JS (lower is better)](docs/assets/charts/compile-b8x-ratio-js.svg?v=233db45c)
+![b8x end-to-end compilation: JS vs Go vs PHP vs Rust vs Python across 2,711 modules, ratio vs JS (lower is better)](docs/assets/charts/compile-b8x-ratio-js.svg?v=6fee3f88)
 
 <details>
 <summary>Detailed results</summary>
 
-Scenario (`fe + be [+ go / cargo build]`) | PS → JS,<br>`purs`<br>(unoptimized) | PS → JS,<br>[iris](https://github.com/purefunctor/purescript-iris)<br>(unoptimized) | PS → JS,<br>[purjs](https://github.com/0x000000000000000000001/purjs) (Release) | PS → JS,<br>[purjs](https://github.com/0x000000000000000000001/purjs) `--dev` | PS → IR,<br>[mu](https://github.com/0x000000000000000000001/mu)<br>(TAST) | PS → Go,<br>[gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | PS → Go,<br>[gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | PS → PHP,<br>[phpurs](https://github.com/0x000000000000000000001/phpurs) (Release) | PS → PHP,<br>[phpurs](https://github.com/0x000000000000000000001/phpurs) `--dev` | PS → Rust,<br>[purust](https://github.com/0x000000000000000000001/purust) (Release)<br>+ `cargo build --release` | PS → Rust,<br>[purust](https://github.com/0x000000000000000000001/purust) `--dev`<br>+ `cargo build` | PS → Rust,<br>[purust](https://github.com/0x000000000000000000001/purust) `--dev --daemon`<br>+ `cargo build` | PS → Python,<br>[pypurs](https://github.com/0x000000000000000000001/pypurs) (Release) | PS → Python,<br>[pypurs](https://github.com/0x000000000000000000001/pypurs) `--dev`
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-Cold (fresh `output/`, `GOCACHE` & `target/`) | **25.92 s** | **2.72 s** | **4.99 s**<br><sub>1.20 s + 3.68 s</sub> | **0.66 s**<br><sub>0.63 s + 0.00 s</sub> | **1.62 s** | **14.20 s**<br><sub>1.45 s + 6.71 s + 6.04 s</sub> | **5.96 s**<br><sub>1.44 s + 2.11 s + 2.42 s</sub> | **5.87 s**<br><sub>1.36 s + 4.51 s</sub> | **3.48 s**<br><sub>1.36 s + 2.11 s</sub> | **109.17 s**<br><sub>1.51 s + 11.88 s + 95.79 s</sub> | **22.76 s**<br><sub>1.47 s + 3.27 s + 18.03 s</sub> | **21.82 s**<br><sub>1.51 s + 3.30 s + 17.05 s</sub> | **4.18 s**<br><sub>1.19 s + 2.97 s</sub> | **2.98 s**<br><sub>1.20 s + 1.76 s</sub>
-↳ /JS | — | 0.10x | 0.19x | 0.025x | 0.062x | 0.55x | 0.23x | 0.23x | 0.13x | 4.21x | 0.88x | 0.84x | 0.16x | 0.12x
-Inc 1-file — entry literal (`Test.Main`) | **1.13 s** | **2.39 s** | **0.23 s**<br><sub>0.12 s + 0.10 s</sub> | **0.10 s**<br><sub>0.08 s + 0.01 s</sub> | **0.13 s** | **0.99 s**<br><sub>0.07 s + 0.27 s + 0.65 s</sub> | **0.68 s**<br><sub>0.07 s + 0.24 s + 0.36 s</sub> | **0.22 s**<br><sub>0.07 s + 0.15 s</sub> | **0.20 s**<br><sub>0.07 s + 0.13 s</sub> | **1.77 s**<br><sub>0.07 s + 0.50 s + 1.21 s</sub> | **1.22 s**<br><sub>0.05 s + 0.28 s + 0.89 s</sub> | **1.15 s**<br><sub>0.06 s + 0.20 s + 0.89 s</sub> | **0.14 s**<br><sub>0.06 s + 0.08 s</sub> | **0.12 s**<br><sub>0.06 s + 0.06 s</sub>
-↳ /JS | — | 2.12x | 0.20x | 0.086x | 0.11x | 0.88x | 0.60x | 0.20x | 0.18x | 1.57x | 1.08x | 1.02x | 0.13x | 0.11x
-Inc 1-file — entry structural export (`Test.Main`) | **1.14 s** | **2.33 s** | **0.22 s**<br><sub>0.10 s + 0.10 s</sub> | **0.10 s**<br><sub>0.09 s + 0.01 s</sub> | **0.13 s** | **0.39 s**<br><sub>0.07 s + 0.32 s + 0.00 s</sub> | **0.27 s**<br><sub>0.07 s + 0.20 s + 0.00 s</sub> | **0.22 s**<br><sub>0.07 s + 0.15 s</sub> | **0.20 s**<br><sub>0.07 s + 0.13 s</sub> | **1.76 s**<br><sub>0.06 s + 0.50 s + 1.18 s</sub> | **1.23 s**<br><sub>0.05 s + 0.28 s + 0.90 s</sub> | **1.12 s**<br><sub>0.04 s + 0.19 s + 0.89 s</sub> | **0.14 s**<br><sub>0.06 s + 0.08 s</sub> | **0.12 s**<br><sub>0.06 s + 0.06 s</sub>
-↳ /JS | — | 2.04x | 0.19x | 0.088x | 0.12x | 0.34x | 0.24x | 0.19x | 0.18x | 1.55x | 1.08x | 0.99x | 0.13x | 0.11x
-Inc 1-file — shared utility (`Util.Json.String`) | **20.02 s** | **2.35 s** | **3.64 s**<br><sub>0.08 s + 3.51 s</sub> | **0.09 s**<br><sub>0.07 s + 0.01 s</sub> | **0.13 s** | **2.04 s**<br><sub>0.05 s + 1.06 s + 0.93 s</sub> | **0.76 s**<br><sub>0.05 s + 0.23 s + 0.47 s</sub> | **1.60 s**<br><sub>0.05 s + 1.55 s</sub> | **0.23 s**<br><sub>0.05 s + 0.17 s</sub> | **45.96 s**<br><sub>0.05 s + 6.33 s + 39.58 s</sub> | **3.47 s**<br><sub>0.04 s + 0.31 s + 3.12 s</sub> | **3.41 s**<br><sub>0.04 s + 0.23 s + 3.15 s</sub> | **3.65 s**<br><sub>0.05 s + 3.59 s</sub> | **0.14 s**<br><sub>0.05 s + 0.08 s</sub>
-↳ /JS | — | 0.12x | 0.18x | 0.0044x | 0.0063x | 0.10x | 0.04x | 0.08x | 0.01x | 2.30x | 0.17x | 0.17x | 0.18x | 0.0068x
-**Total** | <strong>48.21 s</strong> | <strong>9.79 s</strong> | <strong>9.08 s</strong> | <strong>0.94 s</strong> | <strong>2.01 s</strong> | <strong>17.62 s</strong> | <strong>7.67 s</strong> | <strong>7.91 s</strong> | <strong>4.11 s</strong> | <strong>158.66 s</strong> | <strong>28.68 s</strong> | <strong>27.51 s</strong> | <strong>8.12 s</strong> | <strong>3.37 s</strong>
-↳ /JS | — | <strong>0.20x</strong> | <strong>0.19x</strong> | <strong>0.02x</strong> | <strong>0.042x</strong> | <strong>0.37x</strong> | <strong>0.16x</strong> | <strong>0.16x</strong> | <strong>0.09x</strong> | <strong>3.29x</strong> | <strong>0.59x</strong> | <strong>0.57x</strong> | <strong>0.17x</strong> | <strong>0.070x</strong>
-↳ μ/JS | — | <strong>1.10x</strong> | <strong>0.19x</strong> | <strong>0.051x</strong> | <strong>0.075x</strong> | <strong>0.47x</strong> | <strong>0.28x</strong> | <strong>0.17x</strong> | <strong>0.13x</strong> | <strong>2.41x</strong> | <strong>0.80x</strong> | <strong>0.75x</strong> | <strong>0.15x</strong> | <strong>0.085x</strong>
-↳ Q₂/JS | — | <strong>1.08x</strong> | <strong>0.19x</strong> | <strong>0.056x</strong> | <strong>0.088x</strong> | <strong>0.44x</strong> | <strong>0.23x</strong> | <strong>0.19x</strong> | <strong>0.16x</strong> | <strong>1.93x</strong> | <strong>0.98x</strong> | <strong>0.91x</strong> | <strong>0.14x</strong> | <strong>0.11x</strong>
-↳ Q₄/JS | — | <strong>2.12x</strong> | <strong>0.20x</strong> | <strong>0.088x</strong> | <strong>0.12x</strong> | <strong>0.88x</strong> | <strong>0.60x</strong> | <strong>0.23x</strong> | <strong>0.18x</strong> | <strong>4.21x</strong> | <strong>1.08x</strong> | <strong>1.02x</strong> | <strong>0.18x</strong> | <strong>0.12x</strong>
-↳ G/JS | — | <strong>0.48x</strong> | <strong>0.19x</strong> | <strong>0.03x</strong> | <strong>0.048x</strong> | <strong>0.36x</strong> | <strong>0.19x</strong> | <strong>0.16x</strong> | <strong>0.08x</strong> | <strong>2.20x</strong> | <strong>0.65x</strong> | <strong>0.62x</strong> | <strong>0.15x</strong> | <strong>0.055x</strong>
+Scenario (`fe + be [+ go / cargo build]`) | PS → JS,<br>`purs`<br>(unoptimized) | PS → JS,<br>[iris](https://github.com/purefunctor/purescript-iris)<br>(unoptimized) | PS → JS,<br>[purjs](https://github.com/0x000000000000000000001/purjs) (Release) | PS → JS,<br>[purjs](https://github.com/0x000000000000000000001/purjs) `--dev` | PS → JS,<br>[purjs](https://github.com/0x000000000000000000001/purjs) `--dev --daemon` | PS → IR,<br>[mu](https://github.com/0x000000000000000000001/mu)<br>(TAST) | PS → Go,<br>[gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | PS → Go,<br>[gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | PS → PHP,<br>[phpurs](https://github.com/0x000000000000000000001/phpurs) (Release) | PS → PHP,<br>[phpurs](https://github.com/0x000000000000000000001/phpurs) `--dev` | PS → Rust,<br>[purust](https://github.com/0x000000000000000000001/purust) (Release)<br>+ `cargo build --release` | PS → Rust,<br>[purust](https://github.com/0x000000000000000000001/purust) `--dev`<br>+ `cargo build` | PS → Rust,<br>[purust](https://github.com/0x000000000000000000001/purust) `--dev --daemon`<br>+ `cargo build` | PS → Python,<br>[pypurs](https://github.com/0x000000000000000000001/pypurs) (Release) | PS → Python,<br>[pypurs](https://github.com/0x000000000000000000001/pypurs) `--dev`
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+Cold (fresh `output/`, `GOCACHE` & `target/`) | **25.92 s** | **2.72 s** | **3.34 s**<br><sub>1.00 s + 2.31 s</sub> | **0.52 s**<br><sub>0.51 s + 0.00 s</sub> | **0.55 s**<br><sub>0.54 s + 0.00 s</sub> | **1.64 s** | **14.20 s**<br><sub>1.45 s + 6.71 s + 6.04 s</sub> | **5.96 s**<br><sub>1.44 s + 2.11 s + 2.42 s</sub> | **5.87 s**<br><sub>1.36 s + 4.51 s</sub> | **3.48 s**<br><sub>1.36 s + 2.11 s</sub> | **109.17 s**<br><sub>1.51 s + 11.88 s + 95.79 s</sub> | **22.76 s**<br><sub>1.47 s + 3.27 s + 18.03 s</sub> | **21.82 s**<br><sub>1.51 s + 3.30 s + 17.05 s</sub> | **4.18 s**<br><sub>1.19 s + 2.97 s</sub> | **2.98 s**<br><sub>1.20 s + 1.76 s</sub>
+↳ /JS | — | 0.10x | 0.13x | 0.020x | 0.021x | 0.063x | 0.55x | 0.23x | 0.23x | 0.13x | 4.21x | 0.88x | 0.84x | 0.16x | 0.12x
+Inc 1-file — entry literal (`Test.Main`) | **1.13 s** | **2.39 s** | **0.19 s**<br><sub>0.10 s + 0.09 s</sub> | **0.09 s**<br><sub>0.08 s + 0.01 s</sub> | **0.06 s**<br><sub>0.05 s + 0.01 s</sub> | **0.12 s** | **0.99 s**<br><sub>0.07 s + 0.27 s + 0.65 s</sub> | **0.68 s**<br><sub>0.07 s + 0.24 s + 0.36 s</sub> | **0.22 s**<br><sub>0.07 s + 0.15 s</sub> | **0.20 s**<br><sub>0.07 s + 0.13 s</sub> | **1.77 s**<br><sub>0.07 s + 0.50 s + 1.21 s</sub> | **1.22 s**<br><sub>0.05 s + 0.28 s + 0.89 s</sub> | **1.15 s**<br><sub>0.06 s + 0.20 s + 0.89 s</sub> | **0.14 s**<br><sub>0.06 s + 0.08 s</sub> | **0.12 s**<br><sub>0.06 s + 0.06 s</sub>
+↳ /JS | — | 2.12x | 0.17x | 0.081x | 0.056x | 0.11x | 0.88x | 0.60x | 0.20x | 0.18x | 1.57x | 1.08x | 1.02x | 0.13x | 0.11x
+Inc 1-file — entry structural export (`Test.Main`) | **1.14 s** | **2.33 s** | **0.17 s**<br><sub>0.08 s + 0.09 s</sub> | **0.09 s**<br><sub>0.07 s + 0.01 s</sub> | **0.05 s**<br><sub>0.04 s + 0.01 s</sub> | **0.12 s** | **0.39 s**<br><sub>0.07 s + 0.32 s + 0.00 s</sub> | **0.27 s**<br><sub>0.07 s + 0.20 s + 0.00 s</sub> | **0.22 s**<br><sub>0.07 s + 0.15 s</sub> | **0.20 s**<br><sub>0.07 s + 0.13 s</sub> | **1.76 s**<br><sub>0.06 s + 0.50 s + 1.18 s</sub> | **1.23 s**<br><sub>0.05 s + 0.28 s + 0.90 s</sub> | **1.12 s**<br><sub>0.04 s + 0.19 s + 0.89 s</sub> | **0.14 s**<br><sub>0.06 s + 0.08 s</sub> | **0.12 s**<br><sub>0.06 s + 0.06 s</sub>
+↳ /JS | — | 2.04x | 0.15x | 0.075x | 0.040x | 0.10x | 0.34x | 0.24x | 0.19x | 0.18x | 1.55x | 1.08x | 0.99x | 0.13x | 0.11x
+Inc 1-file — shared utility (`Util.Json.String`) | **20.02 s** | **2.35 s** | **2.29 s**<br><sub>0.07 s + 2.20 s</sub> | **0.07 s**<br><sub>0.06 s + 0.01 s</sub> | **0.05 s**<br><sub>0.04 s + 0.00 s</sub> | **0.10 s** | **2.04 s**<br><sub>0.05 s + 1.06 s + 0.93 s</sub> | **0.76 s**<br><sub>0.05 s + 0.23 s + 0.47 s</sub> | **1.60 s**<br><sub>0.05 s + 1.55 s</sub> | **0.23 s**<br><sub>0.05 s + 0.17 s</sub> | **45.96 s**<br><sub>0.05 s + 6.33 s + 39.58 s</sub> | **3.47 s**<br><sub>0.04 s + 0.31 s + 3.12 s</sub> | **3.41 s**<br><sub>0.04 s + 0.23 s + 3.15 s</sub> | **3.65 s**<br><sub>0.05 s + 3.59 s</sub> | **0.14 s**<br><sub>0.05 s + 0.08 s</sub>
+↳ /JS | — | 0.12x | 0.11x | 0.0036x | 0.0024x | 0.0052x | 0.10x | 0.04x | 0.08x | 0.01x | 2.30x | 0.17x | 0.17x | 0.18x | 0.0068x
+**Total** | <strong>48.21 s</strong> | <strong>9.79 s</strong> | <strong>5.99 s</strong> | <strong>0.77 s</strong> | <strong>0.71 s</strong> | <strong>1.98 s</strong> | <strong>17.62 s</strong> | <strong>7.67 s</strong> | <strong>7.91 s</strong> | <strong>4.11 s</strong> | <strong>158.66 s</strong> | <strong>28.68 s</strong> | <strong>27.51 s</strong> | <strong>8.12 s</strong> | <strong>3.37 s</strong>
+↳ /JS | — | <strong>0.20x</strong> | <strong>0.12x</strong> | <strong>0.016x</strong> | <strong>0.015x</strong> | <strong>0.041x</strong> | <strong>0.37x</strong> | <strong>0.16x</strong> | <strong>0.16x</strong> | <strong>0.09x</strong> | <strong>3.29x</strong> | <strong>0.59x</strong> | <strong>0.57x</strong> | <strong>0.17x</strong> | <strong>0.070x</strong>
+↳ μ/JS | — | <strong>1.10x</strong> | <strong>0.14x</strong> | <strong>0.045x</strong> | <strong>0.030x</strong> | <strong>0.069x</strong> | <strong>0.47x</strong> | <strong>0.28x</strong> | <strong>0.17x</strong> | <strong>0.13x</strong> | <strong>2.41x</strong> | <strong>0.80x</strong> | <strong>0.75x</strong> | <strong>0.15x</strong> | <strong>0.085x</strong>
+↳ Q₂/JS | — | <strong>1.08x</strong> | <strong>0.14x</strong> | <strong>0.047x</strong> | <strong>0.031x</strong> | <strong>0.082x</strong> | <strong>0.44x</strong> | <strong>0.23x</strong> | <strong>0.19x</strong> | <strong>0.16x</strong> | <strong>1.93x</strong> | <strong>0.98x</strong> | <strong>0.91x</strong> | <strong>0.14x</strong> | <strong>0.11x</strong>
+↳ Q₄/JS | — | <strong>2.12x</strong> | <strong>0.17x</strong> | <strong>0.081x</strong> | <strong>0.056x</strong> | <strong>0.11x</strong> | <strong>0.88x</strong> | <strong>0.60x</strong> | <strong>0.23x</strong> | <strong>0.18x</strong> | <strong>4.21x</strong> | <strong>1.08x</strong> | <strong>1.02x</strong> | <strong>0.18x</strong> | <strong>0.12x</strong>
+↳ G/JS | — | <strong>0.48x</strong> | <strong>0.14x</strong> | <strong>0.026x</strong> | <strong>0.018x</strong> | <strong>0.043x</strong> | <strong>0.36x</strong> | <strong>0.19x</strong> | <strong>0.16x</strong> | <strong>0.08x</strong> | <strong>2.20x</strong> | <strong>0.65x</strong> | <strong>0.62x</strong> | <strong>0.15x</strong> | <strong>0.055x</strong>
 
-> Note: `bpurs 0.15.17` is omitted from this table because it fails to type-check `b8x` (`[KindsDoNotUnify]: Could not match kind Row Type with kind Type` + 11 additional errors).
+> Note: `purjs --dev` is the default one-shot CLI (fresh process per invocation); `purjs --dev --daemon` uses the opt-in resident Unix socket daemon (measured with a fresh daemon already started and an empty `output/` for `Cold`, followed by the 3 incremental single-file edits on the warm daemon: `63.8 ms`, `45.6 ms`, `48.6 ms`, totaling `0.16 s` across 3 edits, plus `4.87 ms` warm no-op on 2,711-module `b8x`). `bpurs 0.15.17` is omitted from this table because it fails to type-check `b8x` (`[KindsDoNotUnify]: Could not match kind Row Type with kind Type` + 11 additional errors); once it compiles `b8x`, it should be added with the same 3 profiles (`bpurs --release`, `bpurs --dev`, and `bpurs daemon compile --dev`, without `--tier2`).
 >
 > For multi-tier compilation of the same 2,711-module `b8x` workspace (splitting across JS, Go, Rust, and PHP with per-target 0 ms early cutoff), see [... to Multi-tier (`octopurs`)](#-to-multi-tier-octopurs) and [Focus on `b8x` (multi-tier slicing & 0ms early cutoff)](#focus-on-b8x-multi-tier-slicing--0ms-early-cutoff-2711-modules-js-go-rust-php).
 </details>
@@ -5471,39 +5471,39 @@ Inc 1-file — shared utility (`Util.Json.String`) | **20.02 s** | **2.35 s** | 
 
 #### ... to JS
 
-![JS backend cold end-to-end compilation time across projects (lower is better)](docs/assets/charts/compile-js.svg?v=7fb43a54)
+![JS backend cold end-to-end compilation time across projects (lower is better)](docs/assets/charts/compile-js.svg?v=53f2a7e3)
 
-![JS backend cold end-to-end compilation across projects (ratio vs JS host, lower is better)](docs/assets/charts/compile-js-ratio-js.svg?v=588ee502)
+![JS backend cold end-to-end compilation across projects (ratio vs JS host, lower is better)](docs/assets/charts/compile-js-ratio-js.svg?v=ca3c27e9)
 
 <details>
 <summary>Detailed results</summary>
 
 Benchmark | [purjs](https://github.com/0x000000000000000000001/purjs) JS binary<br>(Node.js V8) | [purjs](https://github.com/0x000000000000000000001/purjs) Rust binary<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust)) | [purjs](https://github.com/0x000000000000000000001/purjs) Rust binary<br>with `--dev`<br>(compiled by [purust](https://github.com/0x000000000000000000001/purust)) | [bpurs](https://github.com/arazorda/bpurs) `--release`<br>(Blood-ML) | [bpurs](https://github.com/arazorda/bpurs) `--dev`<br>(Blood-ML)
 --- | --- | --- | --- | --- | ---
-[b8x](https://github.com/0x000000000000000000001/b8x.pub) | 43.30 s | 4038.70 ms | 623.30 ms | — | —
-↳ /JS | — | 0.093x | 0.014x | — | —
-[purjs (self-hosted)](https://github.com/0x000000000000000000001/purjs) | 39.82 s | 4582.60 ms | 320.20 ms | 258.60 ms | 205.80 ms
-↳ /JS | — | 0.12x | 0.008x | 0.0065x | 0.0052x
-[polypurs AppWip (148)](https://github.com/0x000000000000000000001/polypurs) | 6721.50 ms | 638.60 ms | 142.20 ms | 82.60 ms | 86.70 ms
-↳ /JS | — | 0.095x | 0.021x | 0.012x | 0.013x
-[polypurs Extended (5)](https://github.com/0x000000000000000000001/polypurs) | 3018.20 ms | 308.50 ms | 98.50 ms | 51.40 ms | 47.10 ms
-↳ /JS | — | 0.10x | 0.033x | 0.017x | 0.016x
-[polypurs JsonTypedAst](https://github.com/0x000000000000000000001/polypurs) | 5639.70 ms | 689.80 ms | 108.90 ms | 74.80 ms | 72.80 ms
-↳ /JS | — | 0.12x | 0.019x | 0.013x | 0.013x
-[polypurs JsonDecoding](https://github.com/0x000000000000000000001/polypurs) | 3983.40 ms | 534.90 ms | 88.60 ms | 62.10 ms | 53.20 ms
-↳ /JS | — | 0.13x | 0.022x | 0.016x | 0.013x
-[Registry 36-pkg suite](https://github.com/0x000000000000000000001/purjs) | 5038.70 ms | 572.20 ms | 118.80 ms | 81.70 ms | 72.20 ms
-↳ /JS | — | 0.11x | 0.024x | 0.016x | 0.014x
-[task-list-api](https://github.com/0x000000000000000000001/purjs/tree/main/examples/task-list-api) | 271.70 ms | 27.60 ms | 17.70 ms | — | —
-↳ /JS | — | 0.10x | 0.065x | — | —
-**Total** | <strong>107.80 s</strong> | <strong>11.39 s</strong> | <strong>1.52 s</strong> | <strong>0.61 s</strong> (n=6/8) | <strong>0.54 s</strong> (n=6/8)
-↳ /JS | — | <strong>0.11x</strong> | <strong>0.014x</strong> | <strong>0.0095x</strong> | <strong>0.0084x</strong>
-↳ μ/JS | — | <strong>0.11x</strong> | <strong>0.026x</strong> | <strong>0.013x</strong> | <strong>0.012x</strong>
-↳ Q₂/JS | — | <strong>0.11x</strong> | <strong>0.022x</strong> | <strong>0.014x</strong> | <strong>0.013x</strong>
-↳ Q₄/JS | — | <strong>0.13x</strong> | <strong>0.065x</strong> | <strong>0.017x</strong> | <strong>0.016x</strong>
-↳ G/JS | — | <strong>0.11x</strong> | <strong>0.022x</strong> | <strong>0.013x</strong> | <strong>0.012x</strong>
+[b8x](https://github.com/0x000000000000000000001/b8x.pub) | 35.11 s | 2596.50 ms | 526.80 ms | — | —
+↳ /JS | — | 0.074x | 0.015x | — | —
+[purjs (self-hosted)](https://github.com/0x000000000000000000001/purjs) | 31.91 s | 3469.70 ms | 370.90 ms | 290.80 ms | 215.90 ms
+↳ /JS | — | 0.11x | 0.012x | 0.0091x | 0.0068x
+[polypurs AppWip (148)](https://github.com/0x000000000000000000001/polypurs) | 4995.20 ms | 423.60 ms | 91.90 ms | 79.20 ms | 73.30 ms
+↳ /JS | — | 0.085x | 0.018x | 0.016x | 0.015x
+[polypurs Extended (5)](https://github.com/0x000000000000000000001/polypurs) | 2296.30 ms | 193.90 ms | 61.80 ms | 43.80 ms | 41.60 ms
+↳ /JS | — | 0.084x | 0.027x | 0.019x | 0.018x
+[polypurs JsonTypedAst](https://github.com/0x000000000000000000001/polypurs) | 4158.10 ms | 505.20 ms | 87.70 ms | 71.20 ms | 62.90 ms
+↳ /JS | — | 0.12x | 0.021x | 0.017x | 0.015x
+[polypurs JsonDecoding](https://github.com/0x000000000000000000001/polypurs) | 2852.60 ms | 337.90 ms | 65.20 ms | 49.40 ms | 47.60 ms
+↳ /JS | — | 0.12x | 0.023x | 0.017x | 0.017x
+[Registry 36-pkg suite](https://github.com/0x000000000000000000001/purjs) | 3730.10 ms | 352.00 ms | 73.80 ms | 64.50 ms | 61.70 ms
+↳ /JS | — | 0.094x | 0.020x | 0.017x | 0.017x
+[task-list-api](https://github.com/0x000000000000000000001/purjs/tree/main/examples/task-list-api) | 204.30 ms | 16.50 ms | 8.30 ms | — | —
+↳ /JS | — | 0.081x | 0.041x | — | —
+**Total** | <strong>85.26 s</strong> | <strong>7.90 s</strong> | <strong>1.29 s</strong> | <strong>0.60 s</strong> (n=6/8) | <strong>0.50 s</strong> (n=6/8)
+↳ /JS | — | <strong>0.093x</strong> | <strong>0.015x</strong> | <strong>0.012x</strong> | <strong>0.010x</strong>
+↳ μ/JS | — | <strong>0.096x</strong> | <strong>0.022x</strong> | <strong>0.016x</strong> | <strong>0.015x</strong>
+↳ Q₂/JS | — | <strong>0.090x</strong> | <strong>0.020x</strong> | <strong>0.017x</strong> | <strong>0.016x</strong>
+↳ Q₄/JS | — | <strong>0.12x</strong> | <strong>0.041x</strong> | <strong>0.019x</strong> | <strong>0.018x</strong>
+↳ G/JS | — | <strong>0.094x</strong> | <strong>0.021x</strong> | <strong>0.016x</strong> | <strong>0.014x</strong>
 
-> Note: `bpurs 0.15.17` fails on `b8x` (`[KindsDoNotUnify]`) and `task-list-api` (`[UnknownName]` for `Unit` in `Server.Http`); its `Total` and `/JS` ratios cover the `n=6/8` matched projects.
+> Note: Every column above measures cold one-shot CLI invocations (`--no-cache`, fresh `output/`, apples-to-apples between `purjs --dev` and `bpurs --dev`). For interactive development, `purjs` also provides an opt-in resident Unix socket daemon (`--dev --daemon` or `PURJS_DAEMON=1`) delivering `4.66 ms` warm no-op / `37.1 ms` 1-file incremental rebuild on `purjs` (418 modules) and `4.87 ms` no-op / `46 to 64 ms` 1-file rebuild on `b8x` (2,711 modules), comparable to `bpurs`'s TCP daemon (see [Focus on `b8x`](#focus-on-b8x-js-vs-go-vs-php-vs-rust-vs-python-end-to-end-compilation-2711-modules-testmain)). `bpurs 0.15.17` fails on `b8x` (`[KindsDoNotUnify]`) and `task-list-api` (`[UnknownName]` for `Unit` in `Server.Http`); its `Total` and `/JS` ratios cover the `n=6/8` matched projects.
 
 </details>
 

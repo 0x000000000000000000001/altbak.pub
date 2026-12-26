@@ -491,22 +491,29 @@ function buildChartSpecs(tables) {
     [4, "PS → IR, mu (Go)"],
     [5, "PS → IR, mu (Rust)"],
   ];
+  // Focus on b8x profile convention (see AGENTS.md): every compatible compiler gets
+  // 3 profiles: Release, --dev (one-shot CLI), and --dev --daemon (resident daemon);
+  // never display Release + --daemon. Once bpurs compiles b8x without errors, add its
+  // 3 symmetric columns here: bpurs --release, bpurs --dev, and bpurs daemon compile --dev
+  // (do not add --tier2).
   const b8xCols = [
     [1, "PS → JS, purs"],
     [2, "PS → JS, iris"],
     [3, "PS → JS, purjs"],
     [4, "PS → JS, purjs --dev"],
-    [5, "PS → IR, mu"],
-    [6, "PS → Go, gopurs"],
-    [7, "PS → Go, gopurs --dev"],
-    [8, "PS → PHP, phpurs"],
-    [9, "PS → PHP, phpurs --dev"],
-    [10, "PS → Rust, purust"],
-    [11, "PS → Rust, purust --dev"],
-    [12, "PS → Rust, purust --dev --daemon"],
-    [13, "PS → Python, pypurs"],
-    [14, "PS → Python, pypurs --dev"],
+    [5, "PS → JS, purjs --dev --daemon"],
+    [6, "PS → IR, mu"],
+    [7, "PS → Go, gopurs"],
+    [8, "PS → Go, gopurs --dev"],
+    [9, "PS → PHP, phpurs"],
+    [10, "PS → PHP, phpurs --dev"],
+    [11, "PS → Rust, purust"],
+    [12, "PS → Rust, purust --dev"],
+    [13, "PS → Rust, purust --dev --daemon"],
+    [14, "PS → Python, pypurs"],
+    [15, "PS → Python, pypurs --dev"],
   ];
+  // Cold-only (--no-cache) table: keep one-shot Release and --dev only (no daemon, no --tier2).
   const compJsCols = [
     [1, "purjs JS host"],
     [2, "purjs Rust host"],
