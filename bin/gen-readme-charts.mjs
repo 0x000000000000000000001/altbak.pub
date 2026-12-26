@@ -493,6 +493,7 @@ function buildChartSpecs(tables) {
     [13, "PS → 4x, octopurs --dev"],
     [14, "PS → Python, pypurs"],
     [15, "PS → Python, pypurs --dev"],
+    [16, "PS → Python, pypurs --dev --daemon"],
   ];
   const compJsCols = [
     [1, "purjs JS host"],
@@ -739,7 +740,7 @@ function buildChartSpecs(tables) {
     ...makeTableRatios("compile-frontend", "Frontend compilation", feT, `${countDataRows(feT)} scenarios`, feCols, ["/purs"]),
     {
       id: "compile-b8x",
-      ariaLabel: "b8x end-to-end compilation time: JS vs Go vs PHP vs Rust vs Multi-tier octopurs across 2,711 modules (lower is better)",
+      ariaLabel: "b8x end-to-end compilation time: JS vs Go vs PHP vs Rust vs Python vs Multi-tier octopurs across 2,711 modules (lower is better)",
       unit: "s",
       caption: "2,711 modules",
       rows: fromTotals(b8xT, "s", b8xCols),
@@ -977,8 +978,9 @@ function renderSvg(spec) {
   const compact = rows.length >= 10;
   const rowPitch = compact ? 34 : 40;
   const barHeight = compact ? 20 : 24;
-  const plotLeft = 200;
-  const plotWidth = 632;
+  const maxLabelChars = Math.max(...rows.map((r) => r.label.length));
+  const plotLeft = maxLabelChars > 28 ? Math.max(228, Math.ceil(maxLabelChars * 6.8) + 24) : 200;
+  const plotWidth = width - plotLeft - 28;
   const plotRight = plotLeft + plotWidth;
   const rowsHeight = rows.length * rowPitch;
   const height = padTop + rowsHeight + padBottom;
