@@ -503,8 +503,9 @@ function buildChartSpecs(tables) {
     [9, "PS → PHP, phpurs --dev"],
     [10, "PS → Rust, purust"],
     [11, "PS → Rust, purust --dev"],
-    [12, "PS → Python, pypurs"],
-    [13, "PS → Python, pypurs --dev"],
+    [12, "PS → Rust, purust --dev --daemon"],
+    [13, "PS → Python, pypurs"],
+    [14, "PS → Python, pypurs --dev"],
   ];
   const compJsCols = [
     [1, "purjs JS host"],
@@ -1024,8 +1025,9 @@ function renderSvg(spec) {
   const compact = rows.length >= 10;
   const rowPitch = compact ? 34 : 40;
   const barHeight = compact ? 20 : 24;
-  const plotLeft = 200;
-  const plotWidth = 632;
+  const maxLabelChars = Math.max(...rows.map((r) => r.label.length));
+  const plotLeft = maxLabelChars > 28 ? Math.ceil(maxLabelChars * 6.8 + 26) : 200;
+  const plotWidth = 832 - plotLeft;
   const plotRight = plotLeft + plotWidth;
   const rowsHeight = rows.length * rowPitch;
   const height = padTop + rowsHeight + padBottom;
