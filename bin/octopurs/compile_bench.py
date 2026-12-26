@@ -3,13 +3,17 @@
 
 Protocol: 1 warmup + 3 measured rounds (median reported), fresh .octopurs/ and GOCACHE
 on every Cold round, followed by an incremental 1-file edit on src/Main.purs (testing
-both Release and --dev profiles).
+both Release and --dev profiles). Captures per-slice module counts and fe + split/emit +
+backends phase breakdown via OCTO_PROFILE=1.
 """
+from __future__ import annotations
+
 import argparse
 from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import statistics
 import subprocess
@@ -23,6 +27,17 @@ HTDOCS = ROOT.parent
 OCTOPURS_HOME = HTDOCS / "octopurs"
 OCTOPURS_BIN = OCTOPURS_HOME / "bin/octopurs"
 
+FAST_RE = re.compile(
+    r"\[octo-profile\] fast-path globs=(\d+)ms mu=(\d+)ms .*? split=(\d+)ms emit\+hash=(\d+)ms backends=(\d+)ms finalize=(\d+)ms total=(\d+)ms"
+)
+FULL_TOP_RE = re.compile(
+    r"\[octo-profile\] globs=(\d+)ms mu=(\d+)ms .*? ffiDeps=(\d+)ms split=(\d+)ms"
+)
+FULL_BOT_RE = re.compile(
+    r"\[octo-profile\] emit\+hash=(\d+)ms backends=(\d+)ms finalize=(\d+)ms total=(\d+)ms"
+)
+SLICE_RE = re.compile(r"^\s+([a-z0-9_-]+):\s+(\d+)\s+modules", re.MULTILINE)
+
 PROJECTS = [
     {
         "id": "invoice-pipeline",
@@ -30,7 +45,6 @@ PROJECTS = [
         "url": "https://github.com/0x000000000000000000001/octopurs/tree/main/examples/invoice-pipeline",
         "src_dir": OCTOPURS_HOME / "examples/invoice-pipeline",
         "edit_file": "src/Main.purs",
-        "runtimes": 4,
     },
     {
         "id": "real-libs",
@@ -38,7 +52,6 @@ PROJECTS = [
         "url": "https://github.com/0x000000000000000000001/octopurs/tree/main/examples/real-libs",
         "src_dir": OCTOPURS_HOME / "examples/real-libs",
         "edit_file": "src/Main.purs",
-        "runtimes": 4,
     },
     {
         "id": "ecosystem-packages",
@@ -46,7 +59,6 @@ PROJECTS = [
         "url": "https://github.com/0x000000000000000000001/octopurs/tree/main/examples/ecosystem-packages",
         "src_dir": OCTOPURS_HOME / "examples/ecosystem-packages",
         "edit_file": "src/Main.purs",
-        "runtimes": 4,
     },
     {
         "id": "fullstack-browser",
@@ -54,15 +66,13 @@ PROJECTS = [
         "url": "https://github.com/0x000000000000000000001/octopurs/tree/main/examples/fullstack-browser",
         "src_dir": OCTOPURS_HOME / "examples/fullstack-browser",
         "edit_file": "src/Main.purs",
-        "runtimes": 3,
     },
     {
         "id": "docker-deploy",
-        "label": "docker-deploy (Go + Rust + JS + PHP)",
+        "label": "docker-deploy (Go + Rust + PHP)",
         "url": "https://github.com/0x000000000000000000001/octopurs/tree/main/examples/docker-deploy",
         "src_dir": OCTOPURS_HOME / "examples/docker-deploy",
         "edit_file": "src/Main.purs",
-        "runtimes": 4,
     },
     {
         "id": "ffi-migration-rust-go",
@@ -70,7 +80,6 @@ PROJECTS = [
         "url": "https://github.com/0x000000000000000000001/octopurs/tree/main/examples/ffi-migration/step-3-polyglot-rust-go",
         "src_dir": OCTOPURS_HOME / "examples/ffi-migration/step-3-polyglot-rust-go",
         "edit_file": "src/Main.purs",
-        "runtimes": 2,
     },
     {
         "id": "strangler-migration-go-php",
@@ -78,7 +87,6 @@ PROJECTS = [
         "url": "https://github.com/0x000000000000000000001/octopurs/tree/main/examples/strangler-migration/step-2-domain-in-purs",
         "src_dir": OCTOPURS_HOME / "examples/strangler-migration/step-2-domain-in-purs",
         "edit_file": "src/Main.purs",
-        "runtimes": 2,
     },
 ]
 
@@ -97,11 +105,29 @@ def copy_example(src_dir: Path, dst_dir: Path) -> None:
             shutil.copy2(item.resolve(), dst)
 
 
-def run_build(work: Path, gocache: Path, dev: bool) -> float:
-    cmd = [str(OCTOPURS_BIN), "build", str(work), "--dev" if dev else "--release", "-q"]
+def inspect_slices(work: Path) -> dict:
     env = os.environ.copy()
     env["OCTOPURS_HOME"] = str(OCTOPURS_HOME)
     env["OCTOPURS_HTDOCS"] = str(HTDOCS)
+    proc = subprocess.run(
+        [str(OCTOPURS_BIN), "inspect", str(work)],
+        cwd=work,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"octopurs inspect failed for {work}:\n{proc.stderr}\n{proc.stdout}")
+    return {m.group(1): int(m.group(2)) for m in SLICE_RE.finditer(proc.stdout + "\n" + proc.stderr)}
+
+
+def run_build(work: Path, gocache: Path, dev: bool) -> dict:
+    cmd = [str(OCTOPURS_BIN), "build", str(work), "--dev" if dev else "--release"]
+    env = os.environ.copy()
+    env["OCTOPURS_HOME"] = str(OCTOPURS_HOME)
+    env["OCTOPURS_HTDOCS"] = str(HTDOCS)
+    env["OCTO_PROFILE"] = "1"
     env["GOCACHE"] = str(gocache)
     t0 = time.perf_counter()
     proc = subprocess.run(cmd, cwd=work, env=env, capture_output=True, text=True, timeout=300)
@@ -110,12 +136,52 @@ def run_build(work: Path, gocache: Path, dev: bool) -> float:
         raise RuntimeError(
             f"octopurs build failed for {work} (dev={dev}):\n{proc.stderr[-2000:]}\n{proc.stdout[-1000:]}"
         )
-    return round(wall_ms, 2)
+    raw = proc.stderr + "\n" + proc.stdout
+    fe_ms = 0
+    split_ms = 0
+    emit_ms = 0
+    be_ms = 0
+    fin_ms = 0
+    m_fast = FAST_RE.search(raw)
+    if m_fast:
+        fe_ms = int(m_fast.group(1)) + int(m_fast.group(2))
+        split_ms = int(m_fast.group(3))
+        emit_ms = int(m_fast.group(4))
+        be_ms = int(m_fast.group(5))
+        fin_ms = int(m_fast.group(6))
+    else:
+        m_top = FULL_TOP_RE.search(raw)
+        m_bot = FULL_BOT_RE.search(raw)
+        if m_top:
+            fe_ms = int(m_top.group(1)) + int(m_top.group(2))
+            split_ms = int(m_top.group(3)) + int(m_top.group(4))
+        if m_bot:
+            emit_ms = int(m_bot.group(1))
+            be_ms = int(m_bot.group(2))
+            fin_ms = int(m_bot.group(3))
+    return {
+        "wall_ms": round(wall_ms, 2),
+        "fe_ms": fe_ms,
+        "split_emit_ms": split_ms + emit_ms,
+        "be_ms": be_ms,
+        "finalize_ms": fin_ms,
+    }
+
+
+def summarize_runs(runs: list[dict]) -> dict:
+    return {
+        "wall_ms": round(statistics.median(x["wall_ms"] for x in runs), 2),
+        "fe_ms": round(statistics.median(x["fe_ms"] for x in runs), 2),
+        "split_emit_ms": round(statistics.median(x["split_emit_ms"] for x in runs), 2),
+        "be_ms": round(statistics.median(x["be_ms"] for x in runs), 2),
+        "runs": runs,
+    }
 
 
 def measure_project(proj: dict, tmp_root: Path, rounds: int) -> dict:
     work = tmp_root / proj["id"]
     copy_example(proj["src_dir"], work)
+    slices = inspect_slices(work)
     edit_path = work / proj["edit_file"]
     orig_src = edit_path.read_text()
 
@@ -130,32 +196,37 @@ def measure_project(proj: dict, tmp_root: Path, rounds: int) -> dict:
             shutil.rmtree(gocache, ignore_errors=True)
             gocache.mkdir(parents=True, exist_ok=True)
 
-            cold_ms = run_build(work, gocache, dev=dev)
+            cold = run_build(work, gocache, dev=dev)
             edit_path.write_text(orig_src + f"\n__octoBenchMarker{r} :: Int\n__octoBenchMarker{r} = {r}\n")
-            inc_ms = run_build(work, gocache, dev=dev)
+            inc = run_build(work, gocache, dev=dev)
 
             edit_path.write_text(orig_src)
             shutil.rmtree(gocache, ignore_errors=True)
 
             tag = "warmup" if r == 0 else f"round-{r}"
             print(
-                f"[{proj['id']} {mode_key} {tag}] cold={cold_ms:.1f}ms | inc={inc_ms:.1f}ms",
+                f"[{proj['id']} {mode_key} {tag}] cold={cold['wall_ms']:.1f}ms "
+                f"(fe={cold['fe_ms']} se={cold['split_emit_ms']} be={cold['be_ms']}) | "
+                f"inc={inc['wall_ms']:.1f}ms (fe={inc['fe_ms']} se={inc['split_emit_ms']} be={inc['be_ms']})",
                 flush=True,
             )
             if r > 0:
-                cold_runs.append(cold_ms)
-                inc_runs.append(inc_ms)
+                cold_runs.append(cold)
+                inc_runs.append(inc)
+        cold_sum = summarize_runs(cold_runs)
+        inc_sum = summarize_runs(inc_runs)
         res[mode_key] = {
-            "cold_ms": round(statistics.median(cold_runs), 2),
-            "inc_ms": round(statistics.median(inc_runs), 2),
-            "cold_runs_ms": cold_runs,
-            "inc_runs_ms": inc_runs,
+            "cold_ms": cold_sum["wall_ms"],
+            "inc_ms": inc_sum["wall_ms"],
+            "cold": cold_sum,
+            "inc": inc_sum,
         }
     return {
         "id": proj["id"],
         "label": proj["label"],
         "url": proj["url"],
-        "runtimes": proj["runtimes"],
+        "runtimes": len(slices),
+        "slices": slices,
         **res,
     }
 

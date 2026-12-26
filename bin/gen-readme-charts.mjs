@@ -202,13 +202,14 @@ function buildChartSpecs(tables) {
   const appGoT = findTable(tables, "#### Application Results");
   const rwPhpT = findTable(tables, "#### From PHP");
   const feT = findTable(tables, "##### Frontend (");
-  const b8xT = findTable(tables, "##### Focus on [b8x]");
+  const b8xT = findTable(tables, "##### Focus on [b8x](https://github.com/0x000000000000000000001/b8x.pub): JS");
   const compGoT = findTable(tables, "#### ... to Go");
   const compJsT = findTable(tables, "#### ... to JS");
   const compGgT = findTable(tables, "##### Focus on [gopurs]");
   const compRsT = findTable(tables, "#### ... to Rust");
   const compPhpT = findTable(tables, "#### ... to PHP");
   const compOctoT = findTable(tables, "#### ... to Multi-tier");
+  const compOctoB8xT = findTable(tables, "##### Focus on [b8x](https://github.com/0x000000000000000000001/b8x.pub): multi-tier");
   const compPyT = findTable(tables, "#### ... to Python");
 
   // Discover the exact common 14-test set measured by Koka (same 14 across all n=14 tables)
@@ -242,6 +243,15 @@ function buildChartSpecs(tables) {
   };
 
   const totalVal = (table, colIdx, targetUnit) => totalValAt(table, totalRowIndexOf(table), colIdx, targetUnit);
+
+  const fromScenarioRows = (table, colIdx, unit, rowDefs) =>
+    rowDefs.map(([matchPrefix, label]) => {
+      const row = table.rows.find((r) => stripHtml(r[0]).startsWith(matchPrefix));
+      if (!row) throw new Error(`Scenario row "${matchPrefix}" not found in table: ${table.heading}`);
+      const t = parseTime(row[colIdx]);
+      if (!t) throw new Error(`No numeric time for "${matchPrefix}" in ${table.heading} col ${colIdx}: ${row[colIdx]}`);
+      return { label, value: unit === "s" ? t.ms / 1000 : t.ms };
+    });
 
   const fromTotals = (table, unit, colDefs, rowIndex = totalRowIndexOf(table)) => {
     const row = table.rows[rowIndex];
@@ -493,10 +503,8 @@ function buildChartSpecs(tables) {
     [9, "PS → PHP, phpurs --dev"],
     [10, "PS → Rust, purust"],
     [11, "PS → Rust, purust --dev"],
-    [12, "PS → 4x, octopurs"],
-    [13, "PS → 4x, octopurs --dev"],
-    [14, "PS → Python, pypurs"],
-    [15, "PS → Python, pypurs --dev"],
+    [12, "PS → Python, pypurs"],
+    [13, "PS → Python, pypurs --dev"],
   ];
   const compJsCols = [
     [1, "purjs JS host"],
@@ -532,10 +540,20 @@ function buildChartSpecs(tables) {
     [5, "phpurs Rust --dev"],
   ];
   const compOctoCols = [
-    [1, "octopurs Cold"],
-    [2, "octopurs --dev Cold"],
-    [3, "octopurs Inc 1-file"],
-    [4, "octopurs --dev Inc"],
+    [2, "octopurs Cold"],
+    [3, "octopurs --dev Cold"],
+    [4, "octopurs Inc 1-file"],
+    [5, "octopurs --dev Inc"],
+  ];
+  const compOctoB8xRows = [
+    ["Cold (fresh", "Cold (4 runtimes)"],
+    ["Inc 1-file: JS entry literal", "Inc: JS entry (literal)"],
+    ["Inc 1-file: JS entry structural", "Inc: JS entry (export)"],
+    ["Inc 1-file: JS shared utility", "Inc: JS shared util"],
+    ["Inc 1-file: PHP worker FFI", "Inc: PHP worker FFI"],
+    ["Inc 1-file: Go worker FFI", "Inc: Go worker FFI"],
+    ["Inc 1-file: Rust worker FFI", "Inc: Rust worker FFI"],
+    ["Inc 1-file: JS ↔ Rust", "Inc: JS ↔ Rust call"],
   ];
   const compPyCols = [
     [1, "pypurs JS host"],
@@ -748,7 +766,7 @@ function buildChartSpecs(tables) {
     ...makeTableRatios("compile-frontend", "Frontend compilation", feT, `${countDataRows(feT)} scenarios`, feCols, ["/purs"]),
     {
       id: "compile-b8x",
-      ariaLabel: "b8x end-to-end compilation time: JS vs Go vs PHP vs Rust vs Multi-tier octopurs across 2,711 modules (lower is better)",
+      ariaLabel: "b8x end-to-end compilation time: JS vs Go vs PHP vs Rust vs Python across 2,711 modules (lower is better)",
       unit: "s",
       caption: "2,711 modules",
       rows: fromTotals(b8xT, "s", b8xCols),
@@ -810,6 +828,20 @@ function buildChartSpecs(tables) {
       rows: fromTotals(compOctoT, "s", compOctoCols),
     },
     ...makeTableRatios("compile-octopurs", "Multi-tier octopurs compilation", compOctoT, `${countDataRows(compOctoT)} projects`, compOctoCols, ["/Cold"]),
+    {
+      id: "compile-octopurs-b8x-release",
+      ariaLabel: "Multi-tier octopurs on b8x (Release): Cold vs per-target 1-file incremental edits across 2,711 modules (lower is better)",
+      unit: "s",
+      caption: "b8x · Release",
+      rows: fromScenarioRows(compOctoB8xT, 2, "s", compOctoB8xRows),
+    },
+    {
+      id: "compile-octopurs-b8x-dev",
+      ariaLabel: "Multi-tier octopurs on b8x (--dev): Cold vs per-target 1-file incremental edits across 2,711 modules (lower is better)",
+      unit: "s",
+      caption: "b8x · --dev",
+      rows: fromScenarioRows(compOctoB8xT, 3, "s", compOctoB8xRows),
+    },
   ];
 }
 

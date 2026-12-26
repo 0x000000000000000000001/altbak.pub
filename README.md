@@ -42,7 +42,7 @@ This project is a **proof of concept** demonstrating the power of abstraction an
 - [Compilation times](#compilation-times)
   - [... to anything](#-to-anything)
     - [Frontend (`purs` vs `iris` vs `mu`)](#frontend-purescript--corefn--tast-target-agnostic)
-    - [Focus on `b8x` (JS vs Go vs PHP vs Rust vs Python vs Multi-tier `octopurs`)](#focus-on-b8x-js-vs-go-vs-php-vs-rust-vs-python-vs-multi-tier-octopurs-end-to-end-compilation-2711-modules-testmain)
+    - [Focus on `b8x` (JS vs Go vs PHP vs Rust vs Python)](#focus-on-b8x-js-vs-go-vs-php-vs-rust-vs-python-end-to-end-compilation-2711-modules-testmain)
   - [... to JS](#-to-js)
   - [... to Go](#-to-go)
     - [Focus on `gopurs` & `googoo`](#focus-on-gopurs--googoo-where-compilation-works-on-both-sides)
@@ -50,6 +50,7 @@ This project is a **proof of concept** demonstrating the power of abstraction an
   - [... to PHP](#-to-php)
   - [... to Python](#-to-python)
   - [... to Multi-tier (`octopurs`)](#-to-multi-tier-octopurs)
+    - [Focus on `b8x` (multi-tier slicing & 0ms early cutoff)](#focus-on-b8x-multi-tier-slicing--0ms-early-cutoff-2711-modules-js-go-rust-php)
 
 ## Comprehensive benchmarks
 The benchmark suite runs a **wide variety** of computationally intensive tasks: AST evaluation, massive list processing, tail call optimization, deep record updates... These tests apply massive **pressure** on the call stack, garbage collector, disk I/O, event loops, and runtime execution engines to measure the raw ability of the compiler and the underlying virtual machine.
@@ -5435,33 +5436,35 @@ Scenario | PS → IR,<br>`purs` official | PS → IR,<br>`purs` TAST fork | PS �
 
 </details>
 
-##### Focus on [b8x](https://github.com/0x000000000000000000001/b8x.pub): JS vs Go vs PHP vs Rust vs Python vs Multi-tier (`octopurs`) end-to-end compilation (2,711 modules, `Test.Main`)
+##### Focus on [b8x](https://github.com/0x000000000000000000001/b8x.pub): JS vs Go vs PHP vs Rust vs Python end-to-end compilation (2,711 modules, `Test.Main`)
 
-![b8x end-to-end compilation time: JS vs Go vs PHP vs Rust vs Python vs Multi-tier octopurs across 2,711 modules (lower is better)](docs/assets/charts/compile-b8x.svg?v=18ac9685)
+![b8x end-to-end compilation time: JS vs Go vs PHP vs Rust vs Python across 2,711 modules (lower is better)](docs/assets/charts/compile-b8x.svg?v=397208a8)
 
-![b8x end-to-end compilation: JS vs Go vs PHP vs Rust vs Python vs Multi-tier octopurs across 2,711 modules, ratio vs JS (lower is better)](docs/assets/charts/compile-b8x-ratio-js.svg?v=b282796e)
+![b8x end-to-end compilation: JS vs Go vs PHP vs Rust vs Python across 2,711 modules, ratio vs JS (lower is better)](docs/assets/charts/compile-b8x-ratio-js.svg?v=111931a2)
 
 <details>
 <summary>Detailed results</summary>
 
-Scenario (`fe + [split/emit +] be [+ go / cargo build]`) | PS → JS,<br>`purs`<br>(unoptimized) | PS → JS,<br>[iris](https://github.com/purefunctor/purescript-iris)<br>(unoptimized) | PS → JS,<br>[purjs](https://github.com/0x000000000000000000001/purjs) (Release) | PS → JS,<br>[purjs](https://github.com/0x000000000000000000001/purjs) `--dev` | PS → IR,<br>[mu](https://github.com/0x000000000000000000001/mu)<br>(TAST) | PS → Go,<br>[gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | PS → Go,<br>[gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | PS → PHP,<br>[phpurs](https://github.com/0x000000000000000000001/phpurs) (Release) | PS → PHP,<br>[phpurs](https://github.com/0x000000000000000000001/phpurs) `--dev` | PS → Rust,<br>[purust](https://github.com/0x000000000000000000001/purust) (Release)<br>+ `cargo build --release` | PS → Rust,<br>[purust](https://github.com/0x000000000000000000001/purust) `--dev`<br>+ `cargo build` | PS → 4x Multi-tier,<br>[octopurs](https://github.com/0x000000000000000000001/octopurs) (Release)<br>JS + Go + Rust + PHP | PS → 4x Multi-tier,<br>[octopurs](https://github.com/0x000000000000000000001/octopurs) `--dev`<br>JS + Go + Rust + PHP | PS → Python,<br>[pypurs](https://github.com/0x000000000000000000001/pypurs) (Release) | PS → Python,<br>[pypurs](https://github.com/0x000000000000000000001/pypurs) `--dev`
---- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
-Cold (fresh `output/`, `GOCACHE` & `target/`) | **25.92 s** | **2.72 s** | **4.99 s**<br><sub>1.20 s + 3.68 s</sub> | **0.66 s**<br><sub>0.63 s + 0.00 s</sub> | **1.62 s** | **14.20 s**<br><sub>1.45 s + 6.71 s + 6.04 s</sub> | **5.96 s**<br><sub>1.44 s + 2.11 s + 2.42 s</sub> | **5.87 s**<br><sub>1.36 s + 4.51 s</sub> | **3.48 s**<br><sub>1.36 s + 2.11 s</sub> | **109.17 s**<br><sub>1.51 s + 11.88 s + 95.79 s</sub> | **21.13 s**<br><sub>1.52 s + 3.91 s + 15.70 s</sub> | **15.72 s**<br><sub>1.35 s + 1.21 s + 12.68 s</sub> | **8.99 s**<br><sub>1.27 s + 1.22 s + 6.40 s</sub> | **4.18 s**<br><sub>1.19 s + 2.97 s</sub> | **2.98 s**<br><sub>1.20 s + 1.76 s</sub>
-↳ /JS | — | 0.10x | 0.19x | 0.025x | 0.062x | 0.55x | 0.23x | 0.23x | 0.13x | 4.21x | 0.82x | 0.61x | 0.35x | 0.16x | 0.12x
-Inc 1-file — entry literal (`Test.Main`) | **1.13 s** | **2.39 s** | **0.23 s**<br><sub>0.12 s + 0.10 s</sub> | **0.10 s**<br><sub>0.08 s + 0.01 s</sub> | **0.13 s** | **0.99 s**<br><sub>0.07 s + 0.27 s + 0.65 s</sub> | **0.68 s**<br><sub>0.07 s + 0.24 s + 0.36 s</sub> | **0.22 s**<br><sub>0.07 s + 0.15 s</sub> | **0.20 s**<br><sub>0.07 s + 0.13 s</sub> | **1.77 s**<br><sub>0.07 s + 0.50 s + 1.21 s</sub> | **1.22 s**<br><sub>0.07 s + 0.41 s + 0.75 s</sub> | **0.92 s**<br><sub>0.12 s + 0.01 s + 0.73 s</sub> | **0.82 s**<br><sub>0.12 s + 0.01 s + 0.69 s</sub> | **0.14 s**<br><sub>0.06 s + 0.08 s</sub> | **0.12 s**<br><sub>0.06 s + 0.06 s</sub>
-↳ /JS | — | 2.12x | 0.20x | 0.086x | 0.11x | 0.88x | 0.60x | 0.20x | 0.18x | 1.57x | 1.08x | 0.81x | 0.73x | 0.13x | 0.11x
-Inc 1-file — entry structural export (`Test.Main`) | **1.14 s** | **2.33 s** | **0.22 s**<br><sub>0.10 s + 0.10 s</sub> | **0.10 s**<br><sub>0.09 s + 0.01 s</sub> | **0.13 s** | **0.39 s**<br><sub>0.07 s + 0.32 s + 0.00 s</sub> | **0.27 s**<br><sub>0.07 s + 0.20 s + 0.00 s</sub> | **0.22 s**<br><sub>0.07 s + 0.15 s</sub> | **0.20 s**<br><sub>0.07 s + 0.13 s</sub> | **1.76 s**<br><sub>0.06 s + 0.50 s + 1.18 s</sub> | **1.23 s**<br><sub>0.07 s + 0.41 s + 0.75 s</sub> | **0.89 s**<br><sub>0.11 s + 0.01 s + 0.73 s</sub> | **0.79 s**<br><sub>0.10 s + 0.01 s + 0.68 s</sub> | **0.14 s**<br><sub>0.06 s + 0.08 s</sub> | **0.12 s**<br><sub>0.06 s + 0.06 s</sub>
-↳ /JS | — | 2.04x | 0.19x | 0.088x | 0.12x | 0.34x | 0.24x | 0.19x | 0.18x | 1.55x | 1.08x | 0.78x | 0.69x | 0.13x | 0.11x
-Inc 1-file — shared utility (`Util.Json.String`) | **20.02 s** | **2.35 s** | **3.64 s**<br><sub>0.08 s + 3.51 s</sub> | **0.09 s**<br><sub>0.07 s + 0.01 s</sub> | **0.13 s** | **2.04 s**<br><sub>0.05 s + 1.06 s + 0.93 s</sub> | **0.76 s**<br><sub>0.05 s + 0.23 s + 0.47 s</sub> | **1.60 s**<br><sub>0.05 s + 1.55 s</sub> | **0.23 s**<br><sub>0.05 s + 0.17 s</sub> | **45.96 s**<br><sub>0.05 s + 6.33 s + 39.58 s</sub> | **3.54 s**<br><sub>0.05 s + 0.45 s + 3.04 s</sub> | **4.02 s**<br><sub>0.09 s + 0.00 s + 3.87 s</sub> | **0.80 s**<br><sub>0.08 s + 0.01 s + 0.71 s</sub> | **3.65 s**<br><sub>0.05 s + 3.59 s</sub> | **0.14 s**<br><sub>0.05 s + 0.08 s</sub>
-↳ /JS | — | 0.12x | 0.18x | 0.0044x | 0.0063x | 0.10x | 0.04x | 0.08x | 0.01x | 2.30x | 0.18x | 0.20x | 0.040x | 0.18x | 0.0068x
-**Total** | <strong>48.21 s</strong> | <strong>9.79 s</strong> | <strong>9.08 s</strong> | <strong>0.94 s</strong> | <strong>2.01 s</strong> | <strong>17.62 s</strong> | <strong>7.67 s</strong> | <strong>7.91 s</strong> | <strong>4.11 s</strong> | <strong>158.66 s</strong> | <strong>27.11 s</strong> | <strong>21.55 s</strong> | <strong>11.41 s</strong> | <strong>8.12 s</strong> | <strong>3.37 s</strong>
-↳ /JS | — | <strong>0.20x</strong> | <strong>0.19x</strong> | <strong>0.02x</strong> | <strong>0.042x</strong> | <strong>0.37x</strong> | <strong>0.16x</strong> | <strong>0.16x</strong> | <strong>0.09x</strong> | <strong>3.29x</strong> | <strong>0.56x</strong> | <strong>0.45x</strong> | <strong>0.24x</strong> | <strong>0.17x</strong> | <strong>0.070x</strong>
-↳ μ/JS | — | <strong>1.10x</strong> | <strong>0.19x</strong> | <strong>0.051x</strong> | <strong>0.075x</strong> | <strong>0.47x</strong> | <strong>0.28x</strong> | <strong>0.17x</strong> | <strong>0.13x</strong> | <strong>2.41x</strong> | <strong>0.79x</strong> | <strong>0.60x</strong> | <strong>0.45x</strong> | <strong>0.15x</strong> | <strong>0.085x</strong>
-↳ Q₂/JS | — | <strong>1.08x</strong> | <strong>0.19x</strong> | <strong>0.056x</strong> | <strong>0.088x</strong> | <strong>0.44x</strong> | <strong>0.23x</strong> | <strong>0.19x</strong> | <strong>0.16x</strong> | <strong>1.93x</strong> | <strong>0.95x</strong> | <strong>0.70x</strong> | <strong>0.52x</strong> | <strong>0.14x</strong> | <strong>0.11x</strong>
-↳ Q₄/JS | — | <strong>2.12x</strong> | <strong>0.20x</strong> | <strong>0.088x</strong> | <strong>0.12x</strong> | <strong>0.88x</strong> | <strong>0.60x</strong> | <strong>0.23x</strong> | <strong>0.18x</strong> | <strong>4.21x</strong> | <strong>1.08x</strong> | <strong>0.81x</strong> | <strong>0.73x</strong> | <strong>0.18x</strong> | <strong>0.12x</strong>
-↳ G/JS | — | <strong>0.48x</strong> | <strong>0.19x</strong> | <strong>0.03x</strong> | <strong>0.048x</strong> | <strong>0.36x</strong> | <strong>0.19x</strong> | <strong>0.16x</strong> | <strong>0.08x</strong> | <strong>2.20x</strong> | <strong>0.64x</strong> | <strong>0.53x</strong> | <strong>0.29x</strong> | <strong>0.15x</strong> | <strong>0.055x</strong>
+Scenario (`fe + be [+ go / cargo build]`) | PS → JS,<br>`purs`<br>(unoptimized) | PS → JS,<br>[iris](https://github.com/purefunctor/purescript-iris)<br>(unoptimized) | PS → JS,<br>[purjs](https://github.com/0x000000000000000000001/purjs) (Release) | PS → JS,<br>[purjs](https://github.com/0x000000000000000000001/purjs) `--dev` | PS → IR,<br>[mu](https://github.com/0x000000000000000000001/mu)<br>(TAST) | PS → Go,<br>[gopurs](https://github.com/0x000000000000000000001/gopurs) (Release)<br>+ `go build` | PS → Go,<br>[gopurs](https://github.com/0x000000000000000000001/gopurs) `--dev`<br>+ `go build -N -l` | PS → PHP,<br>[phpurs](https://github.com/0x000000000000000000001/phpurs) (Release) | PS → PHP,<br>[phpurs](https://github.com/0x000000000000000000001/phpurs) `--dev` | PS → Rust,<br>[purust](https://github.com/0x000000000000000000001/purust) (Release)<br>+ `cargo build --release` | PS → Rust,<br>[purust](https://github.com/0x000000000000000000001/purust) `--dev`<br>+ `cargo build` | PS → Python,<br>[pypurs](https://github.com/0x000000000000000000001/pypurs) (Release) | PS → Python,<br>[pypurs](https://github.com/0x000000000000000000001/pypurs) `--dev`
+--- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---
+Cold (fresh `output/`, `GOCACHE` & `target/`) | **25.92 s** | **2.72 s** | **4.99 s**<br><sub>1.20 s + 3.68 s</sub> | **0.66 s**<br><sub>0.63 s + 0.00 s</sub> | **1.62 s** | **14.20 s**<br><sub>1.45 s + 6.71 s + 6.04 s</sub> | **5.96 s**<br><sub>1.44 s + 2.11 s + 2.42 s</sub> | **5.87 s**<br><sub>1.36 s + 4.51 s</sub> | **3.48 s**<br><sub>1.36 s + 2.11 s</sub> | **109.17 s**<br><sub>1.51 s + 11.88 s + 95.79 s</sub> | **21.13 s**<br><sub>1.52 s + 3.91 s + 15.70 s</sub> | **4.18 s**<br><sub>1.19 s + 2.97 s</sub> | **2.98 s**<br><sub>1.20 s + 1.76 s</sub>
+↳ /JS | — | 0.10x | 0.19x | 0.025x | 0.062x | 0.55x | 0.23x | 0.23x | 0.13x | 4.21x | 0.82x | 0.16x | 0.12x
+Inc 1-file — entry literal (`Test.Main`) | **1.13 s** | **2.39 s** | **0.23 s**<br><sub>0.12 s + 0.10 s</sub> | **0.10 s**<br><sub>0.08 s + 0.01 s</sub> | **0.13 s** | **0.99 s**<br><sub>0.07 s + 0.27 s + 0.65 s</sub> | **0.68 s**<br><sub>0.07 s + 0.24 s + 0.36 s</sub> | **0.22 s**<br><sub>0.07 s + 0.15 s</sub> | **0.20 s**<br><sub>0.07 s + 0.13 s</sub> | **1.77 s**<br><sub>0.07 s + 0.50 s + 1.21 s</sub> | **1.22 s**<br><sub>0.07 s + 0.41 s + 0.75 s</sub> | **0.14 s**<br><sub>0.06 s + 0.08 s</sub> | **0.12 s**<br><sub>0.06 s + 0.06 s</sub>
+↳ /JS | — | 2.12x | 0.20x | 0.086x | 0.11x | 0.88x | 0.60x | 0.20x | 0.18x | 1.57x | 1.08x | 0.13x | 0.11x
+Inc 1-file — entry structural export (`Test.Main`) | **1.14 s** | **2.33 s** | **0.22 s**<br><sub>0.10 s + 0.10 s</sub> | **0.10 s**<br><sub>0.09 s + 0.01 s</sub> | **0.13 s** | **0.39 s**<br><sub>0.07 s + 0.32 s + 0.00 s</sub> | **0.27 s**<br><sub>0.07 s + 0.20 s + 0.00 s</sub> | **0.22 s**<br><sub>0.07 s + 0.15 s</sub> | **0.20 s**<br><sub>0.07 s + 0.13 s</sub> | **1.76 s**<br><sub>0.06 s + 0.50 s + 1.18 s</sub> | **1.23 s**<br><sub>0.07 s + 0.41 s + 0.75 s</sub> | **0.14 s**<br><sub>0.06 s + 0.08 s</sub> | **0.12 s**<br><sub>0.06 s + 0.06 s</sub>
+↳ /JS | — | 2.04x | 0.19x | 0.088x | 0.12x | 0.34x | 0.24x | 0.19x | 0.18x | 1.55x | 1.08x | 0.13x | 0.11x
+Inc 1-file — shared utility (`Util.Json.String`) | **20.02 s** | **2.35 s** | **3.64 s**<br><sub>0.08 s + 3.51 s</sub> | **0.09 s**<br><sub>0.07 s + 0.01 s</sub> | **0.13 s** | **2.04 s**<br><sub>0.05 s + 1.06 s + 0.93 s</sub> | **0.76 s**<br><sub>0.05 s + 0.23 s + 0.47 s</sub> | **1.60 s**<br><sub>0.05 s + 1.55 s</sub> | **0.23 s**<br><sub>0.05 s + 0.17 s</sub> | **45.96 s**<br><sub>0.05 s + 6.33 s + 39.58 s</sub> | **3.54 s**<br><sub>0.05 s + 0.45 s + 3.04 s</sub> | **3.65 s**<br><sub>0.05 s + 3.59 s</sub> | **0.14 s**<br><sub>0.05 s + 0.08 s</sub>
+↳ /JS | — | 0.12x | 0.18x | 0.0044x | 0.0063x | 0.10x | 0.04x | 0.08x | 0.01x | 2.30x | 0.18x | 0.18x | 0.0068x
+**Total** | <strong>48.21 s</strong> | <strong>9.79 s</strong> | <strong>9.08 s</strong> | <strong>0.94 s</strong> | <strong>2.01 s</strong> | <strong>17.62 s</strong> | <strong>7.67 s</strong> | <strong>7.91 s</strong> | <strong>4.11 s</strong> | <strong>158.66 s</strong> | <strong>27.11 s</strong> | <strong>8.12 s</strong> | <strong>3.37 s</strong>
+↳ /JS | — | <strong>0.20x</strong> | <strong>0.19x</strong> | <strong>0.02x</strong> | <strong>0.042x</strong> | <strong>0.37x</strong> | <strong>0.16x</strong> | <strong>0.16x</strong> | <strong>0.09x</strong> | <strong>3.29x</strong> | <strong>0.56x</strong> | <strong>0.17x</strong> | <strong>0.070x</strong>
+↳ μ/JS | — | <strong>1.10x</strong> | <strong>0.19x</strong> | <strong>0.051x</strong> | <strong>0.075x</strong> | <strong>0.47x</strong> | <strong>0.28x</strong> | <strong>0.17x</strong> | <strong>0.13x</strong> | <strong>2.41x</strong> | <strong>0.79x</strong> | <strong>0.15x</strong> | <strong>0.085x</strong>
+↳ Q₂/JS | — | <strong>1.08x</strong> | <strong>0.19x</strong> | <strong>0.056x</strong> | <strong>0.088x</strong> | <strong>0.44x</strong> | <strong>0.23x</strong> | <strong>0.19x</strong> | <strong>0.16x</strong> | <strong>1.93x</strong> | <strong>0.95x</strong> | <strong>0.14x</strong> | <strong>0.11x</strong>
+↳ Q₄/JS | — | <strong>2.12x</strong> | <strong>0.20x</strong> | <strong>0.088x</strong> | <strong>0.12x</strong> | <strong>0.88x</strong> | <strong>0.60x</strong> | <strong>0.23x</strong> | <strong>0.18x</strong> | <strong>4.21x</strong> | <strong>1.08x</strong> | <strong>0.18x</strong> | <strong>0.12x</strong>
+↳ G/JS | — | <strong>0.48x</strong> | <strong>0.19x</strong> | <strong>0.03x</strong> | <strong>0.048x</strong> | <strong>0.36x</strong> | <strong>0.19x</strong> | <strong>0.16x</strong> | <strong>0.08x</strong> | <strong>2.20x</strong> | <strong>0.64x</strong> | <strong>0.15x</strong> | <strong>0.055x</strong>
 
 > Note: `bpurs 0.15.17` is omitted from this table because it fails to type-check `b8x` (`[KindsDoNotUnify]: Could not match kind Row Type with kind Type` + 11 additional errors).
+>
+> For multi-tier compilation of the same 2,711-module `b8x` workspace (splitting across JS, Go, Rust, and PHP with per-target 0 ms early cutoff), see [... to Multi-tier (`octopurs`)](#-to-multi-tier-octopurs) and [Focus on `b8x` (multi-tier slicing & 0ms early cutoff)](#focus-on-b8x-multi-tier-slicing--0ms-early-cutoff-2711-modules-js-go-rust-php).
 </details>
 
 #### ... to JS
@@ -5923,36 +5926,76 @@ Benchmark | [pypurs](https://github.com/0x000000000000000000001/pypurs) JS binar
 
 #### ... to Multi-tier (`octopurs`)
 
-![Multi-tier octopurs end-to-end compilation time across projects: Cold vs Incremental 1-file edit in Release and --dev (lower is better)](docs/assets/charts/compile-octopurs.svg?v=0fd1cb73)
+![Multi-tier octopurs end-to-end compilation time across projects: Cold vs Incremental 1-file edit in Release and --dev (lower is better)](docs/assets/charts/compile-octopurs.svg?v=931f0c3e)
 
-![Multi-tier octopurs compilation across projects, ratio vs Cold Release (lower is better)](docs/assets/charts/compile-octopurs-ratio-cold.svg?v=7fb1c43e)
+![Multi-tier octopurs compilation across projects, ratio vs Cold Release (lower is better)](docs/assets/charts/compile-octopurs-ratio-cold.svg?v=13339801)
 
 <details>
 <summary>Detailed results</summary>
 
-Benchmark | [octopurs](https://github.com/0x000000000000000000001/octopurs) (Release)<br>Cold | [octopurs](https://github.com/0x000000000000000000001/octopurs) `--dev`<br>Cold | [octopurs](https://github.com/0x000000000000000000001/octopurs) (Release)<br>Inc 1-file | [octopurs](https://github.com/0x000000000000000000001/octopurs) `--dev`<br>Inc 1-file
---- | --- | --- | --- | ---
-[b8x](https://github.com/0x000000000000000000001/b8x.pub) (JS + Go + Rust + PHP, 2,711 mods) | 15.72 s | 8994.00 ms | 917.00 ms | 824.00 ms
-↳ /Cold | — | 0.57x | 0.058x | 0.052x
-[invoice-pipeline (Go + PHP + JS + Rust)](https://github.com/0x000000000000000000001/octopurs/tree/main/examples/invoice-pipeline) | 11.49 s | 6373.62 ms | 673.04 ms | 568.99 ms
-↳ /Cold | — | 0.55x | 0.059x | 0.050x
-[real-libs (Go + PHP GD/sodium + Rust + JS)](https://github.com/0x000000000000000000001/octopurs/tree/main/examples/real-libs) | 12.68 s | 7400.65 ms | 311.02 ms | 296.86 ms
-↳ /Cold | — | 0.58x | 0.025x | 0.023x
-[ecosystem-packages (Cargo + Go + npm + Composer)](https://github.com/0x000000000000000000001/octopurs/tree/main/examples/ecosystem-packages) | 12.80 s | 6525.75 ms | 348.54 ms | 268.46 ms
-↳ /Cold | — | 0.51x | 0.027x | 0.021x
-[fullstack-browser (Browser + Go + Rust)](https://github.com/0x000000000000000000001/octopurs/tree/main/examples/fullstack-browser) | 11.27 s | 7472.44 ms | 505.55 ms | 486.09 ms
-↳ /Cold | — | 0.66x | 0.045x | 0.043x
-[docker-deploy (Go + Rust + JS + PHP)](https://github.com/0x000000000000000000001/octopurs/tree/main/examples/docker-deploy) | 13.03 s | 7247.11 ms | 756.89 ms | 625.62 ms
-↳ /Cold | — | 0.56x | 0.058x | 0.048x
-[ffi-migration step-3 (Rust + Go)](https://github.com/0x000000000000000000001/octopurs/tree/main/examples/ffi-migration/step-3-polyglot-rust-go) | 12.66 s | 8731.50 ms | 2960.74 ms | 670.99 ms
-↳ /Cold | — | 0.69x | 0.23x | 0.053x
-[strangler-migration step-2 (Go + PHP)](https://github.com/0x000000000000000000001/octopurs/tree/main/examples/strangler-migration/step-2-domain-in-purs) | 3739.33 ms | 3166.64 ms | 305.84 ms | 326.02 ms
-↳ /Cold | — | 0.85x | 0.082x | 0.087x
-**Total** | <strong>93.40 s</strong> | <strong>55.91 s</strong> | <strong>6.78 s</strong> | <strong>4.07 s</strong>
-↳ /Cold | — | <strong>0.60x</strong> | <strong>0.073x</strong> | <strong>0.044x</strong>
-↳ μ/Cold | — | <strong>0.62x</strong> | <strong>0.073x</strong> | <strong>0.047x</strong>
-↳ Q₂/Cold | — | <strong>0.58x</strong> | <strong>0.058x</strong> | <strong>0.049x</strong>
-↳ Q₄/Cold | — | <strong>0.85x</strong> | <strong>0.23x</strong> | <strong>0.087x</strong>
-↳ G/Cold | — | <strong>0.61x</strong> | <strong>0.057x</strong> | <strong>0.043x</strong>
+Benchmark (`fe + split/emit + backends`) | Active slices (modules) | [octopurs](https://github.com/0x000000000000000000001/octopurs) (Release)<br>Cold | [octopurs](https://github.com/0x000000000000000000001/octopurs) `--dev`<br>Cold | [octopurs](https://github.com/0x000000000000000000001/octopurs) (Release)<br>Inc 1-file | [octopurs](https://github.com/0x000000000000000000001/octopurs) `--dev`<br>Inc 1-file
+--- | --- | --- | --- | --- | ---
+[b8x](https://github.com/0x000000000000000000001/b8x.pub) (JS + Go + Rust + PHP, 2,711 mods) | JS 1,293 · Go 102 · Rust 102 · PHP 102 | **12.09 s**<br><sub>1.25 s + 833 ms + 9.49 s</sub> | **7.86 s**<br><sub>1.26 s + 787 ms + 5.75 s</sub> | **875 ms**<br><sub>119 ms + 6 ms + 674 ms</sub> | **816 ms**<br><sub>119 ms + 6 ms + 649 ms</sub>
+↳ /Cold | — | — | 0.65x | 0.072x | 0.068x
+[invoice-pipeline (Go + PHP + JS + Rust)](https://github.com/0x000000000000000000001/octopurs/tree/main/examples/invoice-pipeline) | Go 112 · Rust 105 · PHP 104 · JS 102 | **8.51 s**<br><sub>99 ms + 101 ms + 8.24 s</sub> | **5.55 s**<br><sub>98 ms + 111 ms + 5.30 s</sub> | **706 ms**<br><sub>119 ms + 77 ms + 461 ms</sub> | **582 ms**<br><sub>116 ms + 75 ms + 347 ms</sub>
+↳ /Cold | — | — | 0.65x | 0.083x | 0.068x
+[real-libs (Go + PHP GD/sodium + Rust + JS)](https://github.com/0x000000000000000000001/octopurs/tree/main/examples/real-libs) | Go 102 · PHP 102 · Rust 102 · JS 102 | **8.37 s**<br><sub>95 ms + 93 ms + 8.12 s</sub> | **5.52 s**<br><sub>94 ms + 95 ms + 5.28 s</sub> | **332 ms**<br><sub>13 ms + 4 ms + 273 ms</sub> | **287 ms**<br><sub>13 ms + 4 ms + 231 ms</sub>
+↳ /Cold | — | — | 0.66x | 0.04x | 0.034x
+[ecosystem-packages (Cargo + Go + npm + Composer)](https://github.com/0x000000000000000000001/octopurs/tree/main/examples/ecosystem-packages) | Go 103 · Rust 102 · JS 102 · PHP 102 | **8.42 s**<br><sub>95 ms + 93 ms + 8.16 s</sub> | **5.45 s**<br><sub>95 ms + 112 ms + 5.20 s</sub> | **340 ms**<br><sub>14 ms + 3 ms + 279 ms</sub> | **294 ms**<br><sub>14 ms + 4 ms + 236 ms</sub>
+↳ /Cold | — | — | 0.65x | 0.04x | 0.035x
+[fullstack-browser (Browser + Go + Rust)](https://github.com/0x000000000000000000001/octopurs/tree/main/examples/fullstack-browser) | Browser 103 · Rust 102 · Go 103 | **8.29 s**<br><sub>93 ms + 80 ms + 8.04 s</sub> | **5.35 s**<br><sub>95 ms + 73 ms + 5.14 s</sub> | **506 ms**<br><sub>105 ms + 55 ms + 294 ms</sub> | **447 ms**<br><sub>105 ms + 56 ms + 240 ms</sub>
+↳ /Cold | — | — | 0.65x | 0.061x | 0.054x
+[docker-deploy (Go + Rust + PHP)](https://github.com/0x000000000000000000001/octopurs/tree/main/examples/docker-deploy) | Go 102 · PHP 102 · Rust 102 | **8.27 s**<br><sub>94 ms + 83 ms + 8.03 s</sub> | **5.36 s**<br><sub>93 ms + 88 ms + 5.15 s</sub> | **651 ms**<br><sub>105 ms + 49 ms + 455 ms</sub> | **535 ms**<br><sub>105 ms + 49 ms + 337 ms</sub>
+↳ /Cold | — | — | 0.65x | 0.079x | 0.065x
+[ffi-migration step-3 (Rust + Go)](https://github.com/0x000000000000000000001/octopurs/tree/main/examples/ffi-migration/step-3-polyglot-rust-go) | Rust 103 · Go 102 | **8.22 s**<br><sub>93 ms + 49 ms + 8.01 s</sub> | **5.29 s**<br><sub>94 ms + 62 ms + 5.10 s</sub> | **2.52 s**<br><sub>13 ms + 2 ms + 2.46 s</sub> | **582 ms**<br><sub>13 ms + 2 ms + 529 ms</sub>
+↳ /Cold | — | — | 0.64x | 0.31x | 0.071x
+[strangler-migration step-2 (Go + PHP)](https://github.com/0x000000000000000000001/octopurs/tree/main/examples/strangler-migration/step-2-domain-in-purs) | Go 103 · PHP 102 | **3.28 s**<br><sub>93 ms + 50 ms + 3.06 s</sub> | **2.60 s**<br><sub>93 ms + 51 ms + 2.41 s</sub> | **321 ms**<br><sub>12 ms + 2 ms + 265 ms</sub> | **281 ms**<br><sub>10 ms + 2 ms + 229 ms</sub>
+↳ /Cold | — | — | 0.79x | 0.098x | 0.086x
+**Total** | — | <strong>65.45 s</strong> | <strong>42.99 s</strong> | <strong>6.25 s</strong> | <strong>3.82 s</strong>
+↳ /Cold | — | — | <strong>0.66x</strong> | <strong>0.095x</strong> | <strong>0.058x</strong>
+↳ μ/Cold | — | — | <strong>0.67x</strong> | <strong>0.097x</strong> | <strong>0.06x</strong>
+↳ Q₂/Cold | — | — | <strong>0.65x</strong> | <strong>0.076x</strong> | <strong>0.066x</strong>
+↳ Q₄/Cold | — | — | <strong>0.79x</strong> | <strong>0.31x</strong> | <strong>0.086x</strong>
+↳ G/Cold | — | — | <strong>0.67x</strong> | <strong>0.078x</strong> | <strong>0.057x</strong>
+
+> Note: Multi-tier cold compilation runs active slices in parallel (`T_cold ≈ T_mu + T_split/emit + max_t T_backend(slice_t)`). Every project with a Rust slice sits near the ~8.2 s cold `cargo build --release` floor (`~5.3 s` in `--dev`), while Go + PHP (`strangler-migration`, no Rust) builds cold in `3.28 s` (`2.60 s` in `--dev`). Sub-lines break down `fe (mu) + split/emit + backends (parallel)`. Incremental edits on `src/Main.purs` (or `Test.Main` on `b8x`) only recompile the affected slice; untouched slices hit `0 ms` early cutoff.
+
+</details>
+
+##### Focus on [b8x](https://github.com/0x000000000000000000001/b8x.pub): multi-tier slicing & 0ms early cutoff (2,711 modules, JS, Go, Rust, PHP)
+
+![Multi-tier octopurs on b8x (Release): Cold vs per-target 1-file incremental edits across 2,711 modules (lower is better)](docs/assets/charts/compile-octopurs-b8x-release.svg?v=b3370d57)
+
+![Multi-tier octopurs on b8x (--dev): Cold vs per-target 1-file incremental edits across 2,711 modules (lower is better)](docs/assets/charts/compile-octopurs-b8x-dev.svg?v=e5b9a7b0)
+
+<details>
+<summary>Detailed results</summary>
+
+Scenario (`fe + split/emit + backends`) | Recompiled targets | [octopurs](https://github.com/0x000000000000000000001/octopurs) (Release) | [octopurs](https://github.com/0x000000000000000000001/octopurs) `--dev`
+--- | --- | --- | ---
+Cold (fresh `.octopurs/`, `GOCACHE` & `target/`) | JS + Go + Rust + PHP (4/4) | **12.09 s**<br><sub>1.25 s + 833 ms + 9.49 s</sub> | **7.86 s**<br><sub>1.26 s + 787 ms + 5.75 s</sub>
+↳ /Cold | — | — | —
+Inc 1-file: JS entry literal (`Test.Main`) | JS (Go, Rust, PHP 0 ms) | **875 ms**<br><sub>119 ms + 6 ms + 674 ms</sub> | **816 ms**<br><sub>119 ms + 6 ms + 649 ms</sub>
+↳ /Cold | — | 0.072x | 0.10x
+Inc 1-file: JS entry structural export (`Test.Main`) | JS (Go, Rust, PHP 0 ms) | **844 ms**<br><sub>99 ms + 6 ms + 666 ms</sub> | **781 ms**<br><sub>99 ms + 6 ms + 635 ms</sub>
+↳ /Cold | — | 0.07x | 0.099x
+Inc 1-file: JS shared utility (`Util.Json.String`) | JS (Go, Rust, PHP 0 ms) | **2.31 s**<br><sub>83 ms + 4 ms + 2.15 s</sub> | **791 ms**<br><sub>81 ms + 4 ms + 663 ms</sub>
+↳ /Cold | — | 0.19x | 0.10x
+Inc 1-file: PHP worker FFI | PHP (JS, Go, Rust 0 ms) | **230 ms**<br><sub>74 ms + 4 ms + 75 ms</sub> | **196 ms**<br><sub>77 ms + 4 ms + 75 ms</sub>
+↳ /Cold | — | 0.019x | 0.025x
+Inc 1-file: Go worker FFI | Go (JS, Rust, PHP 0 ms) | **557 ms**<br><sub>55 ms + 4 ms + 416 ms</sub> | **454 ms**<br><sub>55 ms + 4 ms + 356 ms</sub>
+↳ /Cold | — | 0.046x | 0.058x
+Inc 1-file: Rust worker FFI | Rust (JS, Go, PHP 0 ms) | **2.66 s**<br><sub>76 ms + 5 ms + 2.50 s</sub> | **651 ms**<br><sub>75 ms + 5 ms + 529 ms</sub>
+↳ /Cold | — | 0.22x | 0.083x
+Inc 1-file: JS ↔ Rust `call` block | JS + Rust (Go, PHP 0 ms) | **5.14 s**<br><sub>1.73 s + 659 ms + 2.61 s</sub> | **3.25 s**<br><sub>1.76 s + 666 ms + 756 ms</sub>
+↳ /Cold | — | 0.42x | 0.41x
+**Total** | — | <strong>24.70 s</strong> | <strong>14.80 s</strong>
+↳ /Release | — | — | <strong>0.60x</strong>
+↳ μ/Release | — | — | <strong>0.67x</strong>
+↳ Q₂/Release | — | — | <strong>0.73x</strong>
+↳ Q₄/Release | — | — | <strong>0.93x</strong>
+↳ G/Release | — | — | <strong>0.62x</strong>
+
+> Note: Real `b8x` workspace (2,711 modules) sliced across 4 runtimes (`JS: 1,293`, `Go: 102`, `Rust: 102`, `PHP: 102` reachable modules for `Test.Main`). Adding a Rust worker slice costs `12.09 s` cold (`7.86 s` in `--dev`) instead of `109.17 s` for 100% Rust, and every single-target edit takes `octopurs`'s `0 ms` `Octo.Split` fast path plus `0 ms` slice cache hits on all 3 untouched runtimes (PHP edit in `196 ms`, Go in `454 ms`, Rust in `651 ms`, JS in `781-816 ms` in `--dev`). Editing a `call @Rust` boundary re-runs `Octo.Split` and recompiles only JS + Rust while Go and PHP still hit `0 ms` slice cache.
 
 </details>
